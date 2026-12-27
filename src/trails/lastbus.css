@@ -1,0 +1,99 @@
+/* 纸坊桥夜间换乘，号码牌与车窗沿用老公交的瓷蓝和杏黄。 */
+.web .bus-box,.web .bus-gift,.web .bus-card,.web .bus-old,.web .bus-board{
+  max-width:100%; min-width:0; margin:.76em auto; overflow-wrap:anywhere;
+  line-height:1.55; font-size:.96em; background:#f2f1e3; color:#1d3947;
+  border:1px solid #446776; box-shadow:inset 0 0 0 2px #fffaf0,0 2px #5e7075
+}
+.web .bus-card,.web .bus-box{max-width:672px}
+.web .bus-card{padding:.5em}
+.web canvas[data-bus]{display:block; width:100%; height:auto; max-width:100%; margin:0; image-rendering:pixelated}
+.web .bus-box>canvas{border-block:3px solid #496372}
+.bus-top,.bus-row,.bus-links,.bus-caption,.web .bus-gift{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.44em .6em
+}
+.web .bus-top{background:#0f516b; color:#f8faf1; padding:.54em .68em; justify-content:space-between}
+.web .bus-top b{color:#fff4ca}
+.web .bus-key{
+  max-width:100%; min-height:2.15em; padding:.25em .62em; border:1px solid #234052;
+  background:linear-gradient(#fffdf4,#d8e3df); color:#1f465b; font-weight:bold; font-size:1em;
+  box-shadow:inset 1px 1px white,inset -1px -1px #8e9aa1,0 1px #1f3e50; line-height:1.36
+}
+.web .bus-key[aria-pressed=true],.web .bus-key[aria-expanded=true]{
+  background:#f6c866; color:#432620; border-color:#613927;
+  box-shadow:inset 0 0 0 1px #fff3ce; text-decoration:underline; text-underline-offset:.18em
+}
+.web .bus-main{background:linear-gradient(#137261,#105250); color:#fffde9; box-shadow:inset 0 0 0 1px #64aa98}
+.web .bus-key:hover{box-shadow:inset 0 0 0 2px #dd642d}
+.web .bus-key:focus-visible,.web .bus-advice:focus-visible{outline:3px solid #df7321; outline-offset:2px}
+.web .bus-old,.web .bus-board{padding:.65em .85em; max-width:672px}
+.web .bus-old{
+  color:#334761; background:repeating-linear-gradient(0deg,#fff2d0 0 24px,#f2dfb6 24px 25px);
+  border:1px solid #a99064; border-inline:3px dotted #b68c5e; box-shadow:0 2px #b8996a66
+}
+.web .bus-old b{color:#842e24}
+.web .bus-route{display:flex; flex-wrap:wrap; column-gap:.4em}
+.web .bus-route span+span::before{content:"→ "; margin-right:.1em}
+.web .bus-old small,.web .bus-board small{display:block; color:#536073; font-size:.93em}
+.web .bus-old-foot{display:flex; flex-wrap:wrap; align-items:center; gap:.36em .7em; margin-top:.42em}
+.web .bus-ring{
+  position:relative; display:grid; place-items:center; width:6.4em; max-width:100%; aspect-ratio:132/52;
+  margin-left:auto; color:#a42b21; font-family:KaiTi,STKaiti,serif; font-weight:bold; letter-spacing:.05em
+}
+.web .bus-ring svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.web .bus-bleed{opacity:.38; transform:scaleX(-1)}
+.web .bus-box .bus-old,.web .bus-box .bus-board{margin:.4em .6em; font-size:1em}
+.web .bus-date{font-weight:bold; color:#1f5168; margin-bottom:.48em}
+.web .bus-leg{
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center;
+  text-align:center; border-bottom:1px solid #a1b6b4; padding:.25em 0; min-width:0
+}
+.web .bus-leg b{font-size:1.08em; color:#fff; padding:.36em 0; background:#195574}
+.web .bus-leg time{display:block; color:#643026; font:bold 1.08em monospace}
+.web .bus-between{background:#fae0a6; color:#563724; padding:.36em .55em}
+.web .bus-strip{
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; text-align:center;
+  background:#e8efe9; color:#244457; font-size:.92em; line-height:1.4; padding:.63em 0 .4em
+}
+.bus-strip span{position:relative; min-width:0; padding-inline:.1em}
+.bus-strip span:not(:last-child)::before,.bus-strip span:not(:first-child)::after{
+  content:""; position:absolute; width:50%; height:4px; background:#87a5a4;
+  left:0; top:calc(.48em - 2px)
+}
+.bus-strip span:not(:last-child)::before{left:50%}
+.bus-strip span.bus-past:not(.bus-here)::before,.bus-strip span.bus-past::after{background:#1c6b6a}
+.bus-strip span:nth-child(3):not(:last-child)::before,.bus-strip span:nth-child(4)::after{
+  background:none; border-top:3px dotted #815b43; height:0
+}
+.bus-strip i{
+  display:block; position:relative; z-index:1; width:.96em; height:.96em; margin:0 auto .24em;
+  border-radius:50%; border:2px solid #557576; background:#fffef2
+}
+.bus-strip .bus-past i{background:#167575}
+.web .bus-strip .bus-here,.web .bus-strip .bus-here b{color:#9e341f; font-weight:bold}
+.bus-strip .bus-here b{display:block}
+.bus-strip .bus-here i{background:#bd3826; border-color:#862d1f; box-shadow:0 0 0 .19em #ffcb5d}
+.web .bus-inside{padding:.58em .86em .72em}
+.web .bus-caption>div:last-child{flex:1 1 13em; min-width:0}
+.web .bus-advice{margin:.62em 0; background:#fff6d7; padding:.44em .68em; border-left:4px solid #b57529; color:#65351e}
+.web .bus-links{margin-top:.68em; gap:.36em 1em}
+.web .bus-links .jump,.web .bus-gift .jump,.web .bus-card .jump{color:#214d80}
+.web .bus-gift{padding:.74em; background:#eef6ee; gap:.65em 1em}
+.web .bus-gift>div{flex:1 1 14em; min-width:0}
+.web .bus-gift b{color:#7c353b}
+.web .bus-insert{display:block; margin-bottom:.28em; padding-bottom:.16em; border-bottom:1px dashed #789488; color:#195750; font-size:.93em}
+.web .bus-gift .bus-row{margin-top:.5em}
+.web .bus-gift canvas{width:min(100%,460px); flex:1 1 252px; min-width:0; max-width:min(100%,460px); box-shadow:1px 2px #10525066}
+.web .bus-box,.web .bus-board{container-type:inline-size}
+@container (max-width:27em){
+  .web .bus-strip{grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:.58em}
+  .bus-strip span:nth-child(3)::before,.bus-strip span:nth-child(4)::after{display:none}
+  .web .bus-top,.web .bus-inside{padding:.46em}
+  .web .bus-leg{grid-template-columns:repeat(3,minmax(0,1fr)); font-size:.96em}
+  .web .bus-leg b{grid-column:1/-1; padding:.07em}
+  .web .bus-key{padding-inline:.44em}
+}
+@container (max-width:16em){
+  .web .bus-leg{grid-template-columns:minmax(0,1fr)}
+  .web .bus-leg span{display:flex; justify-content:space-between; flex-wrap:wrap}
+  .web .bus-strip{font-size:.8em}
+}

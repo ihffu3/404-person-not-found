@@ -1,0 +1,38 @@
+/* 三扇窗连成一排，玻璃外的远楼和花盆用相同的整数网格画。 */
+.nbg,.nbg-sample,.nbg-visit,.nbg-letter{
+ --w-link:#144831;--w-tint:#ffe498;--w-key:#285749;--w-on:#fffde1;
+ box-sizing:border-box;display:flex;align-items:center;gap:.7em;flex-wrap:wrap;
+ margin:.4em auto;min-width:0;max-width:37em;padding:.62em;
+ border:2px solid #3e6550;color:#2e4439;background:#fff3cd;box-shadow:inset 0 0 0 3px #fffce9,2px 3px #93513847;
+ line-height:1.48;overflow-wrap:anywhere
+}
+.nbg{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);max-width:51em}
+.nbg>*,.nbg-visit>*,.nbg-sample>*,.nbg-letter>*{min-width:0}
+canvas[data-nbg]{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.nbg-pots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid #72462f}
+.web .nbg-pot{border:0;border-radius:0;background:#894231;color:#fff9e0;padding:0;min-width:0;line-height:1.35;font-weight:bold}
+.nbg-pot canvas{width:100%}.nbg-pot span{display:block;padding:.34em .04em}
+.web .nbg-pot:disabled{opacity:1;background:#275946;color:#fffed8;cursor:default}
+.web .nbg-key{background:#fffde9;color:#284d40;padding:.28em .5em;font-weight:bold;min-width:0;min-height:2.1em;border:1px solid #486956;box-shadow:0 2px #275946;border-radius:4px;line-height:1.32}
+.web .nbg-key[aria-pressed=true],.web .nbg-key[data-act=nbgSend]{background:#285747;color:#fffce7}
+.web .nbg-key[aria-pressed=true]{position:relative}
+.web .nbg-key[aria-pressed=true]::before{content:'✓';position:absolute;top:.1em;left:.28em}
+.web .nbg-key[aria-pressed=true] canvas{border-bottom:2px solid #ffde5e}
+.web .nbg-key:hover,.web .nbg-pot:enabled:hover{background:#f9d267;color:#393627}
+.web .nbg-key:focus-visible,.web .nbg-pot:enabled:focus-visible{position:relative;z-index:1;outline:3px solid #312d7c;outline-offset:1px}
+.web .nbg-key:active,.web .nbg-pot:enabled:active{transform:translateY(1px);box-shadow:none}
+.nbg-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:.35em;margin:.32em 0}
+.nbg-row>*{min-width:0}.nbg-row button{flex:1 1 auto}
+.nbg-key canvas{width:1.8em;margin:auto}
+.web .nbg p,.web .nbg-visit p,.web .nbg-letter p{margin:.18em 0;color:inherit}
+.nbg strong,.nbg-visit strong{color:#763628}
+.nbg small{color:#385044}
+.nbg-send canvas,.nbg-gift canvas{width:7.7em;margin:0 auto}
+.nbg-book{grid-column:1/-1;border-top:1px dashed #8c6840;padding:.54em .4em;background:#fff9e2}
+.nbg-book ol{padding-inline-start:1.62em;margin:.22em 0}
+.nbg-book li{padding:.25em .12em}
+.nbg-letter canvas,.nbg-sample canvas{width:6.1em;margin:auto}.nbg-visit canvas{width:4em;margin:auto}
+.nbg-letter div,.nbg-visit>div,.nbg-sample figcaption{flex:1 1 12em}
+@container(max-width:39em){.nbg{grid-template-columns:100%}.nbg-pots{margin:auto;max-width:22em}.nbg-key canvas{width:1.42em}}
+@container(max-width:19em){.nbg{padding:.3em}.web .nbg-pot span{padding:.24em .08em;font-size:.9em}.nbg-key canvas,.web .nbg-key[aria-pressed=true]::before{display:none}}
+@container(max-width:13em){.nbg-pots{grid-template-columns:100%}.web .nbg-pot{display:flex;align-items:center}.nbg-pot canvas{width:38%}.nbg-pot span{flex:auto}}

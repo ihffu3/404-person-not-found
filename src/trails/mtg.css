@@ -1,0 +1,99 @@
+/* 旧门街景夹。拉手和门扇能直接拨，下面保留相同的按键。 */
+.mtg,.mtg-letter,.mtg-clue{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mtg{width:min(100%,644px);margin:.5em auto;background:#133949;color:#fff1ce;border:2px solid #282443;padding:.56em;
+ box-shadow:inset 0 0 0 1px #609893;font:inherit;line-height:1.42}
+.mtg-top,.mtg-post,.mtg-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.36em;min-width:0}
+.mtg-top{justify-content:space-between;margin:0 .24em .34em;color:#ffe09a}
+.web .mtg-top .jump,.mtg-top .jump{color:#c5ede1;background:transparent;font:inherit;font-weight:700;line-height:1.44;padding:.12em .2em;text-decoration:underline;text-underline-offset:.2em}
+.mtg-clue{width:min(100%,490px);margin:.64em auto;padding:6px;background:#fff8de;border:1px solid #a77851;box-shadow:2px 2px 0 #6a403949}
+.mtg-clue canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.mtg-clue figcaption{color:#503442;text-align:center;font:inherit;line-height:1.5;margin-top:.3em}
+.mtg-pic{display:block;width:100%;height:auto;box-sizing:border-box;image-rendering:pixelated;border:2px solid #191b36}
+.mtg-pic[tabindex]{touch-action:none;cursor:grab;user-select:none}
+.mtg-pic[data-held]{cursor:grabbing}
+.web .mtg p.mtg-line,.mtg p.mtg-line{margin:.36em 0;color:#fff4d4;font:inherit;line-height:1.4}
+.mtg .mtg-controls{gap:.36em}
+.web .mtg button.mtg-btn,.mtg button.mtg-btn{flex:1 1 auto;min-width:0;white-space:normal;max-width:100%;margin:0;
+ background:#e1f5dd;color:#173f4a;box-shadow:0 2px 0 #1b213a;border:2px outset #fff4cc;text-decoration:none;
+ font:inherit;font-weight:700;min-height:2.35em;padding:.32em .55em;line-height:1.24;cursor:pointer}
+.web .mtg button.mtg-btn.primary,.mtg button.mtg-btn.primary{background:#ffca70;color:#54252c}
+.web .mtg button.mtg-btn:disabled{cursor:default;border-color:#618e89;background:#487270;color:#cbe6d8}
+.web .mtg button.mtg-btn:active{border-style:inset;background:#b7dfc3}
+.mtg :is(button,canvas):focus-visible{outline:3px solid #fff9bc;outline-offset:2px}
+.mtg-post:not(:empty){border-top:1px dashed #71aeae;margin-top:.5em;padding-top:.34em}
+.web .mtg-post .jump,.mtg-post .jump{color:#ffdc95;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.mtg-letter{margin:.65em 0;padding:.8em;background:#ffefca;border-left:.32em solid #256667;color:#44343d}
+.mtg-letter b{display:block}
+.web .mtg-letter .jump{color:#135574}
+.mtg-mini{display:none}
+@container (max-width:37em){
+ .mtg{padding:6px}
+ .mtg-mini{display:inline}
+ .mtg-long{display:none}
+ .mtg .mtg-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .web .mtg button.mtg-btn{min-height:44px;padding:.18em .06em}
+ .mtg-controls :is([data-act=mtgFix],[data-act=mtgClose],[data-act=mtgMeet],[data-act=mtgOpen],[data-act=mtgCloth],[data-act=mtgDish]){grid-column:span 2}
+ .mtg-controls[data-mtg-part=invite] :is([data-act=mtgLeft],[data-act=mtgRight]){grid-column:span 2}
+ .web .mtg p.mtg-line{line-height:1.28;margin:.28em 0}
+}
+@container (max-width:16em){
+ .web .mtg p.mtg-line{min-height:2.56em}
+}
+@container (max-width:12em){
+ .mtg-top{flex-direction:column;align-items:flex-start}
+}
+@media(max-height:649px) and (max-width:479px){
+ @container (max-width:16em){
+  .web .mtg p.mtg-line{min-height:2.36em;line-height:1.18;margin:.12em 0}
+  .web .mtg button.mtg-btn{min-height:44px;line-height:1.14;padding:.03em}
+  .mtg-pic{margin-inline:auto;
+   max-width:max(230px,calc((var(--qb-height,100dvh) - var(--qb-head,70px) - 110px - 2.7em)*1.9))}
+ }
+}
+@container (min-width:540px) and (max-width:37em){
+ .mtg .mtg-controls[data-mtg-part=sign]{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .mtg .mtg-controls[data-mtg-part=invite]{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .mtg-controls[data-mtg-part=invite] :is([data-act=mtgLeft],[data-act=mtgRight]){grid-column:auto}
+}
+/* 大字 PC 的阅读窗仍按桌面尺寸放置。为题面和一整排操作留足空间。 */
+@media(min-height:541px){
+ @container (min-width:37em){
+  .mtg-pic{--mtg-keys:6.8em}
+ }
+ @container (min-width:540px){
+  .mtg-pic{margin-inline:auto;
+   max-width:max(270px,calc((var(--qb-height,100dvh) - var(--qb-head,70px) - var(--mtg-keys,4.25em) - 7px)*1.91))}
+ }
+}
+/* 原帖还保留图说与作者。横放招牌和按钮，在首屏就能对准树杈。 */
+@media(min-height:541px){
+ @container (min-width:36em) and (min-width:580px){
+  #web:not(.qb-on) .mtg{display:grid;width:100%;grid-template-columns:minmax(0,1.85fr) minmax(13.5em,1fr);column-gap:.72em;align-items:start}
+  #web:not(.qb-on) .mtg-pic{grid-area:1/1/4/2;align-self:center}
+  #web:not(.qb-on) .mtg-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #web:not(.qb-on) .mtg-btn{padding-inline:.1em;grid-column:span 2}
+  #web:not(.qb-on) [data-act=mtgFix]{grid-column:1/-1}
+  #web:not(.qb-on) .mtg-post{grid-column:1/-1}
+ }
+}
+@media(max-height:540px) and (min-width:480px){
+ .mtg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:10px;align-items:start}
+ .mtg-top{grid-area:1/1}
+ .mtg-pic{grid-area:2/1/5/2}
+ .mtg-line{grid-area:1/2}
+ .mtg-controls{grid-area:2/2}
+ .mtg .mtg-controls:is([data-mtg-part=sign],[data-mtg-part=invite]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mtg-controls[data-mtg-part=invite] :is([data-act=mtgLeft],[data-act=mtgRight]){grid-column:span 2}
+ .mtg-post{grid-area:5/1/6/3}
+}
+@media(max-height:365px) and (min-width:480px){
+ .mtg-top{grid-area:3/1;margin:0}
+ .mtg-pic{grid-area:1/1/3/2}
+ .web .mtg p.mtg-line{line-height:1.2;margin:0 0 .13em}
+}
+@media(forced-colors:active){
+ .mtg-controls button.mtg-btn{border:2px solid ButtonText}
+ .mtg :is(canvas,button):focus-visible{outline:3px solid Highlight}
+}
+/* 在饭桌边临时坐下。竖屏把右侧的桌子和四个人一起收进画面。 */
+#river.rvSitting[data-scene=oldgate] #rvPlane{margin-left:min(0px,calc(50vw - min(88.8889dvh,105vw)))}

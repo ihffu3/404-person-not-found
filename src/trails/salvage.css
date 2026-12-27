@@ -1,0 +1,66 @@
+/* 桥湾旧物桌，沿着窗框的白线读秤。 */
+.slvGame,.slvPhoto,.slvEcho{
+  min-width:0;max-width:100%;box-sizing:border-box;line-height:1.55;
+  margin:12px auto;text-align:left;overflow-wrap:anywhere;color:#392d34;
+}
+.slvGame{width:39rem;border:2px solid #654138;background:#fff5d0;box-shadow:2px 3px 0 #45291826;scroll-margin-top:6px}
+.slvGame canvas,.slvPhoto canvas,.slvEcho canvas{
+  display:block;image-rendering:pixelated;width:100%;height:auto;max-width:100%;
+}
+.slvRibbon,.slvFoot,.slvEcho{display:flex;align-items:center;flex-wrap:wrap;gap:6px 11px}
+.slvRibbon{justify-content:space-between;padding:6px 11px;background:#673654;color:#fffce7}
+.slvRibbon b{color:#ffea9d}
+.slvPad{padding:9px 11px 10px;background:repeating-linear-gradient(#fff7dd 0 24px,#f0e2c5 24px 25px)}
+.slvQuote{
+  border:1px solid #d0b083;border-left:4px solid #a25c30;
+  color:#4c372e;background:#fffdf1;padding:5px 8px;
+}
+.slvRow,.slvMove{display:flex;gap:7px;margin:8px 0}
+.slvRow button{flex:1 1 0}
+.slvGame button,.slvEcho button{
+  min-width:0;min-height:29px;max-width:100%;box-sizing:border-box;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.45;
+}
+.slvGame .slvRow button.tool{
+  color:#513927;background:#fff1b4;border:1px solid #886341;padding:4px;
+}
+.slvGame .slvRow button.tool:hover{background:#f5dbc2;color:#552030}
+.slvGame .slvRow button.tool[aria-pressed=true]{
+  background:#73364c;color:#fff6d5;box-shadow:inset 0 0 0 2px #ffe39a;
+  border-color:#502442;font-weight:bold;
+}
+.slvGame .slvRow button[aria-pressed=true]::before{content:'✓ '}
+.slvGame button:focus-visible,.slvGame input:focus-visible,.slvEcho button:focus-visible{
+  outline:3px solid #21366d;outline-offset:2px;
+}
+.slvBoard,.slvSheet{
+  outline:1px solid #996d48;
+  user-select:none;-webkit-user-select:none;
+}
+.slvBoard canvas{cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.slvMove{align-items:center;min-width:0;padding:1px 0}
+.slvMove .tool{min-height:34px;min-width:36px}
+.slvGame .slvMove input{
+  margin:0;min-width:0;flex:1 1 0;width:0;height:30px;
+  accent-color:#71374b;cursor:ew-resize;
+}
+.slvHint,.slvEcho{background:#e8f5ed;border:1px solid #92bca8;color:#234b3e;padding:6px 9px}
+.slvFoot{margin:7px 0}
+.slvGame small{font-size:.91em}
+.slvSheet{margin:6px auto;max-width:29.75rem}
+.slvSheet canvas{cursor:pointer}
+.slvPhoto{padding:9px;width:39rem;border:1px solid #a89264;background:#fff8dc}
+.slvPhoto figcaption{font-size:.93em;margin-top:6px}
+.slvEcho>div{flex:1 1 15em;min-width:0}
+.slvEcho canvas{width:14.875rem}
+.slvGame p,.slvEcho p{color:inherit;line-height:inherit;margin:6px 0;text-indent:0}
+.slvGame>p{margin:9px}
+@media(max-width:520px){
+  .slvPad,.slvPhoto{padding:6px}
+  .slvRow{gap:4px}
+  .slvGame .slvRow button.tool{font-size:.95em}
+  .slvEcho canvas{width:100%}
+}
+@media(forced-colors:active){
+  .slvGame button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+}

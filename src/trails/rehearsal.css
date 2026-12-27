@@ -1,0 +1,101 @@
+/* 逆光社舞台。分镜、道具照片和刊物折页共享像素图，画布外一律可选文字。 */
+.rhsPlan,.rhsShow,.rhsCue,.rhsAward,.rhsPlate,.rhsNews{
+  min-width:0;box-sizing:border-box;max-width:100%;margin:.85em 0;
+  font:1em/1.56 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere;
+  border:1px solid #151128;box-shadow:2px 3px #110e2333;
+  --w-link:#ffd17c;--w-quiet:#d1d9f5;--w-key:#ffcf72;--w-on:#32213a;--w-edge:#a18fb5;
+  background:#251e40;color:#fff4d9;padding:.72em
+}
+.rhsPlan,.rhsShow{container-type:inline-size}
+.rhsPlan{
+  display:grid;align-items:start;gap:.9em;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));
+}
+.rhsTop,.rhsRow,.rhsLane>div,.rhsAward,.rhsFold,.rhsCircles{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.42em
+}
+.rhsTop,.rhsLane>div{justify-content:space-between}
+.rhsTop{color:#ffe19a;border-bottom:1px dashed #87749c;padding-bottom:.35em;margin-bottom:.56em}
+.rhsRow{margin-top:.5em}
+.rhsPlate canvas,.rhsScreen canvas,.rhsAward canvas,.rhsShow>canvas{
+  display:block;image-rendering:pixelated;max-width:100%;width:100%;height:auto;box-sizing:border-box
+}
+.rhsScreen,.rhsSettings{max-width:100%;min-width:0}
+.rhsShow>.rhsScreen,.rhsShow>canvas,.rhsPlate canvas{max-width:42rem;margin-inline:auto}
+.rhsFrame{background:#110e21;padding:.32em;border:1px solid #665379}
+.rhsCaption,.rhsGrade,.rhsLine{padding:.48em .6em;margin-top:.5em}
+.rhsCaption{color:#fff8c9;background:#130e26;border-bottom:2px solid #524266;min-height:3.12em;box-sizing:content-box}
+.rhsSlider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55em;align-items:center;margin:.52em 0}
+.rhsSlider input{min-width:0;width:100%;padding:0;min-height:28px;margin:0;cursor:pointer}
+.rhsSlider output{font-variant-numeric:tabular-nums;color:#9deedc;min-width:4em}
+.rhsScreen .rhsRow+small{display:block;line-height:1.48;margin-top:.4em}
+.rhsGrade,.rhsLine{
+  border-left:3px solid #efaf53;background:#4c3656;color:#fff0c3
+}
+.rhsRow>*,.rhsLane>div>*{max-width:100%;min-width:0}
+.rhsLane{background:#372d54;padding:.56em .6em;box-shadow:inset 0 1px #574a70}
+.rhsLane+.rhsLane{margin-top:.45em}
+.rhsLane>div+div{margin-top:.36em}
+.rhsLane>div:first-child{font-size:.94em}
+.rhsLane button.rhsPick{
+  flex:1 1 4em;position:relative;background:#f2e8cd;color:#3d2841;padding:.23em .32em;
+  border:1px solid #201831;box-shadow:inset 1px 1px #fff,inset -2px -2px #b8a1a0;
+  line-height:1.5;font-size:.96em;min-height:2.05em
+}
+.rhsLane button.rhsPick:hover{background:#fcdea2}
+.rhsLane button.rhsPick[aria-pressed=true]{
+  background:#85e2ce;font-weight:700;color:#192936;
+  box-shadow:inset 2px 2px #4e9c94,inset -1px -1px #d0fcee
+}
+.rhsLane button.rhsPick[aria-pressed=true]::before{content:'✓';position:absolute;left:.18em;top:.2em;font-weight:700;font-size:.76em;line-height:1}
+.rhsPlan button:focus-visible,.rhsShow button:focus-visible,.rhsScreen input:focus-visible,.rhsPlate button:focus-visible,
+.rhsAward button:focus-visible,.rhsCue button:focus-visible{
+  outline:3px solid #fbe09e;outline-offset:2px
+}
+.rhsAward{gap:.7em;border-left:4px solid #df9452}
+.rhsAward canvas{width:min(100%,13em);flex:0 1 13em}
+.rhsAward>div{flex:1 1 12em;min-width:0}
+.rhsPlate{padding:.8em}
+.rhsNews{background:#fff2d4;color:#502f2e;--w-link:#782a23;--w-quiet:#6e453b}
+.rhsNews .rhsTop{color:#793128;border-bottom:2px solid #a35b48}
+.rhsFold{gap:0;align-items:stretch;box-shadow:2px 3px #51402225}
+.rhsFold>div{
+  flex:1 1 11em;min-width:0;padding:.73em .94em;line-height:1.85;
+  background:repeating-linear-gradient(0deg,#f9edcc 0 3px,#fbefd5 3px 5px);
+  border:1px solid #c69c76
+}
+.rhsFold>div+div{box-shadow:inset 1em 0 1em #865d3d44;color:#6a4724}
+.rhsFold.rhsFlat>div+div{box-shadow:inset .45em 0 .4em #9f743525;color:#24537c;font-weight:bold}
+.rhsFold span{outline:2px solid #b23d42;outline-offset:3px;border-radius:50%}
+.rhsCircles{margin:.8em 0;color:#49365a}
+.rhsCircles span{
+  font-size:1.5em;text-align:center;background:#77638a;
+  border-top:2px solid #b8866e;flex:1 0 1.8em;padding:.1em 0
+}
+.rhsCircles span.lit{background:#f8db91;border-color:#ed7559}
+@container (max-width:26em){
+  .rhsLane{padding:.42em}
+  .rhsLane>div{gap:.27em}
+  .rhsLane button.rhsPick{line-height:1.4;padding:.25em .15em}
+  .rhsCaption{min-height:4.68em}
+}
+@container (min-width:18em) and (max-width:26em){
+  .rhsPlan .rhsScreen{display:flex;flex-direction:column}
+  .rhsPlan .rhsTop{order:-2;margin-bottom:0}
+  .rhsPlan .rhsScreen .rhsRow+small{order:-1}
+  .rhsPlan .rhsFrame{box-sizing:border-box;width:min(100%,17.8em);margin-inline:auto;padding:.2em}
+  .rhsPlan .rhsLane{padding:.18em .35em .25em}
+  .rhsPlan .rhsLane+.rhsLane{margin-top:.24em}
+  .rhsPlan .rhsLane>div+div{margin-top:.14em}
+  .rhsPlan .rhsLane>div:first-child{line-height:1.4}
+  .rhsPlan .rhsCaption,.rhsPlan .rhsGrade{line-height:1.42;padding:.24em .4em;margin-top:.3em;box-sizing:content-box;min-height:2.84em}
+  .rhsPlan .rhsSlider,.rhsPlan .rhsScreen .rhsRow+small{margin:.22em 0}
+  .rhsPlan .rhsRow{gap:.3em;margin-top:.28em}
+  .rhsPlan .rhsScreen .rhsRow button{flex:auto;padding:.22em .16em}
+}
+@media (max-width:500px){
+  .rhsPlan{row-gap:.28em}
+}
+@media (pointer:coarse){
+  .rhsLane button.rhsPick,.rhsRow button{min-height:38px}
+}

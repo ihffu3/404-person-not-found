@@ -1,0 +1,264 @@
+/* 报样和收件联分开，印入纸面及游客页的只取公开内容。 */
+.ed-issue{display:block;font:inherit;font-size:.9em;color:#655146;overflow-wrap:anywhere}
+#web .ed-reader>.ed-issue{margin:.4em 0 .65em}
+#web .ed-reader>h2{margin:.45em 0 .2em}
+#web .ed-reader>p{margin:.35em 0}
+#r-source>.ed-amendment,#r-reprint>.ed-crossref{
+ margin:.6em 0;padding:.4em min(.76em,4%) .55em;border-block:1px solid #c59e72;border-left:4px solid #a5432f;
+ background:#fff4db;color:#432f39;font:normal 1em/1.6 var(--w-sans);overflow-wrap:anywhere
+}
+.ed-amendment>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .8em;color:#852d22}
+.ed-amendment time{font-variant-numeric:tabular-nums}
+#web :is(.ed-amendment,.ed-crossref) .jump{font-weight:bold;max-width:100%;padding-inline:0;white-space:normal;text-decoration:underline}
+.ed-crossref{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em .85em}
+.ed-crossref time,.ed-postscript time{display:inline-block;font-size:.9em;font-variant-numeric:tabular-nums;color:#624130}
+.ed-postscript time{margin-inline-start:.65em}
+#web .ed-archive{margin-block:.4em;font-weight:normal}
+#web .ed-archive>summary{cursor:pointer;text-decoration:underline dotted;text-underline-offset:.18em}
+.ed-wait{background:#fff8db;color:#432f39;border-left:3px solid #b55039;padding:.4em .8em;margin:.6em 0}
+.ed-receipt{display:flex;align-items:baseline;gap:.15em .75em;flex-wrap:wrap;border-top:2px solid #60445a;color:#48374f;background:#f8efdc;font:normal .94em/1.6 var(--w-sans);padding:.48em .76em}
+.ed-receipt b{color:#864030}
+.ed-receipt time{font-variant-numeric:tabular-nums}
+.ed-receipt span{color:#18584e}
+#web:has(.ed-desk)>.sheet{padding-top:.55em}
+#web:has(.ed-desk)>.site-mast{padding-block:.34em}
+#r-release:has(.ed-desk)>h1{margin:0 0 .4em}
+#r-release:has(.ed-desk)>.quote-text{font-size:1em;margin:.3em 0}
+#r-release:has(.ed-desk)>.by{margin:0}
+#r-release:has(.ed-desk)>.added-links{margin-top:.4em}
+@container (min-width:38em){
+ #r-release:has(.ed-desk){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #r-release:has(.ed-desk)>:is(.by,h1){margin:0;min-width:0}
+ #r-release:has(.ed-desk)>.by{padding:.15em .45em}
+ #r-release:has(.ed-desk)>:not(.by,h1){grid-column:1/-1;min-width:0}
+}
+#inside .ed-report blockquote{margin:.55em 0;padding:.48em .86em;border-left:3px solid #4b8375;background:#eaf1e7;color:#223740}
+#inside .ed-report h3:nth-of-type(2)~blockquote{border-color:#a75936;background:#f9efde}
+#inside .ed-report blockquote small{color:#4c4655}
+#inside .ed-report p{margin:.1em 0}
+#inside .ed-report .jump{color:#36407a;text-decoration:underline;font-size:.93em}
+#inside .ed-report summary{cursor:pointer;padding:.55em .1em;color:#36407a;text-decoration:underline}
+#inside .ed-report details[open] summary{padding-bottom:.1em}
+#inside .ed-claim{display:flex;flex-wrap:wrap;gap:.35em 1em;justify-content:space-between;color:#3d3d44;background:#f9efcf;border:1px dashed #987750;padding:.58em .86em;margin:.67em 0;font-size:.94em;line-height:1.55}
+#inside .ed-claim b{color:#19503e}
+#inside .ed-claim span{color:#803420}
+#inside .ed-claim p{margin:0}
+#popup.edition-preview{width:min(55rem,96vw);max-width:96vw;scroll-padding-top:3em}
+#popup.edition-preview #inside{padding:0;background:#fffdf8;color:#1b2447;line-height:1.58;container:edition / inline-size}
+#popup.edition-preview .rvLastProof header{display:flex;align-items:center;flex-wrap:wrap;gap:.3em .9em;justify-content:space-between;background:#20264b;color:#fffdf4;padding:.55em 1em}
+#inside .rvLastProof header .jump{color:#fffdf4;min-height:2.25em;font-weight:500}
+.rvSamples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1em;padding:1em 1em 0}
+.rvSamples>*{min-width:0}
+#inside .rvSamples article{background:#ecf2ff;padding:.92em;margin:0;border:0}
+#inside .rvSamples article>b{color:#2c56a4}
+#inside .rvSamples .ed-private{background:#f9efd6}
+#inside .rvSamples .ed-private>b{color:#9f3024}
+#inside .rvSamples article h2{font-size:1.19em;margin:.66em 0 .32em}
+#inside .rvSamples article p{margin:.3em 0}
+#inside .rvSamples small{color:#434a61;font-size:.91em}
+#inside .rvSamples .ed-private small span{white-space:nowrap;font-variant-numeric:tabular-nums}
+#inside .rvSamples .ed-cost{margin:0;padding:.65em .88em .95em;background:#ecf2ff;border-top:1px dashed #9eaecd;color:#293659}
+#inside .rvSamples .ed-cost:last-child{background:#f9efd6;border-color:#c5a67d;color:#693e27}
+#inside .ed-preview .splitfoot{margin:0;padding:.88em 1em;align-items:center;gap:.65em}
+#inside .ed-preview .primary{min-height:2.5em;color:white;background:#232a55;border:2px solid #20264b;box-shadow:none;padding:.43em 1.1em;font-size:1em}
+#inside .ed-preview .primary:is(:hover,:focus-visible){background:#434577;color:#fff3a9}
+#inside .ed-alone{font-family:SimSun,"Songti SC",serif;color:#302131;padding:.5em .4em .8em;border-block:3px double #8d352e}
+#inside .ed-alone h2{color:#8e352b}
+#inside .ed-alone .ed-issue{font-size:.92em;color:#5e4437}
+@container edition (max-width:36em){
+ #inside .rvSamples{display:flex;flex-direction:column;padding:.6em .6em 0}
+ #inside .rvSamples article{padding:.65em}
+ #inside .rvSamples article h2{margin:.3em 0 .15em}
+ #inside .rvSamples .ed-cost{padding:.55em .65em}
+ #inside .rvSamples .ed-cost:nth-child(3){order:1}
+ #inside .rvSamples .ed-private{order:2;margin-top:.65em}
+ #inside .rvSamples .ed-cost:last-child{order:3}
+ #inside .ed-preview .splitfoot{padding:.75em .6em}
+ #inside .ed-preview .splitfoot *{max-width:100%;white-space:normal}
+}
+.ed-visit,.ed-inset {
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:.75em 1.1em;
+ font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#382d28;
+ background:#fff9e6;border-block:3px double #ae8863;padding:.72em .88em;
+ margin:.7em 0;line-height:1.58;overflow-wrap:anywhere
+}
+.ed-visit>*,.ed-inset>* {min-width:0}
+.ed-visit canvas,.ed-inset canvas {
+ display:block;width:min(100%,20em);height:auto;image-rendering:pixelated;
+ margin-inline:auto;border:1px solid #633e33;box-shadow:2px 2px #9c70565e
+}
+.web .ed-visit h3 {margin:0 0 .3em;font:700 1.06em/1.4 var(--w-song);color:#8e352d}
+.ed-visit .ed-tools {display:flex;flex-wrap:wrap;gap:.45em;margin:.46em 0 0}
+.ed-visit .ed-tools>* {min-width:0}
+.ed-revisit{grid-column:1/-1;padding-top:.58em;border-top:1px dashed #af885f;font-size:.93em}
+.ed-revisit>div{display:flex;align-items:baseline;gap:.05em 1em;flex-wrap:wrap}
+.web .ed-revisit .jump{min-height:32px}
+.web .ed-revisit small{display:block;color:#5d4c43}
+.ed-routes{margin:.75em 0;border-block:1px solid #b8b4a5;padding:.25em 0 .6em}
+.ed-route{display:flex;align-items:center;flex-wrap:wrap;gap:.25em .75em;margin-top:.35em}
+.ed-route .jump{color:#822d22}
+.ed-route .tool{min-width:13em;max-width:100%;white-space:normal}
+.ed-visit .ed-tools+.primary {margin-top:.54em}
+.ed-visit .ed-tools button {padding:.28em .52em}
+.ed-visit .ed-tools button:disabled {opacity:1;background:#eae3d2;color:#796656;border-color:#b39c84;box-shadow:none}
+.ed-visit .ed-clock {display:flex;gap:.14em 1.2em;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin-top:.3em}
+.ed-clock strong {color:#914233}
+#paper .tea-post{width:fit-content;max-width:100%;margin:.55em 0 .35em;overflow-wrap:anywhere}
+#paper .tea-post canvas,#inside .tea-letter canvas{
+ display:block;width:min(100%,280px);height:auto;image-rendering:pixelated;border:1px solid #403348;
+ box-shadow:2px 2px #45385138
+}
+#paper .tea-post figcaption{margin-top:.32em;color:var(--w-quiet);font:normal .9em/1.5 var(--w-sans)}
+#paper .tea-corner{display:flex;align-items:center;flex-wrap:wrap;gap:.3em .9em;width:auto}
+#paper .tea-corner canvas{width:min(100%,80px)}
+#inside .tea-letter{gap:.4em .85em;margin-block:.4em 1em}
+#inside .tea-letter span{min-width:0;overflow-wrap:anywhere}
+#inside:has(.tea-letter) .mail-story :is(h2,p,.choices){margin-block:.25em}
+@container (max-width:17em){
+ #paper #r-rumor{display:flex;flex-direction:column}
+ #paper #r-rumor>:is(h1,.by,.tea-post){order:-1}
+ #paper #r-rumor>.by{margin-bottom:.1em}
+ #paper #r-rumor>.tea-post{margin-top:.2em}
+ #paper #r-rumor>.tea-post canvas{width:min(100%,214px)}
+}
+/* 横放手机时把附图放到信、帖的右手边，拨表时仍能看到两张红桃七。 */
+@media (max-height:500px) and (min-width:600px){
+ @container (min-width:23em){
+  #paper #r-rumor{display:grid;grid-template-columns:minmax(0,1fr) 37%;gap:0 .78em;padding:.65em .85em}
+  #paper #r-rumor>*{grid-column:1/-1;min-width:0}
+  #paper #r-rumor>:is(h1,.by,.quote-text,.qr-copy){grid-column:1;margin:0 0 .3em}
+  #paper #r-rumor>h1{font-size:1.15em}
+  #paper #r-rumor>.tea-post{grid-area:1/2/4/3;margin:0;width:100%}
+  #paper .ed-visit:has([data-ed-art=xh]){
+   grid-template-columns:42% minmax(0,1fr);gap:.65em;padding:.48em .55em
+  }
+  #paper .ed-visit:has([data-ed-art=xh]) .ed-tools{display:grid;grid-template-columns:1fr 1fr;gap:.24em;margin:.2em 0}
+ }
+ @container (min-width:20em){
+  #paper .reply:has(>.tea-corner){display:grid;grid-template-columns:minmax(0,1fr) 6.2em;column-gap:.7em}
+  #paper .reply:has(>.tea-corner)>*{grid-column:1/-1;min-width:0}
+  #paper .reply:has(>.tea-corner)>:is(.by,.quote-text){grid-column:1}
+  #paper .reply:has(>.tea-corner)>.quote-text{margin-block:.1em;line-height:1.45}
+  #paper .reply>.tea-corner{grid-area:1/2/3/3;align-content:start;justify-content:center;gap:.12em;margin:0;text-align:center}
+ }
+ #inside:has(.tea-letter){
+  display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:start;
+  gap:0 .8em;padding:.55em .72em
+ }
+ #inside:has(.tea-letter)>.mail-story{grid-row:1/3;min-width:0}
+ #inside:has(.tea-letter)>.splitfoot{grid-column:1/-1}
+ #inside .tea-letter{margin:0 0 .6em;padding:.26em;gap:.2em}
+}
+.ed-type {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,6em);
+ margin-top:.36em;border:1px solid #ad9274;text-align:center;color:#703023;background:#fffef6;
+ font-family:var(--w-song)
+}
+.ed-type strong {letter-spacing:.1em;border:1px dotted #b9a68e}
+.ed-inset strong {color:#90352c}
+#inside .ed-inset {display:flex;align-items:center;flex-wrap:wrap}
+#inside .ed-inset canvas {width:min(100%,12em);margin:0}
+#inside .ed-more {margin:-.4em 0 .5em}
+#inside .ed-more button {white-space:normal}
+@container (min-width:40em) {
+ .ed-visit {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+ .ed-inset {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ #web:has(.ed-visit)>.sheet {padding-top:.48em}
+ #web:has(.ed-visit)>.site-mast {padding-block:.48em}
+ .web.press .lead:has(.ed-visit)>:is(h1,h2,p) {margin:.12em 0}
+ .web.press .lead:has(.ed-visit)>.dawn-envelope {margin:.38em 0;padding:.42em 0}
+ .web.press .lead:has(.ed-visit)>.jump {margin-right:.65em}
+ .ed-visit {margin:.48em 0;padding-block:.58em}
+}
+@container (max-width:21em) {
+ .ed-visit,.ed-inset {padding:.56em .36em}
+ .ed-visit .ed-tools button {padding:.2em .32em}
+ #r-release .ed-desk {padding:0}
+}
+/* 报社的校读座。两边只露邻栏的墨迹，实际读者不见试样章。 */
+#paper .ed-sample-proof{
+ max-width:36em;margin:.6em auto 1.1em;padding:.72em .94em 1.05em;
+ background:#fffcf1;border:1px solid #bcab8e;color:#3f3028;
+ box-shadow:.19em .21em 0 #d4c9af, .24em .26em 0 #a5947d;overflow-wrap:anywhere
+}
+.ed-sample-proof .ed-pressmark{display:flex;align-items:center;justify-content:space-between;gap:.35em;flex-wrap:wrap;border-bottom:4px double #48342c;padding-bottom:.4em}
+.ed-pressmark b{font:900 1.45em/1.28 KaiTi,STKaiti,serif;letter-spacing:.16em}
+.ed-pressmark span{font-size:.9em;border:1px solid;color:#962d26;padding:.1em .5em;transform:rotate(-2deg)}
+.ed-column{display:grid;grid-template-columns:12% minmax(0,1fr) 12%;column-gap:.75em;text-align:center;margin-top:.85em}
+.ed-column:before,.ed-column:after{content:"";grid-row:1 / span 3;border-inline-end:1px solid #957c68;
+ background:repeating-linear-gradient(#8e8270 0 .14em,transparent .14em .45em) left top/88% 100% no-repeat;opacity:.6}
+.ed-column:after{grid-column:3;transform:rotate(180deg)}
+#paper .ed-column h2{font-size:1.34em;line-height:1.5;margin:.5em 0 .3em}
+#paper .ed-column p{margin:.15em 0 .6em}
+.ed-column .ed-issue{margin-bottom:.6em;text-wrap:balance}
+#paper .ed-reader:has(.ed-sample-proof)>.choices{justify-content:center}
+@container (max-width:29em){
+ #paper .ed-sample-proof{padding:.55em}
+ .ed-column{display:block}.ed-column:before,.ed-column:after{display:none}
+ #paper .ed-column h2{font-size:1.13em}
+ .ed-pressmark b{letter-spacing:.05em;font-size:1.21em}
+}
+@container (max-width:20em){
+ #paper .web.press:has(.ed-sample-proof) .sheet{padding-inline:.42em}
+ #paper .web.press .lead:has(.ed-sample-proof){padding-inline:0}
+ #paper .ed-sample-proof{margin-top:.1em;padding-inline:.38em}
+ .ed-sample-proof .ed-pressmark{justify-content:center}
+ .ed-pressmark b{display:none}
+ #paper .ed-column h2{text-wrap:balance;line-height:1.4}
+}
+
+/* 便条留在私联的折页里。来电簿在对应的回访时刻才翻得到。 */
+#inside .ed-claim-fold{
+ flex:1 1 100%;margin:.34em 0 .1em;padding:.32em .68em;
+ background:#fff6db;color:#563728;border-left:3px solid #c1945b;
+ font:inherit;line-height:1.6;overflow-wrap:anywhere
+}
+#inside .ed-claim-fold summary{cursor:pointer;color:#62382b;padding:.18em 0;text-decoration:underline;text-underline-offset:.18em}
+#inside .ed-claim-fold blockquote{margin:.42em 0;font-family:KaiTi,STKaiti,serif;color:#332854;font-size:1.08em}
+#inside .ed-claim-fold small{display:block;color:#635140;margin-bottom:.35em}
+#inside .ed-claim-fold button{max-width:100%;text-align:left;white-space:normal}
+#web .ed-receipt button{color:#702927;min-height:1.8em}
+.ed-line-card{max-width:29em;margin:auto;overflow-wrap:anywhere}
+.ed-line-card header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15em .6em}
+.ed-line-card header time{font-size:.9em;color:#633f44;font-variant-numeric:tabular-nums}
+.ed-line-card canvas{
+ display:block;width:min(100%,26em);height:auto;image-rendering:pixelated;
+ margin:.5em auto;border:1px solid #703138;box-shadow:2px 2px #cdbda8
+}
+#inside .ed-line-card p{margin:.52em 0;line-height:1.65}
+#inside .ed-line-card blockquote{margin:.38em 0;padding:.4em .7em;background:#e7f3e8;color:#154b40;border-left:3px solid #247059;line-height:1.65}
+.ed-line-card blockquote b{margin-right:.72em}
+.ed-line-card .choices button{max-width:100%;white-space:normal}
+
+/* 拆信回到值班桌时，先找信封和上一手摆弄的夹页。报样与去处留在下一栏。 */
+#paper .ed-nightdesk>.dawn-envelope{
+ gap:.28em .65em;margin:.46em 0 .68em;padding:.45em .6em;
+ background:#f4e8cf;border:1px solid #cfb790;border-inline-start:.26em solid #952f25;
+ line-height:1.5;overflow-wrap:anywhere
+}
+#paper .ed-nightdesk>.dawn-envelope time{font-variant-numeric:tabular-nums}
+#paper .ed-nightdesk>.dawn-envelope .primary{min-height:2.25em}
+#paper .ed-nightdesk>.ed-receipt{
+ line-height:1.55;border-top:1px dashed #886454;border-bottom:1px dashed #886454;
+ padding:.44em .55em;margin:.5em 0 .9em;background:#f8f0dc
+}
+#paper .ed-nightdesk>p{text-indent:0;text-wrap:pretty}
+#paper .ed-nightdesk>h1{text-wrap:balance}
+#paper .ed-nightdesk .rvReturnVisit{border-top:1px solid #c1a077;padding-top:.57em;gap:.25em .65em}
+#paper .ed-nightdesk .rvReturnVisit button{white-space:normal;max-width:100%;text-wrap:balance}
+@container (max-width:31em){
+ #paper .web.press .ed-nightdesk{padding:.12em .22em .68em}
+ #paper .ed-nightdesk>h1{font-size:1.22em;margin:.15em 0}
+ #paper .ed-nightdesk>.dawn-envelope{margin:.3em 0 .52em;padding:.32em .44em}
+ #paper .ed-nightdesk>.dawn-envelope .primary{order:-1}
+ #paper .ed-nightdesk>.dawn-envelope>span{flex:1 1 10em;line-height:1.45;gap:.12em .5em}
+ #paper .ed-nightdesk>.ed-receipt{padding:.38em .4em;gap:.25em}
+}
+@container (max-width:18em){
+ #paper .web.press:has(.ed-nightdesk) .sheet{padding:.3em .42em}
+ #paper .ed-nightdesk>.dawn-envelope .primary{width:100%}
+ #paper .ed-nightdesk>.dawn-envelope time{font-size:.92em}
+ #paper .ed-nightdesk .ed-visit{padding:.5em .26em}
+}
+
+

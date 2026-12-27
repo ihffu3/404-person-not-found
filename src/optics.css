@@ -1,0 +1,190 @@
+/* 拖拽和选点都是实体按钮。取景图、试印、档案各有自己的底材。 */
+.web .opt-map,.web .opt-doc {
+  margin-block:.8em 1.05em; container-type:inline-size; min-width:0
+}
+.web .opt-meta,.web .opt-rolls,.web .opt-toolbar,.web .opt-slip,.web .opt-details {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.5em .7em
+}
+.web .opt-meta {border-top:1px solid #647594; padding-block:.52em; line-height:1.48}
+.web .opt-meta b {margin-right:auto; font-weight:600; color:#acf6c8}
+.web .opt-meta small {font-size:.82em}
+.web .opt-rolls {
+  background:#10162b; color:#aebedb; padding:.53em; border:1px solid #627492;
+  font-size:.9em; line-height:1.5
+}
+.web .opt-rolls span {flex:1 1 13em}
+.web .opt-camera,.web .opt-place,.web .opt-ghost {
+  background:#172036; border:1px solid #8c9db9; color:#eff6ff;
+  box-shadow:1px 2px #0b1022; font:600 1em/1.35 var(--w-sans); padding:.44em .65em
+}
+.web .opt-camera {
+  display:inline-flex; align-items:center; gap:.58em;
+  cursor:grab; user-select:none; touch-action:pinch-zoom; -webkit-user-select:none
+}
+.web .opt-camera::before {
+  content:""; background:currentColor; width:1.38em; height:.85em;
+  clip-path:polygon(0 0,66% 0,66% 34%,100% 0,100% 100%,66% 67%,66% 100%,0 100%)
+}
+.web .opt-camera[aria-pressed=true] {background:#9af3c4; border-color:#d4faf2; color:#112a36}
+.web .opt-camera:hover {outline:1px dashed white; outline-offset:1px}
+.web .opt-camera:active {cursor:grabbing}
+.web .opt-floor {position:relative; background:#10162b; border:1px solid #627492; border-top:0}
+.web .opt-floor canvas {width:100%; height:auto; image-rendering:pixelated}
+.web .opt-plan {display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); align-items:center; background:#10162b}
+.web .opt-inspect {align-self:stretch; display:grid; align-content:center; background:var(--w-tint); border-left:3px solid var(--w-link)}
+.web .opt-finder {margin:.48em auto 0; position:relative; width:min(85%,10em); background:#13162a; box-shadow:0 0 0 1px #8c9db9}
+.web .opt-finder canvas {display:block; width:100%; height:auto; image-rendering:pixelated}
+.web .opt-finder figcaption {color:#ffe8b1; background:#15182b; text-align:center; font-size:.88em; line-height:1.6}
+.web .opt-finder .opt-swap {width:100%;min-height:36px;font:inherit;padding:.15em 0;
+  background:#29334e;color:#ffe8b1;border:1px solid #8899b8;text-decoration:underline;text-underline-offset:.21em}
+.web .opt-finder .opt-swap:is(:hover,:focus-visible){color:#15182b;background:#ffe8b1}
+@media (pointer:coarse){.web .opt-finder .opt-swap{min-height:42px}}
+.web .opt-map .opt-result {line-height:1.55; padding:.5em .65em; border:0}
+.web .opt-map .opt-ties {padding:.42em .68em}
+.web .opt-map .opt-ties:not([hidden]) {display:flex; flex-wrap:wrap; gap:.15em 1.2em}
+.web .opt-place[aria-pressed=true]:not(.opt-filled) {background:#fff1b0; color:#1a2240; border-color:#42243a}
+@container (min-width:501px) and (max-width:35em){
+  .web .opt-plan {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .web .opt-finder {width:4.6em; margin-top:.2em}
+  .web .opt-finder figcaption {font-size:.8em; line-height:1.3}
+  .web .opt-map .opt-result {padding:.35em; line-height:1.35}
+  .web .opt-map .opt-rolls {gap:.35em; padding:.3em}
+  .web .opt-map .opt-camera {gap:.32em; padding:.34em .4em}
+  .web .opt-map .opt-camera::before {display:none}
+  .web .opt-map .opt-rolls span {flex-basis:8em; line-height:1.36}
+  .web .opt-map .opt-place {font-size:.77em; padding:.23em .35em}
+  .web .opt-map .opt-place[data-val=window] {top:64%!important}
+}
+@container (max-width:500px){
+  .web .opt-plan {display:block}
+  .web .opt-inspect {display:flex; align-items:center}
+  .web .opt-finder {flex:0 0 38%; margin:.56em 0 .56em .5em}
+  .web .opt-finder figcaption {font-size:.83em}
+  .web .opt-map .opt-rolls {gap:.46em; padding:.46em}
+  .web .opt-map .opt-camera {padding:.4em .52em; gap:.36em}
+  .web .opt-map .opt-place[data-val=window] {top:64%!important}
+}
+@container (max-width:19em){
+  .web .opt-map .opt-camera::before {display:none}
+  .web .opt-map .opt-camera {padding:.25em; font-size:.9em}
+  .web .opt-map .opt-rolls {gap:.22em; padding:.24em}
+  .web .opt-map .opt-rolls span {flex:1 0 100%; line-height:1.35}
+  .web .opt-finder {flex-basis:36%; margin:.35em 0 .35em .25em}
+  .web .opt-map .opt-result {padding:.3em .36em; line-height:1.36}
+  .web .opt-map .opt-ties {padding:.22em .38em; line-height:1.39}
+  .web .opt-map .opt-ties:not([hidden]) {gap:.1em .75em}
+}
+.web .opt-place,.web .opt-place:focus-visible {
+  position:absolute; width:max-content; font-size:.9em; transform:translate(-50%,-50%); white-space:nowrap;
+  border-color:#e2fff5; padding:.27em .62em
+}
+.web .opt-place:hover,.web .opt-place.opt-over {background:#fff4a8; color:#1a2240; outline:2px solid #191c37; text-decoration:none}
+.web .opt-place:active {transform:translate(-50%,calc(-50% + 2px))}
+.web .opt-place.opt-filled {background:#abffd1; color:#142733; border-color:#0e3b32}
+.web .opt-place.opt-filled.opt-over {outline:2px dashed #ffce6e}
+.web .opt-ghost {
+  position:absolute; z-index:3; transform:translate(-50%,-125%); pointer-events:none;
+  background:#ffdb85; color:#272040; border-color:#342b40
+}
+.web .opt-result,.web .opt-ties {
+  font-size:.93em; padding:.55em .68em; line-height:1.65; background:var(--w-tint);
+  border-inline-start:3px solid var(--w-link)
+}
+.web .opt-result:empty,.web .opt-reading:empty {display:none}
+.web .opt-ties {padding-top:0}
+.web .opt-result:not(:empty)+.opt-ties {padding-top:.2em}
+.web .opt-doc {max-width:45em; margin-inline:auto}
+.web .opt-toolbar {padding:.4em .63em; background:var(--w-tint); border:1px solid var(--w-edge)}
+.web .opt-toolbar .primary {margin-right:auto}
+.web .opt-mat {
+  display:grid; justify-items:center; padding:.94em .8em .5em;
+  background:repeating-linear-gradient(120deg,#212630 0 4px,#1d232c 4px 8px); color:#f8f2e3
+}
+.web .opt-study,.web .opt-study:focus-visible {
+  display:block; position:relative; width:min(100%,490px);
+  padding:0; margin:0; border:0; box-shadow:2px 4px 6px #06081194;
+  background:#efe6d0; cursor:zoom-in; -webkit-user-select:none; user-select:none
+}
+.web .opt-study[aria-pressed=true] {cursor:move; touch-action:pinch-zoom}
+.web .opt-study:hover {outline:2px solid #fff3c8; outline-offset:1px}
+.web .opt-study:focus-visible {outline:3px solid #1e59a8}
+.web .opt-study:active {transform:none}
+.web .opt-original {width:100%; height:auto; image-rendering:auto}
+.web .opt-doc[data-face=front] .opt-original {image-rendering:pixelated}
+.web .opt-caption {
+  font:.85em/1.55 var(--w-mono),var(--w-sans); margin-top:.7em; text-align:center
+}
+.web .opt-glass {
+  display:block; position:absolute; width:clamp(102px,36%,182px); aspect-ratio:1;
+  max-width:60%; transform:translate(-50%,-50%); overflow:hidden; border-radius:50%;
+  border:3px solid #fff3bb; box-shadow:0 0 0 2px #1a2436,5px 7px 8px #1b132a66;
+  pointer-events:none; z-index:1
+}
+.web .opt-glass canvas {width:100%; height:100%; image-rendering:auto}
+.web .opt-glass.opt-line,.web .opt-glass.opt-line::after {border-radius:3px; max-width:100%}
+.web .opt-glass::after {
+  content:""; display:block; position:absolute; inset:0; border-radius:50%;
+  background:linear-gradient(135deg,#fff7da6e,transparent 25%);
+  box-shadow:inset 4px 6px 5px #11192c38,inset -4px -4px 5px #fffce826
+}
+.web .opt-document .opt-mat {
+  background:repeating-linear-gradient(90deg,#eef2ed 0 2px,#f1f4ee 2px 5px);
+  border:1px solid #b8ccc1; border-top:0; color:#39584a
+}
+.web .opt-document .opt-study {width:min(100%,680px); background:#c7deec; box-shadow:1px 3px 5px #213b4838}
+.web .opt-document .opt-study:hover {outline-color:#396a52}
+.web .opt-document .opt-glass {border-color:#eefbf2; box-shadow:0 0 0 2px #244e40,5px 7px 8px #203c464d}
+.web .opt-hints {color:var(--w-quiet); font-size:.85em; margin:.5em 0 .25em; line-height:1.5}
+.web .opt-details {gap:.38em .68em; padding-block:.25em}
+.web .opt-detail {
+  color:var(--w-link); padding:.23em .53em; line-height:1.5; font-size:.92em;
+  border:1px dotted var(--w-quiet); background:var(--w-paper)
+}
+.web .opt-detail[aria-pressed=true],.web .opt-detail:hover {color:var(--w-on); background:var(--w-key); border-style:solid}
+.web .opt-reading {margin:.2em 0 .45em; font:.9em/1.65 var(--w-sans)}
+.web .opt-photo .opt-result:not(:empty){display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
+.web .opt-photo .rvLensSlip{flex-basis:100%}
+.web .opt-photo .opt-reading:not(:empty){padding:.5em .68em;background:#fff0c7;color:#503727;border-left:3px solid #9f633e}
+.web .opt-photo .opt-original{display:block}
+.web .opt-photo .opt-details .opt-detail{min-height:36px}
+/* 背签各行长短不同。空白时也保留读数的位置，下面的对照键就不会随镜片跳动。 */
+.web .opt-photo[data-face=back] .opt-reading {display:block;box-sizing:border-box;min-height:calc(2lh + 1em)}
+@container (max-width:15em){
+ .web .opt-photo[data-face=back] .opt-reading {min-height:calc(3lh + 1em)}
+}
+@container (min-width:35em) {
+ .web .opt-photo .opt-mat{float:left;width:62%;margin:0 .85em .25em 0;box-sizing:border-box;padding:.72em .64em}
+ .web .opt-photo .opt-hints{margin-top:0;padding-top:.42em}
+ .web .opt-photo .opt-details{gap:.45em;display:flex}
+ .web .opt-photo .opt-details .opt-detail{flex:1 1 4.75em}
+ .web .opt-photo .opt-reading,.web .opt-photo .opt-hints,.web .opt-photo .opt-result{overflow:hidden}
+ .web .opt-photo[data-face=front] .opt-reading:not(:empty){min-height:3em}
+ .web .opt-photo .opt-result:not(:empty){margin-block:.5em;padding:.45em;border:0}
+}
+.web .opt-slip {color:#355b50; font: .9em/1.7 var(--w-sans); padding:.5em 0 .45em; border-bottom:1px solid #bfd0c7}
+.web .opt-slip b {font:700 1.11em/1.7 var(--w-mono),var(--w-sans); margin-right:auto}
+@container (max-width:26em) {
+  .web .opt-mat {padding:.5em .38em}
+  .web .opt-meta {gap:.2em}
+  .web .opt-toolbar,.web .opt-rolls {gap:.4em; padding:.43em}
+  .web .opt-place,.web .opt-place:focus-visible {font-size:.83em; padding:.24em .35em}
+  .web .opt-slip {gap:.22em}
+}
+@container (max-width:17em) {
+  .web .opt-place,.web .opt-place:focus-visible {font-size:.78em; padding:.22em; max-width:44%}
+  .web .opt-place[data-val=rail] {left:24%!important; top:31%!important}
+  .web .opt-place[data-val=window] {left:74%!important}
+  .web .opt-hints {font-size:.82em}
+  .web .opt-glass {max-width:52%}
+  .web .opt-slip {gap:0}
+}
+@container (max-width:12em) {
+  .web .opt-map .opt-camera {flex:1 1 44%;justify-content:center}
+  .web .opt-floor {padding-block:.55em}
+  .web .opt-place[data-val=desk] {left:24%!important; top:80%!important}
+  .web .opt-place .opt-at {position:absolute; top:-1em; right:0; background:#ffde87; font-size:.82em; padding:0 .2em; border:1px solid #24203e}
+}
+@media (pointer:coarse) {
+  .web .opt-camera,.web .opt-detail {min-height:40px}
+  .web .opt-place {min-height:34px}
+}

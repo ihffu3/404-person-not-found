@@ -1,0 +1,42 @@
+.choPhoto,.choDeck,.choReceipt{margin:.7em 0 .85em;color:#fff8df;font-family:"Microsoft YaHei","Microsoft Yahei UI",sans-serif;line-height:1.6;text-align:left;overflow-wrap:anywhere;border:1px solid #887cbd;background:#22213e;padding:.75em;max-width:100%}
+.choDeck{background:linear-gradient(#42305e,#21233d 45%);box-shadow:inset 0 0 0 3px #372a54, inset 0 0 0 4px #73679b}
+.choPhoto{display:grid;justify-items:center;background:#272640;padding:.6em}
+.choPhoto figcaption,.choDeck small{display:block;font-size:.89em;color:#efe4ff}
+.choPhoto canvas,.choDeck canvas{display:block;max-width:100%;width:min(648px,100%);height:auto;image-rendering:pixelated;margin:.25em auto .45em}
+.choPhoto canvas[data-cho-collar]{width:min(488px,100%)}
+.choHead,.choButtons{display:flex;align-items:center;gap:.35em .55em;flex-wrap:wrap}
+.choHead{justify-content:space-between;margin:0 .16em .48em}
+.choHead b{color:#ffe386}
+.choButtons{margin:.48em 0}
+.choButtons button{max-width:100%;line-height:1.45;white-space:normal}
+.choButtons .jump{color:#88f0e8;background:none;text-underline-offset:.16em}
+.choButtons .jump:hover{color:#fff3b2;background:#542d5b}
+.choButtons .tool,.choButtons .primary{border:1px solid #bcafde;background:#4e4675;color:#fff9e5;box-shadow:inset -1px -1px #33284e}
+.choButtons .primary,.choButtons .tool[aria-pressed=true],.choButtons .tool:hover{color:#30264a;background:#ffdf88;border-color:#ffefbf}
+.choButtons button:disabled,.choKey:disabled{filter:grayscale(.35);opacity:.6;cursor:default}
+.choButtons button:focus-visible,.choKey:focus-visible{outline:3px solid #eefe79;outline-offset:2px}
+.choReceipt{background:#273a55;border:2px solid #729cb6;color:#fff8dc}
+.choReceipt p{color:#fffae6}
+.choReceipt>b{color:#ffd484}
+.choKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+.choKey{display:block;width:100%;min-width:0;min-height:2.2em;line-height:1.35;padding:.3em .15em;border:1px solid #151933;box-shadow:inset 2px 2px #ffffff61,inset -2px -2px #2e214875;color:#241c33;font-weight:bold}
+.choKey:last-child{grid-column:1/-1;min-height:1.75em}
+.choKey:enabled:hover{filter:brightness(1.1);text-decoration:underline}
+.choKey:enabled:active{box-shadow:inset 2px 2px #25203975}
+.choN0{background:#cfcee4}.choN1{background:#ffc0ad}.choN2{background:#8ee5ec}.choN3{background:#ffe581}.choNx{background:#e4dfa8}
+.choPattern{margin:.5em 0;color:#fceacd;text-align:center}
+.choTrack{display:flex;list-style:none;flex-wrap:wrap;align-items:center;gap:.27em;padding:0!important;margin:.6em 0}
+.choTrack li{position:relative;flex:1 1 2.15em;text-align:center;padding:.14em .15em;border:2px solid transparent;color:#281f3c;font-weight:bold;line-height:1.3}
+.choTrack .choNx{background:#3e4062;color:#d9d3e8;border:1px dashed #938bc0}
+.choTrack li small{color:inherit;font-weight:400;display:block;font-size:.8em;line-height:1.2}
+.choTrack .choNow{outline:2px solid #fffbce;outline-offset:1px;color:#19102c;border-color:#553054;background:#f1fcac}
+.choTrack .choBad{outline:2px solid #ff816d;border-color:#7c2840;text-decoration:line-through}
+.choWord{display:block;background:#171a35;color:#fff1bb;border-left:3px solid #ffb677;padding:.4em .65em;line-height:1.6}
+@media(max-width:540px){.choPhoto,.choDeck,.choReceipt{padding:.48em}.choKey{font-size:.94em}.choTrack{gap:.23em}.choTrack li{flex-basis:19%}.choHead{font-size:.95em}.choButtons{gap:.42em}.choKeys{gap:.22em}}
+.web [data-cho-panel] .choKeys button.choKey{color:#201832;font-weight:700;text-shadow:none}
+.web [data-cho-panel] .choTrack li:not(.choNx),.web [data-cho-panel] .choTrack .choNow{color:#251c3a}
+.web [data-cho-panel] .choTrack small{color:inherit}
+.web [data-cho-panel] .choButtons .primary,.web [data-cho-panel] .choButtons .tool[aria-pressed=true],.web [data-cho-panel] .choButtons .tool:hover:not(:disabled){background:#ffe382;color:#241c39}
+.web [data-cho-panel] .choButtons .jump{color:#abf7e6}
+.web [data-cho-panel] .choReceipt p{color:#fff7db}
+.web [data-cho-panel] .choPhoto figcaption{color:#eee7ff}

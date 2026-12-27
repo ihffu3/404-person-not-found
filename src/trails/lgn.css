@@ -1,0 +1,33 @@
+.lgn{container-type:inline-size;line-height:1.5;color:#482e36;background:#fff6dc;border:1px solid #bf926a;padding:clamp(8px,2cqi,14px);margin:.5em 0}
+#paper .lgn h3{font-size:1.13em;color:#743928;margin:0}
+#paper .lgn p{font-size:1em;margin:.35em 0}
+.lgn-board{display:grid;align-items:center;gap:.58em}
+.lgn-board canvas,.lgn-tools{display:block;min-width:0}
+.lgn-board canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;touch-action:none;user-select:none;cursor:grab}
+.lgn-board canvas:active{cursor:grabbing}
+.lgn-board canvas[data-lgn-side]{cursor:pointer;touch-action:manipulation}
+.lgn-board canvas:focus-visible{outline:3px solid #165660;outline-offset:2px}
+.lgn-row,.lgn-letters{display:flex;gap:.36em;flex-wrap:wrap}
+.lgn-row+.lgn-row,.lgn-letters{margin-top:.42em}
+#paper .lgn button{font-size:1em;white-space:normal;line-height:1.3;min-height:max(44px,2.34em);overflow-wrap:anywhere}
+#paper .lgn-row button{flex:1 1 auto;padding:.4em .48em;background:#fbecbf;color:#572f2b;border:1px solid #995836;box-shadow:0 2px #ab7248}
+#paper .lgn-row button.primary{background:#196459;color:#fff7dd;border-color:#0f4741}
+#paper .lgn-row button:disabled{opacity:.57;box-shadow:none}
+#paper .lgn-row button:enabled:is(:hover,:focus-visible){background:#ffd776;color:#42272c}
+#paper .lgn .lgn-note{padding:.32em .55em;margin:.54em 0 0;background:#f6e4bd;color:#512f2a;text-wrap:balance}
+.lgn-letter{padding:.65em;background:#fff9e9;border-left:4px solid #1d6e60;color:#44363f}
+@container(min-width:30em){.lgn-board{grid-template-columns:minmax(0,1.6fr) minmax(13em,1fr)}}
+@container(min-width:42em){.lgn-board{grid-template-columns:minmax(0,1.8fr) minmax(15em,1fr)}}
+.lgn .lgn-label{font-size:1em;font-weight:700;line-height:1.4;text-align:center;margin-bottom:.38em;color:#62352f}
+#paper .lgn .lgn-note:empty{display:none}
+@container(max-width:16em){
+ .lgn .lgn-tools{display:flex;flex-direction:column}
+ .lgn .lgn-row:has([data-act=lgnPull]){order:-1;margin-bottom:.36em}
+ #paper .lgn h3{line-height:1.35}
+ #paper .lgn-row button{padding-inline:.18em}
+ #paper .lgn-row button[data-act=lgnPull]{flex:1 0 0;min-width:0}
+ .lgn .lgn-label{text-wrap:balance}
+}
+@media(forced-colors:active){#paper .lgn-row button{border:1px solid ButtonText}}
+.lgn-contact{margin:.7em 0;max-width:448px}
+.lgn-contact canvas{display:block;width:100%;height:auto;image-rendering:pixelated;box-shadow:1px 2px #1e204733}

@@ -1,0 +1,69 @@
+/* 早市摊前的纸带，跟楼、改口与提篮。 */
+.brfDesk,.brfEcho,.brfShot{
+  box-sizing:border-box;min-width:0;max-width:100%;margin:12px auto;
+  color:#4b2f24;line-height:1.5;text-align:left;overflow-wrap:anywhere;
+  background:#fff5d8;border:1px solid #ac7443;box-shadow:3px 3px #64341e29;
+}
+.brfDesk{width:45rem;border:2px solid #783026}
+.brfDesk canvas,.brfShot canvas,.brfEcho canvas{display:block;width:100%;max-width:100%;height:auto;image-rendering:pixelated}
+.brfHead,.brfCall,.brfPick>div,.brfEcho{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px
+}
+.brfHead{background:#863125;color:#ffebbe;justify-content:space-between;padding:6px 9px}
+.brfHead b{letter-spacing:.07em;color:#fff2a6}
+.brfDesk p,.brfEcho p{margin:6px 0;text-indent:0;color:inherit}
+.brfDesk p,.brfDesk small{display:block;padding:5px 8px;font-size:.94em}
+.brfDesk button,.brfFollow button,.brfEcho button{
+  min-height:31px;max-width:100%;box-sizing:border-box;min-width:0;
+  white-space:normal;line-height:1.45;overflow-wrap:anywhere;padding:4px 7px;
+}
+.brfDesk button.tool,.brfFollow button.tool{
+  background:#fffdf5;color:#5f3826;border:1px solid #ac7947;
+}
+.brfDesk button.tool[aria-pressed=true]{
+  background:#186058;color:#fff5bc;box-shadow:inset 0 0 0 2px #ffc650;
+  border-color:#173b38;
+}
+.web .brfDesk button.primary{background:#863125;color:#ffedb3;border:1px solid #6d2218}
+.brfDesk button.tool:hover,.brfFollow button.tool:hover{background:#ffe7a6;color:#472218}
+.brfDesk button.tool[aria-pressed=true]:hover{background:#11423f;color:#fff8df}
+.web .brfDesk button.primary:hover{background:#712818;color:#fff7d6}
+.brfWho,.brfBags,.brfGifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.brfWho,.brfCounter,.brfBags,.brfQuote,.brfCall,.brfPosts,.brfKeeps,.brfNote{margin:8px}
+.brfWho button{font-weight:bold}
+.brfQuote{padding:5px 8px;border-left:4px solid #844331;background:#fffdf3}
+.brfQuote b{color:#752d20}
+.brfCounter{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.brfCounter>canvas,.brfPick{flex:1 1 17rem;min-width:0}
+.brfCounter>canvas{width:0}
+.brfPick>div{margin:5px 0;gap:4px}
+.brfPick button,.brfCall button{flex:1 1 auto}
+.brfPick [data-act=brfMark]{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:center}
+.brfPick [data-act=brfMark] canvas{width:26px}
+.brfNote{padding:6px 9px;color:#1a403b;background:#e4f4df;border:1px solid #679681;font-weight:bold}
+.brfPosts,.brfKeeps,.brfEcho{background:#fffbef;padding:7px 9px;border:1px solid #c59259}
+.brfPosts ol{list-style:none;margin:0;padding:0}
+.brfPosts li{border-top:1px dotted #c59259;padding:5px 2px;margin:0}
+.brfPosts li b,.brfEcho b,.brfKeeps>b{color:#83362b}
+.brfPosts li button{margin:2px}
+.brfBags .brfGone,.brfGifts>div{display:grid;text-align:center;min-width:0;place-items:center;gap:3px}
+.brfBags .brfGone{color:#1b544e;background:#d6edda}
+.brfBags canvas{max-width:165px;margin:auto}
+.brfGifts{margin-top:6px}
+.brfEcho>div{min-width:0;flex:1 1 15rem}
+.brfEcho canvas{width:13rem}
+.brfShot{width:33rem;padding:8px}
+.brfShot figcaption{margin-top:5px;font-size:.94em}
+.brfDesk button:focus-visible,.brfFollow button:focus-visible,.brfEcho button:focus-visible{outline:3px solid #132962;outline-offset:2px}
+@media(max-width:560px){
+  .brfWho,.brfCounter,.brfBags,.brfQuote,.brfCall,.brfPosts,.brfKeeps,.brfNote{margin:5px}
+  .brfDesk button{padding:4px}
+  .brfCounter{gap:2px}
+  .brfQuote b{display:block}
+  .brfWho,.brfBags{gap:4px}
+  .brfGifts{grid-template-columns:minmax(0,1fr)}
+  .brfEcho canvas{width:100%}
+}
+@media(forced-colors:active){
+  .brfDesk button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+}

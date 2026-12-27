@@ -1,0 +1,164 @@
+/* 首页正文后的店招。选中的三块在前，余下原地址原样排在下一行。 */
+.web .added-links.sf{
+  --sf-bg:#f4f8ff;--sf-ink:#1b4080;--sf-muted:#425c85;--sf-line:#9eb6d6;
+  --sf-stamp:#245889;--sf-stamp-ink:#fffbdc;--sf-focus:#c33717;
+  display:block;min-width:0;margin:.69em 0 .08em;padding:0;border:none;
+  container-type:inline-size;letter-spacing:normal;font-family:var(--w-sans)
+}
+.web .sf-stall{display:grid;grid-template-columns:2.35em minmax(0,1fr);gap:5px;min-width:0}
+.web .sf-stall>strong{
+  display:grid;place-items:center;align-content:center;text-align:center;min-width:0;
+  font-size:.85em;line-height:1.23;letter-spacing:.07em;padding-inline:.13em;
+  color:var(--sf-stamp-ink);background:var(--sf-stamp);border:1px solid var(--sf-stamp)
+}
+.web .sf-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+.web .sf-count2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.web .sf-count1{grid-template-columns:minmax(0,1fr)}
+.web .sf .sf-card{
+  display:grid;grid-template-columns:min(31%,4.25em) minmax(0,1fr);align-items:center;
+  gap:.42em;text-align:left;overflow-wrap:anywhere;min-width:0;padding:3px;
+  background:var(--sf-bg);border:1px solid var(--sf-line);border-radius:0;color:var(--sf-ink);
+  box-shadow:none;font:inherit;letter-spacing:normal;text-decoration:none
+}
+.web .sf .sf-card canvas{margin:0;width:100%;height:auto;display:block;image-rendering:pixelated;min-width:0}
+.web .sf .sf-card span{min-width:0;display:block;line-height:1.26;white-space:normal;text-wrap:balance}
+.web .sf .sf-card small{font-size:.82em;display:block;color:var(--sf-muted);font-weight:normal}
+.web .sf .sf-card small i{display:none;font-style:normal}
+.web .sf .sf-card b{font-size:.94em;display:block;line-height:1.34;text-wrap:balance}
+.web .sf .sf-card:is(:hover,:focus-visible) b,.web .sf .sf-list .jump:hover{text-decoration:underline;text-underline-offset:.14em}
+.web .sf .sf-card:active{transform:translateY(1px);box-shadow:inset 2px 2px #18093859}
+.web .sf .choices.sf-list{gap:0 .86em;margin:.19em 0 0;display:flex;align-items:stretch;flex-wrap:wrap;min-width:0}
+.web .sf .sf-list .jump{
+  display:block;position:relative;padding:.05em 0 .05em .68em;margin:0;
+  font:normal .925em/1.45 var(--w-sans);text-decoration:none;text-align:left;white-space:normal;text-wrap:balance
+}
+.web .sf .sf-list .jump::before{
+  content:"";position:absolute;left:.1em;top:calc(.76em - 2px);
+  width:4px;height:4px;background:var(--w-key)
+}
+.web .sf :is(.sf-list button,.sf-card):focus-visible{
+  position:relative;outline:3px solid var(--sf-focus);outline-offset:1px;box-shadow:0 0 0 2px var(--w-paper);z-index:1
+}
+/* 栖川在线。置顶条与版头的双蓝线同色。 */
+.web.forum .sf .sf-card{background:linear-gradient(#f8fbff,#e7f0ff);box-shadow:inset 1px 1px white;border-top:2px solid #6091c7}
+.web.forum .sf .sf-card canvas{outline:1px solid #5b82a9}
+.web.forum .sf .sf-card:hover{background:#fff4cb;border-color:#cf9755}
+.web.forum .sf-stall>strong{background:linear-gradient(#376ea9,#214883);box-shadow:inset 1px 1px #87aced}
+/* 小港图床。一条接触印样。 */
+.web.pic .sf{--sf-ink:#164782;--sf-bg:#fff;--sf-stamp:#274d77;--sf-line:#8e9cb0}
+.web.pic .sf .sf-card{box-shadow:2px 2px 0 #b9c3ce,inset -1px -1px #d2d7e0}
+.web.pic .sf .sf-card canvas{outline:1px solid #647287}
+.web.pic .sf .sf-card:hover{background:#e4f0ff;border-color:#235491}
+.web.pic .sf .sf-list .jump::before{background:none;border:1px solid #47699a}
+/* 风铃小屋没有补链时也挂三块牌。挪用首页这篇日志的空白，原按钮保留在前。 */
+.web.home #r-home:has(.sf){padding-block:.53em}
+.web.home #r-home:has(.sf) h1{margin-bottom:.16em}
+.web.home #r-home:has(.sf) .quote-text{margin:.26em 0}
+.web.home #r-home:has(.sf)>.choices{margin-block-start:.2em;gap:.18em .45em;line-height:1.5}
+.web.home .sf{--sf-bg:#e4fff6;--sf-stamp:#236569;--sf-line:#488d8b;--sf-ink:#124756;margin-top:.28em}
+.web.home .sf .sf-card{display:flex;justify-content:center;padding:2px;border-style:dashed;border-radius:5px;gap:.47em}
+.web.home .sf .sf-card canvas{width:min(40%,3.5em);flex-shrink:1}
+.web.home .sf .sf-card:nth-child(2){background:#d6f7ff}
+.web.home .sf .sf-card:nth-child(3){background:#fff2dc}
+.web.home .sf .sf-card:hover{background:#fff8b5}
+.web.home .sf-stall>strong{font-size:.78em;border-radius:4px}
+@container (max-width:37.5em){
+ .web.home #r-home:has(.sf){padding-block:.33em}
+ .web.home #r-home:has(.sf) .quote-text{margin:.18em 0;line-height:1.54}
+ .web.home #r-home:has(.sf) .by{column-gap:.4em}
+ .web.home #r-home:has(.sf) .by time{flex:0 1 auto;margin-inline-start:auto}
+ .web.home #r-home:has(.sf) .by .chip[data-act=clip]{margin-inline-start:0}
+}
+@container (max-width:19em){
+ .web.home #r-home:has(.sf) .by time{order:1;flex:1 0 100%;margin:0;font-size:.94em;line-height:1.4}
+ .web.home #r-home:has(.sf) .by .chip[data-act=clip]{margin-inline-start:auto}
+ .web.home #r-home:has(.sf) .by .ico{width:1.7em;height:1.7em;margin-inline-end:.13em}
+}
+/* 栖川晚报。一枚方印与旧报小栏。 */
+.web.press .sf{--sf-ink:#57251d;--sf-bg:#fff6e1;--sf-muted:#7e4129;--sf-line:#b49474;--sf-stamp:#902e26}
+.web.press .sf-stall>strong{font-family:var(--w-song);outline:1px solid #fff2d4;outline-offset:-3px}
+.web.press .sf .sf-card{font-family:var(--w-song);border-width:1px 0 2px}
+.web.press .sf .sf-card canvas{box-shadow:1px 1px #95583c}
+.web.press .sf .sf-list .jump{font-family:var(--w-song)}
+.web.press .sf .sf-list .jump::before{transform:rotate(45deg)}
+.web.press .sf .sf-card:hover{background:#ffe7ae;color:#6e150b}
+/* 逆光社。黑框短片与两排齿孔。 */
+.web.dv .sf{--sf-ink:#eafaf5;--sf-muted:#85efb3;--sf-bg:#10192b;--sf-line:#526884;--sf-stamp:#96ebbe;--sf-stamp-ink:#122741;--sf-focus:#ffe166}
+.web.dv .sf-count3{grid-template-columns:1fr 1fr 1.44fr}
+.web.dv .sf .sf-card{
+  background:repeating-linear-gradient(90deg,#8da3b8 0 3px,transparent 3px 7px) top 1px left 2px/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,#8da3b8 0 3px,transparent 3px 7px) bottom 1px left 2px/100% 2px no-repeat,var(--sf-bg);
+  padding-block:4px
+}
+.web.dv .sf .sf-card:hover{--sf-bg:#293858;border-color:#b7ffe1}
+.web.dv .sf .sf-list .jump::before{height:0;width:0;border:4px solid transparent;border-left-color:var(--w-link);background:none;top:calc(.76em - 4px)}
+/* 江面电台。旧机身上的三只调台键。 */
+.web.radio .sf{--sf-bg:#183956;--sf-ink:#ffdfa5;--sf-muted:#d2f3ff;--sf-line:#091c30;--sf-stamp:#e5ad61;--sf-stamp-ink:#132741;--sf-focus:#7bffd8}
+.web.radio .sf-count3{grid-template-columns:1fr .95fr 1.27fr}
+.web.radio .sf .sf-card{background:linear-gradient(#294e6d 0%,#233e58 52%,#1b344c 53%,#122a44);box-shadow:inset 1px 1px #7095af,inset -1px -1px #52738b,0 1px #061422;border-radius:2px}
+.web.radio .sf .sf-card:hover{border-color:#ffce69;color:white}
+.web.radio .sf .sf-list .jump::before{background:#e8a24e;box-shadow:0 0 3px #f0914b;border-radius:50%}
+/* 北栈资料室。开架档案插签。 */
+.web.room .sf{--sf-bg:#f4f8f1;--sf-ink:#184f3b;--sf-muted:#486255;--sf-line:#b0c9bb;--sf-stamp:#1d5947}
+.web.room .sf .sf-card{border-left:3px solid #348262}
+.web.room .sf .sf-card:nth-child(2){border-left-color:#b77740}
+.web.room .sf .sf-card:nth-child(3){border-left-color:#396692}
+.web.room .sf .sf-card:hover{background:#e0f3e8;border-color:#457562}
+.web.room .sf .sf-list .jump::before{height:.11em;width:.38em;background:#6b8b7d;top:.74em}
+/* 依据所在文章的实际宽度改排。 */
+@container (min-width:71em){
+ .web:is(.forum,.pic) .added-links.sf{display:grid;grid-template-columns:minmax(0,1fr) 18em;gap:.55em}
+ .web:is(.forum,.pic) .sf .sf-list{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
+}
+@container (min-width:56em){
+ .web.dv .sf .sf-card{padding-block:3px}
+}
+@container (max-width:44em) and (min-width:35em){
+ .web .sf .sf-card{grid-template-columns:26% minmax(0,1fr)}
+}
+@container (max-width:35em) and (min-width:23.1em){
+ .web:not(.home) .sf .sf-card{display:flex;flex-direction:column;justify-content:center;gap:.1em;text-align:center}
+ .web:not(.home) .sf .sf-card canvas{width:min(63%,3.1em)}
+}
+@container (max-width:23.1em){
+ .web .sf-stall{grid-template-columns:1.31em minmax(0,1fr);gap:4px}
+ .web .sf-stall>strong{padding:.1em 0}
+ .web:not(.home) .sf .sf-posters{grid-template-columns:minmax(0,1fr);gap:3px}
+ .web:not(.home) .sf .sf-card{grid-template-columns:min(23%,3.45em) minmax(0,1fr);gap:.4em;padding-inline:3px}
+ .web .sf .sf-card :is(small,b){display:inline-block;max-width:100%;font-size:1em}
+ .web .sf .sf-card small{margin-inline-end:.4em;font-size:.95em}
+ .web .sf .sf-card span{font-size:.91em;line-height:1.34}
+ .web .sf .choices.sf-list{gap:.08em .55em}
+ .web.dv .sf .sf-card{padding-block:3px}
+ .web.dv .sf .choices.sf-list{gap:0 .55em;margin-top:.1em}
+ .web.home .sf .sf-stall>strong{line-height:1.1}
+ .web.home .sf .sf-card{flex-direction:column;gap:.08em;justify-content:center;text-align:center}
+ .web.home .sf .sf-card canvas{width:min(86%,3.2em)}
+ .web.home .sf .sf-posters{gap:3px}
+}
+@container (min-width:14em) and (max-width:20em){
+ .web.home .sf .sf-stall{grid-template-columns:2.25em minmax(0,1fr)}
+ .web.home .sf .sf-card canvas{width:min(82%,2.7em)}
+}
+@container (max-width:14em){
+ .web:not(.home) .sf .sf-stall{grid-template-columns:minmax(0,1fr)}
+ .web:not(.home) .sf .sf-stall>strong{padding:.12em 0}
+ .web:not(.home) .sf .sf-card{grid-template-columns:min(22%,2.5em) minmax(0,1fr);gap:.24em}
+ .web .sf .sf-card :is(small,b){display:block}
+ .web .sf .sf-card small i{display:none}
+ .web .sf .sf-card small{font-size:.93em;margin-inline-end:0}
+ .web.forum .sf .sf-card{padding-block:2px}
+ .web.forum .sf .sf-card b{line-height:1.22}
+ .web.forum .sf .sf-list .jump{line-height:1.35}
+ .web.home .sf .sf-card canvas{width:min(90%,2em)}
+ .web.home .sf .sf-card{padding-inline:0}
+}
+@container (max-width:11em){
+ .web.home .sf .sf-posters{grid-template-columns:minmax(0,1fr)}
+ .web.home .sf .sf-card{flex-direction:row;gap:.45em}
+ .web.home .sf .sf-card canvas{width:2.1em}
+}
+@media(forced-colors:active){
+ .web .sf .sf-card,.web .sf .sf-list .jump{border:1px solid ButtonText}
+ .web .sf :is(button.sf-card,.sf-list button):focus-visible{outline-color:Highlight}
+}

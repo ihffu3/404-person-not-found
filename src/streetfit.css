@@ -1,0 +1,120 @@
+/* 把原帖、署名和操作放在同一屏，保留各站自己画的表头与字号。 */
+#paper:is(
+ [data-page=ndlMarket],
+ [data-page=kpsTag],
+ [data-page=kpsNib],
+ [data-page=typDrive],
+ [data-page=srfDesk],
+ [data-page=glwDesk],
+ [data-page=waniDesk],
+ [data-page=clkRun],
+ [data-page=nctEdit],
+ [data-page=oacProject],
+ [data-page=mthScene],
+ [data-page=capDesk],
+ [data-page=rhsStage],
+ [data-page=pawLane],
+ [data-page=kpsSill],
+ [data-page=mlkRound],
+ [data-page=pktPlay],
+ [data-page=cbxBox],
+ [data-page=vcrWatch],
+ [data-page=tosStand],
+ [data-page=crnClaw],
+ [data-page=trnRide],
+ [data-page=wedDesk],
+ [data-page=ocmShop],
+ [data-page=abcLesson],
+ [data-page=movCase],
+ [data-page=winCall],
+ [data-page=cnrDesk],
+ [data-page=reudesk],
+ [data-page=bkfMarket],
+ [data-page=votPoll],
+ [data-page=lkrDesk],
+ [data-page=lexDesk],
+ [data-page=lioStage],
+ [data-page=imeDesk]
+)>.web{container-name:street}
+/* 五件带画布的原帖，沿用街坊页的标题与署名并排排版。近景与精简阅读保留各自的布局。 */
+#paper:is([data-page=kalTube],[data-page=pulHall],[data-page=bkpBook],[data-page=rlyStart],[data-page=wveLoom])
+ >.web:not(.qr-read,.qb-on){container-name:street}
+@container street (width >= 40em){
+ #web>.sheet{padding-top:.54em}
+ #web .sheet>.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.62em;padding-block:.38em}
+ #web .lead>h1,#web .lead>.by{margin:0;min-width:0}
+ #web .lead>h1{font-size:1.22em;line-height:1.36;text-wrap:balance}
+ #web .lead>.by{padding-block:.12em}
+ #web .lead>:not(h1,.by){grid-column:1/-1;min-width:0}
+ #web .lead>.quote-text{margin:.34em 0;line-height:1.38}
+ #web .lead>details{margin:.08em 0 .26em;line-height:1.38}
+ #web .lead>details summary{display:list-item}
+ #web .lead>details:not([open]){width:max-content;max-width:100%}
+ #web .lead>:is(.clk,.oac,.mth,.win-story,.pkt,.vcr,.lex-desk,.lio,.ime-game,.ocm){width:100%;box-sizing:border-box}
+ #web .lead>.mth{margin-block:.3em}
+ #web .lead>.kpsCard{width:min(100%,24rem);margin-block:.35em;padding:.38em}
+ #web .lead>.kpsDate{margin-block:.12em}
+ #r-mlkRound .mlkGame{margin:.15em auto}
+ #r-mlkRound .mlkGame>canvas{width:78%;margin:auto}
+ #r-cbxBox .cbx-box{margin:.15em auto}
+ #r-cbxBox .cbx-box>canvas{width:89%;margin:.24em auto}
+ #r-crnClaw .crn,#r-pktPlay .pkt,#r-wedDesk .wedDesk,#r-rhsStage .rhsPlan,#r-ocmShop .ocm{margin-block:.18em}
+ #r-crnClaw .crn-set{grid-template-columns:1.24fr 1fr}
+ #r-wedDesk .wedWork{grid-template-columns:.92fr 1fr}
+ #r-pktPlay .pkt-machine{margin-top:.18em}
+ #r-pktPlay .pkt-bay{grid-template-columns:1.5fr 1fr}
+ #r-rhsStage .rhsPlan{grid-template-columns:minmax(0,.74fr) minmax(0,1fr)}
+ #r-rhsStage .rhsTop{padding-bottom:.18em;margin-bottom:.26em}
+ #r-ocmShop .ocm-box{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:start}
+ #r-tosStand .tosGame:has(.tosPad){width:100%;margin:.24em 0;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);align-items:start}
+ #r-tosStand .tosBar{grid-column:1/-1;padding:.2em .5em}
+ #r-tosStand .tosThrows{grid-template-columns:1.4fr 1fr;gap:.25em}
+ #r-tosStand .tosThrows button{font-size:.94em;line-height:1.25;padding:.2em}
+ #r-tosStand .tosHint{padding:.22em .35em;font-size:.94em;line-height:1.35}
+ #r-tosStand .tosDials{grid-template-columns:1fr;gap:.18em;padding:.18em .4em}
+ #r-tosStand .tosSlide{display:grid;grid-template-columns:5.9em minmax(0,1fr)}
+ #r-tosStand .tosSlide input[type=range]{width:100%}
+ #r-tosStand .tosPad{display:contents}
+ #r-tosStand .tosFelt{grid-row:2/6;align-self:start}
+ #r-tosStand .tosThrows,#r-tosStand .tosHint,#r-tosStand .tosDials,#r-tosStand .tosPicks{margin:.18em .3em;grid-column:2}
+ #r-tosStand .tosPicks{gap:.2em}
+ #r-tosStand .tosPicks button{font-size:.9em;padding:.15em .28em}
+ #r-tosStand .tosAimBox,#r-tosStand .tosPad>small,#r-tosStand .tosEmpty,#r-tosStand .tosBasket{grid-column:1/-1;margin:.12em .58em}
+ #r-trnRide .trn:has(.trn-range){display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);margin:.2em 0;align-items:center}
+ #r-trnRide .trn>header{padding:.24em .56em}
+ #r-trnRide .trn>header,#r-trnRide .trn-msg,#r-trnRide .trn-tasks{grid-column:1/-1}
+ #r-trnRide .trn-look{grid-row:2/5}
+ #r-trnRide .trn-row,#r-trnRide .trn-range{min-width:0;margin:.22em .36em;gap:.26em}
+ #r-trnRide .trn-range{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+ #r-trnRide .trn-range input{width:100%}
+ #r-trnRide .trn-bar,#r-trnRide .trn-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+ #r-trnRide .trn button{padding-inline:.12em}
+ #r-trnRide .trn-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #r-trnRide .trn-bar button{line-height:1.4;font-size:.92em;padding-block:.24em}
+}
+@container(max-width:14em){
+ #r-pgrDesk .pgr-cabinet{padding:.26em}
+ #r-pgrDesk .pgr-pane{padding:.46em .24em}
+ #r-pgrDesk .pgr-lcd{padding:.22em .22em;line-height:1.25}
+ #r-pgrDesk .pgr-meta{gap:.08em;line-height:1.17}
+ #r-pgrDesk .pgr-meta .pgr-cell{width:1.33em}
+ #r-pgrDesk .pgr-meta:last-child{font-size:.83em}
+ #r-pgrDesk .pgr-readtime{display:flex;flex-wrap:wrap;margin:.1em 0}
+ #r-pgrDesk .pgr-bodytext{line-height:1.42;letter-spacing:0;padding:.16em 0}
+}
+/* 只有屏内看不到首项操作才显示。放在正常文档流里，不盖住正文和回帖。 */
+#web>.at-skip{display:block;width:100%;padding:.29em .4em;min-height:2.1em;border-block:1px dashed var(--w-link);background:var(--w-tint);color:var(--w-link);font:700 1em/1.4 var(--w-sans);text-align:center}
+#web>.at-skip:hover,#web>.at-skip:focus-visible{background:var(--w-key);color:var(--w-on);text-decoration:underline;text-underline-offset:.16em}
+#web>.at-skip:focus-visible{outline:2px solid;outline-offset:-4px}
+#web>.at-skip:active{box-shadow:inset 0 2px #25204461}
+
+/* 相册、票根和回信会出现在不同底色的站里。只让它们自己的链接沿用纸张或暗房的悬停颜色。 */
+.web :is(.sewWays,.sht-print,.cbx-below,.juk-stub,.juk-check,.pen-photo,.pen-broadcast,
+ .movAnswer,.vcr-photo .vcr-links,.blb-links,.reuEcho,.nctPaper,.sgn-added,.rbl-photo,.bkfSmall,.bkfBox,.dyrEcho,
+ .pawAfter,.ime-back,.lkrEcho,.tosEcho,.slvEcho,.mlkEcho,.elp-mail,.wnd-mail,.ses-mail,.skf-note,.jzi-note,.jug-post,.kal-note,.egr-note,.pul-note,.bkp-note,.rly-note,.wve-note) .jump{--w-tint:#ffe5a2}
+.web :is(.rsk-win .choices,.rsk-album,.rsk-pic,.rsk-stamp,.mdm-return,.sbt-print,.sht-past,
+ .nctEcho,.rhsPlate,.imprFrame) .jump{--w-tint:#31305a}
+.web :is(.pawAfter,.ime-back,.lkrEcho,.tosEcho,.slvEcho,.mlkEcho,.elp-mail,.wnd-mail,.ses-mail,.skf-note,.jzi-note,.jug-post,.kal-note,.egr-note,.pul-note,.bkp-note,.rly-note,.wve-note) .jump{color:#773146}
+.web .sht-print .sht-key:not([aria-pressed=true]):not(:hover){color:#e4f6ff}
+.web .ndlLine .ndlPick[aria-pressed=true]:hover small{color:#643621}
+.web .win-turn:hover .win-flip{color:#fff6ce}

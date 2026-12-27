@@ -1,0 +1,39 @@
+/* 公用机上的第一堂鼠标课。水道和按钮共用同一套方向。 */
+.srf,.srf-return,.srf-still{
+ --w-key:#264e78;--w-link:#133670;--w-tint:#ffec9c;--w-on:#fff8dc;
+ display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:.55em;align-items:center;
+ margin:.35em auto;padding:.48em;min-width:0;max-width:50em;color:#243359;background:#d7e6e5;
+ border:2px solid;border-color:#fff #45607a #45607a #fff;outline:1px solid #364968;
+ line-height:1.44;overflow-wrap:anywhere
+}
+.srf>*,.srf-return>*{min-width:0}
+.srf{width:100%;max-width:48em;box-sizing:border-box;grid-template-columns:minmax(0,1.54fr) minmax(0,1fr)}
+.srf-stage{border:2px solid #384868;background:#192c52}
+.srf canvas,.srf-return canvas,.srf-still canvas{display:block;max-width:100%;height:auto;width:100%;image-rendering:pixelated}
+.srf-water[tabindex]{touch-action:manipulation;cursor:crosshair}
+.srf-water:focus-visible{outline:3px solid #745086;outline-offset:1px}
+.srf-frag{display:block;text-align:center;color:#ffeca6;padding:.28em .12em;letter-spacing:.11em}
+.srf-row,.srf-gift{display:flex;flex-wrap:wrap;align-items:stretch;gap:.28em;margin:.32em 0}
+.srf-row>*,.srf-gift>*{min-width:0;flex:auto}
+.web .srf-key{border:1px solid;border-color:#fff #334564 #334564 #fff;font-weight:bold;box-shadow:1px 1px #3e5e75;padding:.3em .36em;line-height:1.32;min-height:2.1em;background:#eef7f6;color:#163967}
+.web .srf-key[data-act=srfStart],.web .srf-key[data-act=srfRow]{background:#ffde8e;color:#5c3423}
+.web .srf-key[aria-pressed=true]{box-shadow:inset 1px 1px #0a193d;background:#254e82;color:#fffacd}
+.web .srf-key[data-act=srfLane][aria-pressed=true]::before{content:'▶';font-size:.85em}
+.web .srf-key:hover{background:#ffefaf;color:#623221}
+.web .srf-key:focus-visible{position:relative;outline:2px solid #762857;outline-offset:1px}
+.web .srf-key:active{border-color:#334668 #fff #fff #334668;box-shadow:none}
+.web .srf .srf-signal,.web .srf-return p{margin:.3em 0;color:inherit;background:#ffffec;padding:.22em .4em;border:1px inset #c1cfce}
+.srf .srf-signal{min-height:3.4em}
+.srf-still{display:block;width:17em;max-width:100%;text-align:center}
+.srf-still figcaption{color:inherit;margin-top:.2em}
+.srf-return{max-width:42em;grid-template-columns:minmax(0,1fr) minmax(0,1.68fr)}
+@container (40em <= width < 46em){.srf{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@container(max-width:28em){
+ #r-srfDesk>.by{padding:.14em .4em;gap:.25em}
+ #r-srfDesk>.quote-text{margin:.33em 0;line-height:1.4}
+ #r-srfDesk .srf .srf-signal{min-height:0}
+ #r-srfDesk .srf{margin:.2em auto;gap:.28em}
+}
+@container(max-width:40em){.srf{grid-template-columns:100%}.srf-stage{max-width:28em;margin:auto}}
+@container(max-width:26em){.srf-return{grid-template-columns:100%}.srf-frag{letter-spacing:0}}
+@container(max-width:15em){.srf{padding:.3em}.srf-row>*{width:100%}}

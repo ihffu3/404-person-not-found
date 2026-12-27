@@ -1,0 +1,8 @@
+.rvBusTable{display:grid;width:min(100%,440px);margin:0 auto .7em;color:#193953;box-shadow:0 3px 0 #184966}
+.rvBusTable div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;background:#eaf3ef;border-bottom:1px dashed #87a6b1}
+.rvBusTable div>*{text-align:center;padding:.3em .1em}
+.rvBusTable div:has(b){background:#1e5269;color:#f9f4cd}
+.rvBusTable time{font-weight:700;font-size:1.07em;font-family:Consolas,monospace}
+.rvBusTable strong{color:#6b333b;font-size:.95em;background:#ffe5ae;padding:.42em .7em;text-align:center}
+.rvWindowTicket{max-width:550px;background:#332941;padding:.4em}
+.rvWindowTicket canvas{width:100%;display:block;image-rendering:pixelated}

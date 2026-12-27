@@ -1,0 +1,77 @@
+/* 两张小照装在灰色读片器中，拓纸和归还联跟随本地页面的字号。 */
+.stlFilm{background:#272940;color:#fbf9e8;padding:.56em;border:2px solid #373248;box-shadow:inset 1px 1px #9799b0;margin:.9em auto;max-width:39em}
+.stlTools,.stlFrameNote,.stlList,.stlTop,.stlLine{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+.stlTools{padding:.2em .2em .6em}
+.web.pic .stlFilm .stlTools small{margin-inline-start:auto;color:#ffdfa1;font-family:Consolas,monospace}
+.web .stlFilm .tool[aria-pressed="true"]{background:#ffdd8f;color:#311a36;border-color:#e0b344;box-shadow:inset 2px 2px 1px #af784a}
+.stlFrameNote{color:#fff5d6;padding:.45em .35em .07em;font-size:.9em}
+.web .stlShot{display:block;margin:.15em auto;width:100%;position:relative;cursor:zoom-in;border:1px solid #242137;background:#242137;padding:.4em 0}
+.stlShot::before,.stlShot::after{content:"";position:absolute;left:1%;width:98%;height:.22em;background:repeating-linear-gradient(90deg,#eddfbc 0 .49em,transparent .49em .9em)}
+.stlShot::before{top:.06em}
+.stlShot::after{bottom:.06em}
+.web .stlShot span{position:absolute;bottom:.9em;right:.5em;color:white;background:#201e47d9;padding:.1em .33em;font-weight:700;border:1px solid #ffffffba}
+.stlShot canvas,.stlFull canvas{width:100%;height:auto;image-rendering:pixelated}
+.stlFull p{margin:.75em .3em .35em}
+.stlMeasure{position:relative}
+.stlMeasure canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.stlRidges{position:absolute;top:0;height:100%;width:4%;pointer-events:none}
+.stlRidges i{display:block;position:absolute;left:0;width:100%;height:2%;background:#ffee9b;box-shadow:0 0 0 1px #501d3b,0 1px 3px #291131}
+.stlRidges i:nth-child(odd){width:68%}
+#inside .stlRidgeKey{padding:.5em .8em;min-height:38px;border:1px solid #71534e;background:#ffecd0;color:#4f233d}
+#inside .stlRidgeKey[aria-pressed=true]{color:#fff8db;background:#126157}
+.stlTrade,.stlBook,.stlThanks,.stlVisit{color:#354851;background:#fff9df;border:1px solid #af914e;box-shadow:2px 2px #62422e22;font-family:"Microsoft YaHei",sans-serif;line-height:1.6;margin:1em 0;padding:1em}
+.stlTrade{display:flex;gap:1em;align-items:center;flex-wrap:wrap;background:repeating-linear-gradient(#fbf5d9 0 29px,#ece3bd 29px 30px)}
+.stlTrade>div{flex:1 1 15em;min-width:0}
+.stlTorn,.stlHint{font-size:.94em;margin:.35em 0}
+.stlTrade>.stlSlip{flex:0 1 9em;min-width:0;transform:rotate(-2deg)}
+.stlSlip{display:grid;align-content:center;justify-items:center;gap:.35em;min-height:5em;height:100%;padding:.4em .6em .3em;background-color:#a9d6d7;background-image:repeating-linear-gradient(0deg,#32596815 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,#32596815 0 1px,transparent 1px 15px);color:#1a424e;box-shadow:inset 0 0 0 1px #638b8c;overflow-wrap:anywhere}
+.stlSlip strong{font-size:.93em;text-align:center}
+.web .stlSlip small{color:#793f2f;display:block;min-width:3.8em;text-align:center;line-height:1.3;padding:.1em .3em;border:2px solid #803c35;font-family:KaiTi,serif;font-weight:bold;background-color:#fff3c4}
+.stlSlice0{clip-path:polygon(4% 0,100% 0,100% 100%,4% 100%,0 75%,4% 50%,0 25%)}
+.stlSlice1{clip-path:polygon(4% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,4% 100%,0 75%,4% 50%,0 25%)}
+.stlSlice2{clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%)}
+.stlSlice0 small{border-radius:50%}
+.web .stlSlip.stlSlice1 small{color:#f4e8b2;background:#384954;border-color:#263b47}
+.web .stlSlip.stlSlice2 small{color:#fff8c9;background:#953f37;clip-path:polygon(0 0,80% 0,100% 35%,100% 100%,0 100%)}
+.stlTop{justify-content:space-between;padding-bottom:.4em;border-bottom:3px double #aa6656;color:#784237}
+.stlTop span{font-size:.88em;font-family:Consolas,monospace}
+.stlList{padding:.55em 0;border-bottom:1px dashed #9a8967;font-size:.94em;column-gap:1em}
+.stlGot{color:#155f4f;font-weight:600}
+.stlMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25em;background:#e4d8ac;padding:.35em;min-width:0}
+.stlEmpty{display:grid;place-content:center;text-align:center;min-height:5em;border:1px dashed #78613f;color:#5c4d3b}
+.web .stlMap button{display:block;min-width:0;text-align:center}
+.web .stlMap button:hover{box-shadow:0 0 0 2px #bf5523}
+.stlLine{margin-top:.7em}
+.stlLine>b{min-width:4.5em}
+.web .stlLine .tool[aria-pressed="true"]{background:#155c50;color:white;box-shadow:inset 0 0 0 1px #fff9df}
+.stlLine .tool[aria-pressed="true"]::before{content:"✓ "}
+.stlError:not(:empty){margin-top:.65em;color:#8a2d24;background:#ffe5cb;padding:.4em .65em;border-left:3px solid #ac4233}
+.stlSeal{float:right;margin:-.3em -.1em .1em .2em;border:3px double #bd483e;padding:.28em .4em;line-height:1.1;font-weight:bold;color:#b14231;transform:rotate(-7deg)}
+.stlThanks{scroll-margin-top:.5em}
+.stlThanks small,.stlVisit small{color:#654735}
+.stlVisit{padding:.8em 1em}
+.stlVisit>div{margin:.25em 0}
+.rvLaterSlips{border-left:3px solid #346b67;padding:.4em .68em;background:#e4efea;color:#30534e;font-size:.93em;line-height:1.65}
+.rvLaterSlips b{display:block}
+.stlMarks{display:flex;flex-wrap:wrap;gap:.36em;margin:.5em 0;font-size:max(14px,.93em);line-height:1.45}
+.stlMarks>div{display:flex;align-items:center;justify-content:center;gap:.48em;flex:1 1 9em;padding:.32em .22em;background:#f9e6c3;color:#563345;border:1px solid #bb9675}
+.stlMarks>div+div{background:#e5eff1;color:#244358;border-color:#95a8ac}
+.stlMarks svg{flex:none;width:2.72em;height:auto}
+.stlMarks b{display:block}
+#river .rvLaterSlips~.rvPairs button[aria-pressed=true]{background:#245c58;color:#fff4c7}
+#river .rvLaterSlips~.rvPairs button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.web :is(.stlTrade,.stlVisit,.stlThanks,.stlBook) .jump{color:#1d5276;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:660px){
+ .stlTrade,.stlBook,.stlThanks,.stlVisit{padding:.6em}
+ .stlTrade>.stlSlip{transform:none;flex:1 1 12em}
+ .stlMap{gap:.15em;padding:.2em;font-size:.9em}
+ .stlMap .stlSlip{padding:.4em .12em}
+ .stlMap .stlSlip small{font-size:.77em;min-width:0;padding:.15em .18em}
+ .web.pic .stlFilm .stlTools small{margin-inline-start:0}
+ .stlFilm{padding:.4em}
+ .stlTop{gap:.2em}
+}
+@media(forced-colors:active){
+ .stlMap .stlSlip,.stlEmpty,.stlShot{border:1px solid CanvasText}
+ .stlTools [aria-pressed=true],.stlLine [aria-pressed=true]{outline:2px solid Highlight}
+}

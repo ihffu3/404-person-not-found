@@ -1,0 +1,105 @@
+/* 江面电台 · 深夜剧场 */
+.nctDesk,.nctEcho,.nctPaper,.nctMail,.nctStill{
+  --w-link:#ffdc93;--w-quiet:#cddfe1;--w-key:#ffd37e;--w-on:#23273a;--w-edge:#778c93;
+  background:#122a40;color:#f0f4dc;box-shadow:inset 0 0 0 2px #355369,2px 2px 0 #07243955;
+  font:1em/1.58 "Microsoft YaHei",sans-serif;border:1px solid #071a28;padding:.68em .76em;
+  margin:.8em 0;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;
+}
+.nctHd,.nctRow,.nctEcho,.nctSlip{
+  display:flex;align-items:center;gap:.46em;flex-wrap:wrap
+}
+.nctHd{color:#ffd28c;justify-content:space-between;margin-bottom:.5em;padding-bottom:.45em;border-bottom:1px dashed #618497}
+.nctRow{margin-top:.46em}
+.nctRow>*,.nctHd>*,.nctSplit>*{min-width:0;max-width:100%}
+.nctDesk{container-type:inline-size;margin-block:.34em}
+.nctSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;column-gap:.85em;align-items:start}
+.nctSplit .nctDeck{grid-column:2;grid-row:1/3;container-type:inline-size}
+.nctDesk .nctTip{margin-top:0}
+.nctDesk .nctView .nctVU{flex:1}
+.web .nctDesk details{font-size:.92em;line-height:1.54;margin:.38em 0 0;color:#c8dbdf}
+.web .nctDesk summary{color:#b4eee4}
+.nctPicture canvas,.nctStill canvas,.nctEcho canvas{
+  display:block;box-sizing:border-box;width:100%;height:auto;max-width:100%;image-rendering:pixelated;
+  outline:1px solid #658895;outline-offset:-1px
+}
+.nctVU{display:flex;gap:2px;width:min(9em,100%);align-items:center}
+.nctVU i{display:block;height:.88em;flex:1;background:#395668;border-bottom:1px solid #0b2238}
+.nctVU i.nctOn{background:#71e6ce}
+.nctVU i.nctOn:nth-child(n+6){background:#ffc272}
+.nctVU i.nctOn:nth-child(n+10){background:#f2725d}
+.nctOutput,.nctTip,.nctReply{padding:.48em .58em;border-left:3px solid #f6b565;margin-top:.48em}
+.nctOutput{background:#061927;color:#dbfcdb;min-height:5.5em;box-sizing:border-box}
+.nctOutput b,.nctOutput span{display:block}
+.nctOutput b{color:#fff4c1}
+.nctOutput span{color:#8ce6d9;margin-top:.12em}
+.nctTip,.nctReply{background:#2c4960;color:#fff3d2}
+.nctGrid{margin:.42em 0;font-size:clamp(14px,4.7cqi,1em);width:100%}
+.nctLane{display:grid;gap:clamp(2px,1cqi,5px);grid-template-columns:2.6em repeat(6,minmax(0,1fr));align-items:stretch;margin:.24em 0}
+.nctLane strong{align-self:center;color:#ddedec;font-weight:500}
+.nctLane:nth-child(2){--glow:#ffb266}
+.nctLane:nth-child(3){--glow:#6fe4e8}
+.nctLane:nth-child(4){--glow:#ffd56b}
+.nctLane:nth-child(5){--glow:#ff9e9c}
+.nctGrid .nctLane .nctHead,.nctGrid .nctLane .nctPad{
+  box-sizing:border-box;display:grid;place-items:center;width:100%;min-width:0;margin:0;min-height:2.14em;
+  padding:.15em 0;border:1px solid #102538;background:#304e63;color:#b7d2db;box-shadow:inset 1px 1px #6b8694,inset -2px -2px #1f3547;
+  line-height:1.3;font-size:1em;border-radius:2px;font-family:inherit;text-align:center
+}
+.nctGrid .nctLane .nctHead{font-size:.96em;background:#18384c;box-shadow:inset 0 -1px #678497;border-color:#3e637a;color:#ffe6ba}
+.nctGrid .nctLane .nctHead.nctHere{color:#0d2935;background:#fbdd9c;font-weight:bold}
+.nctGrid .nctLane .nctPad.nctHere{border-color:#ffe79b}
+.nctGrid .nctLane .nctPad.nctStart{position:relative;background:#594438;color:#ffeab2;border:2px dashed #ffca69;box-shadow:none}
+.nctGrid .nctLane .nctPad.nctStart::before{content:'＋';position:absolute;font-weight:bold}
+.nctGrid .nctLane .nctPad:is([aria-pressed=true],[data-lit=true]){
+  background:var(--glow);color:#182a3e;box-shadow:inset 2px 2px #46395255,inset -2px -2px #fff6
+}
+.nctGrid .nctLane button:hover{filter:brightness(1.19)}
+.nctDesk button:focus-visible,.nctPaper button:focus-visible,.nctEcho button:focus-visible,.nctMail button:focus-visible{
+  outline:2px solid #fff1bd;outline-offset:1px;position:relative;z-index:2
+}
+.nctPaper{
+  background:repeating-linear-gradient(#fff4d5 0,#fff4d5 1.62em,#ebdab2 1.64em,#ebdab2 1.68em);color:#413441;
+  border:1px solid #d2ae76;box-shadow:3px 3px #33203555;line-height:1.68;
+  --w-link:#813a35;--w-quiet:#62524a;--w-edge:#a06c53;--w-key:#9e412d;--w-on:#fffaea
+}
+.nctPaper>b,.nctPaper>span{display:block}
+.nctPaper>b{color:#823a31}
+.nctSlip{gap:0;margin:.55em 0}
+.nctSlip span{flex:1 1 29%;min-width:min(100%,8em);border:1px solid #9e7554;padding:.38em .28em}
+.nctSlip span:last-child{background:#e8ceac;border:1px dashed #a16a37;color:#805447}
+.nctPaper strong{font-weight:500;color:#88372d}
+.nctPaper button:focus-visible{outline-color:#65281a}
+.nctFix{border-top:3px double #9f392c}
+.nctEcho{border-left:4px solid #ffc06e;gap:.85em}
+.nctEcho canvas{width:min(100%,14em);flex:0 1 14em}
+.nctEcho>div{flex:1 1 13em;min-width:0}
+.nctStill canvas{max-width:36em;margin-inline:auto}
+.nctWords{padding-left:1.8em;margin-bottom:0}
+.nctWords span{color:#a2ebd5;padding-left:.6em}
+@container (max-width:280px){
+  .nctGrid .nctLane .nctHead{min-height:2.5em;word-spacing:2em}
+}
+@container(max-width:37em){
+  .nctSplit{grid-template-columns:minmax(0,1fr);gap:.37em}
+  .nctSplit .nctDeck{grid-column:auto;grid-row:auto}
+  .nctDesk .nctPicture canvas{max-width:22em;margin:auto}
+  .nctDesk .nctOutput{margin-top:.1em;min-height:0;padding:.32em .5em}
+  .nctDesk .nctTip{line-height:1.38;padding:.3em .43em}
+  .nctDesk .nctDeck .nctRow{gap:.24em;margin-top:.2em}
+  .nctDesk .nctDeck .nctRow button{padding-inline:.38em}
+}
+@media(max-width:440px){
+  .nctDesk,.nctPaper,.nctEcho,.nctMail,.nctStill{padding:.56em}
+}
+@container (max-width:22em){
+  .web .nctDesk{padding:.32em}
+  .nctDesk .nctHd{gap:.15em;line-height:1.32;padding-bottom:.22em;margin-bottom:.3em}
+  .nctHd .nctVU,.nctDesk .nctView .nctVU{display:none}
+  .nctDesk .nctOutput{line-height:1.35;min-height:0;padding:.2em .3em;margin-top:.3em}
+  .nctDesk .nctView .nctRow{gap:.22em;margin-top:.3em}
+  .web .nctDesk .nctView button{padding:.12em .22em}
+}
+@container(max-width:16em){
+  .nctDesk .nctTip{min-height:3.38em;display:grid;align-items:center}
+}
+

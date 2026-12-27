@@ -1,0 +1,43 @@
+.jzi,.jzi-note{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:min(100%,36em);box-sizing:border-box;
+ max-width:100%;margin:.4em auto .6em;font-family:"Microsoft YaHei",sans-serif;line-height:1.5;overflow-wrap:anywhere;
+ color:#fff5d4;background:#2d2141;box-shadow:0 3px #b46c56;border:3px solid #35203d}
+.jzi canvas,.jzi-note canvas{width:100%;height:auto;display:block;image-rendering:pixelated;outline-offset:-4px}
+.jzi canvas[tabindex]{touch-action:manipulation;cursor:pointer;user-select:none}
+.jzi canvas:focus-visible{outline:3px solid #ffef8d}
+.jzi-actions,.jzi-note>div{align-self:stretch;align-content:center;min-width:0;
+ padding:.55em .68em;color:#391a35;background:#fff1cb}
+:is(#paper,#river) .jzi b,#paper .jzi-note b{display:block;font-size:1.08em;color:#762c32}
+:is(#paper,#river) .jzi-tell,#paper .jzi-note p{color:#391a35;font-size:1em;line-height:1.5;margin:.12em 0 .4em}
+.jzi-group,.jzi-letters{display:flex;flex-wrap:wrap;align-items:center;gap:.34em;max-width:100%;min-width:0}
+.jzi-group:not(:empty)+.jzi-group:not(:empty){margin-top:.38em}
+.jzi-letters{gap:.18em .54em;border-top:1px dashed #a45941;padding-top:.18em;margin-top:.4em}
+:is(#web,#river) .jzi button{font:600 1em/1.46 "Microsoft YaHei",sans-serif;min-width:0;min-height:36px;max-width:100%;
+ border:1px solid #9c542e;border-radius:2px;background:#fff8dc;color:#512344;white-space:normal;overflow-wrap:anywhere;
+ box-shadow:inset 0 -2px #efc880;padding:.24em .48em;text-decoration:none}
+:is(#web,#river) .jzi .jzi-letters button,#paper .jzi-note button{
+ color:#5e2345;background:#fff1cb;box-shadow:none;text-decoration:underline;min-height:30px;font-weight:500;
+ border:0;padding:.08em .12em;font-size:.96em}
+:is(#web,#river) .jzi .jzi-prime,:is(#web,#river) .jzi .jzi-pad button{
+ color:#fffbd6;background:#165955;box-shadow:inset 0 -2px #104447;border-color:#113533}
+:is(#web,#river) .jzi .jzi-pad .jzi-r{background:#8f2940;box-shadow:inset 0 -2px #742037;border-color:#5c173e}
+:is(#web,#river) .jzi .jzi-pad button{flex:1 1 6em;min-height:43px;font-size:1.08em;padding:.18em .23em}
+:is(#web,#river) .jzi .jzi-pad button[aria-disabled="true"]{background:#e1c596;color:#45303d;box-shadow:none}
+:is(#web,#river) .jzi .jzi-pad button.jzi-on{
+ outline:3px solid #421b4f;outline-offset:1px;box-shadow:inset 0 0 0 3px #ffd363}
+:is(#web,#river) .jzi .jzi-pad button:not([aria-disabled="true"]):hover,
+:is(#web,#river) .jzi button:hover,#paper .jzi-note button:hover{color:#30132f;background:#ffc66e;filter:none;transform:none}
+:is(#web,#river) .jzi button:focus-visible,#paper .jzi-note button:focus-visible{outline:3px solid #67224a;outline-offset:1px}
+#rvPanel.rvVolley .rvBox{width:min(98%,42em)}
+#rvPanel.rvVolley .rvBody{padding:0;max-height:calc(100dvh - 126px)}
+#rvPanel.rvVolley .jzi{width:100%;margin:0;box-shadow:none}
+@media(min-width:980px){
+ #web:not(.qb-on) .jzi{width:min(100%,49em);grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+ .jzi-note{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-height:625px) and (min-width:670px){
+ #rvPanel.rvVolley .jzi{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+}
+@media(max-width:520px),(pointer:coarse){
+ :is(#web,#river) .jzi button,:is(#web,#river) .jzi .jzi-letters button{min-height:42px;padding:.14em .25em}
+ .jzi-actions{padding:.37em}.jzi-group{gap:.24em}
+}

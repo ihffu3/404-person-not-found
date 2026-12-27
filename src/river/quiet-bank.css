@@ -1,0 +1,35 @@
+/* 北栈薄暮。长椅上的近景仍用现场的像素尺，手帕和倒影可直接拨动。 */
+#rvPanel.rvBank .rvBox{width:min(100%,max(660px,24em))}
+#rvPanel.rvBank .rvBody{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:.8em;
+  padding:clamp(10px,2vw,19px);max-height:none;
+  background:linear-gradient(#dba68b,#f8dfbd 48%,#fff6e3 90%);color:#41253b
+}
+.rvBank canvas{
+  display:block;align-self:center;width:min(100%,max(240px,calc((100dvh - 8em - 118px)*16/9)));
+  height:auto;aspect-ratio:16/9;image-rendering:pixelated;cursor:grab;margin:auto;
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  box-shadow:0 0 0 2px #372843,0 4px #78526e;background:#49324f
+}
+.rvBank canvas:focus-visible{outline:3px solid #fff7b6;outline-offset:-5px}
+.rvBank canvas:active{cursor:grabbing}
+.rvBank .bankWords{display:grid;align-content:center;gap:.67em;text-wrap:balance}
+.rvBank .bankLine{line-height:1.53;text-align:center;color:#45233b}
+.rvBank .bankActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px}
+#river .rvBank [hidden]{display:none}
+#river .rvBank .bankActions button{font:inherit;font-weight:bold;min-width:46px;min-height:44px;padding:.18em .65em}
+#river .rvBank .bankActions [data-bank=wipe]{background:linear-gradient(#ebf4ee,#acd4ce);box-shadow:inset 0 -3px #649398,0 2px #412239}
+#river .rvBank .bankActions [data-bank=letter]{background:linear-gradient(#3e6667,#244958);color:#fffae5;box-shadow:inset 0 2px #91c1b5,0 2px #3a2442}
+@media(max-width:440px){
+  #rvPanel.rvBank .rvBody{gap:.54em}
+  .rvBank .bankWords{gap:.45em}
+  #river .rvBank .bankActions button{padding:.17em .31em}
+}
+@media(orientation:landscape) and (max-height:490px) and (min-width:540px){
+  #rvPanel.rvBank .rvBox{width:min(100%,980px)}
+  #rvPanel.rvBank .rvBody{grid-template-columns:minmax(206px,44%) minmax(0,1fr);gap:12px}
+  .rvBank canvas{width:min(100%,max(206px,calc((100dvh - 138px)*16/9)));position:sticky;top:0}
+  .rvBank .bankWords{gap:.36em}
+  .rvBank .bankLine{line-height:1.35}
+  #river .rvBank .bankActions button{padding:.05em .25em;line-height:1.22}
+}

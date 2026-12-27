@@ -1,0 +1,107 @@
+/* 南门夜市。三张座牌上的面和浇头各只上一次。 */
+.ndlBox{
+  --w-link:#832a22;--w-key:#14544c;--w-on:#fffbe0;--w-quiet:#594836;--w-edge:#84523b;
+  color:#362336;font:1em/1.58 "Microsoft YaHei",sans-serif;
+  background:#f4dbac;border:1px solid #673735;box-shadow:inset 0 0 0 3px #ffefbf,2px 3px 0 #4529362e;
+  margin:.9em 0;padding:.82em;max-width:100%;overflow-wrap:anywhere;text-align:left
+}
+.ndlBox,.ndlBox *{box-sizing:border-box;min-width:0}
+.ndlBox canvas{display:block;width:100%;max-width:100%;height:auto;image-rendering:pixelated}
+.ndlBox button{line-height:1.5;max-width:100%;min-height:26px;overflow-wrap:anywhere;white-space:normal}
+.ndlBar,.ndlRow,.ndlLine,.ndlSeals,.ndlPreview,.ndlReceipt,.ndlSmall,.ndlTicketArea{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.46em
+}
+.ndlBar{
+  justify-content:space-between;gap:.28em;background:#154c50;color:#fff9d9;
+  border-top:.35em solid #326d84;box-shadow:inset 0 2px #8bc0c4,0 2px #6c3531;
+  padding:.35em .63em;margin-bottom:.65em
+}
+.ndlBar b{font-size:1.1em;letter-spacing:.08em}
+.ndlBar span{font-size:.91em;color:#ffdf90}
+.ndlRow,.ndlLine{margin-top:.56em}
+.ndlBox .ndlPick,.ndlBox .ndlSeat{
+  font:inherit;line-height:1.5;color:#492d2d;background:#fff2cf;border:1px solid #854537;
+  min-height:max(2.15em,26px);border-radius:0;padding:.25em .6em;box-shadow:inset 1px 1px #fffdf0,inset -2px -2px #d1a171
+}
+.ndlBox button.ndlPick:hover,.ndlBox button.ndlSeat:hover{background:#ffe3a0;color:#662a1b}
+.ndlBox .ndlPick[aria-pressed=true],.ndlBox .ndlSeat[aria-pressed=true]{
+  color:#fffbe6;background:#1b5651;border-color:#113f44;box-shadow:inset 0 -3px #ffbd57,inset 0 0 0 2px #246963
+}
+.ndlBox button:focus-visible{outline:2px solid #74252a;outline-offset:2px}
+.ndlTable{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48em;margin:.6em 0
+}
+.ndlBox .ndlSeat{padding:.3em .35em .45em;text-align:center}
+.ndlSeat b,.ndlSeat span{display:block;font-size:.93em}
+.ndlSeat canvas{margin:.25em auto;max-width:10.5em}
+.ndlTip,.ndlTalk{
+  border-left:4px solid #973527;color:#6c251c;background:#fff4d5;line-height:1.5;
+  margin:.54em 0;padding:.36em .53em
+}
+.ndlWork .ndlSeat em{display:block;font:inherit;font-size:.92em;font-weight:bold;color:#8c321b}
+.ndlWork .ndlSeat[aria-pressed=true]:not(:hover) em{color:#ffde86}
+.ndlWork button.ndlSeat:hover em{color:#732d1b}
+.ndlWork .ndlSeat[aria-pressed=true] b::before{content:"✓ "}
+.ndlLine>b{flex:0 1 2.3em;text-align:center;color:#6a2e2c}
+.ndlLine .ndlPick{flex:1 1 6.4em;padding:.27em .35em}
+.web .ndlLine .ndlPick small{display:block;color:#785039;font-size:.82em}
+.web .ndlLine .ndlPick[aria-pressed=true] small{color:#ffdf87}
+.ndlTicketArea{align-items:flex-start;margin:.85em 0;gap:.8em;border-top:1px solid #ae7c56;padding-top:.84em}
+.ndlTicketArea .ndlCut{flex:1.35 1 17em}
+.ndlTicketArea .ndlTicket{flex:1 1 12em}
+.ndlTicket .ndlPick{flex:1 1 100%;text-align:left}
+.ndlPrint{
+  text-align:center;color:#873324;background:#fffae1;padding:.66em .54em;
+  border:1px dashed #90332e;outline:1px solid #bc7460;outline-offset:-.32em;
+  font-family:var(--w-song);line-height:1.6
+}
+.web .ndlPrint small{color:#683d31}
+.ndlHead{
+  border-block:2px solid #b43b32;font-weight:bold;font-size:1.14em;letter-spacing:.06em;
+  line-height:1.4;padding:.25em .08em;margin:.18em 0
+}
+.ndlCrease,.ndlFold{
+  border-top:1px dashed #b3694a;margin-top:.35em;padding:.35em .32em;font-size:.92em;text-align:left;
+  color:#5c3930;background:linear-gradient(180deg,#e3cda3 0,#fff3cd .5em,#fff8de)
+}
+.ndlCrease{text-align:center}
+.ndlSeals{justify-content:space-evenly;gap:.46em;margin-top:.46em}
+.ndlSeals>span{text-align:center;font-weight:bold;font-size:.95em}
+.ndlSeals canvas,.ndlMotif canvas{width:3.5em;margin:0 auto .18em}
+.ndlPreview,.ndlReceipt,.ndlSmall{background:#fff2d0;gap:.8em}
+.ndlPreview,.ndlReceipt{padding:.58em}
+.ndlPreview>div:first-child{flex:1.25 1 15.5em;text-align:center}
+.ndlReceipt>canvas{width:min(100%,22em);flex:1.25 1 15em}
+.ndlPreview>div:last-child,.ndlReceipt>div,.ndlSmall>div{flex:1 1 13.5em}
+.ndlPreview .ndlMotif{max-width:100%;padding:.34em .5em}
+.ndlPreview small{display:block;margin-top:.46em}
+.ndlSmall>canvas{width:min(100%,12em);flex:0 1 12em}
+.ndlPhoto,.ndlNote{background:#fff3cd}
+.ndlPhoto canvas{max-width:34em;margin:0 auto .5em}
+.ndlNote{border-block:3px double #91352c}
+.ndlNote>b{color:#7b291c}
+@media(max-width:540px){
+  .ndlBox{padding:.55em}
+  .ndlTable{gap:.22em}
+  .ndlBox .ndlSeat{padding:.16em .12em .28em;font-size:.88em}
+  .ndlLine{gap:.22em}
+  .ndlLine>b{flex:1 1 100%;text-align:left}
+  .ndlLine .ndlPick{flex:1 1 4.2em}
+}
+@container (max-width:22em){
+  #web .ndlWork{padding:.28em}
+  .ndlWork .ndlBar{padding:.28em .3em;gap:.15em;margin-bottom:.22em}
+  .ndlWork .ndlBar b{font-size:1em;letter-spacing:0;line-height:1.28}
+  .ndlWork .ndlBar{border-top-width:2px;padding:.12em .23em}
+  .ndlWork .ndlBar span{display:none}
+  .ndlWork .ndlTable{gap:.18em;margin:.25em 0;grid-template-columns:minmax(0,1fr)}
+  .ndlWork button.ndlSeat{display:grid;align-items:center;text-align:left;grid-template-columns:22% minmax(0,1fr);
+   line-height:1.2;padding:.1em .14em;font-size:.9em;column-gap:.28em}
+  .ndlWork .ndlSeat canvas{grid-area:1/1/4;max-width:100%;margin:auto}
+  .ndlWork .ndlSeat span{font-weight:500}
+  .ndlWork .ndlSeat em{grid-area:3/2}
+  .ndlWork .ndlTip{padding:.2em .32em;margin:.25em 0}
+  #web .ndlWork .ndlLine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2em}
+  .ndlWork .ndlLine b{grid-column:1/-1}
+  .ndlWork .ndlLine .ndlPick{height:100%;font-size:.9em;padding:.15em}
+}

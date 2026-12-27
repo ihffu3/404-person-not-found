@@ -1,0 +1,549 @@
+/* 模拟浏览器内页。尺寸随内页的阅读字号走，窄窗以浏览区而不是显示器宽度为准。 */
+.web {
+  --w-page:#fffdf7; --w-paper:#fffdf7; --w-edge:#b3c8df; --w-tint:#e7f1ff;
+  --w-ink:#282a55; --w-quiet:#4b6080; --w-link:#244f98; --w-key:#2f5eaa; --w-on:#fff;
+  --w-mono:Consolas,"Courier New",monospace;
+  --w-sans:"Microsoft YaHei","PingFang SC",sans-serif;
+  --w-song:SimSun,"Songti SC",serif;
+  --w-gutter:clamp(.6em,2.3%,1.4em);
+  container-type:inline-size;
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0;
+  background:var(--w-page);
+  color:var(--w-ink);
+  font-family:var(--w-sans);
+  line-height:1.72;
+  overflow-wrap:anywhere;
+}
+.web :where(button, input, textarea, select, img, svg, canvas, video) {max-width:100%}
+.web button {min-height:24px; font:inherit; color:inherit; overflow-wrap:anywhere}
+.web button:hover {filter:none}
+.web button:active {transform:translateY(1px)}
+.web button[disabled] {opacity:.63; cursor:default; transform:none}
+.web :where(input:not([type]),input[type="text"],input[type="search"],textarea,select) {
+  min-width:0; padding:.26em .45em; border:1px solid var(--w-quiet);
+  background:var(--w-paper); color:var(--w-ink); font:inherit; line-height:1.5
+}
+.web :where(input[type="range"],input[type="checkbox"],input[type="radio"]) {accent-color:var(--w-link)}
+.web :where(input,textarea)::placeholder {color:var(--w-quiet); opacity:1}
+.web mark {background:#ffe583; color:#33253a; padding-inline:.08em}
+.web :where(article,[id]) {scroll-margin-block:1em}
+.web .sheet {margin:0 auto; padding:var(--w-gutter)}
+.web .sheet::after {
+  display:block; padding-block:1.45em .35em; color:var(--w-quiet);
+  font: .8em/1.6 var(--w-sans); letter-spacing:.09em; text-align:center
+}
+.web .lead, .web .reply, .web .empty {
+  min-width:0; padding:.95em 1.1em; background:var(--w-paper); border:1px solid var(--w-edge)
+}
+.web .reply {padding-block:.76em}
+.web .reply+.reply {border-top:0}
+.web .sheet > * + :is(.lead,.directory,.empty,.reply):not(.reply+.reply) {margin-block-start:.8em}
+.web :where(.sheet h1,.sheet h2,.sheet h3) {
+  color:inherit; line-height:1.45; font-size:1.12em; margin:0 0 .5em; text-wrap:pretty
+}
+.web .sheet h1 {font-size:1.29em; margin:0 0 .36em; line-height:1.45}
+.web .sheet :where(p) {margin:.55em 0; white-space:pre-line}
+.web .sheet :where(small,.by) {font-size:.87em; color:var(--w-quiet)}
+.web .by {display:flex; align-items:center; gap:.18em .8em; flex-wrap:wrap; line-height:1.6}
+.web .by time {margin-inline-start:auto; font-variant-numeric:tabular-nums}
+.web .by .ico {width:2.2em; height:2.2em}
+.web .by .signed {color:var(--w-link); text-align:left; font-weight:bold}
+.web .by .signed:hover,.web .by .chip:not(.clipped):hover {background:var(--w-tint); text-decoration-thickness:2px}
+.web .by .chip {font-size:.94em}
+.web .by .chip[data-act=member] {margin-inline-start:0}
+.web .by .chip[data-act=clip] {margin-inline-start:.32em}
+.web .by .clipped {color:#722335; background:#ffebac; padding-inline:.32em}
+.web .filters {display:flex; flex-wrap:wrap; align-items:center; gap:.58em; margin:.85em 0}
+.web .filters > * {min-width:0}
+.web .filters select {max-width:min(100%,9em)}
+.web .filters input[type=search] {flex:1 1 9em}
+.web .filters input[name=author] {flex:1 1 6.5em}
+.web .sheet .muted {color:var(--w-quiet)}
+.web .sheet .rack {margin:.8em 0 .22em}
+.web .sheet .signature {border-top:1px dashed var(--w-edge); margin-top:.85em; padding-top:.37em; color:var(--w-quiet); font-size:.85em}
+.web .signature::before {content:"✦  "; color:#ad5144}
+.web .choices {display:flex; flex-wrap:wrap; align-items:center; gap:.55em; margin-top:.65em}
+.web .sheet :where(.by,.choices,.directory) > * {min-width:0}
+.web :where(.sheet blockquote) {
+  margin:.65em 0; padding:.55em .9em; background:var(--w-tint);
+  border-left:.24em solid var(--w-link); line-height:1.7
+}
+.web :where(summary) {cursor:pointer; color:var(--w-link); min-height:24px}
+.web .jump {color:var(--w-link); text-decoration:underline; text-underline-offset:.2em; font-weight:600}
+.web .jump:hover, .web summary:hover {background:var(--w-tint); text-decoration-thickness:2px}
+.web .tool, .web .primary {
+  padding:.4em .77em; border:1px solid var(--w-quiet); box-shadow:1px 1px 0 var(--w-edge);
+  font:600 .91em/1.5 var(--w-sans); background:var(--w-tint); color:var(--w-ink); border-radius:2px
+}
+.web .tool:hover:not(:disabled):not([aria-pressed="true"]):not(.primary) {
+  background:#fff6dd; color:#29253f; border-color:var(--w-key); filter:none
+}
+.web .primary, .web .tool[aria-pressed="true"] {
+  color:var(--w-on); background:var(--w-key); border-color:var(--w-key)
+}
+.web .primary:hover:not(:disabled) {text-decoration:underline; text-underline-offset:.2em; filter:brightness(1.08)}
+.web :is(.primary,.tool):active:not(:disabled) {box-shadow:inset 1px 2px 2px #0005}
+.web .directory {display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--w-edge); border:1px solid var(--w-edge)}
+.web .directory .item {
+  display:block; text-align:start; width:100%; padding:.7em 1em;
+  background:var(--w-paper); color:var(--w-link); line-height:1.5
+}
+.web .item b {display:block; font-weight:650}
+.web .item small {
+  display:-webkit-box; margin-top:.19em; line-height:1.6;
+  overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2
+}
+.web .directory .item:hover, .web .directory .item:focus-visible {background:var(--w-tint)}
+.web .item:hover b {text-decoration:underline; text-underline-offset:.21em}
+.web .site-mast {
+  display:flex; align-items:center; gap:.65em 1em; flex-wrap:wrap;
+  padding:.68em var(--w-gutter); border-block-end:1px solid var(--w-edge)
+}
+.web .site-title {
+  display:inline-flex; align-items:center; gap:.45em; text-align:left; flex:0 1 auto;min-width:0;
+  font:bold 1.3em/1.2 var(--w-sans); letter-spacing:.04em
+}
+.web .site-title > span {min-width:0;text-wrap:balance}
+.web .site-title:hover span {text-decoration:underline; text-underline-offset:.12em}
+.web .site-title small {
+  display:block; font:normal .57em/1.3 var(--w-mono),var(--w-sans);
+  letter-spacing:.085em; margin-top:.25em; text-decoration:none
+}
+.web .site-mark {width:48px; height:48px; flex:none; pointer-events:none}
+.web .site-mast nav {margin-inline-start:auto; display:flex; flex-wrap:wrap; align-items:center; gap:.24em; font:.91em/1.45 var(--w-sans)}
+.web .site-mast nav button {padding:.44em .7em}
+.web .site-mast nav button:hover {background:var(--w-key); color:var(--w-on)}
+
+/* 栖川在线。条纹导航、分楼的蓝线、老式信封图标。 */
+.web.forum {
+  --w-page:#eef5fc;--w-paper:#fff;--w-ink:#1b2c52;--w-tint:#e3eefb;
+  --w-quiet:#475f80;--w-key:#2c57a2;--w-link:#235296;
+}
+.web.forum .sheet > .lead {box-shadow:0 2px 0 #cadbea}
+.web.forum .site-mast {
+  color:#215d97;
+  background:linear-gradient(175deg,transparent 0 54%,#fff6 54% 57%,transparent 57%),
+             linear-gradient(#fff,#deefff 93%,#c8e2fa 93%);
+  box-shadow:inset 0 -2px #f8fbff; border-color:#80a3c7
+}
+.web.forum .site-title {font-weight:900}
+.web.forum .site-mast nav {
+  padding:1px; gap:0; color:#254779; font-weight:600;
+  background:linear-gradient(#fff,#e6efff 49%,#d4e7ff 50%,#e4f3fe); border:1px solid #99b9d9
+}
+.web.forum .site-mast nav button+button {border-inline-start:1px solid #b3cae2}
+.web.forum .lead {border-color:#93afd1; border-top:3px solid #6799cc}
+.web.forum .reply .by {border-bottom:1px dashed #c9d0db; padding-bottom:.42em}
+.web.forum .reply:nth-child(even) {background:#f6faff}
+.web.forum .by .ico {padding:1px; border:1px solid #8398bd; background:#ebf3ff; margin-right:.48em}
+.web.forum .by .signed {text-decoration:none}
+.web.forum .by .signed:hover {text-decoration:underline}
+.web.forum .by .chip[data-act=member] {background:#e8f0ff; color:#415886; border:1px solid #b0c5e9; padding:0 .55em; font-size:.85em; text-decoration:none}
+.web.forum .by .chip[data-act=member]:hover {background:#dae9ff; text-decoration:underline}
+.web.forum .item {padding-inline-start:3.4em; position:relative}
+.web.forum .item::before {
+  content:""; position:absolute; left:1em; top:1em; width:1.27em; height:.9em;
+  border:1px solid #426b9a; box-shadow:2px 2px 0 #93b4d56b;
+  background:linear-gradient(35deg,transparent 47%,#426b9a 48% 52%,transparent 53%) 0 0/52% 66% no-repeat,
+             linear-gradient(-35deg,transparent 47%,#426b9a 48% 52%,transparent 53%) 100% 0/52% 66% no-repeat,
+             linear-gradient(white,#a1cef2)
+}
+.web.forum .item:first-child::before {background-color:#ffdc7e; box-shadow:2px 2px #d9664a}
+.web.forum .primary {color:#332549; background:linear-gradient(#fff0b6,#ffcc72 49%,#ffb664 50%,#ffd68a); border-color:#66405d; box-shadow:inset 1px 1px #fff8de,2px 2px #4e436e}
+.web.forum .sheet::after {content:"栖川在线　·　街坊邻里，常来坐坐"}
+
+/* 小港图床。蓝白相簿、纸质照片索引与老软件的立体工具栏。 */
+.web.pic {
+  --w-page:#dce9f5; --w-paper:#fbfdff; --w-ink:#1f2f45; --w-link:#18549d;
+  --w-tint:#daeaff; --w-edge:#95acc5; --w-quiet:#405570; --w-key:#175caa
+}
+.web.pic .site-mast {background:linear-gradient(105deg,#1f4885,#2a73bd 66%,#194477); color:white; padding-block:.34em; border-bottom:2px groove #dae3ef}
+.web.pic .site-mark {width:36px; height:36px}
+.web.pic .site-title {font-size:1.07em}
+.web.pic .site-title small {font-size:.67em}
+.web.pic .site-mast nav {gap:3px}
+.web.pic .site-mast nav button,.web.pic .tool {
+  background:linear-gradient(#fff,#dbe1e9); color:#173a65; border:1px solid #1e395d;
+  box-shadow:inset 1px 1px white,inset -1px -1px #778295; border-radius:0; font-weight:500
+}
+.web.pic .site-mast nav button:hover, .web.pic .tool:hover:not(:disabled) {background:#fff5c7; color:#142c4b}
+.web.pic .site-mast nav button:active,.web.pic .tool:active {box-shadow:inset 2px 2px #8b97a8}
+.web.pic .sheet {background:repeating-linear-gradient(135deg,#0000 0 5px,#2759820b 5px 6px)}
+.web.pic .lead {box-shadow:inset 2px 2px #fff,2px 2px 0 #64728b55}
+.web.pic .lead h1 {font-size:1.12em}
+.web.pic .by,.web.pic .item small {font-family:var(--w-mono),var(--w-sans)}
+.web.pic .directory {grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr)); background:none; border:0; gap:.72em}
+.web.pic .directory .item {border:4px solid #fff; outline:1px solid #8d97a5; box-shadow:2px 3px 1px #2e3e5d4d; padding:.64em}
+.web.pic .directory .item:hover {border-color:#d7e9ff}
+.web.pic .directory .item:focus-visible {outline:3px solid #173d81}
+.web.pic .sheet::after {content:"小港图床　/　图像寄存处"}
+
+/* 风铃小屋。访客能看见房主选的装扮。 */
+.web.home {
+  --w-page:#dcfaf1; --w-paper:#f9fffc; --w-ink:#19435c; --w-link:#0f5f86;
+  --w-tint:#d6f5f4; --w-edge:#7cbaba; --w-quiet:#385f73; --w-key:#0f6b76;
+  background:radial-gradient(#4dbeb747 1px, transparent 1px) 0 0/9px 9px,var(--w-page)
+}
+.web.home .site-mast {
+  color:#164468; border-bottom:3px double #4d9ca3;
+  background:radial-gradient(circle at 32% 76%,#fff6 0 3px,transparent 3px 6px,#ffffff97 7px 8px, transparent 8px),
+             radial-gradient(circle at 37% 51%,#fff9 0 3px,transparent 4px),
+             repeating-linear-gradient(112deg,#fff2 0 9px,transparent 9px 52px),
+             linear-gradient(#b1ffec,#7cded6)
+}
+.web.home .site-title {font-family:KaiTi,STKaiti,var(--w-sans); text-shadow:1px 1px #fff9}
+.web.home .site-title small {font-family:var(--w-sans); font-size:.61em}
+.web.home .site-mast nav {gap:.5em}
+.web.home .site-mast nav button {color:var(--w-link); background:var(--w-paper); border:1px dashed var(--w-link); padding:.37em .58em; border-radius:.47em}
+.web.home .site-mast nav button:hover {color:var(--w-on); background:var(--w-key)}
+.web.home .lead {border:2px solid var(--w-edge); padding:1.2em 1.4em; box-shadow:4px 4px var(--w-edge)}
+.web.home .reply {border-style:dashed}
+.web.home .sheet {max-width:51em}
+.web.home .sheet::after {content:"﹡ 风铃响了，算我来过 ﹡"}
+.web.home[data-skin=vinyl] {
+  --w-page:#271f2b; --w-paper:#322735; --w-ink:#fbeed9; --w-quiet:#e9c9b6;
+  --w-link:#ffc37f; --w-tint:#4b3543; --w-edge:#9a7061; --w-key:#ffc37f; --w-on:#322735;
+  background:repeating-radial-gradient(circle at 100% 0,#241922 2px 3px,#2d222b 4px 7px)
+}
+.web.home[data-skin=vinyl] .site-mast {
+  color:#fff6df; border-color:#98472b; text-transform:uppercase;
+  background:radial-gradient(circle at 34% 50%,#ffc888 0 2px, #ce523c 2px 19px,#19151a 19px 43px,transparent 44px),
+             linear-gradient(25deg,#361f28,#754138)
+}
+.web.home[data-skin=vinyl] .site-title {font-family:var(--w-sans); text-shadow:2px 2px #9a4534}
+.web.home[data-skin=vinyl] .directory {grid-template-columns:repeat(auto-fit,minmax(min(15em,100%),1fr)); gap:.7em; border:none; background:none}
+.web.home[data-skin=vinyl] .item {border-left:.35em solid #ffa769}
+.web.home[data-skin=vinyl] .sheet::after {content:"B SIDE　/　翻到背面再听一次"}
+.web.home[data-skin=star] {
+  --w-page:#31275a; --w-paper:#fcf5ff; --w-tint:#f4e3ff; --w-link:#61418e;
+  --w-ink:#432951; --w-quiet:#6d527b; --w-edge:#b495e7; --w-key:#6e5099;
+  background:radial-gradient(#fff8d7 1px,transparent 1.5px) 4px 19px/43px 51px,
+             radial-gradient(#daacff 1px,transparent 1.5px) 8px 3px/27px 63px,#31275a
+}
+.web.home[data-skin=star] .site-mast {color:#fff0aa; background:linear-gradient(#543f8e,transparent); border:0; justify-content:center}
+.web.home[data-skin=star] .site-title {text-shadow:1px 2px #7c4678}
+.web.home[data-skin=star] .site-mast nav {margin:0}
+.web.home[data-skin=star] .lead h1 {text-align:center}
+.web.home[data-skin=star] .lead h1::before, .web.home[data-skin=star] .lead h1::after {content:" ✧ "; color:#8c508a}
+.web.home[data-skin=star] .sheet {max-width:41em}
+.web.home[data-skin=star] .home-strip {
+  padding:.65em .8em; color:#fff9ef; background:#392e69; border:1px solid #a890dc;
+  box-shadow:inset 0 0 0 2px #302452
+}
+.web.home[data-skin=star] .home-strip > div {min-width:0}
+.web.home[data-skin=star] .home-strip b {color:#ffea9c}
+.web.home[data-skin=star] .home-strip small {color:#efe0ff}
+.web.home[data-skin=star] .sheet > :where(.rack,.threadEnd,.choices,.by) {color:#fffaee}
+.web.home[data-skin=star] .sheet > :where(.rack,.threadEnd,.choices,.by) :where(small,.jump) {color:#ffea9c}
+.web.home[data-skin=star] .sheet > :where(.rack,.threadEnd,.choices,.by) .jump:hover {color:var(--w-link)}
+.web.home[data-skin=star] .sheet::after {content:"★ 明天也一起看星星 ★"; color:#f8e1ff}
+.web.home[data-skin=lemon] {
+  --w-page:#fff2c5; --w-paper:#fffcf2; --w-ink:#4c3b25; --w-tint:#ffefc0;
+  --w-quiet:#70502f; --w-key:#895020; --w-edge:#d5ad69; --w-link:#82411e;
+  background:repeating-linear-gradient(90deg,#ffbd4e3d 0 9px,transparent 9px 18px),
+             repeating-linear-gradient(#ffbd4e3d 0 9px,transparent 9px 18px),#fff7d7
+}
+.web.home[data-skin=lemon] .site-mast {background:#ffdf85; color:#633721; border-color:#a97a2e; flex-direction:row-reverse}
+.web.home[data-skin=lemon] .site-mast nav {margin:0 auto 0 0}
+.web.home[data-skin=lemon] .lead {border-style:dashed; box-shadow:4px 4px #bb75393d}
+.web.home[data-skin=lemon] .sheet::after {content:"一勺蜂蜜，两片柠檬"}
+.web.home[data-skin=lotus] {
+  --w-page:#f1e8dd; --w-paper:#fffcf3; --w-tint:#f5e8e2; --w-link:#873851;
+  --w-ink:#413a37; --w-edge:#a39b8d; --w-quiet:#635749; --w-key:#7b3645;
+  font-family:var(--w-song); background:linear-gradient(150deg,#dae8d9,#f9e5e2)
+}
+.web.home[data-skin=lotus] .site-mast {background:transparent; border-color:#809482; color:#395548}
+.web.home[data-skin=lotus] .site-mast nav button {border:0; background:none; border-radius:0}
+.web.home[data-skin=lotus] .site-mast nav button:hover {background:#7b3645}
+.web.home[data-skin=lotus] .lead {border-block:3px double #798a7b; border-inline:0; box-shadow:none}
+.web.home[data-skin=lotus] .lead p {text-indent:2em; line-height:1.95}
+.web.home[data-skin=lotus] .sheet::after {content:"荷塘昨夜又听雨"}
+.web.home[data-skin=pixel] {
+  --w-page:#90b8f9; --w-paper:#fffde9; --w-tint:#fde5a0; --w-link:#313777;
+  --w-ink:#2e2953; --w-edge:#323061; --w-quiet:#52456b; --w-key:#563c91;
+  background:repeating-linear-gradient(135deg,#87ace7 0 8px,#94bdf5 8px 16px)
+}
+.web.home[data-skin=pixel] .site-mast {background:#393273; color:#ffed8d; border-color:#ffe49a}
+.web.home[data-skin=pixel] .site-title {font-family:var(--w-sans); text-shadow:2px 2px #a14747}
+.web.home[data-skin=pixel] .site-mast nav button {border:2px solid #33275b; border-radius:0; box-shadow:2px 2px #181137}
+.web.home[data-skin=pixel] .reply {margin-top:.65em; border:2px solid var(--w-edge)}
+.web.home[data-skin=pixel] .sheet::after {content:"＊　存好今天　＊"; color:#2c2257}
+
+/* 旧报影印版：报眉、双线、宋体分栏。转到近年的转载页后切回现代正文。 */
+.web.press {
+  --w-page:#f9f3e3; --w-paper:#fffbef; --w-edge:#bba88a; --w-tint:#fae8d2;
+  --w-ink:#392c25; --w-quiet:#695746; --w-link:#952d2b; --w-key:#912722;
+  font-family:var(--w-song);
+  background:repeating-linear-gradient(#82602a06 0 1px,transparent 1px 4px),#fcf7e9
+}
+.web.press .site-mast {color:#902925; border-bottom:4px double #902925; border-top:3px solid #902925; background:#f9f1dc; padding-block:.86em}
+.web.press .site-title {font:900 1.87em/1.1 STKaiti,KaiTi,var(--w-song); letter-spacing:.07em; gap:.26em}
+.web.press .site-title small {font:.42em/1.25 var(--w-song); text-align:center; letter-spacing:.45em; padding-left:.45em}
+.web.press .site-mast nav {font:700 .98em/1.45 var(--w-song); gap:0}
+.web.press .site-mast nav button {padding:.22em .59em}
+.web.press .site-mast nav button+button {border-left:1px solid #cea18b}
+.web.press .lead {border:0; border-bottom:1px solid var(--w-ink); background:none; padding:.36em .55em .9em}
+.web.press .lead h1 {text-align:center; font-size:1.54em; line-height:1.45; letter-spacing:.035em}
+.web.press .lead .by {justify-content:center; font-family:var(--w-sans); border-bottom:1px solid var(--w-edge); padding-bottom:.72em; margin-bottom:.8em}
+.web.press .lead .by time {margin:0}
+.web.press .lead > p {line-height:1.84; text-align:start; text-indent:2em}
+.web.press:not([data-edition=reprint]) .lead > .quote-text {margin-inline:auto}
+.web.press .directory {background:none; border:0; border-block:3px double #8d7664; gap:0}
+.web.press .directory .item {background:none; color:#3c2a22; border-bottom:1px solid var(--w-edge); padding:.75em .9em}
+.web.press .directory .item:hover {background:#f5e6cc; color:#93261c}
+.web.press .item b {font-size:1.13em}
+.web.press .item small {font-size:.94em; line-height:1.7}
+.web.press .reply {background:none; border-inline:0; border-block-style:dashed}
+.web.press .sheet::after {content:"栖川晚报社　·　旧报阅览室"; font-family:var(--w-song)}
+.web.press[data-edition=reprint] {
+  --w-page:#fff; --w-paper:#fff; --w-tint:#f1f4fa; --w-ink:#242b32;
+  --w-edge:#d1d7e2; --w-quiet:#565f70; --w-key:#374d82; --w-link:#2e5597;
+  background:white; font-family:var(--w-sans)
+}
+.web.press[data-edition=reprint] .site-mast {background:#fff; border-top:0; border-bottom:1px solid #ced4df}
+.web.press[data-edition=reprint] .site-title {letter-spacing:0; font:700 1.15em/1.3 var(--w-sans)}
+.web.press[data-edition=reprint] .site-title small {display:none}
+.web.press[data-edition=reprint] .site-mark {width:24px; height:24px}
+.web.press[data-edition=reprint] .site-mast nav {font:normal .86em/1.5 var(--w-sans); color:var(--w-link)}
+.web.press[data-edition=reprint] .site-mast nav button {border:0}
+.web.press[data-edition=reprint] .sheet {max-width:45em}
+.web.press[data-edition=reprint] .lead h1 {text-align:left; letter-spacing:0}
+.web.press[data-edition=reprint] .lead .by {justify-content:start}
+.web.press[data-edition=reprint] .lead > p {text-indent:0}
+.web.press[data-edition=reprint] .sheet::after {content:"栖川晚报网　/　聚合阅读"; font-family:var(--w-sans)}
+
+/* 逆光社：片孔、放映时码色、荧光标记。 */
+.web.dv {
+  --w-page:#10162b; --w-paper:#1c2440; --w-ink:#eff4ff; --w-edge:#525e7c;
+  --w-quiet:#b8c6e5; --w-link:#85ebb4; --w-tint:#2b3859; --w-key:#9ff5bd; --w-on:#101a2a;
+  background:linear-gradient(#26335335 50%,#0000 50%) 0 0/100% 4px,var(--w-page)
+}
+.web.dv .site-mast {
+  background:linear-gradient(110deg,#151c2d 48%,#24334a); border-top:3px solid #7ce4ad;
+  border-bottom:1px solid #7986a6; color:#90f3b1; padding-block:.63em
+}
+.web.dv .site-title {letter-spacing:.17em; text-shadow:2px 2px #34635d}
+.web.dv .site-title small {color:#c8d9f1; text-shadow:none; letter-spacing:.07em}
+.web.dv .site-mast nav button {border:1px solid #45587a; color:#dce4fa; padding:.38em .62em}
+.web.dv .site-mast nav button::before {content:"▸"; margin-right:.3em; color:var(--w-link)}
+.web.dv .site-mast nav button:hover {background:#a8f4ca; color:#15263b}
+.web.dv .site-mast nav button:hover::before {color:#1f5435}
+.web.dv .sheet {
+  --hole:repeating-linear-gradient(#0c101f 0 4px,#71829d 4px 11px,#0c101f 11px 16px);
+  background:var(--hole) 5px 0/7px 100% no-repeat,var(--hole) calc(100% - 5px) 0/7px 100% no-repeat;
+  padding-inline:clamp(17px,3.35%,35px)
+}
+.web.dv .lead {border:1px solid #677898; background:linear-gradient(130deg,#202c4d,#181e34)}
+.web:is(.dv,.radio) :is(.lead,.reply) > .choices > .jump {font-weight:500;text-decoration-thickness:1px}
+.web.dv .lead h1 {color:#dbf9e9; letter-spacing:.055em}
+.web.dv .by,.web.dv .item small {font-family:var(--w-mono),var(--w-sans)}
+.web.dv .by time {color:#acf7c1; letter-spacing:.03em}
+.web.dv .directory {gap:5px; background:none; border:0; counter-reset:film}
+.web.dv .directory .item {
+  position:relative; padding-left:4.45em; border:1px solid var(--w-edge);
+  counter-increment:film; color:#edf3ff
+}
+.web.dv .directory .item::before {
+  content:counter(film,decimal-leading-zero); display:grid; position:absolute; align-items:center;
+  top:0; bottom:0; left:0; width:2.6em; color:var(--w-link);
+  font:1.33em/1 var(--w-mono); background:#0e172b; text-align:center; border-right:1px dashed #546580
+}
+.web.dv .item:hover::before {color:#0c192d; background:#a7f6cb}
+.web.dv .sheet::after {content:"－ END OF REEL －"; font-family:var(--w-mono); color:#9cd5b5}
+
+/* 江面电台：烤漆机壳、调谐标尺、由页面静态绘制的电平纹样。 */
+.web.radio {
+  --w-page:#112d44; --w-paper:#14364d; --w-ink:#f4fbff; --w-edge:#4f758c;
+  --w-quiet:#bdd4dc; --w-link:#ffc070; --w-tint:#214a64; --w-key:#ffc372; --w-on:#152d44;
+  background:radial-gradient(#789db733 1px,transparent 1px) 0 0/5px 5px,#102b40
+}
+.web.radio .site-mast {
+  border-top:2px solid #527085; border-bottom:3px ridge #4a6681;
+  color:#ffe4ab; background:linear-gradient(#234662,#112f44 48%,#10283d 49%,#183650)
+}
+.web.radio .site-title {font-weight:900; letter-spacing:.1em; text-shadow:1px 2px #06101b}
+.web.radio .site-title small {color:#ffd095; letter-spacing:.4em}
+.web.radio .site-vu {
+  display:flex; align-items:flex-end; height:44px; gap:2px; padding:5px 8px; background:#071c2b;
+  box-shadow:inset 2px 2px 0 #00111c,0 1px 0 #65859b; border:1px solid #061321; border-radius:3px
+}
+.web.radio .site-vu i {width:4px; background:repeating-linear-gradient(to top,#ffa84d 0 3px,#0000 3px 4px)}
+.web.radio .site-vu i:nth-child(4n+2) {background:repeating-linear-gradient(to top,#fbc967 0 3px,#0000 3px 4px)}
+.web.radio .site-mast nav {gap:5px}
+.web.radio .site-mast nav button {
+  color:#f3f7fc; font-size:.94em; padding:.41em .8em; border-radius:3px;
+  border:1px solid #0a1a2d; box-shadow:inset 0 1px 0 #60849d,0 2px 0 #040f1b;
+  background:linear-gradient(#365d78,#2c5069 47%,#244258 49%,#2d5168)
+}
+.web.radio .site-mast nav button:hover {color:#ffda80; box-shadow:inset 0 1px 0 #fdad54,0 2px 0 #040f1b}
+.web.radio .site-mast nav button:active {box-shadow:inset 2px 2px 2px #071523}
+.web.radio .lead {border:1px solid #5e879a; background:linear-gradient(102deg,#163850,#10314a); box-shadow:inset 0 0 0 2px #112738,2px 2px 0 #00131c}
+.web.radio .lead h1 {color:#ffcb8b}
+.web.radio .by {border-bottom:1px dashed #5a8091; margin-bottom:.8em; padding-bottom:.25em}
+.web.radio .directory {border-color:#47647a; background:#49647b}
+.web.radio .directory .item {padding-left:1.3em; border-inline-start:.34em solid #c6784c}
+.web.radio .directory .item:nth-child(even) {border-inline-start-color:#ffcd87; background:#173d54}
+.web.radio .directory .item:hover {border-inline-start-color:#ffe6a7; background:#224e68}
+.web.radio .sheet::after {content:"～ 江面电台　·　隔江也能听见 ～"}
+
+/* 资料室。纸袋底色、蓝色复写联和带格线的入柜日期。 */
+.web.room {
+  --w-page:#f0e5ce; --w-paper:#fffdf6; --w-tint:#e3eff9; --w-ink:#203950;
+  --w-quiet:#455d70; --w-link:#205988; --w-key:#175746; --w-edge:#a6bcca;
+  --w-gutter:clamp(.75em,4.2%,2.55em)
+}
+.web.room .site-mast {background:#1b594e; border-top:3px solid #12483e; padding-block:.6em; color:#fffef6}
+.web.room .site-title {letter-spacing:.07em; font-size:1.23em; gap:.48em}
+.web.room .site-title small {font:.62em/1.4 var(--w-sans); letter-spacing:.06em; color:#d7f1ea}
+.web.room .site-title svg {background:#ffffed;border:2px solid #fffef0}
+.web.room .site-mast nav button {font-weight:600; color:#fffef6; background:transparent; padding:.46em .83em}
+.web.room .site-mast nav button:hover {background:transparent; color:#fff8bc; box-shadow:inset 0 -3px #fff8bc}
+.web.room .sheet {max-width:58em;background:var(--w-paper);box-shadow:0 3px 0 #cbbd99}
+.web.room .lead {border:none; padding:0 0 .65em}
+.web.room .lead h1 {padding-left:.54em; border-left:.24em double #386e95; margin-bottom:.65em; color:#1c426a}
+.web.room .lead .by {background:#e9f3fb; padding:.43em .7em; margin-bottom:.74em; border-block:1px solid var(--w-edge)}
+.web.room .lead p {line-height:1.8}
+.web.room .directory {border:0; border-top:2px solid #306655; border-bottom:1px solid #b3c7bd; background:#d5e1db}
+.web.room .directory .item {padding:.8em 1em; font-variant-numeric:tabular-nums}
+.web.room .directory .item:nth-child(even) {background:#f6f8f5}
+.web.room .directory .item:hover {background:#e3f3e9}
+.web.room .directory .item b {font-weight:600}
+.web.room .reply {border-inline:0; padding-inline:.25em}
+.web.room .sheet::after {content:"北栈资料室　/　公共阅览区"; text-align:left; letter-spacing:.025em}
+
+/* 老站的页眉花边沿用原来的站标和色板。只画在站名后的空档，不占窄窗的字位。 */
+@container (min-width:42em) {
+  .web.qr-read:not(.qr-play,.qr-door,.radio,[data-edition=reprint]) .site-title::after {
+    content:"";display:block;pointer-events:none;margin-inline-start:9px;
+    width:84px;height:20px;
+  }
+  /* 论坛渡轮后面的三道浪。 */
+  .web.forum .site-title::after {
+    background:
+      repeating-linear-gradient(90deg,#4e91c0 0 10px,transparent 10px 16px) 7px 6px/64px 2px no-repeat,
+      repeating-linear-gradient(90deg,#78bcdd 0 16px,transparent 16px 22px) 0 10px/84px 2px no-repeat,
+      repeating-linear-gradient(90deg,#599fc5 0 6px,transparent 6px 12px) 10px 14px/54px 2px no-repeat;
+  }
+  /* 三格蓝底负片，保留白色齿孔。 */
+  .web.pic .site-title::after {
+    background:
+      repeating-linear-gradient(90deg,#c9ebff 0 4px,transparent 4px 7px) 0 0/100% 2px no-repeat,
+      repeating-linear-gradient(90deg,#c9ebff 0 4px,transparent 4px 7px) 0 100%/100% 2px no-repeat,
+      repeating-linear-gradient(90deg,#193e70 0 2px,#82b4dc 2px 26px,#193e70 26px 28px) 0 50%/100% 12px no-repeat;
+  }
+  /* 小屋窗前的三根风铃穗。 */
+  .web.home .site-title::after {
+    background:
+      linear-gradient(#f79a72 0 0) 8px 9px/8px 6px no-repeat,
+      linear-gradient(#fff6bc 0 0) 28px 13px/8px 6px no-repeat,
+      linear-gradient(#68dbd4 0 0) 48px 6px/8px 6px no-repeat,
+      linear-gradient(currentColor 0 0) 5px 0/54px 2px no-repeat,
+      linear-gradient(currentColor 0 0) 11px 2px/2px 9px no-repeat,
+      linear-gradient(currentColor 0 0) 31px 2px/2px 13px no-repeat,
+      linear-gradient(currentColor 0 0) 51px 2px/2px 6px no-repeat;
+  }
+  .web.press .site-title::after {
+    background:
+      linear-gradient(currentColor 0 0) 38px 6px/8px 8px no-repeat,
+      linear-gradient(90deg,currentColor 0 33px,transparent 33px 51px,currentColor 51px) 0 8px/100% 1px no-repeat,
+      linear-gradient(90deg,currentColor 0 33px,transparent 33px 51px,currentColor 51px) 0 11px/100% 2px no-repeat;
+  }
+  /* 逆光社的三角播放头和分段带尺。电台沿用原电平窗。 */
+  .web.dv .site-title::after {
+    background:
+      linear-gradient(#e69e9a 0 0) 38px 1px/2px 18px no-repeat,
+      repeating-linear-gradient(90deg,#8dccb8 0 2px,transparent 2px 8px) 0 8px/100% 6px no-repeat,
+      linear-gradient(#638c8f 0 0) 0 4px/100% 1px no-repeat;
+  }
+  /* 档案袋的三色分签。 */
+  .web.room .site-title::after {
+    background:
+      linear-gradient(#ffedbe 0 0) 0 6px/80px 2px no-repeat,
+      linear-gradient(#f8cb8d 0 0) 2px 2px/19px 5px no-repeat,
+      linear-gradient(#91c7eb 0 0) 24px 2px/19px 5px no-repeat,
+      linear-gradient(#94d8bc 0 0) 46px 2px/19px 5px no-repeat,
+      linear-gradient(#103f38 0 0) 0 8px/80px 10px no-repeat;
+  }
+}
+.web.qr-focus:not(.home,.dv) .sheet::after {content:none}
+
+/* 对照浏览和字体放大时，同一站需要在不同宽度下保留可点击的目录。 */
+@container (min-width:40em) {
+  .web.press:not([data-edition=reprint]) .directory {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .web.press:not([data-edition=reprint]) .directory .item:nth-child(odd):not(:last-child) {border-right:1px solid var(--w-edge)}
+  .web.press:not([data-edition=reprint]) .directory .item:nth-child(odd):last-child {grid-column:1/-1}
+  .web.room .directory .item {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:1.15em; align-items:center}
+  .web.room .directory .item small {margin:0}
+  .web.home[data-skin=pixel] .directory {grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; background:#302d55}
+}
+@container (max-width:46em) {
+  .web.radio .site-vu {display:none}
+  .web .site-mast nav button {padding-inline:.52em}
+  .web .site-mast {gap:.5em .65em}
+}
+@container (max-width:37.5em) {
+  .web .site-mast {padding-block:.5em; align-items:stretch}
+  .web .site-title {font-size:1.08em}
+  .web .site-mark {height:36px; width:36px}
+  .web .site-title small {font-size:.63em}
+  .web .site-mast nav {width:100%; margin:0; font-size:.86em}
+  .web .site-mast nav button {flex:1 1 auto; padding:.42em .28em; min-height:32px}
+  .web.press .site-title {font-size:1.38em}
+  .web.press .site-mast nav {font-size:.88em}
+  .web.press .site-mast nav button {padding-inline:.33em}
+  .web.dv .site-mast nav button {padding-inline:.4em}
+  .web.home .site-mast nav, .web.radio .site-mast nav {gap:.3em}
+  .web.home[data-skin=vinyl] .site-mast {background-position:72cqi 0,0 0; background-repeat:no-repeat; background-size:36% 100%,100% 100%}
+  .web.home .site-mast nav button, .web.radio .site-mast nav button {padding-inline:.39em}
+  .web.radio .site-vu {display:flex; flex:1 1 0; max-width:161px;min-width:0;align-self:center; margin-left:auto; padding-inline:4px}
+  .web.radio .site-vu i {flex:1 1 4px}
+  .web.room .site-mast nav button {padding-inline:.42em}
+  .web .lead, .web .reply, .web .empty, .web.home .lead {padding:.72em .78em}
+  .web .sheet h1 {font-size:1.15em}
+  .web.press .lead h1 {font-size:1.28em}
+  .web .choices {gap:.55em}
+  .web .tool,.web .primary {padding:.4em .65em}
+  .web .by {column-gap:.52em}
+  .web.forum .directory .item {padding-left:2.72em}
+  .web.forum .directory .item::before {left:.7em}
+}
+@container (max-width:30em) {
+  .web.radio.qr-read .site-vu {max-width:8em;gap:1px}
+  .web .by time {display:flex; flex:1 1 max(10em,calc(100% - 7.75em)); margin-inline:0}
+  .web .by .chip[data-act=clip] {margin-inline-start:auto}
+}
+@container (max-width:21em) {
+  .web .site-mast nav {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px}
+  .web.forum .site-mast nav button:nth-child(3), .web.press .site-mast nav button:nth-child(3) {border-left:0}
+  .web .site-mast nav button {min-width:0}
+  .web .site-title {font-size:1em; letter-spacing:0}
+  .web .site-title small {letter-spacing:.04em}
+  .web.press .site-title {font-size:1.12em}
+  .web .site-mark {width:30px; height:30px}
+  .web .by time {margin-inline-start:0}
+  .web.dv .sheet {background-size:4px 100%; background-position:3px 0,calc(100% - 3px) 0; padding-inline:max(10px,.5em)}
+  .web.dv .directory .item {padding-left:3.05em}
+  .web.dv .directory .item::before {width:2.23em; font-size:1em}
+  .web .reply,.web .lead,.web.home .lead {padding:.55em .58em}
+}
+@container (max-width:14.5em) {
+  .web.radio .site-vu {display:none}
+  .web .filters select {flex:1 1 100%; max-width:100%}
+}
+@media (pointer:coarse) {
+  .web .site-mast nav button,.web .tool,.web .primary {min-height:42px}
+}
+/* 用双色轮廓同时适应晚报纸面和放映室的深色背景。 */
+:where(.web :is(button,input,select,textarea,summary,a,[tabindex]):focus-visible){position:relative}
+.web :is(button,input,select,textarea,summary,a,[tabindex]):focus-visible {
+  z-index:2; outline:3px solid #175bc5; outline-offset:1px;
+  box-shadow:0 0 0 6px #ffed9b !important
+}
+@media (forced-colors:active) {
+  .web :is(button,input,select,textarea,summary,a,[tabindex]):focus-visible {outline:3px solid Highlight; box-shadow:none!important}
+  .web .site-mast button,.web .item,.web .tool,.web .primary {border:1px solid ButtonText}
+  .web .jump {text-decoration:underline}
+}

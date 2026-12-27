@@ -1,0 +1,173 @@
+/* 工具在有用时再出现。开始菜单与键盘捷径始终留在原处。 */
+.rvQuietDesk:not(.rvMoreSites) #shortcuts,.rvQuietDesk:not(.rvMoreSites) #drawer [data-go=start],
+.rvQuietDesk:not(.rvNeighbours) #drawer :is([data-w=places],[data-go=atlas]),.rvQuietDesk:not(.rvNeighbours) #sideNotes,
+.rvPure #drawer :is([data-w=room],[data-w=places]),.rvQuietDesk:not(.rvLocal) #drawer [data-w=room],
+.rvQuietDesk.rvBeginning #drawer [data-go=camera],
+.rvQuietDesk.rvBeginning #localMail,.rvQuietDesk.rvBeginning #drawer [data-act=more],
+.rvQuietDesk:not(.rvMoreSites) #tools :is([data-go=start],[data-act=more],[data-act=star],#urlbar),
+.rvQuietDesk:not(.rvMoreSites) .note #receipt,.rvQuietDesk:not(.rvMoreSites) .sticker{display:none!important}
+body.rvQuietDesk:not(.rvMoreSites) .desk{padding-left:0}
+body.rvQuietDesk:not(.rvMoreSites) #tools #lookup{margin-left:auto}
+body.rvQuietDesk:not(.rvMoreSites) #tools #query{max-width:min(48vw,22em)}
+body.rvQuietDesk.rvAskURL:not(.rvMoreSites) #tools #urlbar{display:flex!important}
+body.rvQuietDesk:not(.rvMoreSites) #tools:not(:has(#rvSearch:focus)) :is(#urlbar):focus-within{display:flex!important}
+body #memo #rvHarbour{width:100%;display:block;padding:0;border:2px solid #784530;background:#fffae1;margin:.65em 0 .5em;line-height:1;position:relative;box-shadow:0 2px #845b4b69;overflow:hidden}
+#rvHarbour canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+#rvHarbour span{position:absolute;bottom:0;left:0;padding:.28em .45em;background:#2e2541e8;color:#fff1b7;font-weight:bold;font-size:max(.9em,13px);max-width:100%}
+#rvHarbour:hover span{background:#503963;color:#fff}
+#rvHarbour:focus-visible{outline:3px solid #1762ae}
+#paper details.rvOther{background:none;padding:0;border:0;margin:.35em 0;font-size:.95em}
+#paper .rvOther summary{cursor:pointer;color:#4e547b}
+#paper .rvOther .choices{margin:.4em 0}
+@media(max-height:690px){#memo #rvHarbour{display:none!important}}
+body.rvNoWorld #drawer [data-w],body.rvNoWorld #rvHome,
+body #rvHome[hidden],#tools #rvSearch,
+body.rvBeginning #shortcuts,body.rvBeginning #memo,body.rvBeginning #taskDock,
+body.rvBeginning #status #logKey,body.rvBeginning.rvNoPhoto #status [data-act=folder],
+body.rvShortcuts #tools :is(#lookup,#star,#urlbar,[data-act=more],[data-act=forward],[data-go=start]),
+body.rvBeginning #status #where:not(.side-visit),
+body.rvBeginning #tray #mailKey:not(.new){display:none!important}
+body.rvBeginning .desk{padding-left:0;justify-content:center}
+body.rvBeginning #status{justify-content:space-between}
+body.rvBeginning #status #light{margin-left:auto}
+body.rvBeginning #tools{justify-content:space-between}
+body.rvShortcuts #tools #rvSearch{display:inline-flex;margin-left:auto;align-items:center;justify-content:center;min-width:4em}
+body.rvShortcuts #tools [data-act=back]:disabled{visibility:hidden}
+body.rvBeginning .subject .rvDateStamp{font-weight:700;color:#83422e}
+body.rvModern .rvPast{padding:6px 13px;font-size:1em}
+.rvCurtain,.rvFind{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:.65em 0}
+.rvFind{margin-bottom:0;background:#faf0d7;padding:.85em;border-left:4px solid #cd764a}
+.rvFind button[hidden],#inside .rvSnap :is(blockquote,.choices,[data-act=clip]),#inside .pin-zone[hidden],#inside .scrap-tools [hidden]{display:none!important}
+.rvFind kbd{font-size:.97em;background:#fffaf5}
+#rvSeen{color:#533d68;font-weight:bold}
+@media(max-width:630px){#rvSeen{order:1;width:100%;text-align:center}#inside .rvCurtain button{font-size:.94em;min-height:42px}}
+#memo #rvFoldDirection{color:#624433;font-size:.87em;margin:.2em 0 .25em .5em;text-decoration:underline;text-underline-offset:3px}
+#memo #rvFoldDirection:hover{color:#81221b}
+#rvFact{font-weight:500;color:#4b573f;font-size:.9em}
+.rvPrefs{display:grid;gap:.5em;padding:.65em .85em;margin:0 0 .85em;background:#eeeafb;border:1px solid #9c94bd}
+.rvPrefs fieldset{display:flex;flex-wrap:wrap;gap:.3em 1.2em;min-width:0;margin:0;padding:0;border:none}
+.rvPrefs legend{font-weight:700;color:#442d58;padding:0}
+.rvPrefs label{display:inline-flex;align-items:center;gap:.3em;cursor:pointer;min-height:2.25em}
+.rvPrefs input:is([type=radio],[type=checkbox]){flex:none;width:1.08em;height:1.08em;accent-color:#5f416e;cursor:pointer;margin:0}
+#inside .rvPrefs p{margin:0;max-width:36em;font-size:.92em;line-height:1.55;color:#504463}
+.rvPrefs button{justify-self:start}
+#drawer :is(#rvMode,#rvNew)[hidden]{display:none}
+#drawer #rvNew{border-bottom:1px solid #b3abca}
+body.rvBeforeSlip:not(.rvFullDesk) #status #logKey{display:none}
+body.rvBeginning:not(.rvFullDesk) #tray #mailKey{display:none}
+body.rvStillPage #memo,body.rvStillPage #taskDock,body.rvStillPage #status :is(#light,#jobBadge,#where),body:has(.parcel-response) #memo,body:has(.parcel-response) #taskDock{display:none!important}
+body.rvStillPage .desk{justify-content:center}
+body.rvStillPage #status #logKey{margin-left:auto}
+#noteTab{display:none}
+body.note-folded :is(#memo,#taskDock){display:none!important}
+body.note-folded:not(.rvBeginning):not(:has(#river:not([hidden]))) #noteTab{display:block;position:fixed;top:44%;right:0;z-index:5;padding:.68em .42em .8em;writing-mode:vertical-rl;background:#ffecaf;color:#56382c;font-weight:bold;letter-spacing:.16em;border:1px solid #935948;border-right:0;box-shadow:-2px 3px #36284c50}
+#memo #noteFold{margin:0;padding:0 .4em;min-width:28px;min-height:28px;font-size:1.25em;color:#693b26}
+#memo #noteFold:hover,#noteTab:hover{background:#ffdc77}
+#saveOption{display:flex;align-items:center;flex-wrap:wrap;max-width:min(95vw,29em);gap:.2em .6em;padding:.32em .68em;background:#fff3c8;border:1px solid #9a6b3f;color:#613e24;box-shadow:2px 2px #50395c35;line-height:1.45}
+#tools #saveOption{position:fixed;z-index:15;width:max-content;max-height:60vh;overflow:auto;font-size:var(--read)}
+#saveOption button.jump{display:inline-block;min-height:2.25em;white-space:normal;text-underline-offset:.23em;text-decoration:underline;color:#234976;max-width:100%;font-size:inherit;height:auto;line-height:1.4}
+#saveOption button.jump:hover{color:#742b27;background:#ffdf9e}
+#memo #watchStory:not([hidden]){display:block;width:100%;line-height:1.5;text-align:left;padding:.45em 0;font-size:.92em;text-decoration:underline;text-underline-offset:.2em;color:#4d3571}
+#memo #sideNotes[hidden],#memo #noteFold[hidden],#memo #watchStory[hidden],#memo #receipt[hidden]{display:none!important}
+#memo #also:not([hidden]){display:block;line-height:1.55;min-height:2.2em;text-align:left;max-width:100%;text-decoration:underline;text-underline-offset:.21em}
+#memo #rvFact:not(:empty){display:block;max-width:100%;padding:.22em 0;text-align:left;color:#5d4737;text-decoration:underline;text-underline-offset:.21em}
+#memo header #jobDate{margin-left:auto}
+#memo #rvFact:empty{display:none}
+#inside .duty-sheet .duty-current{border-left:4px solid #934233}
+#inside .duty-sheet details.duty-facts{display:block;margin:.6em 0}
+#inside .duty-sheet details summary{cursor:pointer}
+@media(max-width:900px){#noteTab{display:none!important}}
+#drawer [data-w=room]{font-weight:bold;color:#643a55}
+body #drawer [data-w=room]:is(:hover,:focus-visible){color:white}
+#tray #rvHome{color:#342349;background:linear-gradient(#fff2cf,#f3c598)}
+@media(max-width:720px){body #tray #rvHome{padding:1px 6px}body.rvModern #tray #clock span{display:none}}
+@media(max-width:540px){body.rvModern #tray #clock{padding-inline:.25em}body.rvModern #tray #task{flex:1 1 50px;min-width:32px}body.rvModern #tray #taskLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:374px){body.rvModern #tray #clock{display:none}body.rvModern #tray button{padding-inline:6px}}
+#rvLoupe{max-height:48dvh;overflow:auto;overscroll-behavior:contain;outline:2px solid #453453;background:#241f3c}
+#inside #rvLoupe #zoomImage{margin:0;cursor:zoom-in;touch-action:manipulation;user-select:none}
+#inside #rvLoupe.magnified #zoomImage{cursor:grab;touch-action:pinch-zoom}
+#inside #rvLoupe.holding #zoomImage{cursor:grabbing}
+#rvLoupe canvas{display:block;image-rendering:pixelated;pointer-events:none}
+#rvLoupe:focus-visible{outline:3px solid #835222;outline-offset:3px}
+.rvMagnifier{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.4em;margin:.6em 0;font-size:.92em}
+.rvMagnifier time{padding:2px .55em;font:bold 1em Consolas,monospace;background:#30203e;color:#ffda97;letter-spacing:.06em}
+
+/* 同一条机房底栏。桌面还原后把相同的状态控件送回窗口。 */
+#tray>button,#tray #clock{white-space:nowrap;flex-shrink:0}
+#tray #soundKey{min-width:28px}
+#tray #task{flex-shrink:1;min-width:0}
+#tray #taskLabel{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tray button:focus-visible,#tray #status #logKey:focus-visible{position:relative;z-index:1;outline:3px solid #383278;outline-offset:-1px}
+#tray.mergedBar{align-items:stretch}
+/* 从零分配中段的剩余宽度，长问题只在摘要内省略，不能挤压两端的按键与年月日。 */
+#tray.mergedBar #status{flex:1 1 0;min-width:0;padding:0;box-shadow:none;background:transparent;align-items:stretch;justify-content:flex-end;margin:0;gap:4px}
+#tray.mergedBar #where{display:none}
+#tray.mergedBar #status>button{flex-shrink:0;min-width:26px;padding:0 .46em;font-size:13px;white-space:nowrap;box-shadow:none}
+#tray.mergedBar #status #taskDock{display:flex;min-width:0;flex:1;width:auto;gap:.45em;margin:0;overflow:hidden;text-overflow:ellipsis;background:#fff1ba;border:1px solid #aa7e49;color:#472f32;container:task-line / inline-size}
+#tray.mergedBar #taskDock:hover,#tray.mergedBar #status #logKey:hover{background:#fff8da}
+#tray.mergedBar #taskDock strong{white-space:nowrap;overflow:hidden}
+#tray.mergedBar #status [data-act=last]{display:block}
+#tray.mergedBar #status #giftKey{max-width:8em}
+#tray.mergedBar #task{max-width:12vw}
+#tray.mergedBar [hidden]{display:none!important}
+#tray.mergedBar #taskDock[hidden]{display:none!important}
+#tray.mergedBar:has(#taskDock[hidden]) #status{justify-content:flex-start}
+body.rvBeginning #tray.mergedBar #status,body.rvStillPage #tray.mergedBar #status{justify-content:flex-start}
+@media(max-width:1540px){
+ #tray.mergedBar{gap:3px;padding:5px 4px}
+ #tray.mergedBar #status{gap:3px}
+ #tray.mergedBar button,#tray.mergedBar #status>button{padding:0 .36em;gap:3px}
+ #tray.mergedBar #clock{padding-inline:.45em;gap:.45em}
+}
+@media(max-width:1320px){
+ #tray.mergedBar #clock .ico{display:none}
+}
+@media(max-width:1170px){
+ #tray.mergedBar #task,#tray.mergedBar #clock span,#tray.mergedBar #dockStep{display:none}
+}
+@media(min-width:621px) and (max-width:930px){
+ #tray.mergedBar .ico{display:none}
+}
+@media(max-width:850px){
+ #tray.mergedBar #clock,#tray.mergedBar #rvHome{display:none}
+ #tray.mergedBar #taskDock span:last-child{display:none}
+}
+@media(max-width:736px){
+ #tray.mergedBar #status [data-act=last]{width:28px;font-size:0;padding:0}
+ #tray.mergedBar #status [data-act=last]:before{content:'↩';font-size:19px}
+}
+@media(max-width:620px){
+ #tray.mergedBar{gap:2px;padding:5px 3px}
+ #tray.mergedBar #status{gap:2px}
+ #tray.mergedBar #status>button,#tray.mergedBar>button{padding:0 .34em;font-size:13px}
+ #tray.mergedBar #status #giftKey{width:28px;font-size:0;padding:0}
+ #tray.mergedBar #status #giftKey:before{content:'✦';font-size:18px}
+ #tray.mergedBar #mailKey,#tray.mergedBar [data-act=folder],#tray.mergedBar #soundKey{min-width:28px;padding:0;justify-content:center}
+ #tray.mergedBar #mailKey .ico,#tray.mergedBar [data-act=folder] .ico{display:inline-block;font-size:14px;width:20px;height:20px;margin:0}
+ #tray.mergedBar :is(#count,#mailLabel){position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+ #tray.mergedBar #taskDock{font-size:13px;gap:0}
+ #tray.mergedBar #taskDock strong{text-align:center}
+ #tray.mergedBar #status #logKey{padding-inline:.35em}
+ #tray.mergedBar #jobBadge{margin-left:0}
+}
+@media(max-width:400px){
+ #tray.mergedBar #status>button,#tray.mergedBar>button{font-size:12px;padding:0 .21em}
+ #tray.mergedBar #status:has(#giftKey:not([hidden])) [data-act=last]{display:none}
+ #tray.mergedBar #status #taskDock{padding:0 .2em}
+}
+body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
+#tray.mergedBar>button,#tray.mergedBar #status>button:not(#taskDock){flex-grow:0}
+#tray.mergedBar #status #taskDock[data-act="jobRoute"]>span:last-child{display:inline;color:#503473}
+/* 空间取决于同一排还有几项回信、剪贴和任务，优先留给问题和行动。 */
+@container task-line (max-width:18em){
+ #tray.mergedBar #status #dockStep{display:none}
+}
+@container task-line (max-width:10em){
+ #tray.mergedBar #status #taskDock[data-act="jobRoute"] #taskShort{display:none}
+}
+@media(max-width:340px){
+ #tray.mergedBar #status #taskDock[data-act="jobRoute"]>span:last-child{font-size:12px}
+ #tray.mergedBar #status #taskDock{min-width:58px}
+ #tray.mergedBar>button[data-act=start],#tray.mergedBar #status :is(#logKey,#light){padding-inline:1px;gap:1px}
+ #tray.mergedBar :is(#mailKey,#soundKey),#tray.mergedBar #status [data-act=folder]{min-width:26px;padding-inline:0}
+}

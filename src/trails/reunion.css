@@ -1,0 +1,88 @@
+/* 收件桌与放映室共用的三格底片。只改变本节的按钮和纸张。 */
+.reuDesk,.reuWall,.reuInfo,.reuEcho,.reuSigned{font:1em/1.62 "Microsoft YaHei",sans-serif;color:#2f3748;min-width:0}
+.reuDesk,.reuWall,.reuInfo{margin:1em 0;border:1px solid #878071;background:#f9f2db;padding:.8em;box-shadow:2px 3px #33475029}
+.reuDesk:focus-visible,.reuInfo:focus-visible{outline:2px solid #543f98;outline-offset:1px}
+.reuHeadline,.reuButtons,.reuHead,.reuBottom,.reuEcho,.reuSigned{display:flex;align-items:center;gap:.52em;flex-wrap:wrap}
+.reuHeadline{justify-content:space-between;color:#573736;padding:0 .1em .52em;border-bottom:2px solid #ba9274;line-height:1.42}
+.reuHeadline span,.reuFine,.reuBottom{font-size:.92em}
+.reuStrip,.reuBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.reuStrip{margin:.6em 0;padding:1.05em .52em;position:relative;background:#232137;border:1px solid #19172c;gap:.5em}
+.reuStrip::before,.reuStrip::after{content:"";position:absolute;left:.42em;right:.42em;height:.37em;border-radius:.08em;background:repeating-linear-gradient(90deg,#ddcdaa 0 .66em,transparent .66em 1.21em)}
+.reuStrip::before{top:.32em}.reuStrip::after{bottom:.32em}
+.reuCell{min-width:0;display:flex;flex-direction:column;padding:.38em;color:#fff4d3;border:1px solid #6f6784;gap:.25em;overflow-wrap:anywhere;line-height:1.5}
+.reuCell:first-child{border-color:#ffe59e;background:#3c3250}
+.reuCell>div:not(.reuNo){color:#fffcee;padding:.1em .14em .4em}
+.web .reuCell>b{color:#fff3a7}
+.reuNo{font:.88em/1.35 Consolas,"Microsoft YaHei",sans-serif;color:#ebc08a;letter-spacing:.02em}
+.reuCell canvas,.reuHead canvas,.reuEcho canvas{width:100%;height:auto;display:block;image-rendering:pixelated;min-width:0}
+.reuBlank>span{display:block;flex:1;min-height:2.5em;align-content:center;text-align:center;color:#ded6e5}
+.reuEdit .reuCell{display:grid;align-items:center;justify-items:center;grid-template-columns: minmax(2.5em,1.1fr) minmax(2.5em,1fr)}
+.reuEdit .reuCell .reuNo,.reuEdit .reuBlank>span{grid-column:1/-1}
+.reuEdit .reuCell canvas{grid-row:2/4}
+.reuEdit .reuCell>b{align-self:end;font-size:.92em}
+.web .reuDrop{color:#fff1be;border:1px solid #a28b91;background:#3d3753;padding:.14em .56em;font-size:.88em;min-height:28px;align-self:start}
+.web .reuDrop:hover{color:#28203f;background:#ffe4a5}
+.web .reuStrip button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.reuButtons{margin:.48em 0}
+.reuFine{padding:.3em .05em .55em;color:#5d473f}
+.reuBox{gap:.55em;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(12.5em,32%)),1fr))}
+.reuCard{min-width:0;display:flex;flex-direction:column;gap:.5em;padding:.6em;background:#fffdfa;color:#33314a;box-shadow:1px 2px 0 #8b6c593f;border:1px solid #b2a083}
+.reuCard.chosen{border:2px solid #288372;background:#f6ffef;padding:calc(.6em - 1px)}
+.reuHead canvas{max-width:5em;flex:1 0 3.6em}
+.reuHead>div{flex:1 1 5em;min-width:0}
+.web .reuCard .reuHead b{display:block;line-height:1.44;color:#713d3c}
+.web .reuCard .reuHead small{display:block;color:#574939;line-height:1.46;margin-top:.17em}
+.reuLine{flex:1;font-size:.96em;line-height:1.6;overflow-wrap:anywhere}
+.reuBottom{justify-content:space-between}
+.web .reuBottom button,.web .reuButtons button{min-height:32px}
+.web .reuCard .tool[aria-pressed="true"]{background:#215e52;color:white}
+.reuHold{background:#efe9db;border:1px dashed #958779}
+.reuNotice{font-size:.95em;color:#662a1d;background:#ffdeaa;border-left:3px solid #a15030;padding:.38em .68em;margin:.36em 0}
+.reuLetter{margin-top:.65em;line-height:1.7;background:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),#d7c39a calc(1.7em - 1px) 1.7em),#fff9e7;border:1px dashed #ae8965;padding:.44em .72em .74em;color:#4c343d}
+.web .reuLetter b{color:#863739}
+.reuHistory{padding:.4em 0}
+.reuHistory summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.reuHistory .tool{display:block;margin-top:.5em;text-align:left}
+.reuSigned,.reuEcho{padding:.66em .8em;border:1px solid #9d855b;background:#fff3ce;margin:.6em 0}
+.reuSigned{font-size:.92em;color:#36453f}
+.reuEcho canvas{max-width:6em;border:2px solid #372945}
+.reuEcho>div{flex:1 1 11em;min-width:0}
+.web .reuEcho .jump,.web .reuDesk .jump,.web .reuInfo .jump,.web .reuWall .jump{color:#2c4d8f;text-decoration:underline;text-underline-offset:3px}
+.web .reuEcho b,.web .reuSigned b{color:#63372c}
+.web .reuWall small{color:#5b483e}
+.reuSounds{margin:.8em 0;background:#0c2437;border:1px solid #387899;color:#ffe2a7;padding:.6em .75em;line-height:1.55}
+.reuSounds>div+div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;margin-top:.45em}
+.web .reuSounds button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4em;padding:.38em;background:#123650;border:1px solid #558ba2;color:#fff3ce}
+.reuSounds canvas{display:block;width:min(5em,100%);height:auto;image-rendering:pixelated}
+.reuSounds span{font:.96em/1.4 Consolas,"Microsoft YaHei",sans-serif}
+.web .reuSounds button:hover,.web .reuSounds button:focus-visible{background:#16486b;box-shadow:inset 0 0 0 2px #feeeb9}
+.web .reuEdit .reuDrop{padding-inline:.26em}
+@media(max-width:680px){
+  .reuDesk,.reuWall,.reuInfo{padding:.48em}
+  .reuStrip{grid-template-columns:1fr;padding:1.05em .38em}
+  .reuStrip:not(.reuEdit) .reuCell{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:.3em .65em}
+  .reuStrip:not(.reuEdit) .reuCell canvas{grid-column:1;grid-row:1/3;align-self:center}
+  .reuStrip:not(.reuEdit) .reuCell .reuNo{grid-column:2;grid-row:1}
+  .reuStrip:not(.reuEdit) .reuCell>b{grid-column:2;grid-row:2}
+  .reuStrip:not(.reuEdit) .reuCell>div:not(.reuNo){grid-column:1/-1}
+  .reuEdit .reuCell{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto}
+  .reuEdit .reuCell .reuNo{grid-column:1/-1;justify-self:start;font-size:.8em}
+  .reuEdit .reuCell canvas{grid-column:1;grid-row:2;max-width:5.4em}
+  .reuEdit .reuCell>b,.web .reuDrop{align-self:center}
+  .reuEdit .reuBlank{display:flex;flex-direction:row;justify-content:space-between}
+  .reuBlank>span{flex:0 1 auto;min-height:0}
+  .reuBox{grid-template-columns:1fr}
+  .web .reuCard .tool,.web .reuButtons button,.web .reuDrop{min-height:42px}
+  .reuHead canvas{max-width:4.6em}
+  .reuSounds>div+div{grid-template-columns:1fr}
+  .web .reuSounds button{justify-content:flex-start}
+  .reuSounds canvas{width:3.9em}
+}
+@media(forced-colors:active){
+ .reuCell,.reuCard,.reuStrip,.reuDesk,.reuWall,.reuLetter{border:1px solid CanvasText}
+ .reuCard.chosen{outline:2px solid Highlight}
+}
+.reuCard details.reuLine{margin:0;line-height:1.55}
+.reuCard .reuLine summary{cursor:pointer;color:#274c80;font-weight:600;text-decoration:underline;text-underline-offset:.17em;line-height:1.52;padding:.18em 0}
+.reuCard .reuLine[open] summary{margin-bottom:.25em}
+.reuCard .reuLine summary:focus-visible{outline:3px solid #19438a;outline-offset:2px}

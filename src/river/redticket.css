@@ -1,0 +1,459 @@
+/* 摄影版和小港图床 */
+.dawn-envelope[data-mail-first]>span{display:flex;align-items:baseline;flex-wrap:wrap;gap:.12em .7em}
+.dawn-envelope[data-mail-first]>span>span{flex:none;white-space:nowrap}
+.dawn-envelope[data-mail-first] button{text-wrap:balance}
+.scrapbook .scrap .ticketName{white-space:nowrap}
+/* 原片完整放在任务栏上沿。宽屏不拉伸，竖屏在上方接出夜空。 */
+#sky[data-ticket-wall]{
+ height:calc(100% - 42px);object-fit:contain;object-position:50% 100%;
+ background:#20275e var(--ticket-sky,none) 50% calc(100% - 42.12963vw) / 100% auto no-repeat;
+}
+@media(min-width:876px){
+ #sky[data-ticket-wall=old]~.desk #main[hidden]+#memo{right:auto;left:24%;top:6%;transform:rotate(1.2deg)}
+}
+@media(max-width:670px){
+ #sky[data-ticket-wall]~.desk #main[hidden]+#memo{
+  --space:clamp(30px,50dvh - 21.07vw - 225px,14vh);
+  margin-top:var(--space);max-height:calc(100dvh - 31vw - 106px - var(--space));
+  width:min(100%,386px);padding:1.35em;overflow:auto
+ }
+ #sky[data-ticket-wall]~.desk #main[hidden]+#memo .sticker{right:.54em;bottom:.15em}
+}
+@media(max-width:875px),(max-height:555px){
+ #sky[data-ticket-wall]~.desk:has(#main[hidden])~#toast{top:66px;bottom:auto}
+}
+#river[data-scene=opening] #rvField{cursor:default}
+#river[data-scene=jetty] .rvMission>span{white-space:nowrap}
+#river #rvStory .ticketInHand{display:inline-block;min-height:0;min-width:0;border:1px dashed #ffd39f;border-radius:2px;box-shadow:none;background:#a02b33;color:#fff4c9;line-height:1.35;margin:0 .28em;padding:.09em .36em}
+#rvPanel.ticketPrint .rvPhoto{cursor:default;max-width:min(100%,104dvh)}
+#rvPanel.ticketPrint .rvButtons{justify-content:flex-end;padding-top:.5em}
+.ticketSlip,.ticketMsg,.ticketStub{color:#1e355c;background:#fff9ec}
+.ticketSlip{display:flex;align-items:baseline;justify-content:space-between;gap:.25em .8em;flex-wrap:wrap;padding:.65em .1em;font-weight:bold;border-bottom:1px dashed #c7ac83;line-height:1.35}
+.ticketSlip time{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.ticketSlip b{color:#ad2925}
+#rvPanel p.ticketShift,.ticketShot .content>p.ticketShift{margin:.52em 0 .1em;line-height:1.58;color:#233858;text-wrap:pretty}
+.ticketMsg{padding-top:.7em;font-size:1.04em}
+.ticketMsg b{color:#235699}
+#rvPanel .ticketMsg p,.ticketShot .ticketMsg p{margin:.28em 0 0;line-height:1.65}
+.ticketStub{padding:.45em .1em}
+.ticketStub summary{cursor:pointer;color:#0d655c;font-weight:bold}
+#rvPanel .ticketStub p{margin:.5em 0 .1em}
+#rvPanel.ticketPrint.rvWide .rvBox{width:min(94vw,950px,112dvh)}
+#rvPanel.ticketPrint.rvWide .rvBody{padding:clamp(14px,2.4vh,26px)}
+#rvPanel.ticketPrint .rvBox{background:#fff9ec}
+#rvPanel.ticketWindow .rvBox{background:#fff9ec}
+#rvPanel .ticketSpecimen{
+ display:flex;align-items:stretch;width:min(93%,16em);margin:.48em auto 1.1em;
+ font-family:SimSun,"Songti SC",serif;font-size:clamp(18px,4.5vw,20px);font-weight:700;
+ background:#ac3032;color:#ffebc5;border:2px solid currentColor;outline:5px solid #ac3032;
+ box-shadow:0 0 0 2px #ac3032,0 0 0 3px currentColor,4px 6px 0 4px #6a3d3930;
+ transform:rotate(-1.5deg)
+}
+#rvPanel .ticketSpecimen span,#rvPanel .ticketSpecimen b{
+ display:flex;gap:.45em;padding:.72em 0;align-items:center;justify-content:center
+}
+#rvPanel .ticketSpecimen span{flex:1;flex-direction:column;letter-spacing:.16em}
+#rvPanel .ticketSpecimen b{flex:0 0 34%;font-size:1.22em;border-left:2px dashed #f0b496}
+#paper .ticketShot .content{max-width:min(100%,103dvh);margin-inline:auto;background:#fff9ec}
+.ticketShot .content>.rise{display:block;margin:.58em auto 0;white-space:normal}
+.ticketShot .content>p{margin:.15em 0 .5em}
+.ticketShot #cameraControls{display:flex;flex-wrap:wrap;gap:.5em}
+
+/* 日期与回复同屏。读整帖仍能沿楼号回到各自的原话。 */
+#paper .ticketPost{container:ticket / inline-size;background:#fff;color:#1d2849}
+#paper .ticketPost .forum-bar{background:#345daa;color:white;border:none;flex-wrap:wrap;padding:.5em 1.15em}
+#paper .ticketPost .forum-bar :is(span,button){color:white}
+#main #paper .ticketPost .forum-bar>span{display:inline;white-space:nowrap}
+#paper .ticketPost .forum-bar .ico{background:#d9ebff;border-radius:2px}
+#paper .ticketPost .forum-bar .smallnav{gap:.85em;flex-wrap:wrap}
+#paper .ticketPost .content{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(0,1fr);gap:1em 1.28em;padding:1.12em 1.3em 1.22em}
+#paper .ticketPost .subject{grid-column:1/-1;margin:0;flex-wrap:wrap;gap:.28em .8em}
+#paper .ticketPost .subject b{font-size:max(22px,1.48em);line-height:1.35;text-wrap:balance}
+#paper .ticketPost .rvDateStamp{display:flex;align-items:center;flex-wrap:wrap;gap:.16em .9em;color:#304d72;font-size:max(16px,1em);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.45}
+#paper .ticketPost .rvDateStamp .link{color:#244f9b;font:inherit;padding:0}
+#paper .ticketPost #view{border:0;box-shadow:none}
+#paper .ticketPost #view canvas{display:block;height:auto;object-fit:contain;min-height:0}
+#paper .ticketPost #stamp{font-size:clamp(14px,4.65cqi,1.06em)}
+#paper :is(.ticketPost,.ticketMedia) .loupe{font-size:max(13px,.83em);top:5px;right:5px;background:#171e3dbd}
+#paper .ticketMedia > [data-act=zoom]{position:relative}
+#paper .ticketMedia .loupe{pointer-events:none}
+#paper .ticketPost .ticketColumn>p{margin:.48em 0 .23em;line-height:1.55;color:#394c6a;font-size:max(16px,1em)}
+#paper .ticketAttachment b{margin-right:.55em;color:#193e78}
+#paper .ticketSources{display:flex;flex-wrap:wrap;gap:.16em .84em;font-size:max(14px,.91em)}
+#paper .ticketSources button{padding:.15em 0;font-weight:500}
+#paper .ticketSources .ticketRef{min-width:0;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#paper .ticketSources .ticketRefBack{background:#fff0bc;outline-offset:2px;box-shadow:0 0 0 2px #fff0bc}
+#paper .ticketOrigin{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:.14em .55em;padding:.32em .5em;margin:0 0 .42em;
+ text-align:left;line-height:1.45;background:#e9f3ff;color:#2b4866;font-size:max(14px,.95em)
+}
+#paper .ticketOrigin kbd{font-family:Consolas,monospace;font-size:1.04em;font-weight:bold;overflow-wrap:anywhere;color:#172f56}
+#paper .ticketOrigin button{padding:0;text-align:left;white-space:normal}
+@container (max-width:14em){
+ #paper #r-now > h1{font-size:1.2em;line-height:1.24;margin-bottom:.22em}
+ #paper #r-now > .by{column-gap:.18em;row-gap:.18em;margin-bottom:.24em}
+ #paper #r-now > .by .signed .ico{display:none}
+ #paper #r-now > .by time{line-height:1.25}
+ #paper #r-now .ticketOrigin{padding:.26em .32em;line-height:1.32}
+}
+@media(max-height:580px){
+ #main.large-copy #paper #r-now>h1{font-size:1.16em;line-height:1.24;margin-bottom:.14em}
+ #main.large-copy #paper #r-now>.by time{line-height:1.12}
+ #main.large-copy #paper #r-now .ticketOrigin{line-height:1.26;padding:.22em .3em;gap:.16em .36em}
+}
+/* 窄屏与横屏大字先让题名、日期、图址排在一起。署名、摘录和引用仍按原次序走。 */
+@media(max-height:500px),(max-width:524px){
+ #main.large-copy #paper[data-page=now] .site-mast{padding-block:0}
+ #main.large-copy #paper #r-now{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.14em .22em}
+ #main.large-copy #paper #r-now>*,
+ #main.large-copy #paper #r-now :is(.ticketMedia,.ticketOrigin)>*{grid-column:1/-1}
+ #main.large-copy #paper #r-now :is(.by,.ticketMedia,.ticketOrigin){display:contents}
+ #main.large-copy #paper #r-now>h1{order:-5}
+ #main.large-copy #paper #r-now>.by>time{grid-column:1/-1;order:-4;line-height:1.25;font-size:max(.92em,16px);margin:0 0 .18em}
+ #main.large-copy #paper #r-now>.by>.signed{grid-column:1;justify-self:start}
+ #main.large-copy #paper #r-now>.by>.chip{grid-column:2}
+ #main.large-copy #paper #r-now .ticketOrigin>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #main.large-copy #paper #r-now .ticketOrigin>kbd{order:-3;font-size:max(.9em,16px);background:#e9f3ff;padding-inline:.18em;margin-bottom:.15em}
+ #main.large-copy #paper #r-now .ticketMedia>button{order:-2}
+ #main.large-copy #paper #r-now .ticketOrigin>button{order:-1;line-height:1.33;text-wrap:balance}
+}
+#paper .ticketPost details[data-expand=postCaption]:not([open]),#paper .ticketPost details[data-expand=postCaption]:not([open])+.ticketSources{display:inline-flex;margin-right:.7em;vertical-align:baseline}
+#paper .ticketPost .ticketOriginal summary{min-height:2.2em}
+#paper .ticketPost .post{display:flex;align-items:stretch;flex-direction:column;justify-content:center;gap:.82em;background:#e5ecff;padding:1.15em 1.18em;margin:0;align-self:start;line-height:1.55}
+#paper .ticketPost .speech{flex:none;min-width:0}
+#paper .ticketPost .speech>div{color:#244f9b;font-weight:bold;font-size:max(15px,1em);margin-bottom:.52em}
+#paper .ticketPost .speech span{white-space:nowrap}
+#paper .ticketPost #line{display:block;font-size:max(19px,1.25em);line-height:1.62;font-weight:650;white-space:normal;text-wrap:pretty;user-select:text}
+#paper .ticketPost .rise{white-space:normal;background:#315caa;color:white;padding:.64em .5em;margin:0;box-shadow:none;border-radius:1px}
+#paper .ticketPost .rise:hover{background:#1b4789}
+@container ticket (max-width:40em){
+ #paper .ticketPost .content{grid-template-columns:minmax(0,1fr);padding:.7em .85em;gap:.62em}
+ #paper .ticketPost .post{padding:.82em .9em;gap:.5em}
+ #paper .ticketPost .speech>div{margin-bottom:.2em}
+ #paper .ticketPost .subject time{margin-left:0}
+ #paper .ticketPost .forum-bar{padding:.48em .8em;gap:.38em .6em}
+ #paper .ticketPost .rise{padding:.48em .65em}
+}
+@container ticket (max-width:19em){
+ #paper .ticketPost .forum-bar{gap:.16em .5em}
+ #paper .ticketPost .content{gap:.4em;padding:.5em}
+ #paper .ticketPost .post{padding:.5em;gap:.36em}
+ #paper .ticketPost .rvDateStamp{gap:.12em .5em}
+}
+
+/* 交接簿。两图贴在同一条图址上，查清后印样和批注接手。 */
+#paper #r-ledger:has(.ticketBook){display:block;container:ledgerPage / inline-size;background:#fff}
+#paper #r-ledger:has(.ticketBook)>h1{margin:0;font-size:max(21px,1.34em)}
+#paper #r-ledger .ticketBook{display:grid;grid-template-columns:minmax(0,1fr);gap:.66em;margin:.57em 0 .52em;line-height:1.42;color:#192b52}
+#paper .ticketBook .ticketPhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25em 1em;align-items:start}
+#paper .proof-copy .ticketBook .ticketPhotos{grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr))}
+#paper .ticketPhotos figure{display:grid;gap:.18em;margin:0;min-width:0;position:relative}
+#paper .ticketPhotos figure[draggable]{cursor:grab}
+#paper .ticketPhotos .ticketEnlarge{display:block;padding:0;border:none;width:100%;cursor:zoom-in}
+#paper .ticketPhotos .ticketEnlarge canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#paper .ticketPhotos figure[draggable] .ticketEnlarge{cursor:grab}
+#paper .ticketPhotos figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.08em .35em;flex-wrap:wrap;font-size:max(15px,1em);padding-top:.15em;font-variant-numeric:tabular-nums}
+#paper .ticketPhotos figcaption time{color:#192b52;font-weight:700;word-break:keep-all}
+#paper .ticketPhotos figcaption span,#paper .ticketPhotos figure small{color:#41587c;font-size:max(14px,.92em)}
+#paper .ticketPhotos .ticketAddress{grid-column:1/-1;display:grid;place-items:center;position:relative;min-width:0}
+#paper .ticketAddress:before{content:"";position:absolute;bottom:50%;width:52%;height:.88em;border:2px solid #4d79c1;border-top:0;pointer-events:none}
+#paper .ticketAddress kbd{position:relative;z-index:1;color:#1c3057;background:#e4ecfd;border:none;margin:0;max-width:100%;overflow-wrap:anywhere;padding:.27em .92em;font:bold 1.04em/1.25 Consolas,monospace}
+#paper .ticketAddress:has(button):before{bottom:auto;top:0}
+#paper .ticketAddress button{padding-block:.16em}
+#paper .ticketBook .ticketEmpty{padding:.6em;align-self:stretch;display:grid;place-items:center;gap:.35em;border:2px dashed #94aaca;background:#f3f7ff;text-align:center;min-width:0}
+#paper .ticketEmpty>div{display:flex;gap:.22em .8em;flex-wrap:wrap;justify-content:center}
+#paper .ticketTask,#paper .ticketTask .choices{display:flex;align-items:center;justify-content:center;gap:.52em;flex-wrap:wrap;margin:0}
+#paper .ticketTask b,#paper .ticketRecord span{text-wrap:balance;text-align:center}
+#paper #r-ledger>.rvBehind>summary{text-wrap:balance}
+#paper .ticketTask>button.primary{padding:.56em 1.55em}
+#paper .ticketRecord{display:flex;gap:.2em 1em;flex-wrap:wrap;justify-content:center;background:#edf3ff;padding:.46em .72em;color:#1f3a5d}
+#paper .ticketRecord time{font-weight:bold;font-variant-numeric:tabular-nums}
+#paper #ticketReply{width:100%;margin:0;padding:0;color:#8e431f;text-align:center}
+#paper #ticketReply:empty{display:none}
+#paper .ticketReturn,#paper .ticketFiled{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5em;padding:.7em .95em;background:#fff9e8;border:1px dashed #ac946f}
+#paper .ticketReturn.taking{outline:3px solid #0a624c;background:#e7f6ee}
+#paper .ticketSlot{border:1px dashed #8da2c3;background:#eef5ff;padding:.5em}
+#paper .ticketSlot.taking{outline:3px solid #0a624c;background:#e7f6ee}
+#paper .ticketSlot #ticketReply{color:#445779}
+#paper .ticketTag{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.12em .6em}
+#paper .ticketTag button{padding:.1em 0;min-height:25px}
+#paper .ticketTag [data-w]{color:#17407b;background:#e5eeff;padding-inline:.6em;font-weight:bold}
+#paper .ticketReturn span{display:block;font-size:.93em;color:#475775}
+#paper .ticketPick{display:grid;grid-template-columns:minmax(0,1fr);gap:.6em;min-width:0}
+#paper .ticketPick .ticketReturn{padding:.5em .8em;line-height:1.48}
+#paper .ticketPickGrid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));
+ gap:.32em .85em;min-width:0
+}
+#paper .ticketPickGrid figure{display:grid;margin:0;min-width:0;align-content:start;gap:.25em}
+#paper .ticketPickGrid [data-issue]{
+ display:block;width:100%;min-width:0;padding:0;border:1px solid #4f658d;
+ background:#284c83;color:#fff;box-shadow:1px 2px #17284933;text-align:center;
+ white-space:normal;font-weight:bold
+}
+#paper .ticketPickGrid [data-issue] canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:grab}
+#paper .ticketPickGrid [data-issue] span{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .85em;
+ padding:.32em .18em;min-height:2.2em;line-height:1.4
+}
+#paper .ticketPickGrid [data-issue] time{color:inherit;font:1em Consolas,monospace;white-space:nowrap}
+#paper :is(.ticketPhotos,.ticketPickGrid) time[datetime] i{font-style:normal}
+#paper .ticketPickGrid [data-issue]:is(:hover,:focus-visible){background:#173366;color:#ffecac}
+#paper .ticketPickGrid #ticketReply{grid-column:1/-1;background:#fff3d8;padding:.42em .55em;line-height:1.5;text-wrap:balance}
+#paper .ticketPickGrid #ticketReply :is(time,span){white-space:nowrap;font:inherit;color:inherit}
+#paper .proof-incoming:has(.ticketPick){grid-template-columns:minmax(0,1fr);gap:.24em;padding:.65em .85em}
+#paper .proof-incoming:has(.ticketPick)>div>p{margin:.16em 0 .3em}
+#paper .proof-incoming .ticketPick .ticketReturn{background:none;padding:.3em .5em}
+#paper .proof-incoming .ticketPickGrid [data-issue]{background:#893535;border-color:#712925}
+#paper .proof-incoming .ticketPickGrid [data-issue]:is(:hover,:focus-visible){background:#602125}
+#paper .ticketReview{display:grid;align-items:center;gap:.76em 1em;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);margin:.38em 0}
+#paper .ticketLayout{display:grid;gap:.55em;padding:.72em;border:1px solid #bcc6d3;background:#fff;box-shadow:3px 3px #3d587b20}
+#paper .ticketLayout>div{display:flex;align-items:baseline;justify-content:space-between;gap:.2em .5em;flex-wrap:wrap;color:#425474}
+#paper .ticketLayout b{font-size:1.1em;color:#324263}
+#paper .ticketLayout small,#paper .ticketReprint small{font-size:max(14px,.9em);color:#425474}
+#paper .ticketLayout .ticketEnlarge{display:block;padding:0;border:none;width:100%;cursor:zoom-in}
+#paper .ticketLayout canvas,#paper .ticketReprint canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+#paper .ticketLayout span{font-variant-numeric:tabular-nums;font-size:max(14px,.93em)}
+#paper .ticketLayout div>span{display:flex;gap:0 .75em;flex-wrap:wrap}
+#paper .ticketLayout span>span{font-size:inherit;word-break:keep-all}
+#paper .ticketPencil{grid-column:2;grid-row:1/3;position:relative;padding:1em;border:1px solid #dfcaa3;box-shadow:3px 3px #bcab8447;background:#fff9e9;color:#1a294b}
+#paper .ticketPencil:before{content:"";position:absolute;width:3.3em;height:.55em;background:#dfcc98;top:-.3em;left:1.1em}
+#paper .ticketPencil small{color:#ab3529;font-weight:bold}
+#paper .ticketPencil b{display:block;font-size:max(20px,1.26em);line-height:1.6;margin-top:.32em;text-wrap:balance}
+#paper .ticketPencil em{position:relative;font-style:normal;white-space:nowrap;text-decoration:underline 2px #b5362a;text-underline-offset:.26em}
+#paper .ticketPencil em:after{content:"？";position:absolute;left:50%;top:-.55em;color:#ae3023;font:700 .76em/1 KaiTi,STKaiti,serif;transform:translateX(-50%) rotate(-15deg)}
+#paper .ticketPencil p{margin:.22em 0 .36em;font-family:KaiTi,STKaiti,serif;color:#9b2d1c;font-size:max(17px,1.08em);line-height:1.42}
+#paper .ticketOffset{display:grid;gap:.4em;justify-items:start;border-top:1px dashed #c2a46e;padding-top:.56em}
+#paper #r-ledger .ticketFragment.primary{display:block;width:100%;text-align:left;color:#473025;background:#ffefbe;border:1px solid #c6a462;box-shadow:2px 2px #b4945526;padding:.45em .75em;font-size:1em;line-height:1.55;font-weight:500}
+#paper #r-ledger .ticketFragment.primary:is(:focus-visible,:hover){background:#ffe39c;border-color:#845335}
+#paper .ticketFragment strong{display:block}
+#paper .ticketFragment span{display:block;font-weight:bold;text-decoration:underline;text-underline-offset:.2em;color:#1e5098}
+#paper .ticketReprint{grid-column:1}
+#paper .ticketLayout strong,#paper .ticketFiled b{color:#176451;background:#e1f1e8;padding:.21em .6em}
+#paper .ticketReprint{display:grid;align-items:center;text-align:left;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:.68em;padding:.3em;border:1px solid #c4d2e3;color:#285382;background:#f0f6fc}
+#paper .ticketReprint:hover{background:#e4edfb}
+@container ledgerPage (max-width:35em){
+ #paper #r-ledger .ticketReview{grid-template-columns:minmax(0,1fr);gap:.5em}
+ #paper #r-ledger .ticketPencil,#paper #r-ledger .ticketOffset{grid-column:auto;grid-row:auto}
+ #paper #r-ledger .ticketLayout{gap:.34em;padding:.4em}
+ #paper #r-ledger .ticketPencil{padding:.63em .86em}
+ #paper #r-ledger .ticketBook .ticketPhotos{gap:.38em}
+ #paper #r-ledger .ticketTag{display:grid;grid-template-columns:minmax(0,1fr);gap:.06em;justify-items:start}
+ #paper #r-ledger .ticketTag [data-w]{width:100%;text-align:center;min-height:2.1em}
+ #paper #r-ledger .ticketPhotos figcaption{display:grid;gap:0}
+ #paper .ticketAddress kbd{padding:.23em .42em}
+}
+@container ledgerPage (max-width:18em){
+ #paper #r-ledger .ticketBook {margin-top:.22em}
+ #paper #r-ledger .ticketPick {gap:.23em}
+ #paper #r-ledger .ticketPick .ticketReturn {padding:.22em .28em;line-height:1.32}
+ #paper #r-ledger .ticketPick .ticketReturn b {font-size:1em;text-wrap:balance}
+ #paper #r-ledger .ticketPick .ticketReturn span {margin-top:.13em;font-size:.9em}
+ #paper #r-ledger .ticketPhotos figure[draggable] [data-issue] span{line-height:1.23;gap:.06em}
+ #paper #r-ledger .ticketBook .ticketPhotos{grid-template-columns:1fr}
+ #paper #r-ledger .ticketTag{display:flex}
+ /* 同一处风景保持并排。年、月日和来源各占一行，两侧共用基线。 */
+ #paper #r-ledger .ticketBook .ticketPhotos:has(figure+figure){grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em}
+ #paper #r-ledger .ticketPhotos:has(figure+figure) figure{grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3}
+ #paper #r-ledger .ticketPhotos:has(figure+figure) figcaption{align-content:start;font-size:max(.9em,16px);line-height:1.34;gap:.1em}
+ #paper #r-ledger .ticketPhotos:has(figure+figure) figcaption time{word-break:normal;overflow-wrap:anywhere}
+ #paper #r-ledger .ticketPhotos:has(figure+figure) .ticketTag{display:grid;grid-template-columns:minmax(0,1fr);gap:.1em;align-content:start;min-width:0}
+ #paper #r-ledger .ticketPhotos:has(figure+figure) .ticketTag button{font-size:max(.9em,16px);min-height:44px;text-wrap:balance;padding:.1em;white-space:normal;display:block;width:100%;text-align:center;min-width:0}
+ #paper #r-ledger .ticketPhotos:has([data-issue]) figure{grid-row:span 2}
+ #paper #r-ledger .ticketPhotos time[datetime]{font-family:Consolas,monospace;white-space:normal}
+ #paper #r-ledger .ticketPhotos time[datetime] bdi{display:block}
+ #paper #r-ledger .ticketPhotos time[datetime] bdi::after{content:" 年";font:normal .8em "Microsoft YaHei",sans-serif}
+ #paper #r-ledger .ticketPhotos time[datetime] i{display:none}
+ #paper #r-ledger .ticketPhotos figure small{text-wrap:balance;min-width:0}
+ #paper #r-ledger .ticketPhotos figure[draggable] [data-issue] time{font-size:.92em}
+ #paper #r-ledger .ticketPhotos figure[draggable] [data-issue] span{padding:.18em .04em}
+ #paper #r-ledger .ticketPhotos figure[draggable] [data-issue] time bdi::after{font-weight:600}
+ #paper #r-ledger .ticketLayout,#paper #r-ledger .ticketPencil{padding:.42em}
+ #paper #r-ledger .ticketFiled{padding:.48em}
+ #paper #r-ledger .ticketFiled b{padding-inline:.36em;text-wrap:balance}
+ #paper #r-ledger .ticketReprint{grid-template-columns:1fr}
+ #paper #r-ledger .ticketAddress:before{display:none}
+}
+
+/* 北栈透光板。顶部固定，留样与交接簿从下沿长出，不挪动手里的底片。 */
+#popup.ticketOverlay{
+ --top:clamp(2dvh,50dvh - 370px,18dvh);
+ width:min(96vw,820px);margin-block:var(--top) auto;
+ max-height:calc(97dvh - var(--top));overflow-anchor:none
+}
+#popup.ticketOverlay #inside{
+ container:light / inline-size;line-height:1.46;background:#20253f;color:#fff8d9;
+ padding:clamp(6px,1.15vw,12px);border:1px solid #12132b
+}
+#popup.ticketOverlay button{transition:none;transform:none;filter:none}
+#popup.ticketOverlay .lightTable{
+ --rail:34px;display:grid;grid-template-columns:minmax(0,1fr);gap:.5em;align-items:start
+}
+#popup.ticketOverlay .overpic{
+ width:100%;margin:0;padding-bottom:var(--rail);outline:none;background:
+ repeating-linear-gradient(90deg,#aaa4ba 0 1px,transparent 1px 10px) center bottom 9px/100% 4px no-repeat,
+ repeating-linear-gradient(90deg,#e6decc 0 1px,transparent 1px 50px) center bottom 9px/100% 8px no-repeat,
+ #393e62
+}
+#popup.ticketOverlay .overpic i{background:#ffe890;box-shadow:0 0 0 1px #322033a8;pointer-events:none}
+#popup.ticketOverlay .overpic i:before{content:none}
+#popup.ticketOverlay .overpic:after{
+ content:"◀  ▶";position:absolute;left:clamp(24px,var(--split),100% - 24px);bottom:calc(var(--rail)/2);
+ transform:translate(-50%,50%);pointer-events:none;white-space:nowrap;background:#ffdc75;color:#372942;border:1px solid #342445;
+ font:700 13px/24px Consolas,monospace;padding:0 7px;box-shadow:inset 1px 2px #fff0b6,0 2px #151629
+}
+#popup.ticketOverlay #wipe{inset:auto 0 0;height:var(--rail);touch-action:pan-y}
+#popup.ticketOverlay .overpic:has(#wipe:focus-visible){outline:2px solid #fff0a7;outline-offset:1px}
+#popup.ticketOverlay #lightGlass{
+ position:absolute;inset:0 0 var(--rail);display:block;width:100%;height:calc(100% - var(--rail));
+ cursor:crosshair;touch-action:none;user-select:none;outline-offset:-3px
+}
+#popup.ticketOverlay #lightGlass:active{cursor:grabbing}
+#popup.ticketOverlay #lightGlass:before{
+ content:"";position:absolute;inset:0 auto 0 calc(var(--split) - 10px);width:20px;cursor:ew-resize
+}
+#popup.ticketOverlay #lightFrame{
+ position:absolute;box-shadow:0 0 0 1px #1c183d,inset 0 0 0 2px white,inset 0 0 0 3px #211f43ab;
+ cursor:grab
+}
+#popup.ticketOverlay #lightFrame:active{cursor:grabbing}
+#popup.ticketOverlay #lightFrame:before,#popup.ticketOverlay #lightFrame:after{
+ content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;
+ background:linear-gradient(to right,#fff 33%,transparent 33% 67%,#fff 67%);filter:drop-shadow(0 1px 1px #131435);
+ transform:translate(-50%,-50%)
+}
+#popup.ticketOverlay #lightFrame:after{transform:translate(-50%,-50%) rotate(90deg)}
+#popup.ticketOverlay #lightGlass:focus-visible{outline:2px dashed #fff}
+#popup.ticketOverlay #lightGlass:focus-visible #lightFrame{outline:2px solid #292743;outline-offset:1px}
+#popup.ticketOverlay .rvCurtain{gap:.34em;align-items:stretch;margin:0}
+#popup.ticketOverlay .rvCurtain button{
+ flex:1 1 7.4em;font-size:max(14px,.93em);color:#fff8ed;background:#3a4268;border:1px solid #7785ad;
+ box-shadow:inset 1px 1px #69749a;min-height:38px;padding:.26em .32em;gap:.12em .56em;line-height:1.28
+}
+#popup.ticketOverlay .rvCurtain button[aria-pressed=true]{background:#ffdf8c;color:#272048;border-color:#fff4ba;box-shadow:none}
+#popup.ticketOverlay .rvCurtain button[aria-pressed=true]:before{content:none}
+#popup.ticketOverlay .rvCurtain button:hover{border-color:white}
+#popup.ticketOverlay #rvEvidence{flex:1 0 100%;order:1;font-size:max(14px,.94em);text-align:center;color:#dce3fe;text-wrap:balance}
+#popup.ticketOverlay #rvSeen{display:inline;color:#ffdf91}
+#popup.ticketOverlay #rvSeen:not(:empty):after{content:"。"}
+#popup.ticketOverlay .lightFilm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.46em;align-items:start}
+#popup.ticketOverlay .lightSample{
+ display:block;background:#282e4e;color:#fff0bd;border:1px solid #626786;width:100%;
+ min-width:0;cursor:copy
+}
+#popup.ticketOverlay .lightSample span{display:block;font-size:max(14px,.94em);padding:.2em .05em;text-wrap:balance}
+#popup.ticketOverlay .lightSample em{font-style:normal}
+#popup.ticketOverlay .lightSample canvas{width:100%;height:auto;image-rendering:pixelated}
+#popup.ticketOverlay .lightSample:hover{border-color:#ffe394;color:white;background:#425079}
+#popup.ticketOverlay .lightSample[data-kept]{border-color:#a0e4cd;background:#135351;color:#eefff8}
+#popup.ticketOverlay .lightSample:focus-visible,#popup.ticketOverlay #lightMarks button:focus-visible,
+#popup.ticketOverlay .rvCurtain button:focus-visible{outline-color:#fff4aa;outline-offset:2px}
+#popup.ticketOverlay .lightCard{
+ grid-column:1/-1;grid-row:1;background:#fff2cc;border-left:3px solid #dc984d;padding:.42em .56em;
+ font-size:max(15px,1em);color:#493046;text-wrap:pretty;text-align:center
+}
+#popup.ticketOverlay #lightAsk{display:block;color:#563d6a;line-height:1.4;margin-bottom:.08em;text-wrap:balance}
+#popup.ticketOverlay .lightCard[data-ink=saved]{border-color:#41b2a7;background:#daf5e7}
+#popup.ticketOverlay .lightCard[data-ink=saved] #lightAsk{color:#165e53;word-break:keep-all}
+#popup.ticketOverlay .lightCard[data-ink=retry] #lightRead{color:#8d3324}
+#popup.ticketOverlay #lightMarks{grid-column:1/-1;display:flex;align-items:stretch;justify-content:center;gap:.36em;flex-wrap:wrap}
+#popup.ticketOverlay #lightMarks button{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.12em;padding:.16em;
+ min-width:0;min-height:44px;flex:0 1 calc(25% - .35em);max-width:5.8em;text-wrap:balance;
+ background:#343a59;color:#fffbd8;border:1px solid #68718a;font-size:max(14px,.93em)
+}
+#popup.ticketOverlay #lightMarks canvas{width:min(64px,100%);height:auto;image-rendering:pixelated}
+#popup.ticketOverlay #lightMarks button[aria-pressed=true]{border-color:#ffe5ac;box-shadow:inset 0 -3px #ffdd82}
+#popup.ticketOverlay #lightMarks button:hover{background:#47527b}
+#popup.ticketOverlay #ticketKeep{
+ background:#fff7df;border:0;color:#25284b;gap:.38em .78em;margin:.6em 0 0;
+ padding:.5em .65em;line-height:1.42
+}
+#popup.ticketOverlay #ticketKeep kbd{background:none;color:#2a4774;font-weight:bold}
+#popup.ticketOverlay #ticketKeep button{min-height:38px}
+#popup.ticketOverlay #ticketKeep button:hover{outline:1px solid #211942}
+@container light (max-width:40em){
+ #popup.ticketOverlay #ticketKeep{justify-content:center;text-align:center}
+ #popup.ticketOverlay #ticketKeep .choices{justify-content:center}
+}
+/* 大字时让原片和取样挨在一起，再排日期和出处。 */
+@container light (max-width:17em){
+ #popup.ticketOverlay .rvCurtain{grid-row:3}
+ #popup.ticketOverlay .lightCard{grid-row:2}
+ #popup.ticketOverlay #lightMarks button{flex-basis:45%}
+}
+@container light (max-width:21em){
+ #popup.ticketOverlay .rvCurtain button{flex-direction:column}
+}
+@media(min-width:480px) and (orientation:portrait){
+ #popup.ticketOverlay .lightCard{grid-row:2}
+}
+@media(min-width:980px),(min-width:760px) and (orientation:landscape),(min-width:568px) and (max-height:520px){
+ #popup.ticketOverlay{width:min(96vw,1220px);--top:clamp(2dvh,50dvh - 197px - 5 * var(--read),18dvh)}
+ #popup.ticketOverlay .lightTable{
+  grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr;column-gap:.76em
+ }
+ #popup.ticketOverlay .rvCurtain{grid-column:1;grid-row:2}
+ #popup.ticketOverlay .lightFilm{grid-column:2;grid-row:1/3;gap:.68em .5em}
+ #popup.ticketOverlay .lightCard{grid-row:2;padding:.56em .76em;text-align:left}
+ #popup.ticketOverlay #lightAsk{font-size:1.06em;margin-bottom:.16em}
+ #popup.ticketOverlay #lightMarks{justify-content:flex-start}
+ @container light (max-width:42em){
+  #popup.ticketOverlay #lightMarks button{flex-basis:calc(25% - .36em)}
+  #popup.ticketOverlay #lightMarks button span{display:none}
+ }
+}
+@media(max-height:520px) and (min-width:568px){
+ #popup.ticketOverlay .lightTable{gap:.3em .38em}
+ #popup.ticketOverlay .lightFilm{gap:.36em .26em}
+ #popup.ticketOverlay #lightAsk{font-size:1em;margin-bottom:.08em}
+ #popup.ticketOverlay .lightCard{padding:.36em .48em}
+}
+@media(pointer:coarse){
+ #popup.ticketOverlay .lightTable{--rail:40px}
+ #popup.ticketOverlay #ticketKeep button,#popup.ticketOverlay .rvCurtain button{min-height:44px}
+}
+@media(max-width:430px) and (max-height:740px){
+ #popup.ticketOverlay .lightTable,#popup.ticketOverlay .lightFilm{gap:.28em}
+ #popup.ticketOverlay .lightCard{padding:.25em .44em}
+ #popup.ticketOverlay .lightSample span{padding-block:.1em}
+ #popup.ticketOverlay #lightMarks button span{display:none}
+ #popup.ticketOverlay #lightMarks canvas{width:min(44px,100%)}
+ #popup.ticketOverlay #ticketKeep{margin-top:.28em;gap:.22em;padding:.25em .4em}
+}
+
+/* 小窗先把照片和引用贴在一起。地址与附注紧随其后，放大字形后允许纵向滚动。 */
+@media (max-width:670px){
+ body .desk:has(#main:not([hidden])) #shortcuts{display:none}
+ body #main.short:not(.wide):not([hidden])+#memo{display:none}
+ body #main.short:not(.wide):not([hidden]){flex:1;height:0}
+ body #main.short:not(.wide) #taskDock:not([hidden]){display:flex}
+ body.rvBeginning #main.short:not(.wide) #taskDock{display:none!important}
+}
+@container ticket (max-width:40em){
+ #paper .ticketPost .ticketColumn{display:contents}
+ #paper .ticketPost #view{grid-column:1;order:1}
+ #paper .ticketPost .post{order:2}
+ #paper .ticketPost .ticketColumn>p{order:3;margin:.15em 0 0}
+ #paper .ticketPost .ticketSources{order:4}
+}
+@media(max-width:670px) and (max-height:710px){
+ #main.short:not(.large-copy) #paper .ticketPost .content{gap:.38em;padding:.45em .65em .72em}
+ #main.short:not(.large-copy) #paper .ticketPost .post{padding:.36em .55em .55em;gap:.28em}
+ #main.short:not(.large-copy) #paper .ticketPost .speech>div{margin-bottom:.04em}
+ #main.short:not(.large-copy) #paper .ticketPost #line{font-size:max(17px,1.12em);line-height:1.46}
+ #main.short:not(.large-copy) #paper .ticketPost .rise{padding:.38em .55em}
+ #main.short:not(.large-copy) #paper .ticketPost .forum-bar{padding:.28em .5em}
+ #main.short:not(.large-copy) #paper .ticketPost #view{width:min(100%,max(230px,(100dvh - 415px)*2.34))}
+}
+@media(max-height:520px) and (min-width:505px){
+ #main.short:not(.large-copy) #paper .ticketPost .content{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.4em .75em;padding:.36em .65em}
+ #main.short:not(.large-copy) #paper .ticketPost .ticketColumn{display:contents}
+ #main.short:not(.large-copy) #paper .ticketPost .ticketColumn>p{order:3;margin:0}
+ #main.short:not(.large-copy) #paper .ticketPost #view{width:min(100%,max(190px,(100dvh - 243px)*2.32));margin:auto}
+ #main.short:not(.large-copy) #paper .ticketPost .post{padding:.33em .6em;gap:.3em}
+ #main.short:not(.large-copy) #paper .ticketPost #line{font-size:max(16px,1.06em);line-height:1.46}
+ #main.short:not(.large-copy) #paper .ticketPost .rise{padding:.26em .44em}
+ #main.short:not(.large-copy) #paper .ticketPost .ticketSources{order:4}
+}

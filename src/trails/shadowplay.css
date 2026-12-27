@@ -1,0 +1,40 @@
+/* 西巷小戏台 */
+.elp,.elp-mail{display:grid;gap:0;margin:.42em auto .62em;width:min(100%,32em);
+ max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr);
+ background:#412034;color:#fff3cd;border:3px solid #281b36;box-shadow:0 3px #b58669;
+ font-family:"Microsoft YaHei",sans-serif;line-height:1.5;overflow-wrap:anywhere}
+.elp canvas,.elp-mail canvas{width:100%;height:auto;display:block;image-rendering:pixelated;align-self:center}
+.elp [data-elp=work]{cursor:crosshair;touch-action:pinch-zoom;user-select:none}
+.elp [data-elp=work]:active{cursor:grabbing}
+.elp-wing{padding:.5em .66em .62em;color:#44243a;background:#fff2d2;align-content:center}
+.elp-order{font-weight:700}
+.elp-order b{display:inline-block;padding:.04em .31em;margin-right:.25em;background:#9c2932;color:#fff5cb}
+#paper .elp p,#paper .elp-mail p{margin:.32em 0 .45em;line-height:1.5;font-size:inherit;color:#62364a}
+.elp-wrap,.elp-bar,.elp-letters{display:flex;align-items:center;flex-wrap:wrap;gap:.32em .45em}
+#paper .elp button{color:#562645;font:inherit;font-weight:600;min-height:36px;white-space:normal;
+ max-width:100%;line-height:1.4;padding:.23em .5em;text-decoration:none}
+#paper .elp .elp-btn,#paper .elp .elp-hot{border:1px solid #ab795d;background:#fffbec;box-shadow:inset 0 -2px #f2c780}
+#paper .elp .elp-hot{color:#fff5d5;background:#942a34;box-shadow:inset 0 -2px #631b2c;border-color:#631b2c}
+#paper .elp button:hover{color:#402143;background:#ffdc88}
+#paper .elp button:focus-visible{outline:3px solid #384179;outline-offset:1px}
+#paper .elp canvas:focus-visible{outline:3px solid #ffe986;outline-offset:-4px}
+.elp-caption{margin-bottom:.46em;padding-bottom:.45em;border-bottom:1px dashed #bc8766}
+.elp-count{min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
+#paper .elp-bar .elp-btn{min-width:38px;padding:.1em .5em}
+.elp-bar .elp-hot{margin-left:auto}
+#paper .elp-caption .elp-line{min-height:3em;font-weight:bold;color:#482337;margin:0}
+.elp progress{display:block;height:.42em;accent-color:#af403c;margin:.2em 0 .56em;width:100%}
+#paper .elp .elp-letters{margin-top:.35em;gap:.12em .5em}
+#paper .elp .elp-letters button{font-size:.93em;text-decoration:underline;min-height:28px;padding:.1em 0;font-weight:500}
+.elp-mail{width:min(100%,35em);margin:.36em 0}
+.elp-mail>div{background:#fff1ca;color:#4b2543;padding:.5em}
+@media(min-width:980px){
+ #web:not(.qb-on) .elp{grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);width:min(100%,47em)}
+ .elp-mail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:520px){
+ #paper .elp button,#paper .elp .elp-letters button{min-height:42px}
+ #paper .elp button{padding:.16em .36em}
+ .elp-wing{padding:.42em}
+ .elp-wrap,.elp-bar{gap:.25em}
+}

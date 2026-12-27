@@ -1,0 +1,74 @@
+/* 小港图床。灰蓝灯箱和白边冲印纸。 */
+#sky[data-gal-wall]{object-fit:cover;object-position:var(--gal-focus,50%) var(--gal-focus,50%);image-rendering:pixelated}
+#sky[data-gal-wall]~#twinkle::after{display:none}
+.web.pic .gal{
+ background:#e9eff6;color:#173157;line-height:1.5;min-width:0;
+ border:1px solid #546687;box-shadow:inset 1px 1px #fff,2px 3px 0 #41527152;
+}
+.gal-head,.gal-tabs,.gal-tools,.gal-credit,.gal-turn,.gal-guide>div,.gal-slide>span{
+ display:flex;align-items:center;flex-wrap:wrap;gap:.32em .6em;min-width:0
+}
+.gal-head{background:linear-gradient(#fff,#d6e2f0);padding:.44em .65em;border-bottom:1px solid #8495ae}
+.web.pic .gal-head h1{display:flex;align-items:center;gap:.55em;margin:0 auto 0 0;color:#143d75;font-size:1.07em}
+.gal-head h1 span{
+ display:inline-block;width:25px;height:19px;flex:none;box-shadow:0 0 0 1px #2b486d,3px 3px 0 #94a5b9;
+ border:2px solid white;outline:1px solid #2b486d;
+ background:linear-gradient(140deg,transparent 53%,#458067 54%),
+ linear-gradient(40deg,#84b04d 0 46%,transparent 47%),radial-gradient(circle at 74% 30%,#fff1a1 2px,transparent 3px),#79b4dd
+}
+.gal-count{font-family:var(--w-mono);font-weight:bold;color:#345780}
+.gal-tabs{padding:.45em .7em;gap:.27em}
+.web.pic .gal .tool{padding:.22em .58em}
+.web.pic .gal-tabs .tool[aria-pressed=true]{background:#1b5899;color:#fff;box-shadow:inset 2px 2px #163759}
+.gal-prints,.gal-mat{
+ background:repeating-linear-gradient(90deg,#8d9cab 0 7px,transparent 7px 14px) 3px 4px/100% 3px no-repeat,
+ repeating-linear-gradient(90deg,#8d9cab 0 7px,transparent 7px 14px) 3px calc(100% - 4px)/100% 3px no-repeat,
+ #31425b;
+ border-block:1px solid #18263a;box-shadow:inset 0 2px 3px #101a30
+}
+.gal-prints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.68em;padding:max(14px,1em) .72em}
+.web.pic .gal .gal-slide{
+ position:relative;background:white;border:3px solid white;box-shadow:2px 3px #17263e;
+ font-size:.9em;text-align:left;min-width:0;align-self:start;color:#132e53
+}
+.web.pic .gal-slide:hover,.web.pic .gal-slide:focus-visible{background:#ffe990;border-color:#ffe990}
+.web.pic .gal button:focus-visible,.web.pic .gal input:focus-visible{
+ outline:3px solid #ae3524;outline-offset:1px;box-shadow:0 0 0 5px #fff8be;z-index:1
+}
+.gal-slide canvas{width:100%;aspect-ratio:1.72;object-fit:cover;object-position:var(--gal-focus) 50%}
+.gal-slide>span{padding:.3em .19em .08em;justify-content:space-between;gap:0 .3em}
+.gal-slide time{color:#526481;font-size:.91em}
+.gal-slide em{position:absolute;left:0;top:0;padding:.09em .4em;color:#fff;background:#994026;box-shadow:1px 1px #2b2941;font-style:normal}
+.gal-board{display:grid;grid-template-columns:minmax(0,1fr) 11em;align-items:center}
+.gal-mat{display:grid;place-items:center;padding:max(14px,.9em) .7em;min-width:0;align-self:stretch}
+.gal-print{position:relative;width:100%;max-width:calc(48vh * var(--gal-ratio,2));overflow:hidden;outline:1px solid #0d192b;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.gal-print.gal-tall{touch-action:pan-x pinch-zoom;cursor:ns-resize}
+.gal-print canvas{width:100%;height:auto}
+.gal-frame{position:absolute;pointer-events:none;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #13213f,0 0 0 50em #0c122c9e}
+.gal-side{display:flex;flex-direction:column;gap:.75em;text-align:center;padding:.6em;min-width:0}
+.gal-turn,.gal-guide>div{justify-content:space-between;gap:.24em}
+.gal-turn>*{flex:1 1 auto}
+.gal-guide{padding:.4em .6em;background:#dbe5f0;border:1px inset #b6c9de;font-size:.9em}
+.gal-adjust{display:block;margin:.25em auto 0;width:100%;min-height:24px;cursor:ew-resize}
+.gal-credit,.gal-tools{padding:.55em .76em;font-size:.91em}
+.gal-credit{border-bottom:1px dotted #788da8;background:#fff}
+.gal-credit time{color:#475978}
+.gal-tools{justify-content:space-between}
+.web.pic .gal .jump{text-align:left}
+@container (max-width:46em){
+ .gal-prints{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gal-board{display:block}
+ .gal-side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4em .7em}
+ .gal-guide{flex:1 1 11em;min-width:0}
+ .gal-side small{display:none}
+}
+@container (max-width:34em){
+ .gal-prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;padding-inline:.48em}
+ .gal-turn{justify-content:center}
+ .gal-guide{order:1;flex-basis:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:.14em}
+ .gal-guide label span::before{content:"点图取景 · "}
+ .gal-head,.gal-tabs,.gal-tools{padding-inline:.5em}
+}
+@container (max-width:19em){
+ .gal-prints{grid-template-columns:minmax(0,1fr)}
+}

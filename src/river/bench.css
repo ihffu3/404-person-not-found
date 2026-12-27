@@ -1,0 +1,302 @@
+/* 原站牌旁的一件实物。按钮留在文章之外，街坊图定位的第一项仍是原玩法。 */
+#paper #web .site-mast > .qb-open {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.32em;
+  min-height:32px;
+  font:600 max(13px,.88em)/1.5 var(--w-sans);
+  border:1px solid #493650;
+  box-shadow:inset 1px 1px #fffada,2px 2px #33244963;
+  background:#ffdc8c;
+  color:#3e2947;
+  padding:.12em .55em .12em .26em;
+  white-space:nowrap;
+}
+#paper #web .qb-open canvas {flex:none;width:1.95em;height:1.95em}
+#paper #web .qb-open:hover {background:#fff1af}
+#paper #web .qb-open:active {box-shadow:inset 2px 2px #d59768}
+
+/* 工作台沿用原操作区，不缩放 DOM、不在画布上模拟按键。背景只占一屏，长玩法使用原网页滚动。 */
+#paper #web.qb-on {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto 1fr;
+  min-height:100%;
+  position:relative;
+  isolation:isolate;
+  background:#2b243f;
+}
+#paper #web.qb-on > .qb-mat {
+  width:100%;
+  height:var(--qb-height,100%);
+  min-width:0;
+  grid-area:1/1/-1;
+  position:sticky;
+  top:0;
+  z-index:-1;
+  align-self:start;
+  pointer-events:none;
+  image-rendering:pixelated;
+}
+/* 手指划到桌子深处时，仍能从顶栏回到原帖或现场。 */
+/* 让题面的焦点避开顶栏。把留白设给顶栏自身会令浏览器点击时误滚。 */
+#paper #web.qb-on .lead :is(button,[tabindex],input,textarea,select,summary,canvas) {
+  scroll-margin-block-start:var(--qb-head,60px)
+}
+#paper #web.qb-on > .qb-rail {
+  grid-area:1/1;
+  position:sticky;
+  top:0;
+  z-index:6;
+  background:linear-gradient(#2b213df2,#382546eb);
+  box-shadow:0 2px #2017316b;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:.4em .7em;
+  padding:.44em .75em;
+  font:600 max(14px,.88em)/1.5 var(--w-sans);
+}
+#paper #web.qb-on .qb-rail button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:30px;
+  font:inherit;
+  text-decoration:none;
+  border:1px solid #201830;
+  box-shadow:inset 0 0 0 1px #ffffff4d,0 2px #190e2f80;
+  color:#fff7dd;
+  background:#342b50;
+  padding:.2em .73em;
+  text-align:center;
+}
+#paper #web.qb-on .qb-rail .qb-close::before {content:"‹";font:700 1.25em/1 var(--w-mono);margin-inline-end:.4em}
+#paper #web.qb-on .qb-rail canvas,#paper #web.qb-on .qb-rail .qb-jump[hidden] {display:none}
+#paper #web.qb-on .qb-rail .qb-jump {background:#274852;color:#c7fff1;white-space:nowrap}
+#paper #web.qb-on .qb-rail button:focus-visible {outline:3px solid #bcfffb;outline-offset:-3px}
+#paper #web.qb-on .qb-rail .qb-visit:focus-visible {outline-color:#3c264c}
+#paper #web.qb-on .qb-rail > :last-child:is(button) {margin-inline-start:auto}
+#paper #web.qb-on .qb-rail > .qb-visit {color:#362539;background:#ffd781}
+#paper #web.qb-on .qb-rail button:hover {background:#fff0bb;color:#34253f;text-decoration:underline}
+#paper #web.qb-on .qb-rail > strong {
+  flex:1 1 auto;
+  color:#fff4d8;
+  text-shadow:0 2px #211831,1px 0 #211831,-1px 0 #211831,0 -1px #211831;
+  letter-spacing:.08em;
+  text-align:center;
+  text-wrap:balance;
+}
+#paper #web.qb-earned .qb-rail > strong::after {content:"  ✦";color:#ffe47a}
+#paper #web.qb-on > .at-skip {grid-area:2/1}
+#paper #web.qb-on > .sheet {
+  grid-area:3/1;
+  width:calc(100% - 10cqi);
+  min-width:0;
+  max-width:var(--qb-width);
+  align-self:center;
+  margin:0 auto;
+  padding:.28em 0 1.12em;
+  background:none;
+}
+/* 照片会挂到游戏下方。拍摄时保留操纵杆原来的位置。 */
+#paper #web.qb-on:is([data-bench=ktf],[data-bench=wed]) > .sheet{align-self:start}
+#paper #web.qb-on .sheet > .lead {
+  min-width:0;
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  box-shadow:0 5px 0 #231b3580,1px 9px 15px #1d172d63;
+  margin:0 auto;
+  background:var(--w-paper);
+}
+#paper #web.qb-on .sheet > .lead > :not(.choices) {margin-block:0}
+#paper #web.qb-on > .site-mast,
+#paper #web.qb-on > .sheet > :not(.lead),
+#paper #web.qb-on > .sheet::after,
+#paper #web.qb-on .lead > :is(h1,.by,.quote-text,details[data-expand],.added-links,.kpsDate,.qb-source) {
+  display:none;
+}
+#paper #web.qb-on .lead > .choices {padding:.28em .5em;margin:0}
+#paper #web.qb-on .lead > .kpsCard {width:100%;max-width:100%}
+#paper #web.qb-on .lead > .pony {background:#e2c8ae}
+#paper #web.qb-on .lead > .pcd-table {
+  border:2px solid #81526a;
+  background:#fff3d7;
+  box-shadow:inset 0 0 0 3px #fffbf0,0 3px #924c5c;
+}
+@container (max-width:42em) {
+  #paper #web.qb-on > .sheet {width:calc(100% - 1.3em)}
+  #paper #web.qb-on > .qb-rail {padding-inline:.6em}
+  #paper #web.qb-on .qb-rail > strong {letter-spacing:0}
+}
+@container (max-width:29em) {
+  #paper #web.qb-on .qb-rail canvas {display:block;width:2.3em;height:2.3em;image-rendering:pixelated;margin-inline-start:auto}
+  #paper #web.qb-on .qb-rail > strong {display:none}
+  #paper #web.qb-on .qb-rail button {padding-inline:.55em}
+  #paper #web.qb-on > .sheet {width:calc(100% - .85em)}
+}
+@container (max-width:18em) {
+  #paper #web.qb-on > .qb-rail {padding-inline:.32em;gap:.3em}
+  #paper #web.qb-on .qb-rail button {padding-inline:.22em;min-width:0}
+  #paper #web.qb-on .qb-rail .qb-close::before {display:none}
+  #paper #web.qb-on.qb-split .qb-rail :is(.qb-extra,canvas) {display:none}
+  #paper #web.qb-on.qb-split .qb-rail .qb-jump {margin-inline-start:auto}
+  #paper #web.qb-on > .sheet {width:calc(100% - .5em)}
+}
+@media (max-width:670px) {
+  .desk:has(#main:not([hidden]) #web.qb-on) #shortcuts {display:none}
+  #paper #web.qb-on > .qb-rail {padding-block:.22em}
+  #paper #web.qb-on .qb-rail canvas {max-width:44px;max-height:44px}
+}
+@media (pointer:coarse) {
+  #paper #web .site-mast > .qb-open,
+  #paper #web.qb-on .qb-rail button {min-height:42px}
+}
+/* 短宽窗口把操作放在画面旁边。近景的画面与原网页共用，触控区保持原比例。 */
+@container (min-width:36em) and (min-width:568px) {
+  #paper #web.qb-on:is([data-bench=pul],[data-bench=egr],[data-bench=jzi],
+      [data-bench=elp],[data-bench=skf],[data-bench=ses],[data-bench=mth]) > .sheet {
+    max-width:52em;width:calc(100% - 2.2em)
+  }
+  #paper #web.qb-on .lead > :is(.pul,.egr,.jzi,.elp,.skf,.ses) {
+    width:100%;grid-template-columns:minmax(0,1.72fr) minmax(12.8em,1fr)
+  }
+  #paper #web.qb-on .lead > :is(.pul,.egr) {
+    grid-template-columns:minmax(0,1.63fr) minmax(13.65em,1fr)
+  }
+  #paper #web.qb-on .clnWork {grid-template-columns:minmax(0,1.21fr) minmax(0,1fr)}
+  #paper #web.qb-on .dyrBench {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  #paper #web.qb-on .dyrSlips {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #paper #web.qb-on .sod-field {display:grid}
+  #paper #web.qb-on .sod-table {width:100%}
+  #paper #web.qb-on .sod-controls {grid-template-columns:minmax(0,1fr)}
+  #paper #web.qb-on .sod-force {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#paper #web.qb-on .dplPaper {
+  width:100%;max-width:clamp(18em,calc((var(--qb-height) - var(--qb-head,52px) - 10em) * 2.18),100%);
+  margin-inline:auto
+}
+/* 试播带固定比例，给播放键和进度条留一排。 */
+#paper #web.qb-on .spnRadio .spnUnit {
+  max-width:clamp(15em,calc((var(--qb-height) - var(--qb-head,52px) - 13.6em) * 2.2),100%);
+  width:100%;margin-inline:auto
+}
+@container (max-width:23em) {
+  #paper #web.qb-on .spnRadio > .spnRow:first-child > b,
+  #paper #web.qb-on :is(.clnTitle,.dyrHead) > b {display:none}
+  #paper #web.qb-on .spnRadio .spnRow {gap:.26em}
+  #paper #web.qb-on .spnRadio .spnUnit {margin-block:.3em}
+}
+/* 横屏近景借用桌面的宽度。顶栏留原帖和现场，底栏留后退、任务本和菜单。 */
+@media (min-width:510px) and (max-height:555px) {
+  .desk:has(#main:not([hidden]) #web.qb-on) {
+    position:fixed;inset:0 0 42px;min-height:0;align-items:center;justify-content:center;
+    padding:0 max(3px,env(safe-area-inset-right)) 0 max(3px,env(safe-area-inset-left))
+  }
+  .desk:has(#main:not([hidden]) #web.qb-on) :is(#shortcuts,#memo) {display:none}
+  .desk #main:not([hidden]):has(#web.qb-on) {
+    flex:none;height:calc(100dvh - 44px);max-height:none;width:min(100%,980px);max-width:100%;
+    padding:2px;margin:0
+  }
+  .desk #main:has(#web.qb-on) > :is(.title,#taskDock,#tools) {display:none}
+  #paper #web.qb-on > .qb-rail {padding-block:.2em}
+  #paper #web.qb-on .qb-rail canvas {max-height:38px;max-width:38px}
+}
+/* 画面和触点同步缩放。按美术原比例限制宽度，避免仅裁掉画布下半截。 */
+#paper #web.qb-on {
+  --qb-space:max(120px,calc(var(--qb-height) - var(--qb-head,56px) - 24px))
+}
+#paper #web.qb-on :is(.pul,.skf,.ses,.jzi,.elp,.egr,.bkp,.jug,.kal,.rly,.wve,.smm,.mdr) > canvas {
+  max-width:min(100%,calc(var(--qb-space) * var(--qb-aspect,16/9)));
+  justify-self:center
+}
+@media (min-width:960px) {
+  #main.large-copy #web.qb-on .smm {
+    grid-template-columns:minmax(0,1.36fr) minmax(min(48%,9.4em),1fr);
+    width:min(100%,55em)
+  }
+}
+#paper #web.qb-on .pul {--qb-aspect:480/302}
+#paper #web.qb-on .jug {--qb-aspect:480/254}
+#paper #web.qb-on .bkp {--qb-aspect:480/308}
+#paper #web.qb-on .kal {--qb-aspect:368/264}
+#paper #web.qb-on .egr {--qb-aspect:480/256}
+#paper #web.qb-on .crn-set > canvas {max-width:min(540px,calc(var(--qb-space) * 320 / 216))}
+#paper #web.qb-on .mth-frame {max-width:min(100%,calc(var(--qb-space) * 300 / 172));margin-inline:auto}
+#paper #web.qb-on .vcr-inset > canvas {max-width:min(100%,calc(var(--qb-space) * 25 / 16));margin-inline:auto}
+#paper #web.qb-on .pawPlaces {
+  max-width:min(100%,calc((var(--qb-space) - 3.65em) * 336 / 116));
+  margin-inline:auto
+}
+@container pawstage (max-width:32em) {
+  #paper #web.qb-on .pawPlaces {max-width:min(100%,max(13em,calc((var(--qb-space) - 3.65em) * 168 / 116)))}
+}
+@media (max-height:555px) {
+  @container (min-width:480px) {
+    #paper #web.qb-on .lgn {
+      display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:0 .5em;
+    }
+    #paper #web.qb-on .lgn-board {display:contents}
+    #paper #web.qb-on .lgn-board canvas {
+      grid-area:1/1/4/2;align-self:start;justify-self:center;
+      max-width:min(100%,calc((var(--qb-space) - .55em) * 16 / 9));
+    }
+    #paper #web.qb-on .lgn-letters {grid-column:1/-1}
+    #paper #web.qb-on .lgn .lgn-label {text-wrap:balance}
+    #paper #web.qb-on .lgn-row button[data-act=lgnPull] {flex:1;min-width:0;padding-inline:.12em}
+  }
+  @container (min-width:475px) and (min-width:22em) {
+    #paper #web.qb-on .lead > :is(.smm,.mdr) {
+      width:100%;max-width:none;grid-template-columns:minmax(0,1.26fr) minmax(10em,1fr)
+    }
+  }
+  @container (min-width:568px) and (min-width:34em) {
+    #paper #web.qb-on .lead > :is(.jug,.bkp,.kal,.rly) {
+      width:100%;grid-template-columns:minmax(0,1.52fr) minmax(12.8em,1fr)
+    }
+  }
+}
+#paper #web.qb-on .stlShot {
+  max-width:calc((var(--qb-space) - 1em) * 2.34)
+}
+#paper #web.qb-on .kpsImage {
+  max-width:calc((var(--qb-space) - 2.1em) * 2);margin-inline:auto
+}
+@media (max-height:555px) and (min-width:510px) {
+  #paper #web.qb-on .ndlSeat canvas {max-width:min(100%,10.5em,max(4.8em,calc((var(--qb-space) - 6em) * 1.25)))}
+  #paper #web.qb-on .cnd-stage {align-items:start}
+  #paper #web.qb-on .cnd-pane {
+    max-width:calc((var(--qb-space) - 4em) * 320 / 154);margin-inline:auto
+  }
+}
+
+
+/* 短横屏给返回栏留出空间，连同触点按原比例缩放画框。 */
+@media (max-height:500px) and (orientation:landscape) {
+  #paper #web.qb-on .pkt-view {width:100%;max-width:calc(var(--qb-space) * 304 / 168);margin-inline:auto}
+  #paper #web.qb-on .oac-picture {max-width:calc(var(--qb-space) * 384 / 224);margin-inline:auto}
+  #paper #web.qb-on .clk-view {max-width:calc(var(--qb-space) * 336 / 194);margin-inline:auto}
+  #paper #web.qb-on .jog-board {max-width:calc(var(--qb-space) * 320 / 154);margin-inline:auto}
+  #paper #web.qb-on .ndlSeat canvas {max-width:min(100%,10.5em,max(3.5em,calc((var(--qb-space) - 6em) * 1.25)));margin-block:.08em}
+  #paper #web.qb-on .cnrPick button {padding-block:.25em}
+  #paper #web.qb-on .dkp-file canvas {width:3em}
+  #paper #web.qb-on .pgr-lcd {padding:.12em .4em;line-height:1.16}
+  #paper #web.qb-on .pgr-bodytext {min-height:0;line-height:1.28;padding:0;letter-spacing:0}
+  #paper #web.qb-on .pgr-readtime strong {font-size:1.14em}
+  #paper #web.qb-on .pgr-readtime {margin:.08em 0}
+  #paper #web.qb-on .cbx-grid {gap:.1em;padding:.08em;align-self:center}
+  #paper #web.qb-on .cbx-grid .cbx-key {min-height:max(42px,1.36em);padding-block:.03em;line-height:1.12}
+  #paper #web.qb-on .pawPlaces {max-width:min(100%,max(8.4em,calc((var(--qb-space) - 3.85em) * 336 / 116)))}
+  #paper #web.qb-on .pawLot span {line-height:1.1;padding:.04em 0}
+}
+@container pawstage (max-width:12em) {
+  #paper #web.qb-on .pawPlaces {max-width:min(100%,max(7em,calc((var(--qb-space) - 2.65em) * 112 / 116)))}
+}
+/* 纸电影看近景时，给放映窗留出侧边和刻度板的一部分宽度。 */
+#paper #web.qb-on[data-bench=grt] > .sheet{width:calc(100% - .75em)}
+@container (width > 32em) {
+  #paper #web.qb-on[data-bench=grt] .grt-table{grid-template-columns:minmax(0,1fr) min(13.25em,31%)}
+}

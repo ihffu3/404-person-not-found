@@ -1,0 +1,125 @@
+/* C6 市民体育。只改联机附条，原件看得见折角和稿签。 */
+.web .race {
+  margin:.9em auto; container-type:inline-size; line-height:1.68;
+  min-width:0; font-family:var(--w-sans)
+}
+.web .race-message,.web .race-added,.web .race-reunion {
+  margin:.65em 0; padding:.55em .8em; border-left:.23em solid var(--w-link);
+  background:var(--w-tint); color:var(--w-ink); font-size:.94em
+}
+.web .race-team,.web .race-tabs,.web .race-types,.web .race-line {
+  display:flex; flex-wrap:wrap; gap:.63em .8em; align-items:center
+}
+.web .race-team {padding:.6em .75em; border:1px solid #ddc8a4; background:#fff1ce; gap:.4em 1.1em}
+.web .race-team span {font-weight:600; font-size:.94em}
+.web .race-team b {
+  display:inline-block; font-size:.86em; color:#fff5df; background:#a94035;
+  border:1px solid #963f30; margin-right:.16em; padding:.08em .42em
+}
+.web .race-track {
+  max-width:42em; margin:.7em auto; padding:.4em .62em .55em; color:#effef5;
+  background:#224f45; border:1px solid #123b32; box-shadow:inset 0 0 0 3px #396d5a
+}
+.web .race-track button,.web .race-trackhead {
+  display:grid; width:100%; align-items:center; grid-template-columns:3.3em minmax(0,1fr) 4.2em;
+  text-align:center; padding:.16em .3em; min-height:35px
+}
+.web .race-trackhead {color:#f2f2d2; font-size:.9em}
+.web .race-track button {line-height:1.4; color:#edf8e8; border:1px solid transparent}
+.web .race-track button canvas {width:100%; max-width:411px; height:auto; image-rendering:pixelated; margin:auto}
+.web .race-track button:hover {background:#346e60; border-color:#e7f9db}
+.web .race-track button[aria-pressed=true] {background:#fff3ae; color:#203a31; border-color:#fff9df; text-decoration:underline}
+.web .race-track button b {font:700 1.17em/1.5 var(--w-mono)}
+.web .race-track button time {font-weight:bold; letter-spacing:-.04em}
+.web .race-award {
+  display:block; padding:.65em; margin:1em auto; width:min(100%,550px); color:#604332;
+  background:#846950; border:1px solid #735239; box-shadow:inset 0 0 0 2px #b59162
+}
+.web .race-award canvas {width:100%; height:auto; image-rendering:auto; box-shadow:1px 3px 5px #382d2a66}
+.web .race-award span {
+  display:inline-block; margin-top:.7em; font-size:.9em; padding:.26em .95em; line-height:1.5;
+  background:#fff3d8; border:1px solid #644432; box-shadow:2px 2px #443027
+}
+.web .race-award:hover span {background:#ffe392; text-decoration:underline}
+.web .race-award:active span {box-shadow:inset 2px 2px #8159364f}
+.web .race-galley,.web .race-book {
+  padding:.86em 1em; background:#fffbed; border:1px solid #b7a17b;
+  box-shadow:1px 2px 0 #c1ad8d,3px 4px 0 #eee0bd; font-family:var(--w-song); color:#402e27
+}
+.web .race-folio {
+  font-size:.91em; letter-spacing:.04em; border-bottom:3px double #925745;
+  color:#833a2c; padding-bottom:.48em; margin-bottom:.72em
+}
+.web .race-line {margin:.5em 0 .6em; line-height:1.8}
+.web .race-line b {margin-right:auto; font-size:1.17em}
+.web .race-line button {font-size:1.14em; padding:.23em .42em; border:1px dashed #a88061; line-height:1.6}
+.web .race-line button span {
+  display:inline-grid; place-content:center; width:1.75em; height:1.75em; line-height:1.45;
+  font-weight:bold; margin-left:.15em; border:2px solid transparent; border-radius:50%
+}
+.web .race-line button[aria-pressed=true] {background:#fff2c7; border-color:#9b372e}
+.web .race-line button[aria-pressed=true] span {color:#891f1d; border-color:#b83027; transform:rotate(-9deg)}
+.web .race-line button:hover {background:#ffedcf}
+.web .race-types {margin:1em 0; gap:.55em}
+.web .race-types > span {margin-right:.38em; font-size:.91em}
+.web .race-review {display:flex; flex-wrap:wrap; align-items:center; gap:.45em .7em}
+.web .race-review span {flex:1 1 18em}
+.web .race-review .tool {min-height:42px; padding:.36em .62em; font:inherit}
+.web .race-type {
+  min-width:2.22em; font:700 1.12em/1.8 var(--w-song); color:#2a353c;
+  background:linear-gradient(#e9e5df,#bac2bf); border:1px solid #574f45;
+  box-shadow:inset 2px 2px 0 #fff9f1,2px 3px 0 #67574e
+}
+.web .race-type[aria-pressed=true] {color:#fffaf1; background:#973930; box-shadow:inset 2px 3px #632e2d}
+.web .race-type:hover {outline:1px dashed #a1352f; outline-offset:1px}
+.web .race-type:focus-visible {outline:3px solid #175bc5}
+.web .race-tabs {gap:3px; margin-bottom:4px}
+.web .race-tab {
+  background:#e7dabf; color:#5e3929; border:1px solid #ad9573;
+  padding:.44em .8em; font:.94em/1.5 var(--w-mono); flex:1 1 auto
+}
+.web .race-tab[aria-pressed=true] {background:#903028; color:#fffde7; text-decoration:underline; text-underline-offset:.2em}
+.web .race-tab:hover {box-shadow:inset 0 -3px #cc8f64}
+.web .race-book {padding-left:2.25em; position:relative; line-height:1.83}
+.web .race-book::before {
+  content:""; position:absolute; width:1.22em; left:.32em; top:.3em; bottom:.3em;
+  background:radial-gradient(circle at 50% .85em,#876f5f 0 .19em,#e8d7b7 .2em .28em,transparent .29em) 0 0/100% 2.1em;
+  border-right:1px dashed #ab8760
+}
+.web .race-book h2 {font:700 1.32em/1.52 KaiTi,STKaiti,var(--w-song); color:#632d28; margin:0}
+.web .race-book .race-margin {font:1em/1.7 KaiTi,STKaiti,var(--w-song); color:#794a34; border-top:1px dashed #bc996d; padding-top:.68em}
+.web .race-page {font:.9em/1.4 var(--w-mono); color:#7b5847; text-align:center}
+.web .race-glass,.web .race-pair {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(11.5em,100%),1fr)); gap:.85em;
+  padding:1.1em; background:linear-gradient(126deg,transparent 25%,#ffffff3b 26% 32%,transparent 33% 70%,#ffffff38 71% 84%,transparent 85%),#617f7b
+}
+.web .race-pair {background:#a88a68; padding:.7em}
+.web .race-pair span,.web .race-leaf {
+  display:block; padding:.87em .62em; min-width:0; background:#fff1cb; color:#533b29;
+  border:1px dashed #9d7d42; text-align:center; font-family:var(--w-song); box-shadow:2px 3px #36272a59
+}
+.web .race-pair b {display:block; font:700 1.04em/1.64 var(--w-mono); color:#932f2c}
+.web .race-leaf:hover,.web .race-leaf[aria-pressed=true] {background:#ffdc87; text-decoration:underline; text-underline-offset:.24em}
+@container (max-width:25em) {
+  .web .race-track {padding-inline:.25em}
+  .web .race-track button,.web .race-trackhead {grid-template-columns:2.6em minmax(0,1fr) 3.5em; padding-inline:0}
+  .web .race-line button {font-size:1em}
+  .web .race-line b,.web .race-types > span {flex-basis:100%}
+  .web .race-tab {flex:1 1 43%; padding-inline:.32em}
+  .web .race-type {min-width:2em; font-size:1em}
+  .web .race-book {padding:.72em .63em .75em 1.72em}
+}
+@container (max-width:15em) {
+  .web .race-trackhead span {display:none}
+  .web .race-track button,.web .race-trackhead {grid-template-columns:1fr 1fr}
+  .web .race-track button canvas {grid-column:1/-1; grid-row:2; width:100%}
+  .web .race-line {gap:.32em; margin:.25em 0}
+  .web .race-line button {flex:1 1 100%; padding:.12em}
+  .web .race-galley .race-folio {line-height:1.36; margin-bottom:.35em; padding-bottom:.35em}
+  .web .race-types {gap:.35em; margin:.6em 0}
+  .web .race-type {flex:1 1 18%; min-width:1.85em; padding-inline:.12em}
+  .web .race-galley {padding:.59em}
+}
+@media (pointer:coarse) {
+  .web .race-tab,.web .race-type,.web .race-track button,.web .race-line button {min-height:42px}
+}

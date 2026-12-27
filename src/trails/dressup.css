@@ -1,0 +1,57 @@
+/* 翻领衣橱的纸相框和缝线。 */
+.dlx,.dlx-photo,.dlx-reply{
+ --w-link:#834225;--w-tint:#fff0b4;--w-key:#7b3257;--w-on:#fffadc;
+ background:#ffefca;color:#4b2942;border:1px solid #793755;box-shadow:2px 2px #75345435;
+ min-width:0;margin:.48em auto;line-height:1.5;overflow-wrap:anywhere
+}
+.dlx{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;
+ padding:.52em;gap:.7em;max-width:47em;container-type:inline-size;
+ background:repeating-linear-gradient(90deg,#fff2d3 0 8px,#ffebc5 8px 16px)
+}
+.dlx>*{min-width:0}
+.dlx-stage{margin:0;background:#fffdf1;border:1px solid #9c573d;box-shadow:1px 2px #9c573d55;padding:.32em}
+.dlx canvas,.dlx-photo canvas,.dlx-reply canvas,.dlx-badge canvas{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.dlx-stage canvas{width:100%}
+.dlx-stage figcaption{text-align:center;font-size:.94em;color:#642f49;line-height:1.43;padding:.21em 0 0}
+.dlx-set,.dlx-row{display:grid;gap:.36em}
+.dlx-row{align-items:stretch;grid-template-columns:2.4em repeat(4,minmax(0,1fr));gap:.28em}
+.dlx-row b{align-self:center;color:#773453}
+.web .dlx .dlx-btn{
+ color:#672d44;background:linear-gradient(#fffcf9,#fbe1da);border:1px solid #9b4358;
+ line-height:1.4;font-weight:bold;box-shadow:inset 1px 1px #fff,0 2px #a86062;
+ min-width:0;min-height:2.1em;padding:.25em .22em;border-radius:4px;
+}
+.web .dlx .dlx-btn[aria-pressed=true]{box-shadow:inset 1px 2px #4d2044;background:#883356;color:#fff6da;text-decoration:underline;text-underline-offset:.2em}
+.web .dlx .dlx-btn:is([data-act=dlxTurn],[data-act=dlxFold],[data-act=dlxWear]){background:#ffe18a;border-color:#91542a;box-shadow:inset 0 1px #fff7ac,0 2px #b36a37}
+.web .dlx .dlx-btn:hover{background:#fffefa;color:#542649}
+.web .dlx .dlx-btn:active{box-shadow:inset 1px 2px #693451}
+.web .dlx :focus-visible{outline:3px solid #176272;outline-offset:1px}
+.dlx-strip,.dlx-photo,.dlx-reply,.dlx-badge{display:flex;flex-wrap:wrap;align-items:center;gap:.42em .62em}
+.dlx-strip{justify-content:center;margin-top:.42em}
+.dlx-gift,.dlx-back{background:#fff9e7;border:1px dashed #a66956;padding:.65em}
+.dlx-gift strong,.dlx-back strong{color:#7b2443}
+.dlx-back p,.dlx-gift p{color:inherit;margin:.45em 0;font:inherit;text-indent:0}
+.dlx-photo,.dlx-reply{max-width:33em;padding:.5em}
+.dlx-photo canvas{width:10em;margin:auto}
+.dlx-photo figcaption,.dlx-reply div{flex:1 1 12em;min-width:0}
+.dlx-reply canvas,.dlx-badge canvas{width:4em;border:1px solid #753349}
+.dlx-badge{gap:.42em;background:#ffefd8;color:#483040;padding:.15em .36em;border:1px dashed #8a4d5a}
+.dlx-badge canvas{width:3.2em}
+@container(max-width:42em){
+ .dlx{grid-template-columns:100%;justify-content:center}
+ .dlx-stage{width:min(100%,13em);margin:auto}
+}
+@container(max-width:25em){
+ .dlx-stage{width:min(100%,10.5em)}
+ .dlx-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dlx-row b{display:none}
+ .web .dlx .dlx-row .dlx-btn{padding-inline:.08em}
+}
+@container(max-width:14.5em){
+ .dlx-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dlx-row b{display:block;grid-column:1/-1;text-align:center}
+}
+@container(max-width:10.5em){
+ .dlx-row{grid-template-columns:100%}
+}

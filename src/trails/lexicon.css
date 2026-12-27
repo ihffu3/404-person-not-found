@@ -1,0 +1,111 @@
+.lex-desk,.lex-photo,.lex-back {
+ --lex-ink:#312c50; --lex-line:#615783; --lex-key:#f6f2ff;
+ font:1em/1.55 "Microsoft YaHei","PingFang SC",sans-serif;
+ container-type:inline-size; max-width:100%; min-width:0; margin:.76em auto;
+ color:var(--lex-ink); overflow-wrap:anywhere
+}
+.lex-desk {
+ padding:.62em; background:linear-gradient(130deg,#dbdcf4,#bfbde6);
+ border:2px solid #554e7c; box-shadow:inset 2px 2px white,inset -3px -3px #807ba5,2px 3px #42345435;
+ border-radius:.66em
+}
+.lex-desk [hidden] {display:none!important}
+.lex-desk canvas,.lex-book canvas,.lex-photo canvas,.lex-back canvas {
+ display:block; image-rendering:pixelated; width:100%; height:auto; max-width:100%
+}
+.lex-desk :is(.lex-head,.lex-rail),.lex-book .lex-rail {
+ display:flex; flex-wrap:wrap; gap:.45em; align-items:center; min-width:0
+}
+.lex-desk .lex-head {
+ justify-content:space-between; color:#fff; text-shadow:1px 1px #302550;
+ background:linear-gradient(105deg,#39396e,#685197 68%,#5672a4); padding:.39em .85em; border-radius:.23em
+}
+.lex-head strong {letter-spacing:.09em}
+.lex-head strong::before {
+ content:""; display:inline-block; margin-right:.5em; width:.85em; height:1em; box-shadow:1px 1px #282341;
+ background:linear-gradient(90deg,#fff6c1 0 42%,#b14e41 42% 56%,#fff6c1 56%); vertical-align:middle
+}
+.lex-head span {font-size:.89em; color:#fff3b9}
+.lex-desk :is(button,.lex-stage,input):focus-visible,.lex-back :is(button,input):focus-visible {
+ outline:3px solid #bd3357; outline-offset:2px
+}
+.lex-order {background:#fff8db; color:#513741; margin:.52em 0; padding:.36em .64em; border:1px solid #b39461; font-size:.96em}
+.lex-order b {color:#87352c}
+.lex-desk .lex-key,.lex-back .lex-key {
+ padding:.32em .63em; min-width:0; border:1px solid var(--lex-line); background:var(--lex-key);
+ box-shadow:inset 1px 1px #fff,inset -1px -2px #b4b4cf,0 1px #635780;
+ font:inherit; color:var(--lex-ink); line-height:1.45; border-radius:.29em
+}
+.lex-desk .lex-key:disabled {color:#565376; border-color:#8b84ac; opacity:.78}
+.lex-desk .lex-key[aria-pressed=true] {
+ background:#4d497f; color:#fff; box-shadow:inset 1px 2px #2d2953,inset -1px -1px #938dcc
+}
+.lex-desk .lex-key:not(:disabled):hover,.lex-back .lex-key:hover {border-color:#76374c; background:#ffedaf; color:#482b42}
+.lex-tabs {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.46em}
+.lex-tabs .lex-key {padding:.28em}
+.lex-tabs b,.lex-tabs small {display:block}
+.web .lex-tabs .lex-key small {font-size:.84em; color:inherit}
+.lex-tabs .lex-key[aria-pressed=true] b::before {content:"▸ "}
+.lex-top {display:grid; grid-template-columns:minmax(0,1.23fr) minmax(0,1fr); align-items:stretch; margin:.68em 0; gap:.7em}
+.lex-stage {min-width:0; background:#373452; color:#fff; padding:.38em; border:2px solid #595783; box-shadow:inset 2px 2px #27243c,1px 1px #fff; align-self:center}
+.lex-stage canvas {border:1px solid #191635}
+.lex-stage canvas[data-lex=table] {cursor:pointer}
+.lex-stage output {display:block; padding:.28em .23em .01em; font-size:.87em; text-align:center}
+.lex-panel {display:flex; flex-direction:column; justify-content:center; min-width:0; gap:.44em; background:#e8f3e1; padding:.56em; border:2px inset #9ca69f}
+.lex-prompt {font-weight:700; color:#234838; font-size:1em}
+.lex-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6em}
+.lex-pair .lex-key {padding:.28em .38em .38em; background:#fff9eb}
+.lex-pair .lex-key[aria-pressed=true] {background:#375e50; box-shadow:inset 1px 2px #234139,inset -1px -1px #7cba9a}
+.lex-pair canvas {margin:0 auto; width:min(100%,5.6em); background:#c5dddf; border:1px solid #779392}
+.lex-pair span {display:block; margin-top:.2em; font-size:.91em; font-weight:bold}
+.lex-example {min-height:3.1em; color:#354f47; font-size:.9em}
+.lex-actions {font-size:.94em}
+.lex-actions [data-act=lexSend] {color:#602b26; font-weight:bold; background:#ffdb82; border-color:#925443; box-shadow:inset 1px 1px #fff7c5,inset -1px -2px #db954e,0 1px #804531}
+.lex-info {padding:.48em .12em .19em; color:#523151; font-weight:600}
+.web .lex-desk>small {display:block; font-size:.85em; color:#3a385e}
+.lex-gift,.lex-back {
+ background:#fff8d9; color:#4a3143; padding:.75em .94em; border:1px solid #9c794e;
+ box-shadow:2px 2px #73494d21; margin-top:.78em
+}
+.lex-gift>b,.lex-back>b {color:#8b392f}
+.web .lex-gift .jump,.web .lex-back .jump,.web .lex-photo .jump {color:#395785}
+.lex-book {padding:.56em; background:#f0e7d2; border:1px solid #a38a66; margin:.54em auto; max-width:38em; min-width:0}
+.lex-book b {font-size:.91em}
+.lex-book canvas {margin:.4em 0; cursor:ew-resize; touch-action:pan-y pinch-zoom; user-select:none}
+.lex-book .lex-rail {justify-content:center; font-size:.91em; margin-top:.55em}
+.lex-book input[type=range] {flex:1 1 7em; min-width:0; max-width:100%; accent-color:#5a568f; padding:0; height:1.55em; background:none; border:none}
+.lex-book output {font-variant-numeric:tabular-nums; margin-inline-end:auto}
+.lex-photo,.lex-back {max-width:39em}
+.lex-photo {padding:.54em; background:#fffbe5; border:1px solid #ae996f; box-shadow:1px 2px #352b4438}
+.lex-photo figcaption {margin-top:.4em; font-size:.93em}
+.lex-back canvas[data-lex=gift] {max-width:27em; margin:.42em 0}
+@container (max-width:35em) {
+ .lex-top {grid-template-columns:minmax(0,1fr)}
+ .lex-stage canvas {max-width:23em; margin-inline:auto}
+ .lex-pair canvas {width:min(100%,4.3em)}
+ .lex-actions .lex-key {flex:auto}
+ .lex-example {min-height:0}
+}
+@container (max-width:21em) {
+ .lex-desk .lex-head {gap:.1em .5em; padding:.32em .5em}
+ .lex-order {padding:.36em; font-size:.93em}
+ .lex-tabs {gap:.37em}
+ .lex-tabs .lex-key {font-size:.92em; padding:.27em .11em}
+ .lex-tabs .lex-key[aria-pressed=true] b::before {content:""}
+ .lex-panel,.lex-book,.lex-gift {padding:.4em}
+ .lex-pair {gap:.36em}
+ .lex-pair .lex-key {padding:.3em .13em}
+ .lex-book input[type=range] {order:-1;flex-basis:100%}
+ .lex-book output {width:100%; text-align:center}
+ .lex-desk .lex-key,.lex-book .lex-key {padding-inline:.32em}
+}
+@container (max-width:15em) {
+ .lex-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lex-pair span {font-size:.89em}
+ .lex-actions .lex-key {flex-basis:100%}
+ .lex-book .lex-key {flex:auto}
+ .lex-stage {padding:.22em}
+}
+@media(max-width:430px) {
+ .lex-desk,.lex-back {padding:.36em}
+}

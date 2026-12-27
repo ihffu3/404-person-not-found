@@ -1,0 +1,113 @@
+/* 周三来信。相册、时间条与点歌盒使用同一张照片上的蓝色。 */
+.web .wani {
+  container-type:inline-size; margin-block:.85em; min-width:0;
+  font-family:var(--w-sans); line-height:1.65
+}
+.web .wani-ledger,.web .wani-timetable button,.web .wani-skins,.web .wani-keys,.web .wani-to,.web .wani-tabs {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.48em .64em
+}
+.web .wani-ledger {
+  border:1px solid #57889e; border-bottom:0; justify-content:space-between;
+  padding:.42em .8em; color:#bfdfec; background:#163c51; font-size:.9em
+}
+.web .wani-timetable {border:1px solid #598398; background:#0c283a}
+.web .wani-timetable button {
+  width:100%; color:#eefbff; text-align:left; padding:.54em .8em;
+  border-bottom:1px dashed #527a95
+}
+.web .wani-timetable button:last-child {border-bottom:0}
+.web .wani-timetable time {font-weight:bold; color:#ffbd73; font-size:1.15em}
+.web .wani-timetable b {flex:1 1 7em; min-width:0; font-weight:500}
+.web .wani-timetable button span {margin-left:auto; color:#ffdd8f}
+.web .wani-timetable button:hover {background:#2a5570; text-decoration:none}
+.web .wani-timetable button[aria-pressed=true] {background:#255275; box-shadow:inset 4px 0 #ffcd77}
+.web .wani-timetable button[aria-pressed=true] b {text-decoration:underline; text-underline-offset:.24em}
+.web .wani-say,.web .wani-proof {
+  padding:.48em .7em; background:var(--w-tint); color:var(--w-ink);
+  margin:.55em 0; font-size:.94em
+}
+.web .wani-proof {border-inline-start:3px solid var(--w-link); color:var(--w-link)}
+.web .wani-say:empty {display:none}
+.web .wani-photo,.web .wani-letter {margin:.6em auto; max-width:min(100%,540px)}
+.web .wani-photo {padding:.45em; border:1px solid #749b97; box-shadow:2px 3px 0 #23575b45; background:#fffef2}
+.web .wani-photo canvas,.web .wani-letter canvas {width:100%; height:auto; image-rendering:pixelated}
+.web .wani-photo figcaption {margin-top:.35em; text-align:center; color:#345062; font:.96em/1.4 var(--w-mono),var(--w-sans)}
+.web .wani-tabs {justify-content:center; padding:.45em 0}
+.web .wani-tab {
+  color:var(--w-link); background:var(--w-tint); border:1px solid var(--w-quiet);
+  font-size:.93em; font-weight:500; padding:.36em .76em; line-height:1.5;
+  box-shadow:1px 2px 0 var(--w-edge)
+}
+.web .wani-tab[aria-pressed=true] {
+  background:var(--w-key); color:var(--w-on); box-shadow:inset 1px 2px 0 #0003;
+  font-weight:bold
+}
+.web .wani-tab[aria-pressed=true]::before {content:"✓ "}
+.web .wani-label {font-weight:bold}
+.web .wani-receipt,.web .wani-added {
+  border-left:.28em solid #f6ba6c; padding:.75em 1em; background:#102c42; margin:.7em 0
+}
+.web .wani-receipt b,.web .wani-added b {color:#ffdc99}
+.web .wani-receipt p:last-child,.web .wani-added p:last-child {margin-bottom:0}
+.web .wani-added time {font-size:1.09em; color:#f9bb73; font-weight:bold; margin-right:.9em}
+.web .wani-added .choices {margin-bottom:0}
+.web .wani[data-wani=hutwaves],.web .wani[data-wani=hutdad] {
+  background:var(--w-paper); border:1px dashed var(--w-link); color:var(--w-ink); padding:.8em 1em
+}
+.web .wani-box {
+  --wani-case:#324a69; --wani-rim:#7296a1; --wani-deep:#172b47;
+  max-width:34em; margin:.4em auto; padding:.68em .85em; border:2px solid #0d172f;
+  background:linear-gradient(var(--wani-case),var(--wani-deep));
+  box-shadow:inset 0 2px #e4fdff8c,inset -2px -3px #0f2039a1,3px 3px #0c1c2c5c
+}
+.web .wani-box.wani-aqua {--wani-case:#279b9e; --wani-rim:#a3e1c4; --wani-deep:#20546b}
+.web .wani-panel {display:flex; gap:.72em; align-items:stretch}
+.web .wani-speaker {
+  min-width:3.1em; width:31%; background:radial-gradient(#081b2d 2px,transparent 2.2px) 0 0/7px 7px,#385670;
+  border:1px solid var(--wani-rim); box-shadow:inset 2px 3px 4px #102844bf
+}
+.web .wani-panel canvas {
+  width:36%; min-width:0; object-fit:contain; height:auto; background:#104966;
+  border:2px solid #13293f; box-shadow:1px 1px 0 #cdfff9ab
+}
+.web .wani-lcd {
+  display:flex; flex:1; min-width:0; flex-direction:column; justify-content:center;
+  background:repeating-linear-gradient(#ffffff05 0 2px,transparent 2px 4px),#0c243a;
+  color:#ffda89; border:1px solid #071933; padding:.55em .95em;
+  box-shadow:inset 1px 2px 3px #030d1f,1px 1px var(--wani-rim)
+}
+.web .wani-lcd b {font-size:1.23em; letter-spacing:.21em}
+.web .wani-lcd small {font-size:.8em; color:#d1fcea}
+.web .wani-lcd span {color:#d4ede9; font-size:.81em}
+.web .wani-keys {margin-top:.72em; gap:.4em .54em}
+.web .wani-track {
+  background:linear-gradient(#f8fbf1,#cfdee5 50%,#bbc9d2 51%,#dee9f2);
+  color:#102a46; padding:.46em .8em; border:1px solid #071327; line-height:1.4;
+  font-size:.88em; font-weight:bold; box-shadow:inset 1px 1px #fff,2px 2px #0d1e38;
+  flex:1 0 auto
+}
+.web .wani-track:last-child {background:linear-gradient(#ffe7ab,#ffb26a)}
+.web .wani-track:hover {filter:brightness(1.06)}
+.web .wani-track:active {box-shadow:inset 1px 2px 2px #172c49a0}
+.web .wani-beat {font-size:.86em; margin-top:.68em; color:#edfff3}
+.web .wani-skins {margin-top:.72em; justify-content:center}
+.web .wani-skins b {font-size:.9em}
+@container (max-width:24em) {
+  .web .wani-box {padding:.6em}
+  .web .wani-panel {gap:.41em}
+  .web .wani-lcd {padding:.45em .65em}
+  .web .wani-to {display:grid; grid-template-columns:minmax(0,1fr)}
+  .web .wani-tabs,.web .wani-skins {gap:.4em}
+  .web .wani-tab {font-size:.9em; padding:.36em .52em}
+}
+@container (max-width:16em) {
+  .web .wani-panel {display:grid; grid-template-columns:minmax(0,1fr)}
+  .web .wani-panel canvas {width:100%; max-height:5em}
+  .web .wani-speaker {width:100%; min-height:1.5em}
+  .web .wani-timetable button {gap:.2em; padding:.45em}
+  .web .wani-timetable button span {display:none}
+  .web .wani-timetable b {flex-basis:100%}
+}
+@media (pointer:coarse) {
+  .web .wani-tab,.web .wani-track {min-height:41px}
+}

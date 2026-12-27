@@ -1,0 +1,105 @@
+/* 早年首页的 88 × 31 换链小图，下面一层为本机试挂夹。 */
+.web .sgn-board,.web .sgn-desk,.web .sgn-added,.web .sgn-info{
+  min-width:0; max-width:100%; overflow-wrap:anywhere;
+  font-size:.95em; color:#252e48; line-height:1.55; margin-block:.82em
+}
+.web .sgn-board{
+  container-type:inline-size; border:1px solid #657697; background:#eaf1f7;
+  box-shadow:inset 0 0 0 2px #f9fcfd,0 2px #7989a6
+}
+.web .sgn-board header,.sgn-path,.sgn-test,.web .sgn-added{
+  display:flex; flex-wrap:wrap; gap:.45em .92em; align-items:center
+}
+.web .sgn-board header{
+  padding:.26em .65em; justify-content:space-between;
+  background:linear-gradient(100deg,#254b86,#39657f); color:#fff
+}
+.web .sgn-board header b{color:inherit; font-size:1em}
+.sgn-board header span{font:bold .92em monospace; letter-spacing:.07em; color:#d4f4fe}
+.sgn-body{padding:.8em}
+.sgn-line{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.66em; align-items:stretch
+}
+.sgn-line>*{min-width:0; max-width:100%}
+.web canvas[data-sgn]{
+  display:block; width:176px; max-width:100%; height:auto; aspect-ratio:88 / 31;
+  margin:0; image-rendering:pixelated; border:0; box-shadow:0 0 0 1px #3d4063
+}
+.web .sgn-banner,.web .sgn-faded,.web .sgn-tile{
+  display:flex; align-items:center; flex-direction:column; justify-content:center;
+  gap:.32em; text-align:center; min-width:0; color:#213e66;
+  padding:.4em; line-height:1.45; font-size:1em; border:1px solid #92a1b0;
+  background:#f8fcff; box-shadow:inset 1px 1px white,1px 1px #a3afb8;
+  max-width:100%; overflow-wrap:anywhere
+}
+.web button.sgn-banner span{text-decoration:underline; text-underline-offset:.17em}
+.web .sgn-faded{
+  background:repeating-linear-gradient(135deg,#f0f3f5 0 4px,#e7ebee 4px 8px);
+  border:1px dashed #5d6884; color:#39415f; gap:0
+}
+.web .sgn-faded span{
+  background:white; padding:0 .27em; font:bold 1.15em monospace; border:1px solid #a3abba;
+  color:#a53233; margin:.09em 0 .2em
+}
+.web button.sgn-faded{color:#144e82; text-decoration:underline; text-underline-offset:.13em}
+.web .sgn-tile{background:#fffefa; color:#313252; padding:.55em .42em .4em}
+.web .sgn-tile small{font-size:.92em; color:#515a70}
+.web .sgn-tile b{color:#942f29; letter-spacing:.027em}
+.web .sgn-roll b{font:bold 1.45em monospace; color:#254772; letter-spacing:.11em; margin-block:.15em}
+.web .sgn-roll .sgn-tile{border-top:3px double #5979a3}
+.web .sgn-tick{font-size:.94em; background:#dbeaf9; padding:.16em .46em; color:#254772; margin-top:auto}
+.web .sgn-tile[aria-pressed=true]{
+  border-color:#267560; outline:1px solid #267560; background:#e6ffef
+}
+.web .sgn-tile[aria-pressed=true] .sgn-tick{background:#176052; color:white}
+.web button:is(.sgn-tile,.sgn-banner,.sgn-faded):hover{
+  border-color:#254f8a; background:#fbf8e2; filter:none
+}
+.web .sgn-slip{
+  display:grid; position:relative; max-width:28em; margin:1em auto .14em;
+  background:repeating-linear-gradient(#fff5d6 0 calc(1.8em - 1px),#d7cbbb calc(1.8em - 1px) 1.8em);
+  border-inline:3px dotted #d5b584; padding:.12em .9em .4em; color:#403551;
+  line-height:1.8; box-shadow:0 2px 2px #55443d33
+}
+.sgn-slip::after{
+  content:""; position:absolute; width:15%; height:.8em; right:7%; top:-.37em;
+  transform:rotate(4deg); background:#d2ae5f66; border-inline:2px dashed #d2ae5f88
+}
+.web .sgn-slip b,.web .sgn-slip strong{color:#8e3324}
+.web .sgn-slip small{font-size:.94em; color:#5b4b3f}
+.web .sgn-desk,.web .sgn-info{
+  background:#fff9e9; border:1px solid #b8a787; padding:.58em .78em;
+  border-left:4px double #a28364
+}
+.web .sgn-desk>b,.web .sgn-test b,.web .sgn-added b{color:#543f59}
+.sgn-path{margin-top:.36em; gap:.3em .83em}
+.web .sgn-path .jump,.web .sgn-added .jump{color:#234c89; font-size:1em}
+.sgn-path span{font-weight:bold; color:#226253}
+.sgn-proof{color:#22524b; margin:.25em 0}
+.sgn-gallery{margin:.7em 0 .85em}
+.sgn-test>*{min-width:0}
+.sgn-test>div:last-child{flex:1 1 14em; overflow-wrap:anywhere}
+.sgn-test button.primary{margin-top:.44em}
+.sgn-desk .sgn-test{margin-top:.55em; padding-top:.6em; border-top:1px dashed #b8a787}
+.web .sgn-oops{font-weight:bold; color:#893320}
+.web .sgn-added{
+  border-top:1px dashed #7c92ab; background:#eef4fb; padding:.6em .74em
+}
+.web .sgn-added>div{flex:1 1 12em; min-width:0}
+.web .sgn-board :focus-visible,.web .sgn-desk :focus-visible,.web .sgn-added :focus-visible{
+  outline:3px solid #b23b07; outline-offset:2px
+}
+@container (max-width:34em){
+  .sgn-line{grid-template-columns:minmax(0,1fr); gap:.5em}
+  .web .sgn-line .sgn-tile{
+    flex-flow:row wrap; gap:.26em .62em; justify-content:center
+  }
+  .web .sgn-tick{margin-top:0}
+  .web .sgn-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:15em){
+  .web .sgn-gallery{grid-template-columns:minmax(0,1fr)}
+}
+.web .sgn-notches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#f6da99;gap:2px;width:min(7em,100%);margin:0 auto .35em;padding:2px}
+.web .sgn-notches i{display:block;height:31px;background:radial-gradient(circle at center calc(3px + var(--slot)*2.8px),#2c405b 2px,transparent 3px),repeating-linear-gradient(#bb9673 0 1px,#fff2ce 1px 3px)}
+#paper .parcel-files .rvSgnReply{margin-top:.5em;padding:.53em;background:#f7ecd1;color:#513729}

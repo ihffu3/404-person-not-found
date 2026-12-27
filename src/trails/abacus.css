@@ -1,0 +1,131 @@
+/* 珠算班 · 竹木算盘与粘在图钉下的两张纸 */
+.web .abc-desk,.web .abc-card {
+  min-width:0;width:530px;max-width:100%;margin:.8em auto;padding:5px;
+  border:1px solid #83593e;background:#fff1d3;color:#3b343d;box-sizing:border-box;
+  box-shadow:inset 0 0 0 2px #fff8e4,0 3px #986648;
+  font-size:.96em;line-height:1.55;overflow-wrap:anywhere
+}
+.web .abc-card {width:660px;padding:8px}
+.web .abc-lesson {padding:0 .38em .38em}
+.web .abc-top,.web .abc-read,.web .abc-buttons,.web .abc-links {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.36em .62em
+}
+.web .abc-top {
+  background:#214f4b;color:#fff6d7;line-height:1.45;
+  padding:.45em .55em;border-bottom:2px solid #b68753
+}
+.web .abc-top b {color:#ffe083}
+.web .abc-top span {flex:1 1 12em;min-width:0}
+.web .abc-read {
+  color:#573328;font-weight:bold;justify-content:space-between;
+  padding:.3em .25em;line-height:1.4;font-variant-numeric:tabular-nums
+}
+.web .abc-read b {color:#9b291e;font:bold 1.55em/1 Consolas,monospace}
+.web .abc-frame {
+  --slot:30px;max-width:390px;margin:0 auto;min-width:0;padding:0 10px 11px;
+  background:repeating-linear-gradient(3deg,#804537 0 6px,#934e35 6px 10px);
+  border:2px solid #48293a;border-radius:4px;
+  box-shadow:inset 0 2px #e29d5c,inset 0 -3px #582d2d,0 2px #bd8f61
+}
+.web .abc-places,.web .abc-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.web .abc-places {padding-block:4px}
+.web .abc-places b {
+  line-height:1.25;color:#ffebaf;text-align:center;font-weight:bold;white-space:nowrap;
+  text-shadow:0 1px #372236
+}
+.web .abc-grid {background:#4c3131;box-shadow:0 0 0 2px #44253a,0 2px 0 2px #d58f5d}
+.web .abc-rod {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(2,var(--slot)) 16px repeat(5,var(--slot));
+  min-width:0;
+  background:linear-gradient(90deg,#3d2932,#70503e 12%,#89614a 50%,#70503e 88%,#3d2932)
+}
+.web .abc-rod::before {
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:8px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#21192d 0 13%,#d9965a 13% 45%,#fcdd88 45% 62%,#a05a3b 62% 85%,#21192d 85%);
+  box-shadow:2px 0 #47232a77;pointer-events:none
+}
+.web .abc-beam {
+  position:relative;isolation:isolate;grid-column:1;grid-row:3;min-width:0;
+  border-block:2px solid #43253a;background:#9d5033;
+  box-shadow:inset 0 2px #f0a564,inset 0 -2px #723427
+}
+.web .abc-beam::before {
+  content:"";position:absolute;width:6px;height:6px;left:calc(50% - 3px);top:3px;
+  background:#ffeaac;box-shadow:0 0 0 1px #632f36
+}
+.web .abc-rod .abc-bead {
+  position:relative;display:grid;grid-column:1;place-items:center;
+  background:transparent;border:0;border-radius:3px;box-shadow:none;
+  margin:0 auto;padding:0;min-width:0;min-height:0;width:min(100%,94px);height:var(--slot);
+  appearance:none;touch-action:pinch-zoom;user-select:none;transform:none
+}
+.web .abc-rod button.abc-bead {cursor:ns-resize}
+.web .abc-bead canvas {
+  display:block;max-width:100%;width:100%;height:var(--slot);margin:0;
+  image-rendering:pixelated;pointer-events:none
+}
+.web .abc-rod button.abc-bead:hover canvas {filter:brightness(1.18)}
+.web .abc-slot1 {grid-row:1}
+.web .abc-slot2 {grid-row:2}
+.web .abc-slot4 {grid-row:4}
+.web .abc-slot5 {grid-row:5}
+.web .abc-slot6 {grid-row:6}
+.web .abc-slot7 {grid-row:7}
+.web .abc-slot8 {grid-row:8}
+.web .abc-rod button.abc-light {box-shadow:0 0 0 2px #ffec83;z-index:1}
+.web .abc-bead.abc-light::after {
+  content:"↑";display:grid;place-items:center;position:absolute;inset:auto;
+  background:#233743;color:#fff691;width:21px;height:21px;border-radius:50%;
+  font:bold 16px/1 Arial,sans-serif;pointer-events:none
+}
+.web .abc-bead.abc-light[data-direction="1"]::after {content:"↓"}
+.web .abc-rod button.abc-shift canvas {transform:translateY(-24%)}
+.web .abc-rod button.abc-shift[data-direction="1"] canvas {transform:translateY(24%)}
+.web .abc-rod button.abc-bead:focus-visible {
+  outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 4px #126662;z-index:2
+}
+.web .abc-feedback,.web .abc-position {font-weight:bold;color:#254b45;padding:.52em .1em .18em}
+.web .abc-help {font-size:.9em;color:#6c453e}
+.web .abc-live {position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+.web .abc-buttons,.web .abc-links {margin:.45em 0;gap:.42em}
+.web .abc-key {
+  background:#ffebbb;color:#522e2f;line-height:1.35;border:1px solid #8a5235;min-height:32px;
+  padding:.34em .58em;box-shadow:inset 1px 1px #fff8dd,inset -1px -2px #d7995d;border-radius:2px
+}
+.web .abc-key:hover {background:#ffda8a}
+.web .abc-key.abc-primary,.web .abc-key[aria-pressed=true] {
+  color:#fff7de;background:#276055;border-color:#153939;
+  box-shadow:inset 1px 1px #6ca88c,inset -1px -2px #153a3b
+}
+.web .abc-key:disabled {color:#796554;background:#f1dfb9;opacity:.75;box-shadow:none}
+.web .abc-key:focus-visible,.web .abc-progress input:focus-visible {
+  outline:2px solid #6336a2;outline-offset:2px
+}
+.web .abc-card canvas {
+  display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated;margin:0 auto .4em
+}
+.web .abc-card figcaption {line-height:1.55}
+.web .abc-progress label {display:flex;gap:.55em;align-items:center;flex-wrap:wrap}
+.web .abc-progress input[type=range] {
+  min-width:0;max-width:100%;height:28px;flex:1 1 120px;
+  accent-color:#245f55;cursor:ew-resize;margin:0
+}
+.web .abc-links {gap:.45em 1em}
+@media (max-width:520px){
+  .web .abc-desk,.web .abc-card {padding:3px}
+  .web .abc-lesson {padding:0 .12em .28em}
+  .web .abc-frame {--slot:29px;padding-inline:5px}
+  .web .abc-places {font-size:.9em}
+  .web .abc-key {padding:.28em .44em}
+  .web .abc-top {gap:.15em .5em}
+}
+/* 盘上各档已有数字，窄屏把空间留给题目和珠子。 */
+@container (max-width:24em){
+  .web .abc-read>span+span{display:none}
+  .web .abc-read{padding-block:.06em}
+  .web .abc-read b{font-size:1.18em}
+  .web .abc-top{gap:0 .4em;padding:.28em .36em;line-height:1.36}
+  .web .abc-top span{flex-basis:9em}
+  .web .abc-top b{font-size:.9em}
+}

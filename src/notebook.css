@@ -1,0 +1,217 @@
+/* 便签在桌面占自己的列。窄窗留同色索引条，所有记录在同一个任务本里。 */
+#memo{transform:rotate(1.2deg);margin-top:-3vh;isolation:isolate}
+#memo .note,#memo .note:has(#also:not([hidden])){
+ padding:1.05em 1em 1.5em;color:#492e44;
+ font:500 clamp(14px,1.12vw,17px)/1.62 "Microsoft YaHei","PingFang SC",sans-serif;
+ background:linear-gradient(#fff3bc66,transparent),repeating-linear-gradient(#fff0af 0 calc(1.68em - 1px),#edd99a calc(1.68em - 1px) 1.68em);
+ background-position:0 .35em;clip-path:none;border:1px solid #dfb982;box-shadow:2px 3px #bd854c,4px 6px #ffe095,5px 8px 0 #4d2b5859
+}
+#memo .note:after{display:none}
+.guest-action,.lost-door,.web .sheet .map-caption,.mail-archive{display:flex;align-items:center;gap:.5em 1em;flex-wrap:wrap;border-left:3px solid #93633e;background:#fff2cd;color:#5c3929;padding:.6em .8em;margin:.56em 0;font-size:.93em}
+.guest-action .tool{margin-left:auto}
+details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.6}
+.mail-archive summary{cursor:pointer;color:#574470}
+.mail-story time,.shelf time.sent{font-family:Consolas,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.mail-story time{color:#5f4966}
+.web .seek-receipt{background:#fff3ce;border-left:4px solid #c48540}
+.web .seek-receipt p{font-weight:700}
+#paper .visitor{flex-wrap:wrap;padding:.36em .7em;font-size:.9em}
+#paper .visitor span{margin-right:auto}
+#paper .visitor button{min-height:28px;text-underline-offset:.22em}
+#paper .visitor button:hover{background:#fff1ad;color:#473571}
+#paper .visitor button:focus-visible{outline-color:#ffdf81}
+#memo .note:before{height:1.3em;top:-.75em;transform:rotate(-6deg)}
+#memo header,#sideNotes h2,.job-section header,.job-row>div,#jobList li{display:flex;align-items:center;justify-content:space-between;gap:.33em}
+#memo header{border-bottom:1px solid #bc8258;padding-bottom:.22em;margin:0 0 .45em}
+#jobTop{font-size:1.16em;font-weight:800;letter-spacing:.12em;color:#833d37}
+#jobDate{font-size:.93em;color:#795246;font-weight:700}
+#memo h2{font-size:.93em;line-height:1.55;font-weight:700;letter-spacing:.045em;margin:0 0 .22em;color:#7b392e}
+#memo #prompt{font-size:.99em;font-weight:550;line-height:1.68}
+#memo .clip,#memo #fullBook,#memo #also,#memo .job-link{
+ min-height:30px;text-align:left;line-height:1.45;letter-spacing:0;font-family:inherit;text-decoration:none
+}
+#memo .clip{
+ display:block;background:#ffe1a1;border:1px solid #955b44;box-shadow:inset 1px 1px #fff7d5,1px 2px #a66650;
+ font-size:.94em;color:#6e3130;margin:.55em 0 .3em;padding:.27em .5em;font-weight:700
+}
+#memo #also{color:#614374;font-size:.88em;border:0;padding:0;margin:.24em 0 0}
+#sideNotes{border-top:1px dashed #b17a5a;margin-top:.78em;padding-top:.58em}
+#sideNotes h2{color:#433a73}
+#sideNotes small{font-size:.86em;letter-spacing:0;color:#604d56;font-weight:500}
+#jobList p{font-size:.88em;color:#644a52}
+#jobList ul,.jobs{list-style:none;padding:0;margin:0}
+#jobList li{font-size:.88em;color:#493471;gap:.25em}
+#jobList li span{flex:none;font-size:.89em;color:#754b3c}
+#memo .job-link{color:#513671;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+#memo #fullBook{font-weight:700;font-size:.94em;color:#56326f;margin-top:.45em;padding-right:.4em}
+#memo #fullBook:hover,#memo #also:hover,#memo .job-link:hover,.job-row button:hover{background:#ffdd92;text-decoration:underline}
+#memo .sticker{right:-.8em;bottom:-1.28em}
+#memo .sticker .ico{width:3.75em;height:3.75em}
+#memo .note #receipt,#memo:has(#also:not([hidden])) .note #receipt{left:5%;bottom:-1.08em;right:auto;transform:rotate(-5deg);padding:.12em .55em;font-size:.82em;color:#762934}
+/* 收到第一封回信时在状态栏留一张相纸。看照片不打断操作。 */
+#status #giftKey{background:#fff2c9;color:#743752;border-color:#af7464;line-height:1.45;box-shadow:inset 1px 1px #fffff4}
+#status #giftKey:hover{background:#ffdd84;color:#41274d}
+#giftKey:focus-visible{outline:2px solid #422576;outline-offset:1px}
+@media(max-width:705px){
+ #status #giftKey{padding-inline:.27em}
+ #giftKey .got{display:none}
+}
+@media(max-width:370px){
+ #giftKey span{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.stationary) #giftKey:not([hidden]){animation:gift-stamp .55s ease-out}
+ @keyframes gift-stamp{from{box-shadow:inset 0 -1.7em #ffca6d}to{box-shadow:inset 1px 1px #fffff4}}
+}
+#status #jobBadge{display:inline-block;min-width:1.36em;line-height:1.36em;padding:0 .18em;border-radius:1em;background:#784461;color:white;margin-left:.28em}
+#taskDock{display:none;flex:none;width:100%;min-width:0;align-items:center;gap:.6em;padding:.23em .65em;margin-top:3px;font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:#593740;background:#ffefaa;border:1px solid #bb9162}
+#taskDock strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#taskDock span{white-space:nowrap}
+#taskDock span:last-child{color:#4e3071;text-decoration:underline;text-underline-offset:.16em}
+#main.wide #taskDock{display:flex}
+#paper .task-located,#paper .task-located:focus{outline:3px solid #9a3428;outline-offset:3px;box-shadow:0 0 0 7px #ffea89}
+#memo button:focus-visible,#taskDock:focus-visible,.duty-sheet button:focus-visible,#status #logKey:focus-visible{outline:3px solid #383278;outline-offset:2px}
+.job-section{margin:.78em 0 .22em;padding:.55em 0;border-top:1px dashed #b2957d}
+.job-section header{flex-wrap:wrap;color:#553d71}
+#inside .duty-sheet .job-section h3{font-size:1em}
+#inside .job-section button{min-height:33px;text-align:left}
+.job-style{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .55em;margin-top:.68em;font-size:.89em}
+.job-style span{color:#604d56;font-weight:600}
+.job-style .tool{min-height:30px;padding:.2em .6em}
+.job-modes,.job-row>div{display:flex;flex-wrap:wrap;gap:.2em .8em;justify-content:flex-start}
+.job-modes{margin:.45em 0;gap:.34em}
+#jobFind,.job-pager{display:flex;gap:.45em;align-items:center;flex-wrap:wrap}
+#jobFind{margin:.35em 0}
+#jobFind input{font:inherit;color:#473452;min-width:0;max-width:100%;flex:1 1 9em;padding:.25em .5em;background:#fffef6;border:1px solid #94776f}
+#jobFind input:focus-visible{outline:3px solid #383278;outline-offset:2px}
+.job-pager{margin-left:auto;font-size:.94em}
+.job-pager .jump:disabled{color:#766769;opacity:1}
+.job-pager span{font-variant-numeric:tabular-nums}
+.job-row{border-bottom:1px dotted #c49b78;padding:.47em .1em}
+.job-row>div span{font-size:.85em;color:#7e3631}
+.job-row>div:first-child{gap:.22em .5em}
+.job-row .job-name{font-weight:700;color:#48346c}
+.job-row .job-pin{margin-left:auto;font-size:.88em;color:#6a4533;text-decoration:underline}
+.job-row .job-pin[aria-pressed=true]{font-weight:700}
+.job-section p,.job-row .jump{font-size:.91em}
+#inside .job-row .jump{text-decoration:underline;text-underline-offset:.17em;color:#384782}
+.duty-item h3 small{display:block;font-size:.95em}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.stationary) :is(#memo .clip,#memo #fullBook,#taskDock,.job-row button):active{transform:scale(.96)}
+}
+@media(min-width:876px) and (max-width:1110px){
+ #memo .note,#memo .note:has(#also:not([hidden])){padding:.92em .72em 1.4em;font-size:13px}
+ #memo .sticker .ico{width:3.35em;height:3.35em}
+}
+@media(min-width:671px) and (max-height:610px){
+ #memo .note,#memo .note:has(#also:not([hidden])){font-size:13px}
+ #memo .note{max-height:calc(100dvh - 104px)}
+ #main[hidden]+#memo{top:13%}
+}
+@media(max-width:875px),(max-height:555px){
+ #main:not([hidden])+#memo{display:none}
+ #taskDock{display:flex}
+}
+@media(max-width:670px){
+ #main:not([hidden])+#memo,#main.short:not([hidden])+#memo{display:none}
+ #main.short:not(.wide){flex:1}
+ #memo:before{display:none}
+ #main[hidden]+#memo{margin-top:20vh}
+ #taskDock{font-size:12px;margin-top:3px;padding-inline:.43em;min-height:27px}
+}
+@media(max-width:430px) and (min-height:794px),(min-width:431px) and (max-width:670px) and (min-height:886px){
+ #main.short:not(.wide):not([hidden]){flex:0 1 auto;height:auto}
+ #main.short:not(.wide):not([hidden])+#memo{display:block;width:91%;margin:10px 0 26px}
+ #main.short:not(.wide) #taskDock{display:none}
+ #main.short+#memo .note{padding:.55em .85em .7em;font-size:13px}
+ #main.short+#memo header{float:right;margin:0;border:0;font-size:.8em}
+ #main.short+#memo #jobDate,#main.short+#memo #sideNotes h2 small,#main.short+#memo #jobList p,#main.short+#memo #jobList li:not(:first-child){display:none}
+ #main.short+#memo #jobStep{display:contents}
+ #main.short+#memo .clip,#main.short+#memo #fullBook{display:inline-block;padding:.16em .53em;font-size:1em}
+ #main.short+#memo #fullBook{position:absolute;right:4em;bottom:.75em}
+ #main.short+#memo #sideNotes{display:flex;border:0;gap:.6em;align-items:baseline;margin:0;padding:0}
+ #main.short+#memo .job-link{min-height:23px}
+ #main.short+#memo #jobList{max-width:66%}
+ #main.short+#memo #jobList li{font-size:.98em}
+ #main.short+#memo .note #receipt{bottom:-1.5em}
+}
+/* 给开场照片按可用高度留位置，窄窗仍能同时看到快门和主线。 */
+@media (width < 510px) and (max-height:684px) {
+ #main.short:not(.large-copy) .front #view{width:min(100%,max(234px,calc((100dvh - 469px)*2.32)));margin-inline:auto}
+ #main.short .front .post{gap:.25em .55em}
+ #main.short .front .post>button:last-child{margin-top:0}
+ #main.short .front .forum-bar{padding:.25em .55em}
+}
+@media (510px <= width < 671px) and (555px < height <= 745px) {
+ #main.short #tools{flex-wrap:nowrap;gap:3px}
+ #main.short #tools #lookup{flex:0 1 32%;order:0}
+ #main.short:not(.large-copy) .front #view{width:min(100%,calc((100dvh - 398px)*2.32));margin-inline:auto}
+ #main.short:not(.large-copy) #cameraControls strong{width:auto}
+ #main.short:not(.large-copy) .front .post{display:flex}
+ #main.short:not(.large-copy) .front .post>button:last-child{width:auto;margin-top:0;padding-inline:.57em}
+}
+@media (height < 568px),(min-width:671px) and (max-height:585px){
+ #main.short:not(.large-copy) #taskDock{display:none}
+}
+@media(max-width:670px){
+ #main.large-copy .front .forum-bar{display:flex;flex-wrap:wrap;gap:.16em .5em;padding:.22em .56em}
+ #main.large-copy .front .forum-bar>span{display:none}
+ #main.large-copy .front .forum-bar>.ico{width:1.5em;height:1.5em}
+ #main.large-copy .front .forum-bar :is(.smallnav,button){white-space:nowrap}
+ #main.large-copy .front .shift-brief{margin-bottom:.3em;padding-bottom:.3em}
+ #main.large-copy .front .subject{gap:.18em .38em}
+ #main.large-copy .front #cameraControls .rise{flex:1;min-width:5.75em}
+}
+@media(min-width:876px){
+ #main[hidden]+#memo{top:50%;margin:0;transform:translateY(-50%) rotate(1.2deg)}
+}
+@media(max-height:552px),(max-width:670px) and (max-height:630px){
+ #main[hidden]+#memo{display:none}
+}
+/* 横屏时把拍摄操作放到照片旁。短窗仍可直接点到快门和七楼。 */
+@media(min-width:510px) and (max-height:555px){
+ .desk:has(#main.short:not([hidden])){inset:0 0 42px;position:fixed;align-items:center;justify-content:center;padding:0 4px;min-height:0}
+ .desk:has(#main.short:not([hidden])) #shortcuts{display:none}
+ #main.short:not([hidden]){flex:none;height:calc(100dvh - 44px);max-height:none;width:min(100%,860px);padding:3px;margin:0}
+ #main.short #tools{flex-wrap:nowrap;padding:2px 0;gap:3px}
+ #main.short #tools #lookup{flex:0 1 32%;order:0}
+ #main.short .front .forum-bar{padding:.22em .65em;gap:.4em}
+ #main.short .front .content{
+  display:grid;grid-template-columns:minmax(0,min(61%,max(225px,calc((100dvh - 218px)*2.3)))) minmax(0,1fr);
+  gap:.25em .84em;align-items:center;max-width:none;font-size:13px;padding:.4em .67em
+ }
+ #main.short .front .subject{grid-column:1;grid-row:1;margin:0;gap:.26em}
+ #main.short .front .subject b{font-size:1.02em}
+ #main.short .front .subject time{font-size:.86em}
+ #main.short .front .hour{display:none}
+ #main.short .front #view{grid-column:1;grid-row:2;width:100%;margin:0;align-self:start}
+ #main.short .front #view canvas{min-height:0}
+ #main.short .front .shift-brief{grid-row:1/3;grid-column:2;align-self:start;display:block;font-size:1em;margin:0;padding:.26em}
+ #main.short .front .shift-brief b{margin-right:.35em}
+ #main.short #cameraControls{grid-row:2;grid-column:2;align-self:end;gap:.45em;justify-content:flex-start;margin:0}
+ #main.short #cameraControls strong{width:100%;font-size:1em}
+ #main.short #cameraControls .rise{padding:.43em .4em;min-width:6em}
+ #main.short #cameraControls .tool{padding:.3em .45em}
+ #main.short .front .post{display:grid;grid-template-columns:auto 1fr;grid-row:1/3;grid-column:2;align-self:start;gap:.32em .4em;margin:.3em 0 0}
+ #main.short .front .post .rise{grid-column:1/-1;margin:0;width:100%}
+ #main.short .front .post .ico{width:2.35em;height:2.35em}
+ #main.short .front .mini-note{grid-row:2;grid-column:2;align-self:end;margin:0;display:none}
+}
+@media(min-width:510px) and (max-height:555px) and (min-height:410px){
+ #main.short .front .mini-note{display:block}
+ #main.short .front .content{font-size:14px}
+}
+#memo .job-where{color:inherit;font:inherit;letter-spacing:0;text-align:left;text-decoration:underline;text-underline-offset:.2em;min-height:1.8em;padding:0}
+#memo .job-where:hover{color:#7a2d17;background:#ffdc77}
+#jobList li.job-finished{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 .45em;padding:.2em 0}
+#jobList .job-finished b{width:100%;font-weight:500;color:#734633}
+#memo .job-finished .job-link{font-size:.98em;max-width:100%;min-width:0;line-height:1.42;min-height:1.9em;white-space:normal;overflow-wrap:anywhere}
+.job-papers:not([hidden]){display:flex;align-items:baseline;gap:.14em .62em;flex-wrap:wrap;margin-block:.32em}
+#memo .job-papers .job-link,#memo .job-nearby,#inside .job-papers .job-link{
+ background:none;box-shadow:none;padding:0;border:0;color:#653529;text-align:left;font:inherit;text-decoration:underline;
+ text-underline-offset:.19em;line-height:1.55;max-width:100%;overflow-wrap:anywhere;min-height:1.9em}
+#memo .job-papers,#memo .job-nearby{font-size:.87em}
+#memo .job-nearby{color:#364584}
+#inside .job-papers{border-block-start:1px dashed #a28b71;padding-top:.4em}
+#memo .job-papers .job-link:hover,#memo .job-nearby:hover,#inside .job-papers .job-link:hover{background:#ffdd92}
+@media(pointer:coarse){#inside .job-papers .job-link{min-height:44px}}

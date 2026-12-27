@@ -1,0 +1,111 @@
+/* 礼堂手绘补景和纸样。画布不写中文，题签随网页字号。 */
+.web .mth {
+  min-width:0; margin:.86em auto; container-type:inline-size;
+  color:var(--w-ink); font-family:var(--w-sans); line-height:1.63
+}
+.web .mth canvas {display:block; margin:auto; width:100%; height:auto; image-rendering:pixelated}
+.web .mth-note,.web .mth-hint,.web .mth-return {
+  font-size:.95em; line-height:1.7; color:var(--w-ink); background:var(--w-tint);
+  border-left:.25em solid var(--w-link); padding:.47em .74em; margin:.62em 0
+}
+.web .mth-return .mth-board {margin:.75em 0; width:min(100%,450px)}
+.web .mth-return small {color:var(--w-ink)}
+.web .mth-board,.web .mth-stub,.web .mth-frame {
+  display:block; margin:.7em auto; width:min(100%,614px); padding:6px;
+  background:#121529; color:#e0f6f4; border:1px solid #545371;
+  box-shadow:inset 0 0 0 2px #303853,1px 2px #0c112099
+}
+.web .mth-stub,.web .mth[data-mth-panel=mthHat] .mth-board,.web .mth[data-mth-panel=mthGlass] .mth-board {width:min(100%,566px)}
+.web .mth[data-mth-panel=mthLens] .mth-board {width:min(100%,486px)}
+.web .mth canvas[data-mth-art=lamp] {touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.web .mth canvas[data-mth-art=lamp]:focus-visible {outline:3px solid #ffe597;outline-offset:1px}
+.web .mth[data-mth-panel=mthLens] .mth-board+.choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em;align-items:stretch}
+.web .mth button[data-act=mthDepth] {min-height:44px;padding-inline:.25em;min-width:0}
+.web .mth-stub span {
+  display:inline-block; background:#fee6b6; color:#753c38; font-weight:bold;
+  margin:.51em 0 .16em; padding:.2em .58em; border:1px solid #ffcf82; box-shadow:1px 2px #651e30
+}
+.web .mth-stub:hover span {background:#ffcf82; text-decoration:underline}
+.web .mth-stub:active span {box-shadow:inset 1px 1px #c58164}
+.web .mth-samples,.web .mth-roll {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65em; margin:.67em 0
+}
+.web .mth-samples button,.web .mth-print>button:first-child {
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:.39em;
+  padding:.4em .42em .26em; background:#2f3550; color:#ffefcc;
+  font:.91em/1.45 var(--w-sans); border:1px solid #8385a2
+}
+.web .mth-samples button {max-width:none; background:#fee4a9; color:#552c32; border:2px solid #b48653}
+.web .mth-samples canvas {max-width:136px}
+.web .mth-samples button:hover,.web .mth-samples button[aria-pressed=true] {background:#ffce7b; border-color:#ffcf6a}
+.web .mth-samples button[aria-pressed=true] {
+  box-shadow:inset 0 0 0 2px #8c3934; text-decoration:underline; font-weight:bold; text-underline-offset:.16em
+}
+.web .mth-print {min-width:0; text-align:center}
+.web .mth-print>button:first-child {width:100%}
+.web .mth-print>button:first-child:hover {background:#48536c; border-color:#ffe5a7; text-decoration:underline}
+.web .mth-print .tool {margin:.48em auto 0; font-size:.85em}
+.web .mth-frame canvas {touch-action:pinch-zoom; cursor:crosshair}
+.web .mth-frame canvas:active {cursor:grabbing}
+.web .mth-frame canvas:focus-visible {
+  outline:2px solid #a6ffdf; outline-offset:1px; box-shadow:0 0 0 4px #28468b
+}
+.web .mth-head,.web .mth-bar,.web .mth-tools,.web .mth-moves {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.42em
+}
+.web .mth-head,.web .mth-help {
+  font:.85em/1.56 var(--w-mono),var(--w-sans); padding:.23em .25em .45em;
+  color:#b1f0d1; justify-content:space-between; letter-spacing:.02em
+}
+.web .mth-help {text-align:center; padding:.43em .25em .06em; color:#ffe2a7}
+.web .mth-bar {margin:.42em 0 .55em; justify-content:center; gap:.64em}
+.web .mth-arrow {
+  min-width:2.34em; min-height:2.04em; color:#e4f8ff; background:#394567;
+  border:1px solid #929dba; box-shadow:inset 1px 1px #56678e,1px 2px #0b0f24;
+  font:bold 1.05em/1 var(--w-sans)
+}
+.web .mth-arrow:hover {color:#131931; background:#adefcd}
+.web .mth-arrow:active {box-shadow:inset 2px 1px #243550}
+.web .mth-tools {
+  display:grid; grid-template-columns:4em repeat(3,minmax(0,1fr));
+  padding:.4em .45em; border-top:1px solid var(--w-edge)
+}
+.web .mth-tools b {color:#ffc977; font-size:.92em; text-align:center}
+.web .mth-tools .tool {padding:.28em .56em; min-height:2.23em}
+.web .mth-tools+.choices {padding-top:.62em; border-top:1px solid var(--w-edge)}
+.web .mth-console>div {min-width:0}
+.mth-big {padding:.48em; background:#19152f; color:#ffedbe; font-size:.93em; text-align:center}
+.mth-big canvas {width:min(100%,900px); height:auto; image-rendering:pixelated; margin:0 auto .55em}
+@container (min-width:42em) {
+  .web .mth-console {display:grid; grid-template-columns:minmax(0,1fr) 15.2em; gap:1em; align-items:center}
+  .web .mth-console .mth-tools {grid-template-columns:repeat(3,minmax(0,1fr)); padding:.52em 0}
+  .web .mth-console .mth-tools b {grid-column:1/-1; text-align:left; font-size:.9em}
+  .web .mth-console .mth-tools .tool {padding:.38em .21em; font-size:.88em}
+  .web .mth-console .mth-frame {margin:.25em auto .64em}
+  .web .mth-console .mth-bar {gap:.46em}
+}
+@container (max-width:25em) {
+  .web .mth-frame,.web .mth-board,.web .mth-stub {padding:4px}
+  .web .mth-samples,.web .mth-roll {gap:.4em}
+  .web .mth-samples button,.web .mth-print>button:first-child {padding:.28em .25em; font-size:.89em}
+  .web .mth-tools {grid-template-columns:repeat(3,minmax(0,1fr)); padding:.45em 0; gap:.3em}
+  .web .mth-tools b {grid-column:1/-1; text-align:left; font-size:.87em}
+  .web .mth-tools .tool {padding:.38em .21em}
+  .web .mth-moves {justify-content:center; flex:1 1 100%}
+  .web .mth-arrow {min-width:2.4em}
+}
+@container (max-width:16.5em) {
+  .web .mth-samples,.web .mth-roll {grid-template-columns:minmax(0,1fr)}
+  .web .mth-samples button,.web .mth-print>button:first-child {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .web .mth-samples button {width:100%}
+  .web .mth-samples button span {text-align:center}
+  .web .mth-moves {gap:.23em; display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
+  .web .mth-arrow {min-width:0}
+}
+@container (max-width:13em) {
+  .web .mth[data-mth-panel=mthLens] .mth-board+.choices {grid-template-columns:1fr;gap:.2em}
+  .web .mth button[data-act=mthDepth] {padding-block:.14em}
+}
+@media (pointer:coarse) {
+  .web .mth-arrow,.web .mth-tools .tool,.web .mth-samples button {min-height:44px}
+}

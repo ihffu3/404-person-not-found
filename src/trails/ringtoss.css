@@ -1,0 +1,74 @@
+/* 末摊挂灯，花布前面留一根白线。 */
+.tosGame,.tosPhoto,.tosEcho{
+  box-sizing:border-box;min-width:0;max-width:100%;
+  margin:12px auto;line-height:1.55;text-align:left;overflow-wrap:anywhere;
+  color:#44303b;
+}
+.tosGame{width:44rem;border:2px solid #60314c;background:#fff2cf;box-shadow:3px 3px #6134542b}
+.tosGame canvas,.tosPhoto canvas,.tosEcho canvas{
+  display:block;width:100%;height:auto;image-rendering:pixelated;max-width:100%;
+}
+.tosBar,.tosPicks,.tosEcho,.tosBasket{
+  display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;
+}
+.tosBar{justify-content:space-between;background:#412645;padding:5px 9px;color:#ffe698}
+.tosBar b{color:#fff8d5;letter-spacing:.11em}
+.tosFelt{position:relative;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.tosMeter{
+  position:absolute;top:3px;left:4%;width:92%;height:1.5em;display:none;
+  box-sizing:border-box;background:#2c2346ee;color:#ffe5a1;
+  text-align:center;border:1px solid #ffd36e;line-height:1.4;pointer-events:none;
+}
+.tosCharging .tosMeter{display:block}
+.tosMeter i,.tosMeter span{position:absolute;left:30%;height:100%;transform:translateX(-50%)}
+.tosMeter span{background:#97425b;color:white;min-width:10%;font-weight:bold}
+.tosMeter span+span{left:75%;min-width:9%}
+.tosMeter i{top:-2px;width:4px;background:#fff81c;border:1px solid #461749;height:calc(100% + 4px)}
+.tosPad{padding:9px 11px;background:repeating-linear-gradient(#fff5d9 0 26px,#efddbd 26px 27px)}
+.tosHint,.tosEmpty,.tosBasket,.tosEcho{padding:6px 9px;border:1px solid #c38f70;background:#fffdf2}
+.tosHint{color:#274348;border-color:#65978e;background:#e3f7ec;font-weight:bold}
+.tosGame p,.tosEcho p{margin:6px 0;color:inherit;line-height:inherit;text-indent:0}
+.tosGame>p{margin:9px}
+.tosGame small{font-size:.92em;display:block;margin:5px 0}
+.tosGame button,.tosEcho button{
+  max-width:100%;min-width:0;min-height:30px;white-space:normal;
+  line-height:1.45;box-sizing:border-box;overflow-wrap:anywhere;
+}
+.tosRack,.tosDials,.tosThrows{display:grid;gap:6px;margin:6px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tosDials,.tosThrows{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tosThrows{margin-top:0}
+.tosDials{padding:6px;background:#fffdf4;border:1px solid #dbb692}
+.tosSlide{display:flex;align-items:center;gap:2px 7px;flex-wrap:wrap;min-width:0}
+.tosSlide b{color:#742843;font-variant-numeric:tabular-nums}
+.tosGame .tosSlide input[type=range]{display:block;flex:1 1 7rem;min-width:0;max-width:100%;width:0;height:27px;margin:0;accent-color:#9c2443}
+.tosGame .tosRack .tool,.tosGame .tosPicks .tool{background:#fff7e0;color:#623539;border:1px solid #a16d45}
+.tosGame .tosPad button.tool:hover{background:#fff1a7;color:#63272f}
+.tosGame .tosPad button.tool[aria-pressed=true]{
+  color:#fff5ba;background:#853448;border-color:#552134;box-shadow:inset 0 0 0 2px #ffd991;
+}
+.tosGame button[aria-pressed=true]::before{content:'✓ '}
+.tosGame .tosThrows button{min-height:40px;font-weight:bold}
+.tosGame .tosThrows [data-act=tosHold]{
+  touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background:#ffd585;color:#541a2b;border:1px solid #874326;
+}
+.tosGame.tosCharging [data-act=tosHold]{background:#892741;color:#fff6d2}
+.tosGame.tosFlying .tosPad{cursor:wait}
+.tosGame button:focus-visible,.tosEcho button:focus-visible,.tosGame input:focus-visible{outline:3px solid #29265d;outline-offset:2px}
+.tosBasket,.tosEmpty{margin-top:7px}
+.tosBasket>div,.tosEcho>div{flex:1 1 15em;min-width:0}
+.tosBasket .tosPicks{margin-top:6px}
+.tosBasket b,.tosEcho b{color:#7a253a}
+.tosGame .tosBasket canvas,.tosEcho canvas{width:12.5rem}
+.tosPhoto{width:38rem;padding:9px;background:#fff7df;border:1px solid #987350}
+.tosPhoto figcaption{color:#513333;font-size:.94em;margin-top:5px}
+@media (max-width:520px){
+  .tosPad,.tosPhoto{padding:6px}
+  .tosRack,.tosDials,.tosThrows,.tosPicks{gap:4px}
+  .tosGame .tosRack .tool{padding:3px;font-size:.91em}
+  .tosDials{grid-template-columns:1fr;padding:4px}
+  .tosGame .tosBasket canvas,.tosEcho canvas{width:100%}
+}
+@media(forced-colors:active){
+  .tosGame button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+}

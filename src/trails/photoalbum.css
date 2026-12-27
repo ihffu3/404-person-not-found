@@ -1,0 +1,53 @@
+/* 相袋里三行三列的接触印样，空格的伞不参与交换。 */
+.nph,.nph-stub,.nph-return{
+ --w-link:#653954;--w-key:#5d3555;--w-on:#fffbe0;--w-tint:#ffebad;
+ min-width:0;line-height:1.52;overflow-wrap:anywhere;color:#253345;
+ background:#f9edd0;border:1px solid #664632;box-shadow:2px 2px #3d23472b
+}
+.nph{
+ display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:.72em;
+ margin:.44em auto;padding:.46em;max-width:49em;container-type:inline-size
+}
+.nph>*{min-width:0}
+.nph-board,.nph-finish{background:#30243e;color:#ffe9ad;padding:5px;box-shadow:1px 1px #fff}
+.nph-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.nph canvas,.nph-stub canvas,.nph-return canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.web .nph-tile,.nph-space{
+ position:relative;padding:0;border:0;min-width:0;min-height:0;background:#382e4d;display:block;aspect-ratio:3/2
+}
+.web .nph-tile{cursor:pointer}
+.nph-live::after,.nph-hint::before,.nph-tile:focus-visible::after,.nph-tile:hover::after{content:"";position:absolute;inset:0;pointer-events:none}
+.nph-live::after{border:2px solid #ffe080;box-shadow:inset 0 0 0 1px #744314}
+.web .nph-tile:hover::after{border:3px solid #fff}
+.web .nph-hint::before{border:5px solid #a81733;inset:3px;box-shadow:inset 0 0 0 2px #fff}
+.web .nph-tile:focus-visible{outline:none}
+.web .nph-tile:focus-visible::after{border:2px dashed #fff;box-shadow:inset 0 0 0 4px #241340}
+.nph-tools,.nph-gift{min-width:0;padding:.24em .26em}
+.nph-tools strong,.nph-gift b,.nph-return strong{color:#8e3930}
+.nph-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em}
+.nph-gift .nph-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nph-tools p,.nph-lens p,.nph-return p{color:inherit;font:inherit;text-indent:0;margin:.26em 0 .48em}
+.nph-tools small,.nph-gift small{display:block;line-height:1.48;margin:.52em 0 0;color:#57423c}
+.web .nph-key{color:#52313a;background:linear-gradient(#fffdfa,#efd7ac);border:1px solid #876645;min-width:0;line-height:1.4;min-height:2.06em;padding:.24em;box-shadow:inset 1px 1px #fff,0 2px #a08d72}
+.web .nph-key[data-act=nphHelp]{background:#ffda6e;font-weight:bold}
+.web .nph-key[aria-pressed=true]{background:#235e62;color:#fffbea;box-shadow:inset 1px 2px #213853}
+.web .nph-key:enabled:hover{background:#fff;color:#3e2454;text-decoration:underline;text-underline-offset:.16em}
+.web .nph-key:enabled:active{box-shadow:inset 1px 2px #554130}
+.web .nph-key:focus-visible{outline:3px solid #733159;outline-offset:1px}
+.nph-thumb{width:min(100%,10.5em);margin:.6em auto 0;border:2px solid white;box-shadow:1px 1px #7449467a}
+.nph-finish strong{display:block;text-align:center;margin:.18em 0 0}
+.nph-lens,.nph-links,.nph-stub,.nph-return{display:flex;align-items:center;flex-wrap:wrap;gap:.28em .64em}
+.nph-lens{margin-top:.69em}
+.nph-lens>div,.nph-stub figcaption,.nph-return>div{flex:1 1 9em;min-width:0}
+.nph-lens canvas,.nph-stub canvas,.nph-return canvas{width:7em;max-width:100%;height:auto;border:3px solid #fff;margin:auto;box-shadow:1px 2px #81483a55}
+.nph-stub,.nph-return{max-width:29em;padding:.55em;margin:.5em auto}
+.nph-stub canvas{width:10em}
+.nph-links{margin-top:.5em}
+@container(max-width:36em){
+ .nph{grid-template-columns:100%;gap:.38em}
+ .nph-board,.nph-finish{width:min(100%,22em);margin:auto}
+}
+@container(max-width:13em){
+ .nph{padding:.25em}
+ .nph-strip,.nph-gift .nph-strip{grid-template-columns:100%}
+}

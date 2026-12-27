@@ -1,0 +1,87 @@
+/* 印花信笺、收件柜与五排拼布。背景和边线只用在自己的小工具中。 */
+.sewPaper,.sewReceipt{
+  --w-link:#7d2937;--w-quiet:#634237;
+  min-width:0;max-width:100%;box-sizing:border-box;line-height:1.58;
+  color:#422e37;font-family:"Microsoft YaHei",sans-serif;
+  background:#fff6de;border:1px solid #765a4d;box-shadow:2px 3px #29193029;
+  margin:.8em 0;padding:.72em;overflow-wrap:anywhere;position:relative;
+  container-type:inline-size
+}
+.sewPaper::before,.sewReceipt::before{
+  content:"";display:block;height:5px;
+  background:repeating-linear-gradient(105deg,#993a43 0 8px,#ffe5bf 8px 12px,#276462 12px 20px,#ffe5bf 20px 24px);
+  margin:-.72em -.72em .65em
+}
+.sewTitle,.sewWays,.sewStep,.sewLine,.sewHalf,.sewEcho{
+  display:flex;align-items:center;flex-wrap:wrap;min-width:0;gap:.5em
+}
+.sewTitle,.sewStep{justify-content:space-between}
+.sewTitle{border-bottom:1px dashed #a47450;padding-bottom:.4em;color:#70322f}
+.sewTitle small,.sewControls small{font-size:.9em;color:#594038}
+.sewWays,.sewLine,.sewEcho,.sewHalf{margin-top:.65em}
+.sewStep{padding:.54em 0;border-bottom:1px dotted #b78b5c}
+.sewWays>*{max-width:100%;min-width:0}
+.sewMsg,.sewStub,.sewShelf{margin-top:.58em;padding:.5em .65em;background:#fae5b9;color:#523729;border-left:3px solid #9f3e45}
+.sewStub{background:#fff9ed;line-height:1.88}
+.sewStub b,.sewKnock{color:#854130}
+.sewShelf{border-color:#35716a;background:#e3edcd}
+.sewShelf .sewWays{margin-top:.38em}
+.sewLine>div,.sewEcho>div{flex:1 1 11em;min-width:0}
+.sewPaper canvas{display:block;height:auto;max-width:100%;box-sizing:border-box;image-rendering:pixelated;border:1px solid #8f6a4f}
+.sewLine canvas{width:9em}
+.sewEcho canvas{width:min(100%,20em)}
+.sewStrip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.4em),1fr));
+  gap:.54em;margin-top:.62em;align-items:stretch
+}
+.sewCard{min-width:0;padding:.55em;background:#ffefd1;border:1px solid #b38c60;text-align:center}
+.sewCard canvas{width:min(100%,9em);margin:0 auto .35em}
+.sewCard .sewWays{justify-content:center;gap:.34em}
+.sewKnock{border-bottom:1px dotted #a57150;margin:.1em 0 .3em;font-weight:700}
+.sewHalf{align-items:center;justify-content:space-around;gap:.8em}
+.sewView{flex:1 1 17em;min-width:0;max-width:32em}
+.sewView canvas{width:100%;border-color:#45293a}
+.sewName{color:#792c39;font-weight:700;margin:.2em 0}
+.sewMat{
+  display:grid;flex:0 1 13.8em;min-width:0;max-width:100%;
+  grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));
+  background:#532d40;border:4px solid #553548;box-shadow:2px 3px #6a483758;gap:1px;
+  padding:2px;aspect-ratio:1;box-sizing:border-box
+}
+.sewPaper .sewC0{--sewcloth:var(--sew0)}
+.sewPaper .sewC1{--sewcloth:var(--sew1)}
+.sewPaper .sewC2{--sewcloth:var(--sew2)}
+.sewPaper .sewC3{--sewcloth:var(--sew3)}
+.sewMat button.sewCell{
+  position:relative;line-height:0;display:block;border:0;width:100%;height:100%;
+  min-height:0;min-width:0;background:var(--sewcloth);padding:0;margin:0;
+  box-shadow:inset 1px 1px #fff5df65,inset -1px -1px #462d474d
+}
+.sewMat button.sewCell::after{content:"";position:absolute;inset:12%;border:1px dashed #fff5e28c}
+.sewMat button.sewCell.sewC0::after{border-color:#72455080}
+.sewControls{margin-top:.75em;border-top:1px dashed #a47450}
+.sewControls small{display:block;margin-top:.65em}
+.sewWays button.sewSwatch{
+  display:inline-flex;align-items:center;gap:.35em;color:#382539;background:#fffdf0;
+  border:1px solid #947360;font-size:1em;padding:.25em .42em
+}
+.sewSwatch::before{
+  content:"";width:1.1em;height:1.1em;display:inline-block;flex:0 0 1.1em;
+  background:var(--sewcloth);border:1px solid #472c37;box-shadow:inset 1px 1px #fff5df8c
+}
+.sewWays button.sewSwatch[aria-pressed=true]{outline:2px solid #763138;background:#fbd488;font-weight:700}
+.sewPaper button:focus-visible,.sewReceipt button:focus-visible,.sewMsg:focus-visible{outline:3px solid #133974;outline-offset:2px}
+.sewMat button.sewCell:hover,.sewMat button.sewCell:focus-visible{
+  z-index:1;outline:2px solid #2c183c;outline-offset:0;box-shadow:inset 0 0 0 3px white
+}
+.sewPaper .sewWays button.sewSwatch:focus-visible{outline:3px solid #133974;outline-offset:3px}
+@container (max-width:23em){
+  .sewStrip{grid-template-columns:1fr}
+  .sewCard{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:.25em .5em;text-align:left;align-items:center}
+  .sewCard canvas{grid-row:1/3;align-self:start;margin:0}
+  .sewCard .sewWays,.sewCard .sewKnock+div{grid-column:1/-1}
+  .sewCard .sewWays{margin-top:.2em;justify-content:flex-start}
+  .sewView{font-size:.92em}
+  .sewMat{flex-basis:min(100%,13.8em)}
+}
+@media (pointer:coarse){.sewPaper .sewWays button{min-height:38px}}

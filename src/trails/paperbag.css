@@ -1,0 +1,33 @@
+.ses,.ses-mail{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+ width:min(100%,33em);max-width:100%;margin:.4em auto .65em;background:#312237;
+ border:3px solid #342038;box-shadow:0 3px #965d4b;box-sizing:border-box;
+ font-family:"Microsoft YaHei",sans-serif;color:#472742;line-height:1.48;overflow-wrap:anywhere}
+.ses canvas,.ses-mail canvas{image-rendering:pixelated;display:block;width:100%;height:auto}
+.ses [tabindex]{touch-action:pinch-zoom;user-select:none;cursor:grab}
+.ses [tabindex]:active{cursor:grabbing}
+.ses-box,.ses-mail>div{align-content:center;align-self:stretch;padding:.54em .66em;background:#fff0ce}
+.ses-box b,.ses-mail b{color:#802d31}
+#paper .ses p,#paper .ses-mail p{margin:.19em 0 .4em;line-height:1.48;color:#442143;font-size:inherit}
+.ses-actions,.ses-letters{display:flex;align-items:center;gap:.34em .4em;flex-wrap:wrap}
+#paper .ses button{padding:.21em .44em;min-height:36px;line-height:1.4;max-width:100%;font:inherit;
+ white-space:normal;font-weight:600;color:#542946;background:#ffedc9;border:1px solid #b28364;box-shadow:none}
+#paper .ses .ses-btn,#paper .ses .ses-go{background:#fffbf0;color:#572842;border:1px solid #986447;
+ box-shadow:inset 0 -2px #e5bc89;text-decoration:none}
+#paper .ses .ses-go,#paper .ses .ses-open{background:#236065;color:#fff6dd;border-color:#16515a;box-shadow:inset 0 -2px #143949}
+#paper .ses .ses-arrows{margin-bottom:.25em}
+#paper .ses .ses-arrows button{min-width:2.94em;flex:auto}
+#paper .ses button:disabled{color:#775858;background:#f2dfc3;opacity:1;cursor:default}
+#paper .ses button:enabled:hover{background:#ffda81;color:#552640}
+#paper .ses button:focus-visible{outline:3px solid #752144;outline-offset:1px}
+#paper .ses canvas:focus-visible{outline:3px solid #ffdd7e;outline-offset:-4px}
+.ses-letters{margin-top:.24em;gap:.1em .5em;border-top:1px dashed #b9825f}
+#paper .ses .ses-letters button{font-size:.95em;text-decoration:underline;padding:.12em 0;min-height:28px;font-weight:500;border:0;background:#fff0ce}
+@media(min-width:980px){
+ #web:not(.qb-on) .ses{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);width:min(100%,47em)}
+ .ses-mail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:520px){
+ #paper .ses button,#paper .ses .ses-letters button{min-height:42px;padding:.19em .32em}
+ .ses-box{padding:.44em}
+ .ses-actions{gap:.2em}
+}

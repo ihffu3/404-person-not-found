@@ -1,0 +1,80 @@
+/* 东西两棚共用同一块弹球板。 */
+.web .sod{container-type:inline-size;min-width:0;line-height:1.55;margin:.75em auto;color:#3f2945}
+.sod-bar,.sod-links,.sod-go,.sod-lights,.sod-prize,.sod-award,.sod-road label{
+ display:flex;align-items:center;flex-wrap:wrap;gap:.4em .6em;min-width:0
+}
+.sod-bar,.sod-target,.sod-field,.sod-prize,.sod-award,.sod-road{
+ border:1px solid #643446;background:#fff4cc;padding:.51em .65em
+}
+.sod-bar{
+ background:repeating-linear-gradient(110deg,transparent 0 11px,#90254138 11px 20px),linear-gradient(#bc3f42,#903048);
+ color:#fff8ce;box-shadow:inset 0 2px #ffb269,inset 0 -2px #ef8651
+}
+.sod-bar>b{margin-right:auto;letter-spacing:.06em}
+.sod-target{font-size:.95em;background:#fff9e4;padding-block:.35em;border-top:none}
+.sod-field{display:grid;grid-template-columns:minmax(0,1fr) 14.2em;align-items:center;gap:.65em;
+ background:repeating-linear-gradient(90deg,#0000 0 7px,#c9754615 7px 8px),#edc597}
+.sod-table{min-width:0;align-self:center;max-width:480px;width:100%;justify-self:center;background:#573245;border:2px solid #573245;box-shadow:2px 3px 0 #81383888}
+.sod-table>canvas,.sod-photo canvas{width:100%;height:auto}
+.sod-lights{padding:.24em .28em;gap:.36em;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sod-lights span{display:flex;align-items:center;justify-content:center;gap:.18em;padding:.09em .18em;background:#361f38;color:#fff6ce;font-size:.84em}
+.sod-lights span.sod-on{background:#ffda7c;color:#66203b}
+.sod-lights span.sod-latest{outline:2px solid #ee7845}
+.sod-lights b{font-family:var(--w-mono);font-size:1.1em}
+.sod-lights canvas{height:24px;width:24px}
+.sod-controls{min-width:0;display:grid;gap:.45em;align-content:center}
+.sod-controls label{font-size:.88em;color:#652940;font-weight:bold}
+.sod-force,.sod-slope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.27em}
+.web .sod .sod-choice,.web .sod .tool,.web .sod .primary{
+ color:#552541;background:linear-gradient(#fffef0,#ffdc96);border:1px solid #693045;box-shadow:inset -1px -2px #cc854b,1px 1px #8b4c4b;
+ font-size:.9em;font-weight:600;min-height:2.2em;line-height:1.38;padding:.3em .5em;border-radius:1px
+}
+.web .sod .sod-force .sod-choice,.web .sod .sod-slope .sod-choice{padding:.24em .05em}
+.web .sod .primary{background:#822d44;color:#fff8d3;box-shadow:inset 1px 2px #502038}
+.web .sod .sod-choice[aria-pressed=true]{background:#483056;color:#fff1aa;border-color:#401c36;box-shadow:inset 1px 2px #331932;text-decoration:underline;text-underline-offset:.15em}
+.web .sod .sod-choice:hover:not(:disabled),.web .sod .tool:hover:not(:disabled),.web .sod .primary:hover:not(:disabled){background:#ffcc52;color:#441f3f}
+.web .sod .sod-choice[aria-pressed=true]:hover:not(:disabled){background:#682941;color:#fff}
+.web .sod .sod-choice:active{box-shadow:inset 2px 2px #562545}
+.web .sod button:focus-visible,.web .sod input:focus-visible{outline:3px solid #145b93;outline-offset:1px;z-index:1}
+.sod-go button{flex:1 1 auto}
+.sod-words{background:#fff4cf;border:1px inset #a95f45;padding:.43em .48em;min-height:5em;font-size:.91em}
+.sod-road{border-top:none;background:#fff7e2;font-size:.92em}
+.sod-road input{min-width:0;flex:1 1 7em;margin:0;min-height:24px}
+.sod-score{color:#674259;overflow-wrap:anywhere}
+.sod-prize{background:#ffefc3;box-shadow:inset 0 0 0 3px #e4af7b}
+.sod-prize>div{flex:1 1 14em}
+.sod-prize canvas{width:43%;height:auto;margin-inline:auto;box-shadow:2px 2px #7b4551}
+.sod-prize canvas[data-sod=token]{width:104px;box-shadow:none}
+.sod-prize .sod-links,.sod-prize+.sod-links{margin-top:.38em}
+.sod-award{border-top:none;justify-content:space-between}
+.sod-photo{max-width:460px;margin:.5em auto;background:#553246;color:#fff1bf;padding:7px}
+.sod-photo figcaption{font-size:.92em;padding:.3em .24em;text-align:center}
+@container (max-width:40em){
+ .sod-field{display:flex;flex-direction:column;gap:.4em}
+ .sod-controls{width:100%;gap:.3em;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .sod-force{grid-template-columns:repeat(9,minmax(0,1fr));gap:.15em}
+ .sod-go,.sod-words{grid-column:1/-1}
+ .sod-words{min-height:0}
+ .sod-table{width:min(100%,59vh)}
+ .sod-prize canvas{width:80%;max-width:320px}
+}
+@container (max-width:24em){
+ .sod-bar,.sod-target,.sod-field,.sod-road,.sod-prize{padding:.36em .44em}
+ .sod-controls{grid-template-columns:minmax(0,1fr)}
+ .sod-controls label{display:none}
+ .sod-lights{gap:.2em;padding:.18em}
+ .sod-lights span{font-size:.77em;gap:.06em;padding:.05em}
+ .sod-lights canvas{width:18px;height:18px}
+ .web .sod .sod-force .sod-choice,.web .sod .sod-slope .sod-choice{min-height:1.88em;padding:.19em .025em}
+ @media (max-height:650px){
+  .sod-table{width:min(100%,36vh)}
+  .sod-field,.sod-controls{gap:.18em}
+  .sod-words{line-height:1.32;padding:.2em .35em}
+ }
+}
+@container (max-width:14em){
+ .sod-lights canvas{display:none}
+ .sod-force{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .sod-go{gap:.21em;order:-1}
+ .sod-go button{padding-inline:.2em}
+}

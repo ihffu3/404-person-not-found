@@ -1,0 +1,83 @@
+#paper .at-window .at-icon:hover{outline:2px solid #844527;outline-offset:1px;filter:none}
+.at-window .at-icon{width:5.9em;min-width:0;padding:0;overflow:hidden;aspect-ratio:16/9;background:#eee1c6;border:1px solid #756180;
+ display:grid;place-items:center;box-shadow:1px 2px #e4d0b0}
+.at-window .at-icon canvas,.at-trip canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.at-rides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2cqi,13px);
+ margin:.08em 0 .69em}
+#paper .at-trip{display:grid;align-content:start;min-width:0;color:#52314c;background:#fffdf3;text-align:left;
+ padding:3px;line-height:1.4;border:1px solid #665278;box-shadow:1px 2px #d8b997;text-decoration:none}
+.at-trip canvas{background:#433354;object-fit:cover;max-height:8em}
+.at-trip span{display:flex;gap:.07em .45em;justify-content:space-between;align-items:center;
+ padding:.25em .35em .15em;flex-wrap:wrap;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.at-trip b{font-size:1.05em;color:#233f88}
+.at-trip small{font-size:.86em;color:#6a4857}
+.at-trip span .at-period{display:block;text-wrap:balance;font-variant-numeric:tabular-nums}
+#paper .at-trip:is(:hover,:focus-visible){background:#ffe9af;border-color:#793522;
+ box-shadow:1px 2px #a86444;transform:none;filter:none}
+#paper .at-trip:focus-visible{outline:3px solid #304089;outline-offset:1px}
+.at-window .at-by{font-size:.94em;gap:.5em}
+.at-window .at-by button{min-height:29px;white-space:nowrap}
+.at-window .at-line [data-act=atlasMap]{font-size:.9em;white-space:nowrap}
+.at-window .at-by .at-locate,.at-window .at-return{color:#2b4487}
+.at-window .at-by .at-locate{margin-right:.25em}
+.at-window header{gap:.35em .4em}
+.at-window .at-return{line-height:1.3;font-size:.95em;max-width:100%;overflow-wrap:anywhere}
+/* 相片的分类只换图，不动八区列表和玩家夹好的星标。 */
+.at-deck{display:flex;align-items:center;flex-wrap:wrap;gap:.32em;max-width:100%}
+#paper .at-window #at-bag {
+ display:inline-block;flex:none;white-space:nowrap;min-width:0;max-width:100%;width:auto;min-height:31px;
+ border:1px solid #74537d;background:#fffdf2;color:#46366b;
+ font:600 1em/1.35 var(--w-sans);padding:.14em .4em;
+ box-shadow:1px 1px #d8b997;border-radius:1px;
+}
+#paper .at-window #at-bag:focus-visible {outline:3px solid #334b96;outline-offset:1px}
+#paper .at-window .at-by [hidden]{display:none}
+@container (min-width:65em){
+ .at-trip canvas{max-height:10em}
+ .at-window .at-view canvas{max-height:20em;object-fit:cover}
+}
+@container (max-width:43em){
+ .at-window .at-line .jump{display:none}
+ .at-window .at-by{gap:.3em}
+ .at-window .at-line{flex:1 0 auto;justify-content:space-between;max-width:100%}
+}
+@container (max-width:40em){
+ .at-trip span{display:block;text-align:center}
+ .at-trip span small{display:none}
+ .at-trip b{font-size:1em}
+ .at-window .at-icon{width:4.55em}
+}
+@container (max-width:29em){
+ .at-window .at-by .at-locate{display:none}
+ .at-window .at-by{max-width:100%}
+ #paper .at-window #at-bag {min-height:34px}
+ .at-window .at-by button{padding-inline:.42em;min-height:34px}
+ .at-window .at-line h1{font-size:1.11em}
+ .at-trip span{padding:.22em .05em .1em}
+ .at-trip b{font-size:.96em}
+}
+@container (max-width:23em){
+ .at-window .at-icon{display:none}
+ .at-window .at-by{width:100%;justify-content:space-between}
+}
+@container (max-width:18.8em){
+ .at-rides{grid-template-columns:minmax(0,1fr)}
+ #paper .at-trip{grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center}
+ .at-trip span{text-align:left;padding:.15em .3em}
+ .at-window .at-by{font-size:.9em}
+ .at-window header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em .22em}
+ .at-window .at-line,.at-window .at-by{display:contents}
+ .at-window .at-line h1,.at-deck{grid-column:1/-1}
+ .at-window .at-line [data-act=atlasMap],.at-window .at-by .at-play{font-size:.85em;padding-inline:.08em}
+ .at-window .at-by:not(:has(.at-deck)) .at-play{grid-column:1/-1}
+ .at-deck{display:grid;grid-template-columns:1fr 1fr;gap:.24em}
+ #paper .at-window .at-deck #at-bag{width:100%;padding-inline:.15em}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .at-trip canvas{max-height:4em}
+ .at-trip span{justify-content:center}
+ .at-trip span small{display:none}
+}
+@media(pointer:coarse){
+ #paper .at-window #at-bag,#paper .at-window .at-by button {min-height:40px}
+}

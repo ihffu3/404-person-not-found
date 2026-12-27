@@ -1,0 +1,40 @@
+.skf,.skf-note{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+ width:min(100%,32em);box-sizing:border-box;max-width:100%;margin:.35em auto .6em;
+ color:#ffedc6;background:#28213e;border:3px solid #231938;box-shadow:0 3px #af6943;
+ line-height:1.52;font-family:"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.skf canvas,.skf-note canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.skf [tabindex]{touch-action:pinch-zoom;cursor:grab;user-select:none}
+.skf [tabindex]:active{cursor:grabbing}
+.skf-side,.skf-note>div{background:#fff2cf;color:#382440;padding:.51em .64em;
+ align-self:stretch;align-content:center;min-width:0}
+.skf-side b,.skf-note b{color:#7b3332}
+:is(#paper,#river) .skf-sign,:is(#paper,#river) .skf p,#paper .skf-note p{
+ color:#422240;font-size:inherit;line-height:1.5;margin:.2em 0 .4em}
+.skf-btns,.skf-links{display:flex;align-items:center;flex-wrap:wrap;gap:.28em .38em}
+.skf-btns:not(:empty)+.skf-btns:not(:empty){margin-top:.38em}
+:is(#paper,#river) .skf button{font:600 1em/1.44 "Microsoft YaHei",sans-serif;
+ min-height:36px;min-width:0;padding:.23em .52em;max-width:100%;background:#fffbf0;color:#562640;
+ border:1px solid #a37163;white-space:normal;border-radius:1px;box-shadow:inset 0 -2px #e8bc89;text-decoration:none}
+:is(#paper,#river) .skf .skf-hot{background:#195958;color:#fff8dc;box-shadow:inset 0 -2px #093b42;border-color:#0c454a}
+:is(#paper,#river) .skf .skf-dial{padding-inline:.36em}
+.skf-links{gap:.08em .58em;margin-top:.38em;padding-top:.22em;border-top:1px dashed #bb8069}
+:is(#paper,#river) .skf-links button{font-size:.94em;min-height:29px;padding:.1em 0;text-decoration:underline;
+ font-weight:500;box-shadow:none;border:0;background:#fff2cf;color:#532739}
+:is(#paper,#river) .skf button:hover{color:#361f3b;background:#ffd083;filter:none;transform:none}
+:is(#paper,#river) .skf button:focus-visible{outline:3px solid #6e2f43;outline-offset:1px}
+.skf canvas:focus-visible{outline:3px solid #fff7ad;outline-offset:-4px}
+#rvPanel.rvSkiff .rvBox{width:min(98%,42em)}
+#rvPanel.rvSkiff .rvBody{padding:0;max-height:calc(100dvh - 136px)}
+#rvPanel.rvSkiff .skf{width:100%;margin:0;box-shadow:none}
+@media(min-width:980px){
+ #web:not(.qb-on) .skf{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);width:min(100%,47em)}
+ .skf-note{width:min(100%,35em);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-height:610px) and (min-width:670px){
+ #rvPanel.rvSkiff .skf{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+@media(max-width:520px),(pointer:coarse){
+ :is(#paper,#river) .skf button,:is(#paper,#river) .skf-links button{min-height:42px;padding:.17em .3em}
+ .skf-side{padding:.42em}
+ .skf-btns{gap:.23em}
+}

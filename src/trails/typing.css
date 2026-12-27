@@ -1,0 +1,67 @@
+.web .typ-desk,.web .typ-print {
+  width:580px;max-width:100%;min-width:0;box-sizing:border-box;margin:.75em auto;
+  padding:5px;background:#e6e2c9;color:#273148;border:2px solid #565371;
+  box-shadow:inset 2px 2px #fffef5,inset -2px -2px #aa9285,0 2px #584661;
+  font-size:.95em;line-height:1.45;overflow-wrap:anywhere;text-align:left;
+}
+.web .typ-desk canvas,.web .typ-print canvas {
+  display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated;margin:0
+}
+.typ-bar,.typ-base,.typ-instruct,.typ-options,.typ-links,.typ-totals {
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;justify-content:space-between;padding:3px 5px
+}
+.typ-bar {background:linear-gradient(90deg,#154758,#326d77);color:#ffefd1}
+.typ-bar b {color:#ffdc83;letter-spacing:.08em}
+.typ-rate,.typ-counters {font-variant-numeric:tabular-nums}
+.typ-tale {padding:4px 6px;min-height:2.9em;background:#fff7d9;border-inline:1px solid #988977}
+.web .typ-screen {
+  display:block;width:100%;min-width:0;height:auto;box-sizing:border-box;
+  padding:0;margin:0;border:2px solid #2d334b;background:#344359;box-shadow:none;
+  border-radius:0;cursor:text;white-space:normal
+}
+.web .typ-screen:focus {border-color:#fff6c6;outline:2px solid #084462;outline-offset:0}
+.typ-ticket {display:flex;justify-content:center;gap:1%;background:#344359;padding:4px 0}
+.typ-cell {
+  width:min(11%,42px);font:bold clamp(18px,1.4em,23px)/1.38 Consolas,"Segoe UI Symbol",monospace;
+  text-align:center;background:#fff5d4;color:#28364d;border-bottom:2px solid #ad9181
+}
+.typ-cell.typ-past {background:#a5dbba;color:#174337;border-color:#578678}
+.typ-cell.typ-now {background:#ffbf65;color:#392016;border-bottom:2px solid #b54a11;outline:1px solid #faf1be}
+.typ-instruct {color:#36475b}
+.typ-prompt {color:#74330d}
+.typ-keys {padding:2px 4px 5px;background:#4c5364;border:1px solid #262b3c}
+.typ-letters {display:flex;justify-content:center;gap:.55%;margin:2px auto 4px}
+.typ-commands {display:grid;grid-template-columns:1fr 2fr 1.55fr;gap:1%;padding:0 1%}
+.web .typ-key,.web .typ-mini,.web .typ-switch {
+  display:block;box-sizing:border-box;width:auto;min-width:0;min-height:30px;height:auto;
+  border:1px solid #272f43;border-radius:3px;font:inherit;line-height:1.3;
+  padding:4px 8px;margin:0;text-align:center;white-space:normal;color:#293043;
+  background:#f8efd2;box-shadow:inset 1px 1px #fff,inset -2px -2px #c6b39c,0 1px #1f2a3e
+}
+.web .typ-key {font-weight:bold;padding:2px 0}
+.web .typ-letters .typ-key {width:9.3%;font:700 17px/1.1 Consolas,monospace}
+.web .typ-short .typ-key {width:16%;min-height:42px}
+.web .typ-commands .typ-key {min-height:32px}
+.web .typ-mini {font-size:.95em;min-height:26px}
+.web .typ-hot {color:#442200;background:#ffbe65;box-shadow:inset 1px 1px #fff,inset -2px -2px #bb5b2f;outline:1px solid #ffe8a6}
+.web .typ-switch[aria-pressed=true],.web .typ-send {background:#28605b;color:#fff9dd;box-shadow:inset 1px 1px #95c3ab,inset -2px -2px #174340}
+.web .typ-switch:disabled {background:#d9ead7;color:#194833;box-shadow:none}
+.web .typ-desk button:focus-visible,.web .typ-print button:focus-visible {outline:2px solid #132358;outline-offset:1px;box-shadow:0 0 0 4px #fffadd;z-index:1}
+.web .typ-key:active,.web .typ-switch:active {background:#b5dac9;color:#1e394a;box-shadow:inset 2px 2px #6f8d8f}
+.typ-guide {padding:2px 5px}
+.typ-guide summary {cursor:pointer;color:#24516a}
+.typ-totals,.typ-letter {background:#fff7d9;padding:5px}
+.typ-letter {border-top:1px dashed #927362;color:#8a3821;text-align:center}
+.typ-punch,.typ-print figcaption {padding:6px 4px 2px}
+.typ-punch>b {margin-right:1em}
+.typ-options,.typ-links {justify-content:center;margin-top:3px}
+.web .typ-punch p {margin:3px auto;padding:3px;background:#fff7dc;text-align:center}
+.typ-print .typ-links {gap:6px 14px}
+@media(max-width:550px){
+  .web .typ-desk,.web .typ-print {padding:3px}
+  .typ-keys {padding-inline:0}
+  .web .typ-letters .typ-key {width:9.4%}
+  .web .typ-short .typ-key {width:16%}
+  .typ-commands {grid-template-columns:1fr 1.5fr 1.65fr}
+  .typ-base,.typ-instruct,.typ-bar {padding-inline:2px}
+}

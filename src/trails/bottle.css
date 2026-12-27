@@ -1,0 +1,145 @@
+/* 江面电台 · 回水湾的岸边和纸上画信 */
+.btl {
+  --btl-sea:#154b57;
+  --btl-paper:#fff2cb;
+  --btl-plum:#6d304a;
+  max-width:100%;
+  min-width:0;
+  container-type:inline-size;
+  background:var(--btl-paper);
+  color:#34263e;
+  border:1px solid #80526a;
+  box-shadow:2px 2px #291e3d22;
+  margin:.7em 0;
+  overflow-wrap:anywhere;
+  line-height:1.58;
+}
+.btl canvas {display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated}
+.btl-label {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:0 .4em;
+  flex-wrap:wrap;
+  padding:.23em .65em;
+  color:#fff4c2;
+  background:#344167;
+  border-bottom:2px solid #d88e63;
+}
+.btl-inner {padding:.5em}
+.btl-duo {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(12.3em,31%);
+  align-items:center;
+  gap:.6em;
+}
+.btl-water {
+  border:2px solid #443257;
+  box-shadow:1px 1px #fdf8dd;
+  background:#443257;
+}
+.btl-water:has(+.btl-pier button) canvas {cursor:pointer}
+.btl-pier {display:grid;gap:.35em;min-width:0}
+.btl-pier strong,.btl-copy b,.btl-end b,.btl-reward b {color:var(--btl-sea)}
+.web .btl-pier small,.web .btl-pier p {color:#4b3952}
+.btl-pier small {font-size:.9em}
+.btl-tabs,.btl-answers {
+  display:flex;
+  gap:.36em;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.btl .tool,.btl .primary,.btl .jump {
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.web .btl .tool,.web .btl .primary {
+  padding:.22em .63em;
+  min-height:2.1em;
+  border:1px solid #77485b;
+  box-shadow:inset 1px 1px #fffdf0,inset -1px -2px #d6aa83;
+  border-radius:2px;
+  color:#52314a;
+  background:#ffefca;
+}
+.web .btl .primary,.web .btl .tool[aria-pressed=true] {
+  color:#fff5d0;
+  background:#225661;
+  box-shadow:inset -1px -2px #1a334d,inset 1px 1px #71aeae;
+}
+.web .btl .btl-pier .tool[data-act=btlPick] {text-align:left}
+.web .btl .btl-pier .tool[data-act=btlPick]::before {
+  content:"";
+  display:inline-block;
+  vertical-align:middle;
+  width:.75em;
+  height:.75em;
+  margin:0 .55em .18em 0;
+  background:#c34b4f;
+  box-shadow:inset 2px 2px #fff5c680,inset -2px -2px #76224544;
+  border:1px solid #6f3452;
+}
+.web .btl .btl-pier .tool[data-val="1"]::before {background:#8ec464}
+.web .btl .btl-pier .tool[data-val="2"]::before {background:#f8ae4b}
+.web .btl .tool:hover:not(:disabled),.web .btl .primary:hover:not(:disabled) {color:#452139;background:#ffcb78;text-decoration:underline}
+.web .btl .tool:active:not(:disabled),.web .btl .primary:active:not(:disabled) {box-shadow:inset 1px 2px #6f3952}
+.web .btl button:focus-visible {outline:2px solid #245799;outline-offset:1px}
+.web .btl .jump {color:#6d294b;text-decoration:underline}
+.web .btl .jump:hover,.web .btl .jump:focus-visible {background:#71314d;color:#fff7d5}
+.btl-end,.btl-echo {display:flow-root}
+.btl canvas[data-btl=pocket] {float:right;width:min(24%,104px);margin:.1em .25em .15em .48em}
+.btl .btl-leaf {
+  grid-template-columns:minmax(0,53%) minmax(0,1fr);
+  gap:.5em;
+  padding:.44em;
+  margin:.45em 0;
+  border-block:1px dashed #ae745f;
+  background:#fff8db;
+}
+.btl-copy {line-height:1.72}
+.btl-copy b {display:block}
+.btl-personal {color:#8b3544}
+.btl-picture {box-shadow:0 0 0 1px #90546155,2px 2px #c093682f}
+.btl .btl-big {grid-template-columns:minmax(0,1fr)}
+.btl-big .btl-picture {width:min(100%,780px);max-width:100%;justify-self:center;overflow-x:auto}
+.btl-big .btl-picture canvas {width:max(100%,510px);max-width:none}
+.btl .btl-sent {padding:.32em .52em;background:#ffdfaf;color:var(--btl-plum)}
+.btl-end,.btl-seal {padding:.45em 0 .12em}
+.btl-end .btl-tabs {margin-top:.5em}
+.btl-seal span {color:#733249}
+.btl-answers button {flex:1 1 auto}
+.btl .btl-print {margin:.5em auto;max-width:520px;padding:0 .5em}
+.btl-print figcaption {padding-top:.4em;color:#75344d;text-align:center}
+.btl .btl-echo {padding:.55em .7em}
+.btl-reward {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:2px;
+  padding:.3em .55em .55em;
+  border-top:1px dashed #915451;
+}
+.btl-reward b {grid-column:1/-1}
+@container (max-width:545px) or (max-width:33em) {
+  .btl .btl-duo {grid-template-columns:minmax(0,1fr)}
+  .btl .btl-leaf {padding:.3em;gap:.4em}
+  .btl-leaf:not(.btl-big) .btl-picture {width:min(100%,330px);justify-self:center}
+  .btl-inner {padding:.4em}
+  .btl-pier {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .btl-pier strong,.btl-pier small,.btl-pier b,.btl-pier p {grid-column:1/-1}
+  .btl-pier small {grid-row:4}
+  .btl .btl-pier .tool {padding-inline:.22em;text-align:center}
+  .btl-answers {display:grid;grid-template-columns:minmax(0,1fr)}
+  .btl-reward {grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:19em) {
+  .btl-pier {grid-template-columns:minmax(0,1fr)}
+  .btl-pier small {grid-row:auto}
+  .btl .btl-tabs .tool {padding-inline:.34em}
+  .btl-inner {padding:.27em}
+}
+@media (pointer:coarse) {
+  .web .btl .tool,.web .btl .primary {min-height:max(2.1em,42px)}
+}

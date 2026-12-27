@@ -1,0 +1,81 @@
+/* 南门试灯，逆光社的街头放映台。 */
+.web .lio{margin:.72em auto;line-height:1.58;min-width:0;container-type:inline-size;color:#492340}
+.lio-bill,.lio-deck,.lio-answer,.lio-receipt,.lio-letter,.lio-help{border:1px solid #5f2a4c}
+.lio-bill,.lio-menu,.lio-receipt,.lio-letter{display:flex;flex-wrap:wrap;align-items:center;gap:.46em .7em}
+.lio-bill{
+ padding:.38em .75em;justify-content:space-between;color:#ffedb4;font-weight:600;
+ background:repeating-linear-gradient(90deg,#0000 0 12px,#e95b5a20 12px 18px),linear-gradient(#98374b,#782643);
+ box-shadow:inset 0 2px #f29559,inset 0 -2px #ef9661
+}
+.lio-bill>span{font-size:.89em;color:#fff7d5}
+.lio-deck{background:#211b3d;display:grid;grid-template-columns:minmax(0,1fr) 14.8em;align-items:center}
+.lio-screen{padding:6px;min-width:0}
+.lio-screen canvas,.lio-photo canvas{width:100%;height:auto;outline:1px solid #ffa966;image-rendering:pixelated}
+.lio-panel{align-self:stretch;display:flex;justify-content:center;flex-direction:column;min-width:0;padding:.6em;gap:.54em;
+ background:repeating-linear-gradient(135deg,#0000 0 4px,#f1976112 4px 6px),#fff0cd}
+.lio-ribbon,.lio-moves{display:grid;gap:.25em;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lio-ribbon span{
+ font:bold .84em/1.65 var(--w-sans);text-align:center;background:#fae0b2;color:#624357;border:1px dashed #bf856a
+}
+.lio-ribbon .lio-now{background:#ffca59;color:#4c1f39;border:1px solid #b5493d}
+.lio-ribbon .lio-past{background:#8f293a;color:#fff7d5;border:1px solid #682437}
+.lio-caption{font-size:.94em;min-height:3.15em;color:#55203b}
+.web .lio .lio-step{
+ display:grid;justify-items:center;align-content:center;position:relative;gap:.07em;min-height:3.76em;
+ line-height:1.35;font-size:.93em;font-weight:bold;border:1px solid #8b3046;color:#53223c;
+ background:linear-gradient(#fffefa,#ffe493);box-shadow:inset 1px 1px white,inset -2px -2px #d18d47,1px 1px #aa6150
+}
+.web .lio .lio-step:hover{background:#ffcf6d}
+.web .lio .lio-step:active{box-shadow:inset 2px 2px #bd7746}
+.web .lio .lio-step small{position:absolute;left:.2em;top:.02em;font-size:.77em;color:#803351}
+.lio-step canvas{width:29px;height:24px}
+.lio-menu{gap:.35em}
+.web .lio .tool,.web .lio .primary{padding:.34em .6em;color:#672940;background:#fffae4;border:1px solid #904059;border-radius:1px;box-shadow:1px 1px #8e544f}
+.web .lio .primary,.web .lio .tool[aria-pressed=true]{background:#8a243b;color:#fff8dd}
+.web .lio .tool:hover:not(:disabled),.web .lio .primary:hover{background:#ffd15f;color:#54213b}
+.web .lio button:focus-visible{outline:3px solid #205da0;outline-offset:1px;z-index:1}
+.lio-panel .lio-menu button{flex:1 1 auto}
+.lio-help,.lio-answer{display:block;color:#573048;background:#fff5dd;padding:.48em .74em;border-top:0}
+.web .lio .lio-help{color:#573048}
+.lio-answer .lio-menu{margin-top:.4em}
+.lio-receipt,.lio-letter{padding:.76em;background:#fff6db;box-shadow:inset 0 0 0 3px #fdde97;gap:.8em}
+.lio-receipt{border-top:0}
+.lio-receipt>div,.lio-letter>div{flex:1 1 14em}
+.web .lio .lio-letter .jump{color:#224f81}
+.web .lio .lio-letter .jump:hover{background:#ffd477;color:#472649}
+.lio-receipt canvas,.lio-letter canvas{width:144px;height:auto;max-width:45%;margin-inline:auto;box-shadow:2px 3px #b07065}
+.lio-receipt .lio-menu,.lio-letter .lio-menu,.lio-letter .primary{margin-top:.38em}
+.lio-receipt+.lio-menu{margin-top:.52em;gap:.46em 1.1em}
+.lio-photo{max-width:580px;margin:.5em auto;padding:8px;background:#2f203e;color:#ffeab9}
+.lio-photo figcaption{padding:.53em .2em .12em;font-size:.91em;text-align:center}
+@container (max-width:42em){
+ .lio-deck{display:flex;flex-direction:column;align-items:stretch}
+ .lio-panel{gap:.42em;padding:.45em}
+ .lio-ribbon{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .lio-moves{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .lio-caption{min-height:0}
+ .lio-screen canvas{max-width:min(100%,79vh);margin-inline:auto}
+ .lio-panel .lio-menu{justify-content:center}
+ .lio-panel .lio-menu button{flex:0 1 auto}
+}
+@container (max-width:26em){
+ .lio-bill{padding:.25em .45em;gap:.14em .54em}
+ .lio-panel{gap:.36em}
+ .lio-ribbon span{font-size:.77em}
+ .web .lio .lio-step small{display:none}
+ .lio-receipt canvas,.lio-letter canvas{max-width:70%;width:132px}
+}
+@container (max-width:16em){
+ .lio-moves{order:-2;gap:.15em}
+ .web .lio .lio-step{font-size:.8em;min-height:3.4em}
+ .lio-ribbon{order:1;gap:.13em}
+ .lio-ribbon span{font-size:.74em}
+ .lio-caption{order:-1;line-height:1.42}
+ .lio-panel{padding:.27em;gap:.24em}
+}
+@container (max-width:10.8em){
+ .lio-moves,.lio-ribbon{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (min-width:27em) and (max-width:42em){
+  .lio-screen canvas{max-width:min(100%,63vh)}
+}

@@ -1,0 +1,24 @@
+.spnRadio,.spnBoat{max-width:39em;margin:1em auto;padding:clamp(7px,2%,15px);border:1px solid #9f92bd;background:#1d1a3b;color:#fff2ce;box-shadow:2px 3px 0 #121127;overflow-wrap:anywhere}
+.spnRadio .spnBoat{border:0;padding:0;box-shadow:none}
+.spnRadio canvas,.spnBoat canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.spnUnit{border:2px solid #060922;background:#080817;box-shadow:1px 1px #6d5d84;max-width:672px;margin:.55em auto}
+.spnRow,.spnTime{display:flex;align-items:center;gap:.3em .55em;flex-wrap:wrap;margin:.4em 0}
+.spnTime{align-items:baseline;border-block:1px solid #655978;padding:.4em 0;gap:.15em .6em}
+.spnTime output{font-family:Consolas,monospace;font-variant-numeric:tabular-nums;min-width:5.2em;color:#ffbf58;font-weight:bold}
+.spnTime span{flex:1 1 14em}
+.spnRadio label{display:block}
+.spnRadio input[type=range]{width:100%;display:block;max-width:none;accent-color:#f9bb53;cursor:pointer;min-height:27px;margin:2px 0}
+.spnRadio .spnKey,.spnBoat .spnKey{background:#403e65;color:#fff3d7;border:1px solid #8986ae;box-shadow:1px 2px 0 #101025;line-height:1.5;padding:.24em .6em;font:inherit;min-height:2em}
+.spnRow .spnKey[aria-pressed=true]{background:#ffbd60;color:#211938;border-color:#fbe4b2;font-weight:bold}
+.spnRow .spnKey:hover{background:#665581;color:white}
+.spnRow .spnKey:active{transform:translateY(1px);box-shadow:none}
+.spnRadio button.jump,.spnBoat button.jump{color:#9ae8f3}
+.spnRadio .spnHelp{display:block;color:#d0cee6;font-size:.9em}
+.spnRadio .spnTranscript{color:#c5f2ef;background:#2d2b51;padding:.36em .6em;margin:.5em 0}
+.spnTranscript ol{list-style:none;margin:.5em 0;padding:0}
+.spnTranscript li{display:flex;flex-wrap:wrap;gap:.2em .5em;border-top:1px dotted #807399;padding:.2em 0}
+.spnTranscript li time{min-width:5em;font-variant-numeric:tabular-nums}
+.spnTranscript li span{flex:1 1 13em}
+.spnGroup{margin:.65em 0;padding-top:.45em;border-top:1px dashed #736685}
+.spnRadio .spnGroup p{color:#fdeccb;margin:.1em 0}
+.spnMsg{padding:.45em .65em;margin-top:.4em;color:#fff0bf;background:#352b4d;border-left:3px solid #e69161}

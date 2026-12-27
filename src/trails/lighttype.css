@@ -1,0 +1,43 @@
+/* 240 × 54 的站内灯牌。光点只沿边经过，字形始终静止。 */
+.glw,.glw-return,.glw-example{
+ --w-link:#652e5d;--w-key:#4a416e;--w-tint:#fed7b1;--w-on:#fff9de;
+ min-width:0;padding:.56em;line-height:1.44;margin:.38em auto;overflow-wrap:anywhere;
+ background:#ffecc9;color:#3e3150;border:2px solid #ae6763;box-shadow:inset 0 0 0 3px #fff8d7
+}
+.glw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.65em;align-items:center;box-sizing:border-box;width:100%;max-width:51em}
+.glw>*{min-width:0}
+.glw-sign{display:block;position:relative;overflow:hidden;background:#231439;max-width:100%}
+.glw-sign canvas{display:block;width:100%;max-width:100%;height:auto;image-rendering:pixelated}
+@keyframes glw-travel{0%{transform:translateX(-2em)}78%,100%{transform:translateX(110cqi)}}
+@media(prefers-reduced-motion:no-preference){
+ .glw-lit{container-type:inline-size}
+ .glw-lit::after{content:'';position:absolute;left:0;top:0;height:14%;width:1.2em;background:linear-gradient(90deg,transparent,#fffde7 85%,transparent);pointer-events:none;animation:glw-travel 7.6s ease-in-out infinite}
+}
+.glw-caption,.glw-row,.glw-pick,.glw-gift{display:flex;align-items:center;flex-wrap:wrap;gap:.32em}
+.glw-caption{justify-content:space-between;margin-top:.26em;font-weight:bold}
+.glw-caption label{color:#5f3056}
+#glw-text{width:100%;min-width:0;font:inherit;line-height:1.4;color:#332543;background:#fffdec;padding:.22em .42em;border:1px solid #78516c}
+#glw-text:focus-visible,.web .glw-key:focus-visible,.glw-hung button:focus-visible{outline:2px solid #2e3575;outline-offset:2px}
+.web .glw-key{border:1px solid #835773;color:#442c4b;background:#fff9dd;min-width:0;min-height:2.02em;line-height:1.25;padding:.23em .36em;box-shadow:0 2px #905369;font-weight:bold}
+.web .glw-key[aria-pressed=true],.web .glw-key[data-act=glwSet]{background:#55356a;color:#ffecc9}
+.web .glw-key:enabled:hover{color:#3b2540;background:#ffcf7d}
+.web .glw-key:disabled{color:#60445a;background:#d8c3b2;opacity:1;cursor:default}
+.web .glw-key:active{transform:translateY(1px);box-shadow:none}
+.glw-row>*{min-width:0;flex:auto}
+.glw-row{margin:.32em 0}
+.glw-pick{margin:0 0 .5em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.glw-pick strong{min-width:0;color:#633c55;grid-column:1/-1}
+.glw-pick:nth-child(3){grid-template-columns:repeat(3,minmax(0,1fr))}
+.web .glw small,#glw-note{color:#55404b}
+.glw-gift{grid-column:1/-1;border-top:1px dashed #7f4653;padding:.15em .3em 0}
+.glw-gift .glw-row{flex:1 1 17em;min-width:0}
+.glw-gift .glw-sign{width:13em}
+.glw-hung{padding:.3em .65em;background:#fff7da;text-align:center;border-bottom:1px solid #7c4158}
+.glw-hung button{width:min(100%,22em);border:0;padding:0;background:transparent;vertical-align:middle;cursor:pointer}
+.glw-hung button:hover{outline:2px solid #c25c5f;outline-offset:1px}
+.glw-hung button:active{transform:translateY(1px)}
+.glw-example,.glw-return{max-width:25em}
+.glw-example figcaption,.web .glw-return p{margin:.24em 0;color:inherit}
+@container(max-width:43em){.glw{grid-template-columns:100%}.glw-gift .glw-sign{width:100%}}
+@container(max-width:19em){.glw .glw-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.glw{padding:.34em}}
+@container(max-width:12em){.glw .glw-pick{grid-template-columns:100%}}

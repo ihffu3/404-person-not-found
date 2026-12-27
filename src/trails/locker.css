@@ -1,0 +1,64 @@
+/* 西门衣帽间的蓝漆木柜与小窗。 */
+.lkrDesk,.lkrPic,.lkrEcho{
+  box-sizing:border-box;min-width:0;max-width:100%;margin:12px auto;
+  color:#432e29;line-height:1.5;text-align:left;overflow-wrap:anywhere;
+  background:#fff1d5;border:1px solid #98613c;box-shadow:3px 3px #43211730;
+}
+.lkrDesk{width:44rem;border:2px solid #24423e}
+.lkrPic{width:34rem;padding:8px}
+.lkrPic figcaption{margin-top:5px;color:#482c28}
+.lkrDesk canvas,.lkrPic canvas,.lkrEcho canvas{
+  display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated;
+}
+.lkrHead,.lkrRow,.lkrEcho{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;
+}
+.lkrHead{justify-content:space-between;padding:6px 9px;background:#254341;color:#ffedb1}
+.lkrHead b{letter-spacing:.13em}
+.lkrDesk p,.lkrEcho p{color:inherit;line-height:inherit;text-indent:0;margin:5px 0}
+.lkrDesk p,.lkrDesk small{display:block;padding:6px 9px}
+.lkrDesk small{font-size:.94em}
+.lkrGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:7px;background:#75422b}
+.lkrDesk button,.lkrEcho button{
+  min-width:0;max-width:100%;white-space:normal;line-height:1.4;
+  box-sizing:border-box;min-height:31px;overflow-wrap:anywhere;padding:4px 7px;
+}
+.lkrDesk .lkrGrid button.tool{padding:2px 3px;text-align:center;font-weight:bold;background:#fff2c7;color:#422830;border:1px solid #85432c}
+.lkrGrid canvas{max-width:76px;margin:0 auto}
+.lkrDesk button.tool{color:#542e26;background:#fffcf0;border:1px solid #ac7649}
+.lkrDesk button.primary{font-weight:bold;background:#803132;color:#fff8d3;border:1px solid #632427}
+.lkrDesk .lkrGrid button.tool[aria-pressed=true],.lkrDesk .lkrRow button[aria-pressed=true]{
+  color:#fff7bf;background:#185651;box-shadow:inset 0 0 0 2px #ffce69;border-color:#122f32;
+}
+.lkrDesk button.tool:hover,.lkrDesk .lkrGrid button.tool:hover{background:#ffe596;color:#572121}
+.lkrDesk button.primary:hover{background:#632427}
+.lkrDesk button:focus-visible,.lkrEcho button:focus-visible,.lkrDesk input:focus-visible{
+  outline:3px solid #213875;outline-offset:2px;
+}
+.lkrGrid button:focus-visible{outline-color:#fff4b3}
+.lkrRow{margin:7px}
+.lkrRow button{flex:1 1 auto}
+.lkrOwner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lkrNote{background:#e6f2df;border:1px solid #6d917e;padding:6px 8px;margin:6px 7px;color:#184237;font-weight:700}
+.lkrShift{padding:4px;background:#fcf6e9;border:1px solid #a2704a}
+.lkrDesk .lkrShift input[type=range]{width:0;min-width:2.6rem;height:28px;display:block;flex:1 1 5rem;max-width:100%;margin:0;accent-color:#a43436}
+.lkrShift button{flex:0 0 auto}
+.lkrLines b{color:#712d30}
+.lkrReport,.lkrEcho{padding:7px;background:#fff9e9;border:1px solid #a87248}
+.lkrReport{margin:7px}
+.lkrReport b,.lkrEcho b{color:#7c2930}
+.lkrReport canvas{margin:6px auto;max-width:35rem}
+.lkrEcho canvas{width:15rem}
+.lkrEcho>div{flex:1 1 15rem;min-width:0}
+@media(max-width:570px){
+  .lkrGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}
+  .lkrGrid canvas{max-width:55px}
+  .lkrDesk button{padding:4px 5px}
+  .lkrRow,.lkrNote,.lkrReport{margin:5px}
+  .lkrLines b{width:100%}
+  .lkrEcho canvas{width:100%}
+  .lkrShift button{flex:1 1 auto}
+}
+@media(forced-colors:active){
+  .lkrDesk button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+}

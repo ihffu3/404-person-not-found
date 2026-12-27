@@ -1,0 +1,82 @@
+/* 栖川在线 · 代转信封。纸面单独排版，站方查过的凭据不当作实寄附件。 */
+#paper .web .parcel-desk,#paper .parcel-sent{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:.86em;margin:.6em 0;
+ padding:clamp(.68em,2.4cqi,1.25em);color:#233054;background:#fff9e9;border:1px solid #c9bc9b;
+ border-top:4px solid #1d6452;line-height:1.52;box-shadow:2px 3px #432e3015
+}
+#paper .parcel-desk :is(p,h2,blockquote,ul){margin:0}
+#paper .parcel-desk :is(.parcel-registry,.parcel-letter,.parcel-ways){display:grid;min-width:0;gap:.65em;align-content:start}
+#paper .parcel-desk .parcel-registry{order:2}
+#paper .parcel-desk h2{font-size:1.15em;color:#173e38;font-weight:bold}
+#paper .parcel-desk .parcel-open>button[data-go="missing"]{justify-self:start;font-weight:600;font-size:1em;line-height:1.4}
+#paper .parcel-desk blockquote{margin:.5em 0;padding:.1em 0;background:none;border:0;font:1.15em/1.8 KaiTi,STKaiti,serif;color:#273054}
+#paper .parcel-desk blockquote small{display:block;text-align:right;color:#585360}
+#paper .parcel-card{display:flex;gap:.45em;flex-wrap:wrap;align-items:center;justify-content:space-between;min-width:0;background:#fffefa;padding:.65em .76em;border:1px solid #d7cbb4}
+#paper .parcel-card time{font:600 .85em/1.4 Consolas,monospace;white-space:nowrap;color:#535c77}
+#paper .parcel-card strong{font-size:.92em;color:#206455}
+#paper .parcel-registry>[data-act=viewMatch]{justify-self:start;text-align:left}
+#paper .parcel-digits{width:min(12em,100%);display:flex;gap:.24em;color:#195949}
+#paper .parcel-digits[aria-hidden]{color:#7f7565}
+#paper .parcel-digits i{flex:1;text-align:center;font:700 1.32em/1.55 Consolas,monospace;background:#e0efe7}
+#paper .parcel-digits[aria-hidden] i{background:#f4efe3}
+#paper .parcel-desk :is(button,summary){font-size:1em;line-height:1.42;min-height:2em;white-space:normal;text-wrap:pretty}
+#paper .parcel-desk .jump{justify-self:start;color:#17576b;text-decoration:underline;text-underline-offset:.18em}
+#paper .parcel-desk .primary{padding:.55em .94em;border:1px solid #154d42;justify-self:start;background:#1a6554;color:white;box-shadow:none}
+#paper .parcel-desk .primary:is(:hover,:focus-visible){background:#184f48;text-decoration:underline}
+#paper .parcel-desk .relay-list{grid-template-columns:1fr}
+#paper .parcel-files{padding:.48em 0 0;margin:0;background:transparent;border:0;border-top:1px dashed #bba982}
+#paper .parcel-files summary{cursor:pointer;color:#32514d}
+#paper .parcel-asks{display:flex;gap:.36em}
+#paper .parcel-wait{display:grid;gap:.55em;padding:.7em;border:1px dashed #b29f74;background:#fffefd}
+#paper .parcel-wait b,#paper .parcel-enclosure b{color:#40665a;font-size:.94em}
+#paper .parcel-enclosure,#paper .parcel-enclosure>div{display:grid;align-content:start;gap:.38em}
+#paper .parcel-enclosure b{grid-column:1/-1}
+#paper .parcel-enclosure>div+div{border-top:1px dashed #bba982;padding-top:.4em}
+@container (min-width:23em){
+ #paper .parcel-enclosure>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#paper .parcel-asks{flex-direction:column}
+#paper #parcelOrder{padding-left:.55em;border-left:2px solid #a48a60;font-size:.9em;line-height:1.45;color:#62543b}
+#paper .parcel-desk .parcel-option{padding:.32em .48em;border:1px solid #9cafa7;border-radius:0;background:#fffefa;color:#1c453a;box-shadow:none;position:relative;font-weight:500}
+#paper .parcel-desk .parcel-enclosure button{font-size:.93em;min-height:2.2em;cursor:grab}
+#paper .parcel-desk .parcel-option[aria-pressed=true]{background:#d8eee4;border-color:#226452;box-shadow:inset 0 -3px #226452}
+#paper .parcel-desk .parcel-option[aria-pressed=true]::after{content:"";position:absolute;right:.17em;bottom:.28em;width:.23em;height:.42em;border:solid #17543f;border-width:0 2px 2px 0;transform:rotate(42deg)}
+#paper .parcel-desk .parcel-option:is(:hover,:focus-visible){background:#cce3da;text-decoration:underline;text-underline-offset:.15em}
+#paper .parcel-desk button:focus-visible{outline:3px solid #b54823;outline-offset:1px}
+#paper .parcel-preview{padding:.5em .75em;background:#fffefd;border:1px dashed #978765;line-height:1.6}
+#paper .parcel-preview b{font-size:.9em;color:#406760}
+#paper .parcel-preview p{color:#232956;font-family:KaiTi,STKaiti,serif;font-size:1.16em}
+#paper .parcel-preview span{color:#205849;font-size:.92em}
+#paper .parcel-over{background:#dbf0dd;border-color:#235845}
+#paper .parcel-status:empty{display:none}
+#paper .parcel-status:not(:empty){color:#813e25;border-left:3px solid #95382a;padding:.3em .55em;background:#fff0d9}
+#paper .parcel-bottom{display:flex;align-items:center;min-height:2.5em;color:#5e523c}
+@container (min-width:43em){
+ #paper .web .parcel-desk{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:1.25em;padding-block:.86em}
+ #paper .parcel-desk .parcel-registry{order:0}
+ #paper .parcel-desk .parcel-letter{border-left:1px dashed #baad8c;padding-left:1.1em;gap:.48em}
+ #paper .parcel-desk .parcel-enclosure{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:.58em}
+ #paper .parcel-enclosure>div:first-child{grid-template-columns:1fr}
+ #paper .parcel-enclosure>div+div{border:0;padding-top:0}
+ #paper .parcel-desk .parcel-preview{padding:.4em .6em}
+ #paper .parcel-desk .parcel-bottom{min-height:2em}
+ #paper .parcel-desk .parcel-bottom button{padding:.37em 1em}
+}
+#popup:has(.parcel-response){width:min(46rem,95vw)}
+#inside .mail-story:has(.parcel-response){background:#fff6d9;color:#2b304f;border:1px solid #d9bd82;padding:.75em 1.15em}
+#inside .mail-story:has(.parcel-response)>small{float:right;margin-left:.4em}
+#inside .mail-story:has(.parcel-response)>h2{margin:.15em 0 .32em;border-bottom:1px solid #cca876;padding-bottom:.38em}
+#inside .rvReturn.parcel-response{max-inline-size:none;padding:0;line-height:1.62;margin:.34em 0 .65em;border:0;color:#272e4c;font:1.12em/1.65 KaiTi,STKaiti,serif}
+#inside .rvReturn.parcel-response p{margin:.34em 0;white-space:pre-line}
+#inside .rvReturn.parcel-response p:nth-child(3),#inside .rvReturn.parcel-response p:nth-child(5){margin-top:.78em}
+#inside .parcel-response+.archive-note{margin-top:1.2em;background:#f6f3e8;border-top:1px dashed #a7926b;padding:.65em .86em;color:#514340}
+#inside .parcel-response+.archive-note>div:first-child{font-size:.94em;color:#705236}
+#inside .parcel-response+.archive-note>p{margin:.2em 0 .5em}
+@media(max-width:620px){
+ #inside .mail-story:has(.parcel-response){padding:.55em .7em}
+ #inside .mail-story:has(.parcel-response)>small{float:none;display:block;margin:0}
+ #inside .rvReturn.parcel-response{font-size:max(18px,1.18em);line-height:1.82}
+ #inside .rvReturn.parcel-response p{margin:.72em 0}
+ #inside .rvReturn.parcel-response p:nth-child(3),#inside .rvReturn.parcel-response p:nth-child(5){margin-top:1.02em}
+}
+@media(forced-colors:active){#paper .parcel-desk .parcel-option[aria-pressed=true]{outline:3px double ButtonText}}

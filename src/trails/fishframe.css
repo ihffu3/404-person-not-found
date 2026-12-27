@@ -1,0 +1,106 @@
+/* 海盐汽水 / 小窗看图 1.4 */
+.web .fin {
+  min-width:0; margin:.72em auto; container-type:inline-size;
+  color:var(--w-ink); font-family:var(--w-sans); line-height:1.58; overflow-wrap:anywhere
+}
+.web .fin canvas {display:block; width:100%; height:auto; margin:auto; image-rendering:pixelated}
+.web .fin-row,.web .fin-pick,.web .fin-shelf,.web .fin-info,.web .fin-bar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.46em; min-width:0
+}
+.web .fin-row {justify-content:center; margin:.58em auto}
+.web .fin-row>*,.web .fin-info>*,.web .fin-shelf>*,.web .fin-pick>*,.web .fin-bar>* {min-width:0}
+.web .fin button {min-height:32px}
+.web .fin-sample {
+  width:min(100%,475px); margin:.55em auto; border:1px solid #7988a0; padding:6px;
+  color:#263759; background:#fffdf5; box-shadow:1px 2px #44516859
+}
+.web .fin-sample figcaption {margin:.43em .31em .1em; font-size:.91em}
+.web .fin-window {
+  width:min(100%,588px); margin:auto; padding:3px; border:1px solid #404969;
+  box-shadow:inset 2px 2px #fff, inset -2px -2px #8a95a9,2px 2px #37457340;
+  background:#e0e4eb; color:#23365a; font-size:.96em
+}
+.web .fin-bar {
+  padding:.19em .62em; background:linear-gradient(100deg,#193a83,#1f70a3); color:#fff;
+  justify-content:space-between; gap:0 .6em; line-height:1.44
+}
+.web .fin-bar strong::before {
+  content:""; display:inline-block; width:.9em; height:.74em; margin-inline-end:.51em;
+  vertical-align:-.04em; border:1px solid #f6fcff;
+  background:linear-gradient(90deg,transparent 42%,#fff 42% 53%,transparent 53%),
+    linear-gradient(#7bd7df 40%,#fff 40% 57%,#75c1d5 57%); box-shadow:1px 2px #112356
+}
+.web .fin-bar span {font-size:.9em; color:#e1faff}
+.web .fin-shelf {justify-content:space-between; padding:.4em .38em}
+.web .fin-pick {gap:.32em}
+.web .fin-pick .tool {padding:.26em .63em; font-size:.94em}
+.web .fin-pick[aria-label="机房寄存袋"] .tool::before {
+  content:""; display:inline-block; width:.9em; height:.63em; margin-right:.32em;
+  border:1px solid #89613d; background:#ffdb7a; box-shadow:0 -2px #bc8344,inset 0 2px #fff1b1; vertical-align:0
+}
+.web.pic .fin-pick .tool[aria-pressed=true] {
+  box-shadow:inset 2px 2px #123255,1px 1px #fff; border:1px solid #163861;
+  background:#20558f; color:#fff; font-weight:bold; text-decoration:underline; text-underline-offset:.19em
+}
+.web .fin-image {margin:0 .35em; border:2px inset #b2becd; background:#0b1e3a}
+.web .fin-info {
+  gap:0 .83em; padding:.34em .55em; margin:.3em .42em .42em; line-height:1.48;
+  border:1px inset #efeff0; color:#18365b; background:#f7faf7; font-size:.91em
+}
+.web .fin-info b {color:#14515b; font-variant-numeric:tabular-nums}
+.web .fin-strip {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:.34em .36em;
+  gap:4px; background:#1f3046; padding:6px; border:1px inset #bdcfe0
+}
+.web .fin-strip button {
+  color:#edf6ff; background:#283f60; padding:2px;
+  border:2px solid #597394; min-width:0; line-height:1.25; font-size:.88em
+}
+.web .fin-strip button:hover {background:#485b87; border-color:#f8ffeb}
+.web .fin-strip button span {display:block; padding:.11em; font-family:var(--w-mono)}
+.web .fin-strip button[aria-pressed=true] {background:#ffda7b; border-color:#fff1bf; color:#172745; font-weight:bold}
+.web .fin-strip button[aria-pressed=true] span::before {content:"✓ "; font-family:var(--w-sans)}
+.web .fin-strip button:focus-visible {outline-offset:1px; outline-color:#fff; box-shadow:0 0 0 1px #151828}
+.web .fin-line {text-align:center; font-size:.92em; line-height:1.5; margin:.4em}
+.web .fin-window .fin-row {padding:0 .34em}
+.web .fin-window .fin-feedback {background:#fff6d8; color:#603919; border:1px solid #cda764}
+.web .fin-window [data-act=finKeep]::before {
+  display:inline-block; content:""; width:.79em; height:.62em; margin-right:.5em;
+  border:1px solid #143e69; background:#adf8e9; box-shadow:inset 0 .18em #276ca0
+}
+.web .fin-window [data-val=roll]::before {
+  box-shadow:inset 0 .18em #276ca0,2px -2px #d9fcff,3px -3px #193a57,5px -5px #b1dced; margin-right:.68em
+}
+.web .fin-post {
+  display:flex; align-items:center; gap:.69em; padding:6px;
+  margin:.9em auto; width:min(100%,323px); background:#fff8e4; color:#543f36;
+  box-shadow:1px 2px 1px #80543559; border:1px solid #b5a67b; font-size:.87em
+}
+.web .fin-post canvas {max-width:64%; margin:0}
+.web .fin-return {
+  width:min(100%,588px); padding:.47em .7em; margin:.67em auto; border:1px solid #518c97;
+  border-left:.28em solid #215e79; background:#e4fff8; color:#124c5b; line-height:1.65
+}
+.web .fin-return .fin-row {justify-content:start; margin:.27em 0 .03em}
+.web .fin-return .jump {color:#154b7d}
+.web.home #pool:has([data-fin-returned]) {container-type:inline-size}
+@container (max-width:490px) {
+  .web .fin-strip {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .web .fin-row,.web .fin-pick,.web .fin-shelf {gap:.32em}
+  .web .fin-pick .tool {padding:.29em .5em}
+  .web .fin-pick[aria-label="机房寄存袋"] .tool::before {display:none}
+  .web .fin-post {flex-wrap:wrap}
+  .web .fin-post canvas {max-width:100%}
+}
+@container (max-width:490px) or (max-width:37em) {
+  .web.home #pool:has([data-fin-returned])>div {
+    position:static; padding:.6em; background:linear-gradient(#2f679f,#1d476e); overflow-wrap:anywhere; text-align:center
+  }
+  .web.home #pool:has([data-fin-returned]) canvas {display:block}
+}
+@media (max-width:660px) {
+  .web .fin button {min-height:42px}
+}
+@media (forced-colors:active) {
+  .web .fin button[aria-pressed=true] {outline:2px solid Highlight}
+}

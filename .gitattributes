@@ -1,0 +1,14 @@
+# Preserve the original game and fixtures byte-for-byte, including mixed line endings.
+/src/** -text
+/tests/** -text
+/*.html -text
+*.wav binary
+*.png binary
+*.webp binary
+*.zip binary
+*.md text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+/showcase/*.css text eol=lf
+/showcase/*.js text eol=lf
+/showcase/*.svg text eol=lf

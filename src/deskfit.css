@@ -1,0 +1,185 @@
+/* 原件和设置弹窗有固定标题栏。往回按 Tab 时不要让标题盖住按钮。 */
+#popup {scroll-padding-block-start:calc(2.1em + 8px)}
+#paper .choices button:focus-visible {scroll-margin-block:8px 1.6em}
+#drawer button:focus-visible {background:#4b58a7;color:white}
+
+/* 按站点纸面的宽度切换，桌面小窗、放大字号仍能回到原来的纵排。 */
+@container (min-width: 680px) and (min-width: 33em) {
+  #paper[data-page=choRide] .choDeck {
+    display:grid;
+    grid-template-columns:minmax(0,2.05fr) minmax(11em,1fr);
+    gap:.32em .62em;
+    padding:.58em;
+  }
+  #paper[data-page=choRide] .choDeck > * {
+    grid-column:1/-1;
+    min-width:0;
+    margin:0;
+  }
+  #paper[data-page=choRide] .choDeck > canvas {
+    grid-area:2/1;
+    align-self:center;
+    width:100%;
+  }
+  #paper[data-page=choRide] .choKeys {
+    grid-area:2/2;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:repeat(4,1fr);
+  }
+
+  /* 上方一排换面，下方保留可展开的逐秒场记。节目播出后，纸船替换读数。 */
+  #paper[data-page=spnMixer] .spnRadio {
+    display:grid;
+    grid-template-columns:minmax(0,1.62fr) minmax(16.5em,1fr);
+    grid-template-areas:
+      "side  side"
+      "desk  tags"
+      "desk  gauge"
+      "time  report"
+      "seek  seal"
+      "play  clip"
+      "notes notes"
+      "help  help";
+    max-width:816px;
+    gap:.32em .62em;
+    padding:.56em;
+    line-height:1.48;
+  }
+  #paper[data-page=spnMixer] .spnRadio > * {
+    min-width:0;
+    margin:0;
+  }
+  #paper[data-page=spnMixer] .spnRadio .spnRow {
+    gap:.25em .42em;
+    margin:0;
+  }
+  #paper[data-page=spnMixer] .spnRadio > .spnRow:first-child {grid-area:side}
+  #paper[data-page=spnMixer] .spnUnit {grid-area:desk; align-self:center; width:100%}
+  #paper[data-page=spnMixer] .spnTime {grid-area:time; align-content:center}
+  #paper[data-page=spnMixer] .spnRadio > label {grid-area:seek; align-self:center}
+  #paper[data-page=spnMixer] .spnRadio > label + .spnRow {grid-area:play}
+  #paper[data-page=spnMixer] .spnTranscript {grid-area:notes}
+  #paper[data-page=spnMixer] .spnRadio > .spnHelp {grid-area:help}
+  #paper[data-page=spnMixer] .spnGroup {
+    grid-area:tags;
+    align-content:center;
+    padding:.36em .42em;
+    background:#2d2b51;
+  }
+  #paper[data-page=spnMixer] .spnGroup + .spnGroup {grid-area:gauge}
+  #paper[data-page=spnMixer] .spnGroup > b {display:block; margin-bottom:.2em}
+  #paper[data-page=spnMixer] .spnGroup .spnKey {padding:.25em .46em}
+  #paper[data-page=spnMixer] .spnMsg {grid-area:report}
+  #paper[data-page=spnMixer] .spnRow:has(> [data-act=spnSeal]) {grid-area:seal}
+  #paper[data-page=spnMixer] .spnRow:has(> [data-act=spnClip]) {grid-area:clip}
+  #paper[data-page=spnMixer] .spnRadio:has(> .spnBoat) {
+    grid-template-areas:
+      "side  side"
+      "desk  boat"
+      "time  report"
+      "seek  routes"
+      "play  clip"
+      "notes notes"
+      "help  help";
+  }
+  #paper[data-page=spnMixer] .spnRadio > .spnBoat {grid-area:boat; align-self:center}
+  #paper[data-page=spnMixer] .spnBoat .spnRow {margin-top:.4em}
+  #paper[data-page=spnMixer] .spnRadio > .choices {grid-area:routes}
+}
+
+/* 钓摊本身已有独立的容器，窄窗时第二列为空。 */
+#paper[data-page=rodPond] .rod-game {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+}
+#paper[data-page=rodPond] .rod-game > * {grid-column:1/-1; min-width:0}
+@container (min-width: 530px) and (min-width: 28em) {
+  #paper[data-page=rodPond] .rod-game > .rod-water {grid-area:2/1; align-self:center}
+  #paper[data-page=rodPond] .rod-game > .rod-places {
+    grid-area:2/2;
+    width:8em;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:repeat(3,1fr);
+    gap:.32em;
+    padding:.36em;
+  }
+  #paper[data-page=rodPond] .rod-body {padding:.44em .72em}
+  #paper[data-page=rodPond] .rod-actions {margin:.32em 0}
+}
+
+/* 大字但仍放得下两列时，把读数拨到时间轴旁，放映与转灯各用两行键。 */
+@container (min-width: 680px) and (min-width: 33em) and (max-width: 43em) {
+  #paper[data-page=choRide] .choDeck {
+    grid-template-columns:minmax(0,2.3fr) minmax(8.7em,1fr);
+    gap:.22em .52em;
+  }
+  #paper[data-page=choRide] .choKeys {gap:.24em}
+  #paper[data-page=choRide] .choDeck .choWord {padding:.24em .42em; line-height:1.4}
+  #paper[data-page=spnMixer] .spnRadio {
+    grid-template-columns:minmax(0,1fr) 14em;
+    gap:.26em .42em;
+  }
+  #paper[data-page=spnMixer] .spnRadio:has(> .spnGroup) {
+    grid-template-areas:
+      "side  side"
+      "desk  tags"
+      "time  gauge"
+      "seek  gauge"
+      "play  report"
+      "seal  clip"
+      "notes notes"
+      "help  help";
+  }
+  #paper[data-page=spnMixer] .spnRadio .spnKey {padding:.22em .3em}
+  #paper[data-page=rhsStage] .rhsPlan {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.45em;
+    padding:.45em;
+  }
+}
+@container (min-width: 550px) and (min-width: 28em) and (max-width: 38em) {
+  #paper[data-page=clkRun] .clk-grid {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+  #paper[data-page=ltnWheel] .ltn-work {grid-template-columns:minmax(0,1.43fr) minmax(0,1fr)}
+  #paper[data-page=ltnWheel] .ltn-stand .ltn-controls,
+  #paper[data-page=rhsStage] .rhsScreen .rhsRow {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.28em;
+  }
+  #paper[data-page=ltnWheel] .ltn-stand .ltn-controls {margin-inline:auto; max-width:16em}
+  #paper[data-page=rhsStage] .rhsLane {padding:.32em .36em}
+  #paper[data-page=rhsStage] .rhsLane > div {gap:.25em}
+  #paper[data-page=rhsStage] .rhsLane button.rhsPick {padding:.22em .1em}
+}
+
+@container (min-width:600px) and (min-width:30em) and (max-width:42em) {
+  #paper[data-page=mthScene] .mth-console {
+    display:grid; grid-template-columns:minmax(0,1.38fr) minmax(0,1fr); gap:.68em; align-items:center
+  }
+  #paper[data-page=mthScene] .mth-tools {grid-template-columns:repeat(3,minmax(0,1fr)); padding:.32em 0; gap:.26em}
+  #paper[data-page=mthScene] .mth-tools b {grid-column:1/-1; text-align:left}
+  #paper[data-page=mthScene] .mth-tools .tool {padding:.32em .12em}
+  #paper[data-page=mthScene] .mth-console .mth-frame {margin:.15em auto .4em}
+  #paper[data-page=mthScene] .mth-bar {margin:.25em 0;gap:.34em}
+  #paper[data-page=mthScene] .mth-moves {flex:1 1 100%;justify-content:center}
+}
+
+/* 小屏先摆车铃和试听键，再列谱子。键盘仍按原顺序逐枚经过。 */
+@container (max-width: 679px) {
+  #paper[data-page=choRide] .choDeck {display:grid; grid-template-columns:minmax(0,1fr); gap:.37em}
+  #paper[data-page=choRide] .choDeck > * {margin:0; min-width:0}
+  #paper[data-page=choRide] .choButtons:has(> [data-act=choPlay]) {
+    grid-row:4;
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:.33em;
+  }
+  #paper[data-page=choRide] .choButtons:has(> [data-act=choPlay]) > .tool {grid-column:span 2; padding-inline:.1em}
+  #paper[data-page=choRide] .choButtons:has(> [data-act=choPlay]) > .tool:nth-child(-n+2) {grid-column:span 3}
+  #paper[data-page=choRide] .choWord {grid-row:5; padding:.3em .42em}
+}
+@container (max-width: 25em) {
+  #paper[data-page=choRide] .choDeck .choKeys {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #paper[data-page=choRide] .choDeck .choKey:last-child {grid-column:auto}
+  #paper[data-page=choRide] .choDeck .choKey {padding:.18em .05em; line-height:1.34; min-height:max(2.1em,34px)}
+}

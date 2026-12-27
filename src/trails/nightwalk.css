@@ -1,0 +1,48 @@
+.jog{container-type:inline-size;background:#0d2338;color:#ffe8bd;margin:.6em 0;padding:.64em;border:1px solid #5f8c91;box-shadow:inset 0 0 0 2px #091827}
+.jog-top,.jog-top>div{display:flex;gap:.45em;align-items:center;flex-wrap:wrap}
+.jog-top{justify-content:space-between;margin:0 0 .66em;line-height:1.4}
+.jog-top button.tool[aria-pressed=true]::before{content:none}
+.jog-top button.tool[aria-pressed=true]{text-decoration:underline;text-underline-offset:.22em}
+.jog-top>span{color:#bcf7d8;font-variant-numeric:tabular-nums}
+.jog-wrap{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(14em,1fr);gap:.8em;align-items:center}
+.jog-board{position:relative;background:#1a2447;outline:1px solid #7593a0;box-shadow:1px 3px 0 #041523}
+.jog-board canvas,:is(.jog-letter,.jog-preview) canvas{display:block;image-rendering:pixelated;height:auto;width:100%}
+.jog-lamps{position:absolute;inset:0}
+.web.radio .jog .jog-light{position:absolute;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;margin:0;min-width:0;min-height:0;width:max(11%,24px);height:max(23%,24px);padding:0;border-radius:50%;touch-action:manipulation;cursor:pointer}
+.web.radio .jog .jog-light[aria-disabled=true]{cursor:default}
+.web.radio .jog .jog-light[aria-disabled=false]:hover,.web.radio .jog .jog-light:focus-visible{outline:2px dashed #fff9b8;background:#ffdf6324}
+.web.radio .jog .jog-light[aria-disabled=false]:active{box-shadow:inset 0 0 0 4px #8ce5b8}
+.jog-legend{font-size:.91em;line-height:1.4;color:#b4eadb;padding-top:.45em;text-align:center}
+.jog-play{display:grid;min-width:0;gap:.42em}
+.jog-status{font-size:.96em;min-height:3.02em;line-height:1.5;color:#fff0b9}
+.jog-pad,.jog-help{display:grid;gap:.3em;grid-template-columns:repeat(2,minmax(0,1fr))}
+.jog-help{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px dashed #607e91;padding-top:.42em}
+.web.radio .jog-wrap .tool,.web.radio .jog-top .tool,.web.radio .jog-play .primary{line-height:1.35;font-weight:700;background:#24455b;color:#ecfff9;padding:.35em .24em;min-height:2.36em;border:1px solid #73a6aa;box-shadow:inset -1px -2px #0d202e}
+.web.radio .jog-top .tool{padding-inline:.62em}
+.web.radio .jog-pad .tool{color:#b6ffe0}
+.web.radio .jog-play .primary,.web.radio .jog-top .tool[aria-pressed=true]{color:#452545;background:#ffcf7b;box-shadow:inset -2px -2px #cb7957;border-color:#ffd492}
+.web.radio .jog-play .tool[aria-disabled=true]{border:1px dotted #547582;background:#182e43;color:#acc1c9;cursor:default;box-shadow:none}
+.web.radio .jog :is(.tool,.primary):hover:not([aria-disabled=true]){background:#b0f0d3;color:#142740}
+.web.radio .jog :is(.tool,.primary):active:not([aria-disabled=true]){box-shadow:inset 2px 2px #072e4e}
+.web.radio .jog :is(.tool,.primary,.jog-board):focus-visible{outline:2px solid #fff0a2;outline-offset:2px}
+:is(.jog-letter,.jog-preview){display:flex;gap:.6em 1.25em;align-items:center;flex-wrap:wrap;padding:.75em;border:1px solid #619a91;margin:.68em 0;background:#d5f0dc;color:#20394f}
+:is(.jog-letter,.jog-preview) canvas{width:min(17em,100%);box-shadow:1px 2px 0 #536882}
+.jog-letter>div,:is(.jog-letter,.jog-preview)>span{min-width:0;flex:1 1 14em}
+.web .jog-letter p,.web .jog-letter .choices{margin:.2em 0}
+.web .jog-letter .jump{color:#184876;font-weight:bold;text-decoration:underline;text-underline-offset:.18em;margin-right:.62em;text-align:left}
+.web .jog-letter .jump:hover{background:#fff7c9;color:#733645}
+@container(min-width:42em) and (max-width:62em){
+ #r-jogDesk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.88em;padding-block:.52em}
+ #r-jogDesk>h1,#r-jogDesk>.by{margin:0}
+ #r-jogDesk>:not(h1,.by){grid-column:1/-1}
+ #r-jogDesk>.quote-text{margin:.37em 0;line-height:1.4}
+ #r-jogDesk .jog{margin:.2em 0}
+}
+@container(max-width:33em){.jog-wrap{grid-template-columns:minmax(0,1fr);gap:.45em}.jog-status{min-height:0}}
+@container(max-width:15em){
+ .jog-help,.jog-pad{gap:.18em}
+ .web.radio .jog :is(.jog-top,.jog-play) .tool{padding-inline:.1em}
+ .jog-top>div{gap:.3em}
+}
+@container(max-width:11em){.jog-help{grid-template-columns:1fr 1fr}.jog-help [data-act=jogReset]{grid-column:1/-1}}
+@media(forced-colors:active){.jog-top [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}

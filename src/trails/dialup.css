@@ -1,0 +1,62 @@
+.mdm,.mdm-return{container-type:inline-size;border:2px solid #352b4c;line-height:1.5;margin:.6em 0;color:#ffedcc;background:#403454}
+.mdm-head,.mdm-ops{display:flex;align-items:center;flex-wrap:wrap;gap:.3em .6em;padding:.38em .55em}
+.mdm-head{justify-content:space-between;font-variant-numeric:tabular-nums;background:#2b2744}
+.mdm-head span{color:#b3f4cd}
+.mdm-display{width:min(100%,34em);height:auto;margin:auto;display:block;image-rendering:pixelated}
+.mdm-progress{height:.45em;background:#30274c;position:relative}
+.mdm-progress i{display:block;height:100%;background:#91ecc2}
+.mdm-progress::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% / 12 - 1px),#49395d calc(100% / 12 - 1px),#49395d calc(100% / 12))}
+.mdm-slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.25em;padding:.45em .5em;background:#292541}
+.mdm-line{border:1px solid #958caa;background:#50496e;color:#fff5de;min-width:0;padding:.18em .05em;line-height:1.35;font-size:.94em;text-align:center;font-variant-numeric:tabular-nums}
+.mdm-line>*{display:block}
+.mdm-line[data-call=true]{color:#382341;background:#ffcf8d;border:1px solid #f69e79}
+.mdm-line .mdm-lamps{display:flex;justify-content:center;gap:.16em;margin:.2em 0;padding:.18em .05em;background:#211d36}
+.mdm-lamps i{height:.36em;width:19%;background:#a2ffc5}
+.mdm-lamps i.dim{background:#56475e}
+button.mdm-line:hover,.mdm-key:hover{box-shadow:inset 0 0 0 2px #ffc170}
+button.mdm-line:active,.mdm-key:active{box-shadow:inset 2px 2px #291c44;background:#f2a76e;color:#332441}
+.mdm-line.now,.mdm button:focus-visible{outline:2px solid #ffdf79;outline-offset:1px}
+.mdm-line.played{border-color:#8ad7ae}
+.mdm-caption{padding:.36em .55em 0}
+.mdm-key{background:#564873;color:#fff8dc;border:1px solid #c2b1cd;box-shadow:inset 1px 1px #8d7db1;line-height:1.5;padding:.15em .48em}
+.mdm .primary{color:#30213b;background:#ffd98d;border:1px outset #f8b682;padding:.22em .5em;line-height:1.48}
+.mdm .primary:hover{background:#fff2c6}
+.mdm .primary:active{border-style:inset}
+.mdm .jump,.mdm-return .jump{color:#b7edff;line-height:1.72;text-align:left}
+.mdm-return .jump{margin-right:.8em}
+.mdm-result,.mdm-done,.mdm-return,.mdm-guest p{padding:.46em .68em}
+.mdm-result>b{color:#ffd59f}
+.mdm-done>b{color:#b8ffcc}
+.mdm-result .mdm-ops,.mdm-done .mdm-ops{padding:.23em 0}
+.mdm-log{font-size:.93em;padding-left:1.9em;margin:.2em 0}
+.mdm-log li{margin:.2em 0}
+.mdm-return p,.mdm-guest p{margin:.25em 0}
+@container (width < 34em){
+ .mdm-slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:.35em}
+ .mdm-ops{gap:.4em}
+ .mdm-key,.mdm .primary{min-height:2.1em}
+}
+@container (width < 16em){
+ .mdm-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:.25em;padding:.3em}
+ .mdm-line{font-size:.85em}
+ .mdm-head,.mdm-caption,.mdm-ops{padding-inline:.32em}
+ .mdm-ops{gap:.35em}
+ .mdm-result,.mdm-done{padding:.38em}
+ .mdm-log{padding-left:1.38em}
+}
+#paper[data-page=mdmDesk] .web{container-name:mdmstation}
+@container mdmstation (width >= 40em){
+ #r-mdmDesk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.7em;padding-block:.26em}
+ #r-mdmDesk>h1,#r-mdmDesk>.by{margin:0}
+ #r-mdmDesk>:not(h1,.by){grid-column:1/-1}
+ #r-mdmDesk>.quote-text{margin:.32em 0;line-height:1.35}
+ #r-mdmDesk .mdm{margin:.12em 0}
+ #r-mdmDesk .mdm:has(.mdm-slots){display:grid;grid-template-columns:48% minmax(0,1fr);grid-template-rows:auto .44em 1fr auto auto;align-items:center}
+ #r-mdmDesk .mdm:has(.mdm-slots) .mdm-display{grid-area:1/1/4/2}
+ #r-mdmDesk .mdm:has(.mdm-slots) .mdm-head{grid-area:1/2;align-self:stretch;gap:.1em .45em;font-size:.9em;padding:.2em .46em}
+ #r-mdmDesk .mdm:has(.mdm-slots) .mdm-progress{grid-area:2/2}
+ #r-mdmDesk .mdm-caption{grid-area:3/2;padding:.3em .5em;font-size:.96em;line-height:1.4}
+ #r-mdmDesk .mdm-slots{grid-area:4/1/5/3;padding:.32em .42em}
+ #r-mdmDesk .mdm:has(.mdm-slots)>.mdm-ops{grid-area:5/1/6/3;padding:.3em .5em;gap:.3em .5em}
+ #r-mdmDesk .mdm-line{font-size:.9em;line-height:1.2;min-height:5.59em}
+}

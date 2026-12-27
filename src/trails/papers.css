@@ -1,0 +1,45 @@
+/* 北门旧街的六块底片在宽窗相连。 */
+[data-paw-box]{container: pawstage / inline-size; min-width:0;max-width:100%;margin:.7em 0;color:#362541;text-align:left}
+[data-paw-box] canvas{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.pawCut{padding:clamp(5px,1.4cqi,12px);background:#fff5db;box-shadow:inset 0 0 0 2px #d1a36d;border:1px solid #613957}
+.pawTitle{font-weight:700;display:flex;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;align-items:baseline;line-height:1.55;padding:.16em 0 .5em}
+.pawTitle b{color:#982c36}
+[data-paw-box=pawLane] .pawTitle{padding:0 0 .16em;line-height:1.25;gap:0 .4em}
+.pawPlaces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#312549;align-items:stretch;border:2px solid #312549}
+.pawPlaces .pawLot{display:flex;min-width:0;width:100%;position:relative;flex-direction:column;justify-content:flex-start;align-items:stretch;cursor:pointer;padding:0;margin:0;background:#483966;background-image:none;color:#fff0c3;box-shadow:none;text-shadow:none;border:0;border-radius:0;line-height:1.35;font:inherit}
+.pawLot canvas{width:100%;aspect-ratio:56 / 116;flex:0 0 auto}
+.pawLot span{display:block;flex:1;padding:.2em 1px;border:1px solid #726596;overflow-wrap:anywhere;align-content:center;text-align:center;font-weight:bold}
+.pawLot:hover,.pawLot:focus-visible{z-index:1;outline:3px solid #ffdf7f;outline-offset:-3px;color:#fffcd6;background:#735095}
+.pawLot:hover canvas,.pawLot:focus-visible canvas{filter:brightness(1.22)}
+.pawLot:active canvas{transform:translateY(2px)}
+.pawLot[aria-pressed=true]{background:#105556;color:#fff}
+.pawStrip{display:flex;gap:2px;margin:.56em 0 .35em;align-items:stretch;justify-content:center}
+.pawStrip>*{display:block;flex:1 1 15%;min-width:0;max-width:25%;align-content:center;text-align:center;background:#edddbd;color:#7b5637;font-style:normal;aspect-ratio:144 / 68;line-height:1.35}
+.pawSays{padding:.4em .65em;border-left:4px solid #C25648;line-height:1.6;background:#fffaf2;color:#5b2d37;min-height:2.2em}
+.pawAfter,.pawOld{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;background:#fff4d9;border:1px solid #cc9966;padding:.6em;line-height:1.65}
+.pawAfter>div,.pawOld span{flex:1 1 12em;min-width:0}
+.pawAfter canvas.pawPic{width:min(216px,100%)}
+.pawOld canvas{width:min(336px,100%)}
+.pawFilm{background:#63404a;margin:0 0 .6em;padding:5px;box-shadow:0 2px 0 #261a35}
+.pawFilm canvas.pawPic{width:min(100%,520px);margin-inline:auto}
+[data-paw-box] .choices{flex-wrap:wrap;gap:.4em}
+[data-paw-box] button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+[data-paw-box] canvas.pawStatic{width:min(672px,100%)}
+@container pawstage (max-width:32em){
+ .pawPlaces{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pawStrip{flex-wrap:wrap}
+ .pawStrip>*{flex-basis:32%;max-width:36%}
+}
+@container pawstage (max-width:12em){
+ .pawPlaces{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pawStrip>*{flex-basis:48%;max-width:50%}
+}
+@container pawstage (min-width:19em) and (min-width:486px){
+ .pawPlaces{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .pawStrip{flex-wrap:nowrap}
+ .pawStrip>*{flex-basis:15%;max-width:25%}
+}
+@media (orientation:landscape) and (max-height:500px){
+ [data-paw-box=pawLane] .pawTitle{line-height:1.1;padding-bottom:.06em}
+ .pawPlaces{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,105dvh);margin-inline:auto}
+}

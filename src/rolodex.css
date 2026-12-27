@@ -1,0 +1,116 @@
+/* 风铃小屋 · 街坊活页册 */
+.roll-book {
+ container-type:inline-size; --roll-line:#81aaac; --roll-note:#684576; --roll-mint:#e3f6f2;
+ color:#22475a; background:#f4faf6; border:1px solid #4d848b;
+ box-shadow:1px 2px #c0e1db,2px 3px #518e94; line-height:1.55
+}
+.roll-book :is(button,input,select):focus-visible,.roll-book #rollStatus:focus-visible {
+ outline:3px solid #914884; outline-offset:2px
+}
+.roll-book :is(button,input,select) {min-width:0; line-height:1.5}
+.roll-book :is(input,select) {border:1px solid #61868e; background:#fff; box-shadow:inset 1px 1px #c3dbdb}
+.roll-book :is(.roll-cover,.roll-options,.roll-count,.roll-pager,.roll-circle,.roll-head,.roll-buttons) {
+ display:flex; flex-wrap:wrap; align-items:center; gap:.38em .6em; min-width:0
+}
+.roll-book :is(.roll-cover,.roll-count,.roll-head) {justify-content:space-between}
+.roll-cover {
+ color:#fff; background:repeating-linear-gradient(115deg,#fff1 0 1px,transparent 1px 5px),linear-gradient(90deg,#246070,#197578);
+ border-bottom:3px double #cffefa; padding:.45em .95em
+}
+.web .sheet .roll-cover h1 {margin:0; letter-spacing:.09em; color:#fffde8; text-shadow:1px 1px #14424a}
+.roll-cover h1::before {
+ content:""; display:inline-block; vertical-align:middle; margin-right:.52em; width:.46em; height:1.05em;
+ background:radial-gradient(ellipse,#1c5158 0 25%,#d8eee7 30% 55%,transparent 60%) 0 0/100% 50%
+}
+.roll-cover span {font-size:.9em; letter-spacing:.04em}
+.roll-book #rollForm {padding:.57em .95em; border-bottom:1px dashed var(--roll-line); background:var(--roll-mint)}
+.roll-line {display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:stretch; gap:.46em}
+.roll-line #rollQuery {width:100%}
+.roll-line .roll-find {
+ background:#0c6869; border:1px solid #17464e; color:#fff; padding:.24em .92em;
+ box-shadow:inset 1px 1px #65adb2,inset -1px -1px #13434c; letter-spacing:.06em
+}
+.roll-line .roll-find:hover {background:#15505c}
+.roll-book .roll-options {margin-top:.52em; font-size:.94em}
+.roll-options label {min-width:0}
+.roll-options small {margin-inline-start:auto}
+.roll-book .roll-link {
+ color:#165580; padding:.07em .11em; text-decoration:underline; text-underline-offset:.21em
+}
+.roll-book .roll-link:hover {color:#713465; background:#fff1bd}
+.roll-book .roll-key {
+ color:#174e62; border:1px solid #70979c; background:linear-gradient(#fff,#dcf2ed);
+ padding:.25em .55em; box-shadow:inset 1px 1px #fff,inset -1px -1px #bbd5d2
+}
+.roll-book .roll-key:not(:disabled):hover {border-color:#886232; color:#613c2b; background:#fff1b7}
+.roll-book .roll-count {padding:.35em .95em}
+.roll-book #rollStatus {scroll-margin-block-start:.75em}
+.roll-book .roll-pager {justify-content:center; font-size:.94em; gap:.46em}
+.roll-book>.roll-pager {padding:.74em}
+.roll-pager select {max-width:min(100%,12em)}
+.roll-book .roll-circle {padding:.6em .9em; background:#fff1ce; border-bottom:1px solid #c8ad79; color:#674260}
+.roll-circle strong {margin-right:auto}
+.roll-empty {padding:1.15em; background:#fffef7}
+.roll-empty .roll-key {margin:.27em .54em .27em 0}
+.roll-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85em; padding:0 .85em .8em}
+.roll-card {
+ display:flex; flex-direction:column; min-width:0; background:#fffef8;
+ border:1px solid var(--roll-line); box-shadow:1px 2px #c7dcd6; padding:.65em .82em;
+ border-top:4px solid #4b9895
+}
+.roll-card:nth-child(4n+2),.roll-card:nth-child(4n+3) {border-top-color:#967ca4}
+.roll-card .roll-head {border-bottom:1px dotted #8bb1b2; padding-bottom:.3em}
+.roll-card .roll-head h2 {margin:0; font-size:1.11em}
+.roll-head .roll-link {padding:0; font-weight:bold; color:#22516a}
+.roll-num {font:.86em/1.42 var(--w-mono); color:var(--roll-note); background:#f4edf7; border:1px solid #cbbcd3; padding:.04em .45em}
+.roll-card .roll-pic {display:flex; flex-wrap:wrap; align-items:center; text-align:left; gap:.4em .8em; padding:.46em 0; width:100%}
+.roll-card .roll-pic:hover {background:#e9f3fd}
+.roll-card .roll-strip {display:flex; flex-wrap:wrap; gap:.32em}
+.roll-strip canvas {
+ width:2.52em; height:auto; aspect-ratio:1; image-rendering:pixelated;
+ border:1px solid #7f96b7; padding:1px; background:#fff
+}
+.roll-strip .roll-chosen {outline:2px solid #814777; outline-offset:1px}
+.roll-cap {flex:1 1 7em; font-size:.86em}
+.roll-cap b {display:block; color:var(--roll-note); text-decoration:underline; text-underline-offset:.17em}
+.roll-card dl {margin:0 0 .3em; font-size:.94em}
+.roll-card dl div {display:grid; grid-template-columns:2.52em minmax(0,1fr); padding:.15em 0; border-bottom:1px dotted #b4cdc8}
+.roll-card dd {margin:0}
+.roll-card dt,.roll-friends span {font-weight:bold; color:#48696d}
+.roll-card .roll-friends {margin-top:auto; font-size:.91em}
+.roll-friends span {margin-right:.29em}
+.roll-friends .roll-link {padding-inline:.08em}
+.roll-book .roll-buttons {margin-top:.47em; gap:.42em; font-size:.93em}
+.roll-buttons [data-act=rollCircle] {margin-left:auto; background:linear-gradient(#fff,#f1e6fa); color:#60447a; border-color:#9d83ab}
+@container (max-width:38em) {
+ .roll-grid {grid-template-columns:minmax(0,1fr)}
+ .roll-book .roll-options small {margin-inline-start:0}
+}
+@container (max-width:27em) {
+ .roll-book #rollForm,.roll-book .roll-cover,.roll-book .roll-count,.roll-book .roll-circle {padding:.55em}
+ .roll-grid {padding:0 .48em .6em; gap:.65em}
+ .roll-line {grid-template-columns:minmax(0,1fr) auto auto}
+ .roll-line #rollQuery {grid-column:1 / -1; grid-row:1}
+ .roll-card {padding:.53em .62em}
+ .roll-book .roll-pager {width:100%}
+ .roll-pager #rollJump {flex:1; min-width:4em}
+ .roll-card .roll-key {padding-inline:.4em}
+}
+@container (max-width:16em) {
+ .roll-line {grid-template-columns:1fr 1fr}
+ .roll-line #rollField {grid-column:1 / -1}
+ .roll-book .roll-options {align-items:stretch; flex-direction:column}
+ .roll-book .roll-options label {display:flex; flex-wrap:wrap; gap:.25em; align-items:center}
+ .roll-options label select {flex:auto}
+ .roll-pager #rollJump {order:-1; flex-basis:100%}
+ .roll-card .roll-pic {display:grid; grid-template-columns:minmax(0,1fr)}
+ .roll-cap b {display:inline}
+ .roll-buttons .roll-key {flex:1 1 4.7em}
+}
+@container (max-width:13em) {
+ .roll-card dl div {display:block}
+ .roll-card .roll-strip {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-items:center; gap:.23em}
+ .roll-card .roll-strip:has(>:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .roll-card .roll-strip canvas {width:100%; max-width:2.12em}
+ .roll-card .roll-num {font-size:.76em}
+}

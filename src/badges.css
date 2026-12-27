@@ -1,0 +1,152 @@
+.bdgCase {
+  container-type:inline-size;
+  line-height:1.55;
+  color:#203b51;
+  overflow-wrap:anywhere;
+  border:1px solid #6287a8;
+  background:#f3f8fb;
+}
+.bdgHead,.bdgRibbon,.bdgCharm,.bdgFoot>div {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.2em .75em;
+}
+.bdgHead {
+  color:#fff;
+  padding:.34em .85em;
+  background:linear-gradient(#326996,#1e4c79);
+  border:1px solid #98bdd8;
+}
+.bdgHead #bdgTitle {
+  background:none;
+  border:0;
+  color:inherit;
+  letter-spacing:.08em;
+  font-size:1.12em;
+  line-height:1.55;
+  margin:0;
+  padding:0;
+}
+.bdgHead span {color:#ddf2ff;font-size:.87em}
+.bdgHead .jump {color:white;margin-inline-start:auto}
+.bdgRibbon,.bdgCharm {
+  padding:.48em .95em;
+  border-bottom:1px dashed #bfa17d;
+  background:repeating-linear-gradient(120deg,#fffcee 0 7px,#fff8e0 7px 9px);
+  color:#5c4237;
+}
+.bdgTip {font-size:.9em;line-height:1.55;padding:.45em 1em;color:#3f5672}
+.bdgCharm {
+  font-size:.93em;
+  line-height:1.5;
+  border-bottom:1px dotted #ab807c;
+  padding:.2em 1em;
+  overflow-wrap:anywhere;
+}
+.bdgRibbon>div,.bdgCharm>div {min-width:0;flex:1 1 9em}
+.bdgRibbon b,.bdgCharm b {color:#813c25}
+.bdgCase canvas,.bdgCharm canvas {
+  image-rendering:pixelated;
+  width:56px;
+  height:auto;
+  display:block;
+  max-width:100%;
+}
+.bdgGrid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,18.7em),1fr));
+  gap:.65em;
+  padding:.65em;
+  background-color:#37617a;
+  background-image:repeating-linear-gradient(45deg,transparent 0 3px,#17345535 3px 4px),linear-gradient(#1b3855,#3e6979);
+  border-block:3px double #b4d0d8;
+  box-shadow:inset 0 0 0 2px #193648;
+}
+.bdgCard {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  border:1px solid #142f46;
+  box-shadow:inset 0 0 0 2px white,2px 2px 0 #142f46;
+  background:#f6fafd;
+  padding:.64em;
+  gap:.45em;
+}
+.bdgBody {display:flex;align-items:flex-start;gap:.65em;flex:1 1 auto}
+.bdgText {flex:1;min-width:0}
+.bdgCase .bdgTurn {
+  flex:0 0 5.5em;
+  max-width:44%;
+  padding:.15em .16em .3em;
+  align-self:flex-start;
+  min-height:0;
+  border:1px dashed #7096ac;
+  background:linear-gradient(#d7e4e9,#e7f3f7);
+  color:#224b6c;
+  font:inherit;
+  box-shadow:inset 1px 1px 0 white;
+}
+.bdgTurn canvas {width:84px;margin:auto;filter:drop-shadow(1px 2px 0 #22406c4d)}
+.bdgTurn span {font-size:.82em;line-height:1.6}
+.bdgTurn:hover,.bdgTurn:focus-visible {background:#fff4c9;border:1px solid #8d5d37}
+.bdgTurn:hover span,.bdgTurn:focus-visible span {text-decoration:underline}
+.bdgCard .bdgText h3 {
+  display:inline;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:#183d63;
+  font-size:1.04em;
+  line-height:1.5;
+}
+.bdgStamp {
+  display:inline-block;
+  padding:0 .33em;
+  vertical-align:.08em;
+  margin-inline-start:.48em;
+  border:1px solid currentColor;
+  color:#485e71;
+  font-size:.76em;
+  line-height:1.55;
+}
+.bdgKept .bdgStamp {color:#13604a;background:#f1fff7}
+.bdgWorn {background:#fff9e3;box-shadow:inset 0 0 0 2px #f6ba62,2px 2px 0 #142f46}
+.bdgWorn .bdgStamp {color:#fff;background:#943721;border-color:#7d2e19}
+.bdgWorn .bdgTurn {border-color:#b87532;background:#ffe7af}
+.bdgText p {margin:.26em 0 .18em;line-height:1.55;font-size:.94em}
+.bdgText .bdgEtch {color:#754519}
+.bdgText small {display:block;text-align:right;color:#4a657d;font-size:.85em}
+.bdgFoot {border-top:1px dotted #89a1af;padding-top:.34em}
+.bdgFoot>span {display:block;font-size:.87em;color:#425970}
+.bdgFoot>div {justify-content:space-between;gap:.14em .52em}
+.bdgCase .jump,.bdgCharm .jump {text-align:left;line-height:1.6;min-height:28px;white-space:normal;max-width:100%}
+.bdgCase .bdgButton {
+  padding:.11em .72em;
+  font:inherit;
+  font-size:.94em;
+  line-height:1.6;
+  min-height:30px;
+  color:#1b4068;
+  background:linear-gradient(#f8fcff,#c3d9ed);
+  border:1px solid #4c759a;
+  box-shadow:inset 1px 1px 0 white,1px 1px 0 #bac6d0;
+}
+.bdgCase .bdgButton:hover,.bdgCase .bdgButton:focus-visible {color:white;background:#245780}
+.bdgCase button:focus-visible,.bdgCharm button:focus-visible {outline:2px solid #a73b0c;outline-offset:2px}
+.web .bdgHead .jump:is(:hover,:focus-visible){color:white;background:#1b4168}
+.bdgHead button:focus-visible {outline-color:#ffeb91}
+@container (max-width:21em) {
+  .bdgGrid {padding:.4em;gap:.45em}
+  .bdgCard {padding:.5em}
+  .bdgBody {gap:.42em}
+  .bdgCase .bdgTurn {flex-basis:4.35em}
+  .bdgHead span {display:none}
+  .bdgHead .jump {margin-inline-start:0}
+}
+@container (max-width:13em) {
+  .bdgBody {flex-direction:column;align-items:stretch}
+  .bdgCase .bdgTurn {max-width:100%;flex-basis:auto;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+  .bdgTurn canvas {width:56px;margin:0 .3em}
+}

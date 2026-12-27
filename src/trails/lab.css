@@ -1,0 +1,49 @@
+.lab-hall{background:#b1ad94 repeating-linear-gradient(90deg,#9986612e 0 2px,transparent 2px 26px);border:3px solid #544563;padding:.62em;color:#312953;box-shadow:inset 0 .32em #48435a36}
+.lab-black{background:#1f575b;color:#fffde0;text-align:center;border:.24em ridge #ca9463;margin:0 auto .8em;width:min(94%,18em);letter-spacing:.21em;font:bold 1em/1.8 KaiTi,serif}
+.lab-rows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.18em .3em;background:#493852;border:3px solid #493852}
+.lab-pc{display:flex;flex-flow:column;justify-content:center;align-items:center;background:#ecd48e;border-top:3px solid #ffeabc;padding:.3em 0 0}
+.lab-pc:nth-child(n+8){flex-direction:column-reverse}
+.lab-pc .ico{width:min(90%,3.25em);height:auto}
+.lab-pc b{font:bold .9em/1.6 Consolas,monospace;background:#463962;color:#fffde2;min-width:1.5em}
+.lab-pc:hover{background:#fff1cf}
+.lab-pc.passed{background:#aff7cc;border-top-color:#dfffe6}
+.lab-pc.passed b:before{content:"✓ "}
+.lab-exits{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.88em;margin-top:.6em;background:#ffefd3;padding:.25em .5em}
+.lab-msg{color:#273548;background:#fff5cc;padding:.42em .7em}
+.lab-card{width:min(100%,26em);margin:1em auto;padding:1em 1.4em;background:#e4f1ff repeating-linear-gradient(transparent 0 calc(2em - 1px),#91a8c8 2em);color:#16396b;border:1px solid #234978;box-shadow:.25em .25em #71889d8a;line-height:2}
+.lab-fold{margin:.5em auto;border:1px solid #92b2cc;max-width:22em}
+.lab-fold canvas{display:block;width:100%;height:auto;image-rendering:auto}
+.lab-card>small{background:#e4f1ff;box-decoration-break:clone}
+.lab-case{display:flex;gap:.75em;justify-content:space-evenly;flex-wrap:wrap;padding:.65em;background:#342854 repeating-linear-gradient(135deg,#281f48 0 5px,transparent 5px 12px)}
+.web .lab-case .tool{background:#ffecc7;color:#45335d;flex:1 0 6em}
+.lab-case canvas{width:min(100%,6em);margin:auto;height:auto}
+.lab-case .tool small{display:block;color:#45335d}
+.lab-counter,.lab-next{display:flex;flex-wrap:wrap;gap:.3em .8em;align-items:center;margin:.45em 0}
+.lab-counter{justify-content:center}
+#r-labSheet .lab-cache{max-width:28em;margin:.3em auto .55em;background:#23425e;color:#fff7cf;border:2px solid #1b2a4c;text-align:center;box-shadow:3px 3px #34506946}
+#r-labSheet .lab-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em;padding:.55em .55em 0;width:100%;background:#23425e;color:#fff7cf;line-height:1.6}
+#r-labSheet .lab-pair:hover{filter:none}
+.lab-pair>span{display:block;min-width:0}
+.lab-img{display:block;position:relative;line-height:0;box-shadow:0 0 0 1px #112944}
+.lab-img canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.lab-corner{position:absolute;inset:50% 0 0 50%;border:2px solid #ffde64;outline:1px solid #1b2a4c;pointer-events:none}
+.lab-zoom:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#1d2e5430 1px,transparent 1px),linear-gradient(#1d2e5430 1px,transparent 1px);background-size:6.25% 8.333333%}
+.lab-cache figcaption{padding:.2em .5em;background:#ffedba;color:#302444}
+.lab-hint{display:inline-block;color:#144f74;text-decoration:underline;cursor:pointer}
+.lab-samples canvas{width:min(100%,3em)}
+@container(max-width:24em){#r-labSheet .lab-pair{gap:.3em;padding:.3em .3em 0}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.stationary,.asleep,.rvAway):not(:has(dialog[open])) .lab-img:before{content:"";position:absolute;top:58.333333%;left:59.375%;width:3.125%;height:4.166667%;background:#ff855c;pointer-events:none;animation:labFlash 3.25s steps(1,end) infinite}
+ body:not(.stationary,.asleep,.rvAway):not(:has(dialog[open])) .lab-img.lab-zoom:before{top:16.666667%;left:18.75%;width:6.25%;height:8.333333%}
+}
+@keyframes labFlash{0%,48%,100%{opacity:0}40%{opacity:1}}
+.lab-large{width:min(100%,20em);height:auto;margin:auto;background:repeating-conic-gradient(#edf1ff 0% 25%,#d9e0ff 25% 50%) 50% / 8.33% 8.33%}
+.lab-good{padding:.62em;background:#e0eff6}
+#pet.ticket:has(canvas[data-pet]):after{content:none}
+.petHome .ico{width:min(4.5em,96px);height:auto;flex:none}
+.petHome>div{flex:1 1 10em;min-width:0;text-wrap:balance}
+.petHome span{white-space:nowrap}
+#tray #labTask{padding:0 .45em;background:#faebc3}
+#labTask canvas{width:24px;height:24px}
+@media(max-width:435px){#tray:has(#labTask) #clock{display:none}#tray #labTask{padding:0 2px}}
+@container(max-width:24em){.lab-hall{padding:.3em}.lab-pc b{font-size:.72em}.lab-pc.passed b:before{content:''}.lab-rows{gap:2px}.lab-exits span{display:none}.lab-card{padding:.45em}.lab-black{font-size:.8em}}

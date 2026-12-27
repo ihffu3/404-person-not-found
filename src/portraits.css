@@ -1,0 +1,112 @@
+/* 小屋名片内页。32 格的旧头像在相纸上放两至三倍，在大图里放四至六倍。 */
+.paw-shelf {
+  container-type:inline-size; color:#302e59; background:#e6e6f9;
+  border:1px solid #766c9e; margin:.72em 0; line-height:1.52;
+  box-shadow:inset 1px 1px #fff,1px 2px #d2cbdc
+}
+.paw-head {
+  display:flex; flex-wrap:wrap; gap:.25em .65em; align-items:center; justify-content:space-between;
+  color:#fff; background:linear-gradient(105deg,#454891,#526bb1);
+  padding:.37em .72em; border-bottom:1px solid #373b72
+}
+.paw-head b {font-size:.98em; letter-spacing:.07em}
+.paw-head b::before {content:"✦"; color:#ffe590; margin-right:.4em}
+.paw-head span {font-size:.84em; color:#fffbe4}
+.paw-rail {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:.78em;
+  gap:.68em; background:repeating-linear-gradient(-45deg,#ffffff29 0 2px,transparent 2px 5px)
+}
+.paw-rail:has(>:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.paw-card,.paw-text {
+  display:flex; flex-direction:column; align-items:center; gap:.24em;
+  min-width:0; padding:.7em .4em .5em; color:#3a3357; text-align:center;
+  border:1px solid #8d82a7; box-shadow:2px 2px #acaacb,inset 0 0 0 2px #fff; background:#fffef4
+}
+.paw-shelf canvas {
+  display:block; aspect-ratio:1; height:auto; max-width:100%; margin:auto; image-rendering:pixelated
+}
+.paw-photo {
+  display:block; width:min(100%,102px); padding:2px; background:#fff; border:1px solid #817eaa;
+  box-shadow:inset 1px 1px #c3bfd4
+}
+.paw-photo canvas {width:96px}
+.paw-card time {
+  display:inline-block; font:bold .94em/1.4 Consolas,monospace; letter-spacing:.08em;
+  color:#234c70; padding:.03em .55em; background:#d8eaf6
+}
+.paw-caption {font-size:.91em; line-height:1.52; overflow-wrap:anywhere}
+.paw-card:hover {
+  background:#fff2bb; border-color:#85592b; filter:none; box-shadow:2px 2px #a58973,inset 0 0 0 2px #fff
+}
+.paw-card[aria-expanded=true] {
+  background:#fff0b4; border-color:#895025; box-shadow:1px 1px #ab8876,inset 0 0 0 2px #e8ac5b
+}
+.paw-card[aria-expanded=true] time {background:#763e41; color:#fff5c9}
+.paw-card[aria-expanded=true] .paw-caption {text-decoration:underline; text-underline-offset:.18em}
+.paw-shelf button:active {transform:translate(1px,1px); box-shadow:inset 1px 1px 2px #2c173c55}
+.paw-shelf button:focus-visible {outline:3px solid #15458d; outline-offset:2px}
+.paw-foot {
+  background:#f2f1fc; color:#544e74; padding:.34em .76em; border-top:1px dotted #8b84a7;
+  font-size:.85em; line-height:1.6
+}
+.paw-focus {
+  display:grid; grid-template-columns:minmax(0,202px) minmax(0,1fr); gap:1.35em;
+  align-items:center; margin:0 .77em .76em; padding:1.05em; border:2px solid #393967;
+  color:#fff8ed; background:linear-gradient(118deg,#20264c,#3b3869); box-shadow:inset 0 0 0 2px #555586;
+  scroll-margin-block:3.2em 1em
+}
+.paw-big {
+  max-width:100%; border:1px solid #17152c; padding:4px; background:#fffae5; margin:auto;
+  box-shadow:3px 4px #19172caa
+}
+.paw-big canvas {width:192px}
+.paw-read {border-bottom:1px dotted #9da3cb; padding-bottom:.58em; margin-bottom:.75em}
+.paw-read time {font:600 .96em/1.45 Consolas,monospace; color:#ffdd93}
+.paw-read span {display:inline-block; font-size:.86em; color:#d3d8ff; margin-left:.92em}
+.paw-read b {display:block; font-size:1.11em; font-weight:600; margin-top:.12em}
+.paw-controls {display:flex; flex-wrap:wrap; gap:.54em}
+.paw-controls button {
+  min-height:34px; padding:.35em .6em; font-size:.93em; font-weight:600;
+  color:#302858; border:1px solid #13152f; background:linear-gradient(#fffcf7,#cdcfee);
+  box-shadow:inset 1px 1px #fff,1px 1px #18142d
+}
+.paw-controls button:hover {background:#ffe496; text-decoration:underline; text-underline-offset:3px; filter:none}
+.paw-controls button:focus-visible {outline-color:#ffe079}
+@container (max-width:36em) {
+  .paw-rail {padding:.6em; gap:.49em}
+  .paw-focus {grid-template-columns:minmax(0,170px) minmax(0,1fr); gap:.93em; padding:.8em}
+  .paw-big canvas {width:160px}
+  .paw-photo {width:min(100%,70px)}
+  .paw-photo canvas {width:64px}
+}
+@container (max-width:26em) {
+  .paw-rail:has(>:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paw-rail {padding:.48em; gap:.46em}
+  .paw-card {padding:.5em .22em}
+  .paw-focus {grid-template-columns:minmax(0,1fr); text-align:center; gap:.65em; margin:.15em .4em .45em}
+  .paw-read {margin-bottom:.58em; padding-bottom:.43em}
+  .paw-controls {justify-content:center; gap:.4em}
+  .paw-controls button {padding:.32em .5em}
+}
+@container (max-width:18.4em) {
+  .paw-rail,.paw-rail:has(>:nth-child(4)) {grid-template-columns:minmax(0,1fr)}
+  .paw-card {
+    display:grid; grid-template-columns:minmax(0,70px) minmax(0,1fr); gap:.1em .67em;
+    align-items:center; text-align:left; padding:.34em .47em
+  }
+  .paw-card time {align-self:end; justify-self:start}
+  .paw-caption {align-self:start}
+  .paw-photo {grid-row:1/3}
+  .paw-big canvas {width:128px}
+  .paw-controls button {flex:1 1 40%; min-width:0; padding-inline:.25em}
+  .paw-head {padding:.31em .51em}
+  .paw-focus {padding:.55em}
+}
+@media (pointer:coarse) {
+  .paw-controls button {min-height:44px}
+}
+.paw-history{grid-column:1/-1;min-width:0;display:grid;gap:.26em;margin:0;padding:.52em .7em;border:1px solid #7282a8;background:#161d3abb;color:#fffbef;text-align:left;line-height:1.48;overflow-wrap:anywhere;font-size:.96em}
+.paw-history small{color:#b7dcf9;font-size:.93em}
+.paw-jumps{display:flex;align-items:center;gap:.3em .88em;flex-wrap:wrap}
+#inside .paw-history .jump,.paw-history .paw-turn{border:0;background:none;box-shadow:none;color:#ffdb85;text-decoration:underline;text-underline-offset:.15em;margin:0;padding:.2em .1em;font-weight:bold;line-height:1.4}
+#inside .paw-history button:hover{color:#a7ffd0}#inside .paw-history button:active{transform:translateY(1px)}

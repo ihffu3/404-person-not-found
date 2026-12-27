@@ -1,0 +1,198 @@
+i.inputHint{font-style:normal;white-space:pre-line}
+/* 刚选一份时只替换对照台里的摘要。卡片、按钮和提示条保持同一尺寸。 */
+#popup.scrapbook{scroll-padding-block:calc(2.4em + 3.8 * var(--read)) 8px;overflow-anchor:none}
+#popup.scrapbook .title{height:35px;box-shadow:0 -5px #bfc6ff}
+#popup.scrapbook #inside{padding:clamp(7px,1.1vw,16px)}
+.scrapbook .found{margin-bottom:.45em;padding:.28em .65em}
+.scrapbook .scrap-tools{margin:0 0 .55em;gap:.35em .75em}
+.scrapbook .inquiry-pair{margin-left:auto}
+.scrapbook .scrap-tools .inquiry-pair.primary{order:-1;margin:0 auto 0 0}
+.scrapbook #pinZone.pin-head{
+ position:sticky;top:35px;z-index:3;
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+ min-height:3.15em;gap:.65em;margin:0;padding:.35em .65em;
+ border:2px solid #5364a6;box-shadow:0 2px 0 #5364a62b;
+ line-height:1.4
+}
+.scrapbook #pinZone[data-count="0"]{grid-template-columns:auto minmax(0,1fr)}
+.scrapbook #pinZone :is(.pin-hint,.pin-stage){font-size:.91em;font-weight:400}
+.scrapbook #pinZone .pin-stage{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:.35em;background:transparent;border:0;padding:0;margin:0;container:pinSummary / inline-size
+}
+.scrapbook .pin-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scrapbook .pin-slot{min-height:0;padding:.22em .6em;color:#343c74;background:none;border:0;font-size:1em}
+@container pinSummary (max-width:14em){.scrapbook .pin-slot{display:none}}
+.scrapbook #pinZone .tool{min-height:2.2em;white-space:nowrap}
+.scrapbook .pin-stage[data-count="2"]{align-items:stretch;gap:.58em;padding:.55em}
+.scrapbook .folder{margin-top:.55em;gap:.65em;align-items:stretch}
+.scrapbook .scrap{
+ min-width:0;display:flex;flex-direction:column;align-items:stretch;
+ padding:.58em .72em;line-height:1.55;cursor:grab
+}
+.scrapbook .scrap.selected{border:1px solid #5364a6;box-shadow:inset 0 0 0 1px #5364a6,2px 3px #c4bac066}
+.scrapbook .scrap-top{display:flex;align-items:baseline;gap:.35em}
+.scrapbook .scrap-type,.scrapbook .pin-tag{flex:none;margin:0;font-size:.82em;font-weight:bold;padding:0 .3em}
+.scrapbook .scrap-type{background:#fbe6c8;color:#863f20;border:1px solid #d2a480}
+.scrapbook .scrap-top b{min-width:0}
+.scrapbook .scrap canvas{margin:.32em 0}
+.scrapbook .folder:has(.scrap:only-child)>.scrap{width:min(100%,95dvh);justify-self:center}
+.scrapbook .folder .scrap canvas{max-width:95dvh;place-self:center}
+#popup.ticketZoom #rvLoupe{max-width:min(100%,110dvh);margin-inline:auto}
+#popup.ticketZoom #rvLoupe:not(.magnified){max-height:none;overflow:hidden}
+#popup.ticketZoom #rvLoupe.magnified{height:min(48dvh,84vw);max-height:48dvh}
+#popup.ticketZoom .photo-clip{display:flex;flex-wrap:wrap;gap:.4em}
+#popup.ticketZoom .photo-clip button{flex:auto}
+#popup.ticketOverlay .overpic{width:min(100%,114dvh);margin-inline:auto;overflow:hidden}
+#popup.ticketOverlay .overpic canvas{display:block;image-rendering:pixelated}
+#popup.ticketOverlay .rvCurtain button[aria-pressed=true]{background:#334e93;color:#fff;box-shadow:none}
+#popup.ticketOverlay .rvCurtain button{display:flex;flex-wrap:wrap;gap:.05em .76em;justify-content:center;align-items:center;white-space:nowrap}
+#popup.ticketOverlay .rvFind{padding:.58em .75em;line-height:1.48}
+#popup.ticketOverlay #ticketKeep[hidden]{display:none}
+#popup.ticketOverlay .rvFind .choices{margin:0}
+#popup.ticketOverlay #rvEvidence{min-width:0;overflow-wrap:anywhere}
+#popup.ticketOverlay kbd{overflow-wrap:anywhere}
+@media(max-width:630px){
+ #popup.ticketOverlay .rvCurtain{align-items:stretch}
+ #popup.ticketOverlay .rvCurtain button{flex:1 1 7.4em;padding:.32em .46em;line-height:1.36}
+}
+.scrapbook .scrap-source{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .45em}
+.scrapbook .scrap-source kbd{font-size:1.02em}
+.scrapbook .scrap blockquote{margin:.38em 0}
+.scrapbook .scrap-original{margin:0 0 .35em;min-width:0;overflow-wrap:anywhere}
+.scrapbook .scrap-original summary{padding:.35em .2em;color:#284690;font-weight:600;cursor:pointer}
+.scrapbook .scrap-original>div{
+ white-space:pre-wrap;font-size:.94em;padding:.6em .75em;line-height:1.65;
+ border-left:3px solid #6979a9;background:#f1f3fc;color:#2e3550
+}
+.scrapbook .scrap-original mark{background:#ffe09d;color:#382738}
+.scrapbook .scrap-earlier{background:#f1eff9;padding:.2em .4em;margin-bottom:.2em}
+.scrapbook .scrap-meta time{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.scrapbook .scrap-original:not([open]) summary span+span,.scrapbook .scrap-original[open] summary span:first-child{display:none}
+.scrapbook .scrap-original .scrap-whole{position:relative;max-width:95dvh;margin:.12em auto .42em}
+.scrapbook .scrap-original .scrap-whole canvas{display:block;margin:0;image-rendering:pixelated}
+.scrapbook .scrap-whole i{
+ position:absolute;box-sizing:border-box;border:2px solid #ffed7b;
+ box-shadow:0 0 0 1px #27233d,inset 0 0 0 1px #27233d;pointer-events:none
+}
+.scrapbook .scrap .choices{margin:auto 0 0;padding-top:.3em;gap:.32em .75em}
+.scrapbook .scrap .choices button{min-height:2.15em}
+#inside .scrap .choices [data-act=pin]{width:6.5em;white-space:nowrap;padding:.2em .32em}
+.scrapbook .scrap .choices [data-act=discard]{margin-left:auto;color:#75423f}
+.scrapbook .scrap .choices [data-act=pin]:hover{outline:1px solid #6876a1}
+/* 两张图共用标题、日期、画面和来源各行的高度，避免单边日期换行把图错开。 */
+@supports(grid-template-rows:subgrid){
+ @media(min-width:521px){
+  .scrapbook .pin-stage[data-pictures=true]{row-gap:0}
+  .scrapbook .pin-stage[data-pictures=true] .scrap{
+   display:grid;grid-row:span 8;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);
+   align-items:start
+  }
+  .scrapbook .pin-stage[data-pictures=true] .scrap-original{grid-row:7}
+  .scrapbook .pin-stage[data-pictures=true] .scrap .choices{grid-row:8}
+ }
+}
+@media(max-width:780px){
+ .scrapbook .scrap-top{flex-wrap:wrap;gap:.18em .35em}
+ .scrapbook .scrap-top b{flex:1 1 7em}
+ .scrapbook .pin-stage[data-count="2"]{gap:6px;padding:6px}
+ .scrapbook .scrap{padding:.45em}
+ .scrapbook .inquiry-pair{margin-left:0}
+ .scrapbook #pinZone.pin-head{font-size:.92em;padding:.25em .38em;gap:.35em}
+}
+@media(max-width:520px){
+ .scrapbook #pinZone.pin-head{grid-template-columns:minmax(0,1fr) auto;gap:.1em .25em}
+ .scrapbook #pinZone .tool{grid-column:2;grid-row:1;padding:.2em .3em;font-size:.86em}
+ .scrapbook #pinZone :is(.pin-hint,.pin-stage){grid-column:1/-1;line-height:1.35}
+ .scrapbook #pinZone[data-count="0"]{grid-template-columns:1fr}
+ .scrapbook #pinZone .pin-slot{padding:.04em .2em}
+ .scrapbook .scrap .choices{gap:.25em .5em}
+ #popup.scrapbook{scroll-padding-top:calc(2.4em + 4.5 * var(--read))}
+}
+/* 在本里挑下一份时，保留台上的两条原句和这次能去的核对处。 */
+#popup.scrapbook #inside{container:scrapShelf / inline-size}
+.scrapbook .scrap-dock,.scrapbook .scrap-paths{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .75em}
+.scrapbook .scrap-dock{margin-bottom:.55em;justify-content:space-between}
+.scrapbook .scrap-paths{margin:0}
+.scrapbook .rest-head .scrap-paths{margin-left:auto}
+.scrapbook .scrap-search{display:flex;min-width:0;max-width:100%;align-items:center;gap:.55em;line-height:1.4}
+.scrapbook .scrap-search input{
+ min-width:0;max-width:100%;width:16em;flex:1;padding:.35em .6em;
+ font:inherit;font-size:.93em;color:#272955;background:#fff;border:1px solid #766daf;
+ box-shadow:inset 1px 2px 0 #d7d8ed
+}
+.scrapbook .scrap-search input::placeholder{color:#655f7e}
+.scrapbook .scrap-search span{color:#4a4169;font-size:.92em}
+.scrapbook .scrap-marked{box-shadow:inset .28em 0 #d27d29;background:#fff0c8}
+.scrapbook .scrap-search output{font-size:.87em;color:#595273;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scrapbook #pinZone+.scrap-search{background:#fff9df;border-inline:2px solid #5364a6;padding:.45em .65em 0}
+.scrapbook #pinZone+.scrap-search input{max-width:26em}
+.scrapbook #pinZone[data-count="2"]{
+ grid-template-columns:minmax(0,1fr) auto auto;gap:.22em .7em;padding:.42em .68em
+}
+.scrapbook .pin-note,.scrapbook .pin-glance{min-width:0;grid-column:1}
+.scrapbook .pin-note strong{margin-right:.65em}
+.scrapbook .pin-glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em;font-size:.93em;color:#302951;font-weight:400}
+.scrapbook .pin-glance span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scrapbook .pin-glance b{display:inline-block;font-size:.88em;line-height:1.3;min-width:1.55em;text-align:center;color:white;background:#475faa;margin-right:.45em}
+.scrapbook .pin-glance span+span b{background:#8a493e}
+.scrapbook #pinZone .pin-carry{grid-column:2;grid-row:1/3;margin:0;min-width:0}
+.scrapbook #pinZone .pin-carry .inquiry-pair{margin:0}
+.scrapbook #pinZone[data-count="2"] [data-act=clearPins]{grid-column:3;grid-row:1/3}
+.scrapbook .pin-stage .scrap:nth-child(2) .pin-tag{background:#8a493e}
+#inside .scrap-top [data-act=pin]{flex:none;min-height:2.2em;margin-left:auto;white-space:nowrap;padding:.18em .45em}
+.scrap-many .folder .scrap-top{align-items:center}
+.scrap-many .folder .scrap-top b{flex:1}
+.scrap-many .folder .scrap canvas{max-width:13em}
+.scrap-many .pin-stage .scrap>canvas{max-width:15.5em;justify-self:center;align-self:center}
+.scrap-many .pin-stage .scrap-original{margin:0}
+.scrap-many .pin-stage .scrap-original summary{padding:.16em 0}
+.scrap-many .pin-stage .scrap .choices{padding-top:.22em}
+#popup.scrapbook:has(#pinZone[data-count="2"]){scroll-padding-top:calc(42px + 5.2 * var(--read))}
+/* 焦点落在固定栏本身时，浏览器无需再为固定栏让位。 */
+#popup.scrapbook:has(#pinZone :focus){scroll-padding-top:0}
+@container scrapShelf (min-width:46em){
+ .scrap-many .pin-stage[data-count="2"] .scrap{
+  display:grid;grid-template-columns:43% minmax(0,1fr);column-gap:.65em;align-items:start
+ }
+ .scrap-many .pin-stage[data-count="2"] .scrap>*{grid-column:1/-1}
+ .scrap-many .pin-stage[data-count="2"] .scrap>canvas{grid-column:1;grid-row:3;align-self:start}
+ .scrap-many .pin-stage[data-count="2"] .scrap:has(>canvas) blockquote{grid-column:2;grid-row:3;margin:.1em 0}
+ .scrap-many .pin-stage[data-count="2"] .scrap-source{grid-row:4}
+ .scrap-many .pin-stage[data-count="2"] .scrap-original{grid-row:6}
+ .scrap-many .pin-stage[data-count="2"] .scrap .choices{grid-row:7;align-self:end}
+}
+@container scrapShelf (max-width:34em){
+ .scrapbook #pinZone[data-count="2"]{grid-template-columns:minmax(0,1fr) auto;gap:.16em .32em;padding:.28em .38em}
+ .scrapbook #pinZone .pin-carry{grid-column:1;grid-row:1}
+ .scrapbook #pinZone[data-count="2"] [data-act=clearPins]{grid-column:2;grid-row:1}
+ .scrapbook #pinZone .pin-carry button,.scrapbook #pinZone[data-count="2"] .tool{
+  font-size:.86em;max-width:100%;padding:.24em .34em;line-height:1.3
+ }
+ .scrapbook #pinZone .pin-note{grid-column:1/-1;font-size:.94em}
+ .scrapbook #pinZone .pin-note strong{display:none}
+ .scrapbook #pinZone:not(:has(.pin-carry)) .pin-note strong{display:inline-block;position:absolute;top:.62em;left:.5em}
+ .scrapbook #pinZone .pin-glance{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:.08em;font-size:.9em}
+ .scrapbook .scrap-search{width:100%}
+ .scrapbook .scrap-search span{display:none}
+ .scrapbook .scrap-search.has-matches+.pin-stage{display:none}
+ .scrapbook .scrap-search.has-matches+.pin-stage+.rest-head{display:none}
+ .scrapbook #pinZone+.scrap-search.has-matches{border-bottom:2px solid #5364a6;padding-bottom:.35em}
+ .scrapbook .rest-head .scrap-paths{margin:0}
+}
+@container scrapShelf (max-width:18em){
+ .scrap-many .folder .scrap-top{flex-wrap:wrap;gap:.3em}
+ .scrap-many .folder .scrap-top b{order:1;flex:1 1 100%}
+ .scrapbook #pinZone+.scrap-search{padding-inline:.28em}
+ .scrapbook #pinZone .pin-carry button,.scrapbook #pinZone[data-count="2"] .tool{font-size:.8em;padding:.23em .19em}
+ .scrapbook #pinZone .pin-glance{font-size:.82em;letter-spacing:-.02em}
+ .scrapbook #pinZone .pin-glance b{margin-right:.3em}
+ .scrapbook #pinZone .pin-glance span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.26}
+ .scrapbook .scrap-search{gap:.2em}
+ .scrapbook .scrap-search input{padding:.28em;font-size:.79em}
+ .scrapbook .scrap-search output{font-size:.77em}
+}
+@media(max-height:430px){
+ .scrapbook #pinZone .pin-glance{display:none}
+ .scrapbook #pinZone .pin-note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

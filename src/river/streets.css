@@ -1,0 +1,83 @@
+/* 夜里看底片，留出灯下的桌面和身后的街景。 */
+.rvGoOut{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.35em 0}
+#paper .rvGoOut .rvPortal{font-size:1em;padding:.35em .9em;border:1px solid #7b5366;background:#ffdfa1;color:#4b2d44;box-shadow:0 2px #a06d65}
+#paper .rvGoOut .rvPortal:hover{background:#fff2b4;color:#4a2442}
+#rvPanel.rvLow{align-items:end;background:linear-gradient(#100a2b88,#100a2bcc 62%,#100a2be0)}
+.rvLow .rvBox{margin:auto auto 0;width:min(100%,50em)}
+.rvLow .rvBody{padding:14px}
+.rvLow .rvBody p{margin:.2em auto .5em}
+.rvPrints .rvBox{width:min(100%,41em)}
+.rvPrints .rvBody{display:grid;gap:.85em}
+.rvPrints .rvBody p,.rvPrints .rvBody .rvButtons{margin:0}
+.rvStrip{background:#272239;padding:10px;border-top:7px dotted #8c775c;border-bottom:7px dotted #8c775c}
+.rvStrip canvas,.rvSupper{display:block;width:100%;image-rendering:pixelated}
+.rvPairs,.rvTracings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em;text-align:center}
+.rvMonitor{background:#4b404c;border:8px solid #a39589;border-bottom-width:14px;outline:2px solid #35243f;box-shadow:0 4px #463347;border-radius:10px;margin:0 auto 1em;padding:4px;max-width:370px}
+.rvMonitor>div{background:repeating-linear-gradient(transparent 0 3px,#091c2330 3px 4px),#173940;display:grid;gap:.6em;padding:1em;text-align:center;border-radius:8px;color:#cafeae}
+.rvMonitor>div small{color:#b3d39f;justify-self:start;font-family:monospace}
+.rvMonitor canvas{height:70px;width:70px;justify-self:center;image-rendering:pixelated}
+#rvCrab{position:fixed;z-index:81;inset:0 auto auto 0;width:48px;height:48px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #291f48a8);pointer-events:none}
+.rvCoupon{display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:1em;flex-wrap:wrap;color:#92314b;background:#ffdb9b;border:2px dashed #c46346;box-shadow:0 0 0 4px #fee0af;transform:rotate(-2deg);margin:1em auto 2em}
+.rvCoupon span{border:2px solid #a34045;padding:.3em;color:#a34045}
+.rvFlip{max-width:238px;margin:0 auto .45em;padding:4px;background:#fff6cd;border:2px solid #633d50;box-shadow:0 2px #cdb5aa}
+#rvPanel .rvFlip canvas{width:100%;display:block;image-rendering:pixelated}
+.rvPairs canvas{display:block;width:100%;max-width:158px;margin:0 auto .25em;image-rendering:pixelated}
+#river .rvPairs button{font-size:max(14px,.9em);padding:.3em}
+.rvTracings>span{display:grid;align-items:center;justify-items:center;color:#604263}
+.rvTracings .stlSlip{width:100%;box-sizing:border-box}
+.rvTracings .stlSlip strong{padding-block:.18em}
+.rvSupper{margin:0 auto 1em}
+.rvPockets{margin-bottom:1em}
+.rvPoints+.rvButtons{margin-top:1em}
+#rvStory .rvMission button{pointer-events:auto;margin-left:.75em}
+.rvTravel .rvBox{width:min(96vw,42em)}
+.rvStops{display:grid;gap:.7em;grid-template-columns:1fr 1fr}
+#rvPanel .rvStops .rvStop{padding:5px;text-align:left;display:flex;flex-direction:column;align-items:stretch;color:#442843;overflow:hidden;justify-content:flex-start}
+.rvStops .rvStop canvas{width:100%;max-height:18vh;image-rendering:pixelated;object-fit:cover;border-radius:3px}
+.rvStop span{padding:.35em .5em}
+.rvStops+.rvArc{margin-top:.75em}
+.rvArc{border-top:1px dashed #d3a981;margin:.5em 0}
+.rvArc summary{cursor:pointer;padding:.45em .1em;color:#514365}
+.rvTravel .rvBody>.rvButtons{margin-top:1em}
+#river[data-scene=city] .rvSpot span{display:block;top:50%;left:50%;bottom:auto;translate:-50% -50%;font-size:min(1em,2.9vw);min-width:max-content;background:#283e69;border-color:#92dedb;pointer-events:auto;cursor:pointer}
+#river[data-scene=city] .rvSpot i{display:none}
+#river[data-scene=city] .rvSpot:is(.glowing,:focus-visible,:hover) span{background:#ffda88;color:#351d49;border-color:#412345}
+#river[data-scene=city] #rvStory{pointer-events:none}
+#river[data-scene=city] .rvMission{font-size:min(1em,16px);padding:.3em .6em;max-width:none}
+@media(max-width:620px){
+ .rvStops{gap:.5em}
+ #river[data-scene=city] .rvSpot span{font-size:max(12px,2.8vw);padding:4px}
+ #river[data-scene=city] .rvSpot{min-width:66px}
+ #river[data-scene=city] .rvMission button{display:inline-flex;margin:0 0 0 .5em}
+ #rvStory .rvMission button{display:block;margin:.35em 0 0}
+ .rvTracings strong{font-size:.91em}
+ .rvLow .rvBody p{font-size:1em}
+ #river .rvTools button{min-width:34px;min-height:34px;padding:3px 7px}
+}
+/* 竖屏把导览图放上半页，下半页留给三张可以进去的街景。 */
+.rvLocalStops{display:none}
+@media(max-aspect-ratio:4/5) and (min-height:620px){
+ #river[data-scene=city]{--mapY:clamp(100px,14vh,155px);background:linear-gradient(#211a40,#544274 38%,#342c53 65%,#17172d)}
+ #river[data-scene=city] #rvField{top:var(--mapY);height:56.25vw;transform:none;box-shadow:0 -3px #9f8ab2,0 4px #17132d,0 5px #735975}
+ #river[data-scene=city] #rvStory{top:calc(var(--mapY) + 56.25vw + 6px);padding:0 max(3%,12px) max(1.25vh,env(safe-area-inset-bottom),10px);pointer-events:auto;display:flex;flex-direction:column;overflow:auto;justify-content:safe center;gap:1.35vh}
+ #river[data-scene=city] .rvMission{text-align:left;align-items:center;display:flex;width:100%;margin:0;background:none;border:0;box-shadow:none;justify-content:space-between;padding:.35em 0;color:#ffdfac;font-size:clamp(15px,2vh,19px)}
+ #river[data-scene=city] .rvMission button{margin:0;font-size:min(.93em,16px)}
+ #river[data-scene=city] .rvSpot span{font-size:clamp(12px,3.65vw,18px);padding:6px 4px}
+ #river[data-scene=city] .rvLocalStops{display:grid;gap:1.25vh}
+ #river[data-scene=city] .rvLocalStops button{padding:4px;display:flex;text-align:left;background:#312847;color:#fff3cf;align-items:center;border:1px solid #a285ab;box-shadow:0 3px #19162b;gap:.65em;min-width:0;font-size:clamp(15px,2vh,20px)}
+ .rvLocalStops button span{display:grid;gap:.24em}
+ .rvLocalStops button b{font-size:1.07em}
+ .rvLocalStops button small{font-size:.91em;font-weight:400;line-height:1.35;color:#d7d6ff}
+ .rvLocalStops canvas{width:clamp(88px,min(34%,20vh),152px);aspect-ratio:16/9;image-rendering:pixelated}
+}
+@media(min-aspect-ratio:11/20) and (max-aspect-ratio:4/5) and (min-height:620px){
+ .rvLocalStops{grid-template-columns:repeat(3,1fr)}
+ #river[data-scene=city] .rvLocalStops button{flex-direction:column;align-items:stretch;gap:6px}
+ #river[data-scene=city] .rvLocalStops span{padding:0 .3em .24em}
+ .rvLocalStops canvas{width:100%}
+}
+@media(max-height:710px) and (max-aspect-ratio:4/5) and (min-height:620px){
+ #river[data-scene=city] #rvStory{gap:4px}
+ #river[data-scene=city] .rvLocalStops{gap:7px}
+ #river[data-scene=city] .rvLocalStops canvas{max-height:10vh;object-fit:cover}
+}

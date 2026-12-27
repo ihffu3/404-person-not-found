@@ -1,0 +1,117 @@
+/* 值班桌沿用机房的铅笔字、奶油纸和浅紫窗框。底栏也保留纸条入口。 */
+.shift-brief{
+ display:flex;align-items:baseline;gap:.8em;color:#48364f;font-size:.89em;
+ border-bottom:1px dotted #c8a780;margin:-.1em 0 .48em;padding:.12em 0 .45em;line-height:1.5
+}
+.shift-brief b{color:#8d433b;font-weight:700;white-space:nowrap}
+#status #logKey{color:#62412a;background:#fff0b6;border:1px solid #a68b6d;box-shadow:inset 1px 1px #fff9ed}
+#status #logKey:hover{background:#fff7ce;border-color:#7a565f}
+#status [data-act=last]{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+#status #where{min-width:0}
+#memo #also{
+ display:block;max-width:94%;margin-top:.65em;padding-top:.26em;
+ border-top:1px dashed #ab8465;font:600 .85em/1.45 "Microsoft YaHei",sans-serif;color:#564271
+}
+#memo .note:has(#also:not([hidden])){padding-bottom:1.6em}
+#memo .note .underline{white-space:normal}
+#popup.duty-log{width:min(39rem,94vw)}
+#popup.duty-log #inside{background:#fff9db;padding:0}
+.duty-sheet{
+ padding:1em 1.25em;color:#443050;
+ font-size:var(--read);line-height:1.68;overflow-wrap:anywhere;
+ background:repeating-linear-gradient(transparent 0 calc(1.68em - 1px),#b7a3892e calc(1.68em - 1px) 1.68em);
+ background-position:0 .82em
+}
+.duty-sheet p{margin:0}
+.duty-sheet .duty-intro{font-weight:600}
+.duty-item{
+ margin:.8em 0;padding:.6em .92em;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:1em;
+ background:#fffdf2;box-shadow:2px 2px #83523920;border-left:4px solid #a96150
+}
+.duty-item+.duty-item{border-left-color:#66558b}
+.duty-item h3{font-size:.95em;margin:0;color:#8c392e}
+.duty-item+.duty-item h3{color:#534578}
+.duty-item p{grid-column:1}
+.duty-sheet .duty-link{
+ grid-area:1/2/3/3;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#364683;
+ padding:.3em .46em;max-width:11em;text-align:left
+}
+.duty-sheet .duty-link:after{content:' ↗'}
+.duty-sheet .duty-link:hover{background:#ffeeaf}
+.off-duty{margin:.65em 0;padding:0 0 .48em;border-bottom:1px dashed #b2957d}
+.off-letter{display:flex;align-items:center;flex-wrap:wrap;gap:.05em .8em;padding:.42em .6em;margin:.4em 0 .25em;background:#f6edc8;color:#64432f;border-left:3px solid #ad6e42}
+.off-resume,.off-echo{margin-top:.38em}
+.off-resume .jump{max-width:100%;font-weight:700;color:#354b87;text-align:left}
+.off-resume .jump:hover{background:#faedb6;color:#783032}
+.off-echo .jump{color:#276256;max-width:100%;text-align:left}
+.off-echo .jump:hover{color:#873b2e}
+.off-letter span{flex:1 1 15em}
+.off-letter .jump{max-width:100%;text-align:left}
+.off-duty .at-card{margin:0;padding:.45em;flex-wrap:wrap}
+.off-duty .at-card span{flex:1 1 12em}
+.off-duty .at-card canvas{width:min(40%,12em);image-rendering:pixelated}
+#inside .off-duty .choices{margin:.35em 0 0;gap:.2em 1.1em}
+#inside .off-duty .jump{min-height:32px;text-decoration:underline;text-underline-offset:.18em}
+#inside .dawn-after .jump{margin-top:.32em;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:520px){.off-duty .at-card canvas{width:100%}}
+.duty-facts{display:flex;flex-wrap:wrap;gap:.15em .8em;font-size:.9em;align-items:baseline}
+.duty-facts b{color:#694335}
+.duty-facts button.jump{color:#2f624d;min-height:30px}
+.duty-help{color:#604f63;font-size:.9em;padding:.6em 0}
+.duty-sheet .splitfoot{margin:.1em 0 0;padding-top:.6em;border-top:1px dashed #b2957d}
+#popup.duty-hint #inside{font-size:var(--read);line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:670px){
+ .shift-brief{display:block;font-size:.86em}
+ .shift-brief b{margin-right:.6em}
+ #status #where{display:none}
+ #status [data-act=last]{margin-right:auto}
+ #memo:has(#also:not([hidden])) #receipt{bottom:-.8em;left:3%;right:auto}
+}
+@media(max-width:480px){
+ .duty-sheet{padding:.85em}
+ .duty-item{display:block}
+ .duty-sheet .duty-link{padding:.24em 0;max-width:100%}
+}
+@media(max-width:370px){
+ #status{padding-inline:1px;gap:2px}
+ #status button{padding:0 .16em}
+ #status .ico{display:none}
+}
+@media(min-width:671px) and (max-height:600px){
+ #memo:has(#also:not([hidden])){margin-top:0}
+}
+/* 小笔记本也能在同一屏看见照片和操作。大字保留滚动，图片不裁边。 */
+@media (min-width:671px){
+ #main.wide .front #view{width:min(100%,max(300px,calc((100dvh - 368px)*2.34)));margin-inline:auto}
+ #main.wide .front .content{max-width:max(590px,calc((100dvh - 368px)*2.34 + 50px));margin-inline:auto}
+}
+@media (min-width:671px) and (max-height:665px){
+ #main.short .front .content{padding-block:.36em}
+ .front .shift-brief{margin:0 0 .32em;padding:.05em 0 .28em;font-size:.94em}
+ #main.short .front .forum-bar{padding-block:.21em}
+ #main.short .front .subject{margin-bottom:.3em}
+ #main.short .front .post,#main.short #cameraControls{margin-top:.4em}
+ #main.short .front #view{width:min(100%,max(296px,calc((100dvh - 321px)*2.32)));margin-inline:auto}
+ #main.short .front .content{max-width:max(470px,calc((100dvh - 321px)*2.32 + 42px));margin-inline:auto}
+ #main.short #cameraControls .rise{padding:.35em .55em}
+ #main.short .front .post .rise{padding:.45em .58em}
+}
+@media(max-width:670px) and (max-height:745px){
+ #main.short+#memo{display:none}
+ #main.short{flex:1}
+ #main.short .front .content{padding-block:.4em}
+ #main.short .front .post,#main.short #cameraControls{margin-top:.4em}
+}
+
+#status #where.side-visit{color:#60415c}
+#inside .duty-sheet p,#inside .duty-sheet h3{margin:0}
+#inside .duty-sheet h3{font-size:1em}
+.duty-detour{padding:.48em .65em;margin:0 0 .65em;background:#e5f2ee;border-left:3px solid #3c7068;color:#29514f}
+#inside .duty-sheet .duty-help{padding-bottom:.35em}
+.front .mini-note{display:none}
+@media (max-width:670px) and (min-height:630px) and (max-height:745px) {
+ .front .mini-note{display:block;padding:.4em .6em;margin:.65em 0 0;background:#fff0b6;color:#543a5c;font-size:.91em}
+}
+@media(min-width:671px) and (max-width:875px),(min-width:671px) and (max-height:525px){
+ #status #where{font-size:12px}
+}

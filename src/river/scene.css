@@ -1,0 +1,296 @@
+/* 码头的站牌、信封和相机沿用桌面的冷紫与奶油色。 */
+body.rvAway > :is(.desk,#tray,#drawer,#pet,.skip,#twinkle,#toast){visibility:hidden!important}
+#river{
+ position:fixed;inset:0;isolation:isolate;z-index:20;background:#181633;
+ --rvBorder:#302544;--rvBright:#ffdd87;--rvInk:#30274c;--rvCold:#35345d;
+ --rvText:clamp(15px,1.13vw,20px);--rvGap:clamp(12px,1.8vw,34px);
+ color:#fff9e6;font-family:"Microsoft YaHei",sans-serif;font-size:calc(var(--rvText) * var(--sz,1));
+ overflow:hidden;outline:none;user-select:none;line-height:1.5
+}
+#river button,.rvGuestKey{
+ appearance:none;min-width:36px;min-height:36px;padding:5px 13px;
+ border:2px solid var(--rvBorder,#302544);border-radius:5px;
+ background:linear-gradient(#fffaeb,#f9e6bf);color:#39294b;font-weight:600;
+ box-shadow:inset 0 2px #fff7e7,inset 0 -2px #dcb788,0 3px #1c172eab;
+ text-align:center;line-height:1.4;transition:transform .12s ease-out,filter .12s ease-out;
+}
+#river button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#river button:active{transform:translateY(2px);box-shadow:none}
+#river button:focus-visible{outline:3px solid #ffeb85;outline-offset:3px;box-shadow:0 0 0 6px #2e2256}
+#river button.rvAccept,#river button[aria-pressed=true]{
+ background:linear-gradient(#ffe299,#ffb057);color:#392044;box-shadow:inset 0 2px #fff5bb,inset 0 -3px #dd7655,0 3px #201632a8
+}
+#rvField{position:absolute;inset:0;overflow:clip;touch-action:manipulation;background:linear-gradient(#292247,#63508b 55%,#271d45)}
+#rvGuide{display:contents}
+#rvStops,#rvLookHint{display:none}
+#river.rvWalk #rvField{touch-action:pan-y pinch-zoom;cursor:crosshair}
+#river .rvPan{position:absolute;z-index:3;top:68%;width:44px;min-height:44px;padding:0;
+ color:#fff3cd;background:#282345ed;border:1px solid #f8cf94;border-radius:4px;font-size:24px;line-height:1}
+#river .rvPan[data-pan="-1"]{left:4px}
+#river .rvPan[data-pan="1"]{right:4px}
+#river .rvPan[hidden]{display:none}
+#rvPlane,#rvScene,#rvSites{position:absolute;top:0;left:0;width:100%;height:100%}
+#rvPlane{contain:layout paint;overflow:hidden}
+#rvScene{image-rendering:pixelated}
+#rvSites{pointer-events:none}
+#rvSites button.rvSpot{
+ position:absolute;pointer-events:auto;translate:-50% -50%;height:44px;width:44px;
+ padding:0;background:transparent;box-shadow:none;border:0;outline:none;touch-action:manipulation;
+ display:grid;place-items:center;overflow:visible
+}
+#rvSites i{display:block;width:10px;height:10px;background:#fff8bd;border:2px solid #292045;
+ box-shadow:0 0 0 1px #ffe4a1,0 0 6px 3px #ffb03259;transform:rotate(45deg)}
+#rvSites .visited i{background:#c9e0da;border-color:#423653;box-shadow:0 0 0 1px #f3faf8}
+#rvSites .glowing i,#rvSites :is(:hover,:focus-visible,.near) i{background:#ffce61;width:15px;height:15px}
+#rvSites .glowing i{animation:rvGlimmer 1.9s ease-in-out infinite}
+@keyframes rvGlimmer{50%{transform:translateY(-3px) rotate(45deg);box-shadow:0 0 0 2px #ffe085,0 0 10px 5px #fff2ac80}}
+#rvSites span,#rvCaption,#rvNearby:not(:empty){background:#261f42f2;color:#fff9d9;
+ border:1px solid #f5ce9a;box-shadow:0 2px 0 2px #1c1637ba;border-radius:4px}
+#rvSites span{position:absolute;bottom:calc(100% + 1px);left:50%;translate:-50% 0;min-width:max-content;
+ padding:4px 10px;display:none;font-size:min(1em,22px);pointer-events:none}
+#rvSites .edgeR span{left:auto;right:0;translate:none}
+#rvSites .edgeL span{left:0;translate:none}
+#rvSites .lower span{bottom:auto;top:100%}
+#rvSites :is(:hover,:focus-visible,.glowing) span{display:block;pointer-events:auto}
+#rvSites :is(:hover,:focus-visible){z-index:2}
+#rvSites :focus-visible span{outline:3px solid #ffe17c}
+#rvSites :hover span{color:white}
+#rvFoot{position:absolute;translate:-50% -50%;width:20px;height:10px;border:2px solid #fff8b4;border-radius:50%;box-shadow:0 0 0 2px #3f3443;pointer-events:none}
+#rvHeader{position:absolute;top:max(env(safe-area-inset-top),var(--rvGap));left:var(--rvGap);right:var(--rvGap);pointer-events:none;display:flex;align-items:start;justify-content:space-between;gap:12px}
+.rvPlace{position:relative;display:flex;flex-direction:column;gap:1px;padding:7px 16px 8px 15px;
+ background:#252044de;box-shadow:0 3px #160f30a6;border-left:4px solid #ffcf7c;max-width:60vw;
+ border-radius:0 5px 5px 0;line-height:1.4}
+.rvPlace time{font:bold min(.86em,18px)/1.35 Consolas,monospace;color:#ffdc9a;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.rvPlace strong{font-size:min(1.2em,24px)}
+.rvPlace strong span{display:inline-block}
+.rvPlace strong:focus-visible,#rvTitle:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+.rvPlace time{display:flex;flex-wrap:wrap;gap:.25em .65em;align-items:center}
+.rvPlace time span{display:inline-block;white-space:nowrap}
+.rvPlace .rvYearTag{background:#fed68b;color:#302440;padding:.07em .42em;border-radius:3px;font-weight:700;letter-spacing:0}
+.rvTools{display:flex;flex-wrap:wrap;align-items:start;justify-content:flex-end;gap:8px}
+.rvTools button{pointer-events:auto}
+#river .rvTools button{color:#fff8d1;background:#272040ea;border:1px solid #ffdda7ad;
+ box-shadow:0 2px 0 1px #241d40ba;font-size:min(.93em,21px);font-weight:500}
+#river .rvTools button:hover{background:#564476;border-color:#ffeda9}
+#rvStory{position:absolute;pointer-events:none;left:0;right:0;bottom:0;text-align:center}
+#rvStory button{pointer-events:auto}
+.rvFilm{background:linear-gradient(transparent,#15112896 24%,#100d24ea 96%);padding:4.1vh 20px max(3.5vh,20px);text-shadow:0 2px 3px #28213f}
+.rvDate{font-size:.9em;letter-spacing:.3em;color:var(--rvBright);font-weight:bold}
+#rvSubtitle{font-size:clamp(19px,1.9vw,32px);font-weight:bold;margin:.32em auto .85em;line-height:1.33;letter-spacing:.05em}
+#rvStory .rvAccept{font-size:min(1.05em,22px);padding:8px 22px}
+.rvMission{margin:0 auto var(--rvGap) var(--rvGap);width:fit-content;max-width:min(56vw,41em);text-align:left;
+ padding:9px 15px;color:#fff9e7;background:#261c41e8;border-radius:4px;border-left:3px solid #ef8873;
+ box-shadow:0 3px #1e1738a1;font-size:min(1em,24px)}
+.rvMission b{color:#ffdb8b;margin-right:.5em}
+#rvNearby{position:absolute;bottom:var(--rvGap);right:var(--rvGap);display:flex;align-items:center;gap:10px;max-width:36vw;font-size:min(1em,23px)}
+#rvNearby:not(:empty){padding:3px 6px 3px 0}
+#rvNearby kbd{color:#282241;border-radius:3px;padding:1px 9px;border-bottom:2px solid #ed9974;background:#ffdd95;pointer-events:none;font-weight:bold}
+#rvNearby button.use{font-weight:bold;padding:4px 6px 4px 13px;color:#fff9d9;border:0;background:none;box-shadow:none}
+#rvCaption{position:absolute;bottom:15%;left:50%;translate:-50% 0;max-width:min(88vw,42em);
+ text-align:center;padding:9px 17px;z-index:6;width:max-content;pointer-events:none}
+#rvCaption:empty{display:none}
+#rvPanel{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#100a2bd1;overflow:auto;padding:var(--rvGap);z-index:5;overscroll-behavior:contain}
+#rvPanel[hidden]{display:none}
+.rvBox{margin:auto;width:min(96%,34em);max-width:100%;min-width:0;max-height:100%;display:flex;flex-direction:column;background:#fff9e9;color:var(--rvInk);border:3px solid #2d2247;
+ border-radius:7px;box-shadow:0 5px 0 #201a37,0 16px 80px #17082979;overflow:hidden}
+.rvBox>header{display:flex;flex:none;align-items:center;padding:6px 8px 6px 16px;background:linear-gradient(#e3deff,#b3b2e7);
+ border-bottom:2px solid #423457;box-shadow:inset 0 2px #fff8;gap:10px}
+#rvTitle{margin:0;font-size:1.05em;line-height:1.3;flex:1;overflow-wrap:anywhere;text-wrap:balance}
+#rvPanel button.rvClose{padding:0 4px;background:#ffccbd;box-shadow:inset 0 2px #ffefdb,inset 0 -2px #d2858b;font-size:1.25em;line-height:1}
+.rvBody{padding:clamp(15px,2vw,30px);max-height:calc(100dvh - 125px - 2em);min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#bda7c5 #f6e7db;scroll-padding-block:8px;overflow-anchor:none}
+.rvBody p{line-height:1.7;margin:0 auto 1.1em;user-select:text}
+.rvBody small,.rvHow{display:block;color:#655361;font-size:max(14px,.86em)}
+.rvBody .rvHow{margin:1.2em auto}
+.rvPoints,.rvButtons{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.rvButtons+.rvButtons,.rvBody>*+small,.rvBody>p+.rvButtons{margin-top:1em}
+.rvPoints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9em,100%),1fr))}
+.rvWide .rvBox{width:min(92vw,980px)}
+.rvPhoto{position:relative;margin:0 auto;border:3px solid #413455;cursor:pointer;max-width:min(100%,128vh)}
+.rvPhoto canvas{width:100%;height:auto;aspect-ratio:432/182}
+.rvPhoto time{position:absolute;bottom:4%;right:3%;font:bold min(1.1em,4vw) Consolas,monospace;
+ color:#ffe3a7;text-shadow:2px 1px 0 #322240;pointer-events:none}
+.rvShutter,.rvChatbox .rvButtons{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:1em}
+.rvChatbox .rvButtons{justify-content:flex-end}
+.rvChat p{background:#eeeee0;border:1px solid #ccc3b0;border-radius:0 10px 10px 10px;padding:9px 16px;
+ margin:0 0 10px;width:fit-content}
+.rvLinkCard{display:flex;align-items:center;gap:14px;border:1px dashed #9c836c;border-left:4px solid #bd6048;
+ padding:12px;flex-wrap:wrap;background:#fff}
+.rvLinkCard time{margin-left:auto;font:normal .92em Consolas,monospace;color:#664a58}
+.rvLinkCard .ico{width:2.3em;height:2.3em}
+
+.rvBill{padding:20px 18px;border:1px dashed #a88967;background:repeating-linear-gradient(0deg,#ffe4ae36 0 2px,#ffc37523 2px 4px),#f4e2ba;box-shadow:0 3px 0 #cbb285;font-family:STSong,SimSun,serif;color:#462b32;font-size:1.1em;margin-bottom:1.2em}
+.rvBill h3{font-size:1.65em;border-block:4px double currentColor;margin:.4em 0;line-height:1.6}
+.rvBill span{font-size:.94em}
+.rvBill.turned{background:#e9dfa9}
+.rvPrint{padding:.7em;background:white;box-shadow:0 2px 8px #39204544;margin:0 4px 1.2em;transform:rotate(-1deg);text-align:center}
+.rvPrint strong{line-height:2.25}
+.rvPins{margin-top:1em}
+#river.expose:after{content:"";position:absolute;inset:0;background:#fff9dc;opacity:0;animation:rvIris .42s ease-out;pointer-events:none;z-index:8}
+@keyframes rvIris{0%{opacity:.84}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.stationary) #rvPanel:not([hidden]) .rvBox{animation:rvFocus .12s ease-out}
+ @keyframes rvFocus{from{transform:translateY(2px)}}
+}
+body.stationary #river,body.stationary #river *{animation:none!important;transition:none!important}
+#river .rvBody button:disabled{opacity:.65;cursor:default}
+#river .rvBody a{color:#43377e}
+@media(max-aspect-ratio:6/5){
+ #rvField{height:min(74%,125.58vw);top:49%;transform:translateY(-50%)}
+ #river{background:linear-gradient(#241a48,#524773 34%,#332650 68%,#1e193c)}
+ #rvNearby{max-width:42vw}
+ #rvSites span{font-size:min(1em,17px)}
+ #rvMission{margin-left:8px}
+ .rvFilm{padding-bottom:max(2vh,env(safe-area-inset-bottom),12px)}
+}
+@media(max-width:700px){
+ #river .rvTools button{min-height:35px;padding:3px 8px;font-size:min(1em,17px)}
+ #rvHeader{gap:5px}
+ .rvPlace{max-width:50vw;min-width:min-content;padding:6px 9px}
+ .rvPlace time{font-size:min(.82em,15px)}
+ .rvPlace strong{font-size:min(1em,18px)}
+ #rvSites i{width:8px;height:8px}
+ #rvSites .glowing i{width:12px;height:12px}
+ .rvBox,.rvWide .rvBox{width:100%}
+ .rvBody{padding:14px}
+ .rvTools{gap:6px;max-width:51%}
+ .rvMission{max-width:52vw;padding:6px 10px;font-size:min(1em,19px)}
+ .rvMission b{display:block}
+ #rvNearby kbd{display:none}
+ #rvNearby button.use{padding:4px 8px;min-height:39px}
+ .rvButtons{gap:10px}
+ .rvShutter,.rvShutter .rvButtons{justify-content:center}
+ .rvPhoto{margin-inline:-6px}
+ .rvChat p{padding:8px 10px}
+ #river .rvBody button{min-height:40px}
+}
+@media(max-height:555px){
+ #rvHeader{top:6px;left:8px;right:8px}
+ #rvSites button.rvSpot{width:33px;height:33px}
+ .rvPlace{display:flex;gap:8px;align-items:center;padding:4px 8px;flex-flow:row wrap;font-size:14px}
+ #rvStory .rvFilm{padding:15px 5px 9px}
+ .rvDate{display:none}
+ #rvSubtitle{font-size:16px;margin-bottom:5px}
+ #rvStory .rvAccept{padding:4px 16px}
+ .rvMission{font-size:14px;padding:3px 9px;margin-bottom:5px}
+ #rvNearby{bottom:5px}
+ .rvBox>header{padding:4px 8px}
+ .rvBody{max-height:calc(100dvh - 84px);padding:10px}
+ .rvPhoto{max-width:min(100%,120dvh)}
+ .rvShutter{padding-top:10px}
+}
+/* 手机上半屏调镜头，下半屏按原场景列出物件。长名单独滚动，菜单始终在底部。 */
+@media(max-aspect-ratio:6/5){
+ #river.rvWalk{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(min(56.25vw,33dvh),56dvh - 6em,min(46dvh,110vw)) minmax(0,1fr) auto;
+  background:#262041;--rvGap:12px}
+ #river.rvWalk[hidden]{display:none}
+ #river.rvWalk #rvHeader{display:contents}
+ #river.rvWalk .rvPlace{grid-area:1/1;display:flex;flex-flow:column;align-items:stretch;gap:0;padding:0;
+  min-width:0;max-width:none;border:0;box-shadow:none;background:#44396a;border-radius:0}
+ #river.rvWalk .rvPlace strong{order:-1;display:block;padding:max(7px,env(safe-area-inset-top)) 15px 7px;
+  font-size:1.12em;color:#fff7e1;text-wrap:balance}
+ #river.rvWalk .rvPlace time{padding:7px 15px;letter-spacing:0;background:#fff3da;color:#403453;font-size:max(.84em,14px);gap:.18em .45em}
+ #river.rvWalk .rvPlace time span:first-child{word-spacing:-.22em}
+ #river.rvWalk .rvPlace .rvYearTag{color:#fff7db;background:#4d426f}
+ #river.rvWalk .rvTools{grid-row:4;max-width:none;align-items:stretch;justify-content:center;
+  gap:6px;padding:8px 9px max(9px,env(safe-area-inset-bottom));background:#322847;border-top:1px solid #ac8da6}
+ #river.rvWalk .rvTools button{flex:1 1 auto;min-height:42px;font-size:max(.85em,15px);padding:5px 7px;
+  text-wrap:balance;border-color:#957f9b}
+ #river.rvWalk #rvField{position:relative;inset:auto;transform:none;height:auto;grid-row:2;
+  background:#211938;box-shadow:0 2px #261d39;z-index:1}
+ #river.rvWalk #rvNearby{display:none}
+ #river.rvWalk #rvGuide{position:relative;grid-row:3;display:block;overflow:auto;overscroll-behavior:contain;
+  background:#fff6de;color:#372c4a;scrollbar-color:#977c91 #f4e1c6;scroll-padding-block:8px}
+ #river.rvWalk #rvStory{position:static;pointer-events:auto}
+ #river.rvWalk .rvMission{font-size:1em;max-width:none;padding:12px 14px 0;margin:0 auto;text-wrap:balance;
+  box-shadow:none;border:0;background:transparent;color:#342949}
+ #river.rvWalk .rvMission b{display:inline;color:#75434a}
+ #river.rvWalk #rvStory .rvMission button{display:inline-flex;vertical-align:middle;margin:0 .25em}
+ #river.rvWalk #rvLookHint:not([hidden]){display:block;font-size:max(.89em,14px);color:#6b5164;margin:10px 12px 0;text-align:center;text-wrap:balance}
+ #river.rvWalk #rvStops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9em,45%),1fr));gap:10px;
+  align-content:start;padding:12px 13px 17px}
+ #river.rvWalk #rvStops button{display:block;padding:7px 5px;min-height:46px;min-width:0;text-wrap:balance;
+  border-color:#76607e;border-width:1px;box-shadow:inset 0 -2px #e6ceb3,0 2px #62475a}
+ #river.rvWalk #rvStops button:not(.rvAccept){background:#fffdf1}
+ #river.rvWalk #rvStops button.near:not(.rvAccept){background:#ebe7fa;box-shadow:inset 4px 0 #554580,0 2px #62475a}
+ #river.rvWalk #rvStops button:focus-visible{outline:3px solid #4b356f;outline-offset:2px}
+ /* 短消息借用标题栏，消失后仍在原处读日期。隔夜回访的长提示可撑高这一行，避开景物和路标。 */
+ #river.rvWalk #rvCaption:not(:empty){
+  grid-area:1/1/2/-1;position:relative;inset:auto;translate:none;width:auto;max-width:none;z-index:4;
+  display:grid;place-items:center;line-height:1.18;text-wrap:balance;overflow-wrap:anywhere;
+  padding:max(1px,env(safe-area-inset-top) - 6px) 6px 1px;
+  border:0;border-radius:0;background:#271d42;box-shadow:inset 0 -2px #f5ce9a
+ }
+ #river.rvWalk #rvSites .glowing:not(:focus-visible,:hover) span{display:none}
+ #river.rvWalk #rvSites button.rvSpot{width:44px;height:44px;touch-action:pan-y pinch-zoom}
+}
+@media(max-aspect-ratio:6/5) and (max-height:715px){
+ #river.rvWalk .rvPlace time{padding:5px 12px}
+ #river.rvWalk .rvTools{gap:5px;padding:6px 7px max(7px,env(safe-area-inset-bottom))}
+ #river.rvWalk .rvTools button{padding:4px 6px}
+}
+@media(max-width:520px){
+ #river.rvWalk #rvStops button:last-child:nth-child(odd){grid-column:1/-1}
+}
+#river.rvWalk .rvDense #rvSites button.rvSpot{width:32px;height:32px;min-width:0;min-height:0}
+@media(min-aspect-ratio:6/5) and (max-height:555px){
+ #river.rvWalk{display:grid;grid-template:min-content minmax(0,1fr) min-content/minmax(0,1fr) auto}
+ #river.rvWalk[hidden]{display:none}
+ #river.rvWalk #rvHeader{position:static;grid-area:1/1/2/-1;padding:5px 8px}
+ #river.rvWalk #rvField{position:relative;inset:auto;grid-area:2/1/3/-1;height:auto;transform:none}
+ #river.rvWalk #rvStory{position:static;grid-area:3/1;align-self:center}
+ #river.rvWalk #rvNearby{position:static;grid-area:3/2;align-self:center}
+ #river.rvWalk .rvMission{margin:4px;max-width:100%}
+ #river.rvWalk .rvTools button{padding:3px 6px}
+}
+/* 竖屏看原带时保留整幅画。片头的渡船和靠右经过的人都在画框里。 */
+@media(max-aspect-ratio:4/5) and (min-height:560px){
+ #river:is([data-scene="opening"],[data-scene="windowTape"],[data-scene="finale"]){
+  display:grid;grid-template:minmax(0,.8fr) auto minmax(0,1fr)/minmax(0,1fr);
+  background:radial-gradient(ellipse at 18% 0,#44355c,transparent 55%),linear-gradient(#1d1b35,#372949 50%,#131126)}
+ #river:not(.rvWalk):not([data-scene="city"]) #rvHeader{position:static;grid-row:1;align-self:end;
+  padding:14px max(15px,env(safe-area-inset-left)) 22px;align-items:center}
+ #river:not(.rvWalk):not([data-scene="city"]) .rvPlace{background:none;box-shadow:none}
+ #river:not(.rvWalk):not([data-scene="city"]) .rvPlace strong{font-size:min(1.5em,26px);text-wrap:balance}
+ #river:not(.rvWalk):not([data-scene="city"]) .rvPlace time{font-size:min(1em,18px);letter-spacing:0}
+ #river:not(.rvWalk):not([data-scene="city"]) #rvField{position:relative;grid-row:2;inset:auto;
+  height:min(48dvh,105vw);transform:none;background:#141125;border-block:1px solid #bd8b88}
+ #river[data-scene="opening"]:not(.rvWalk) #rvField{height:calc(56.25vw + 2px)}
+ #river:not(.rvWalk):not([data-scene="city"]) #rvStory{position:relative;grid-row:3;overflow:auto;pointer-events:auto}
+ #river:not(.rvWalk):not([data-scene="city"]) .rvFilm{background:none;padding:30px 18px 20px}
+ #river:not(.rvWalk):not([data-scene="city"]) #rvSubtitle{line-height:1.6;font-size:max(19px,1.15em);
+  margin:0 auto 1.4em;text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){#river,#river *{animation:none!important;transition:none!important}}
+body.stationary #rvSites i{animation:none}
+/* 房间里同一排五只相框。格子没有拖放门槛。 */
+#rvPanel.rvCase .rvBox{width:min(100%,40em);min-width:0}
+.rvCase .rvBody{padding:clamp(10px,2vw,21px)}
+.rvCasePicks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:center;
+ background:linear-gradient(100deg,#563759,#805059 55%,#4f3359);
+ padding:9px 6px 6px;border:2px solid #46243f;border-bottom:5px solid #e09363;
+ box-shadow:inset 0 4px #3d224479,0 3px #79404c;outline:2px solid #472940}
+.rvCasePicks span,.rvCasePicks button{display:grid;place-items:center;color:#f3c38e;min-height:44px;height:clamp(44px,8.8vh,80px)}
+.rvCasePicks span{background:#23143545;font:700 18px/1 monospace;box-shadow:inset 0 -3px #b26b5755}
+#river .rvCasePicks button{min-width:0;padding:0;border:1px dashed #ebbe8488;background:#412947;box-shadow:0 3px #341736}
+#river .rvCasePicks button:hover{background:#684254;border-color:#ffd291}
+.rvCase canvas{image-rendering:pixelated;flex:none}
+.rvCasePicks canvas{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+#rvCaseNote{font-size:max(.92em,15px);line-height:1.55;margin:.8em 0 .5em;color:#663a48}
+.rvCasePage,.rvCasePage div{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+.rvCasePage{justify-content:space-between;margin-bottom:.65em}
+.rvCasePage input{margin:0;min-width:0;max-width:100%;background:#fffefa;flex:1 1 8em;padding:.22em .55em;
+ font:inherit;color:#3b2b50;border:2px solid #887392;min-height:40px}
+.rvCasePage input:focus{outline:3px solid #624886;outline-offset:2px}
+#river .rvCasePage button{padding:0 9px;min-width:40px;font-size:max(21px,1em)}
+#rvPageText{font-variant-numeric:tabular-nums;min-width:3.8em;text-align:center}
+.rvCaseList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11em,100%),1fr));gap:10px;margin-bottom:1em}
+#river .rvCaseList button{display:flex;align-items:center;gap:.36em;min-width:0;padding:4px 7px;
+ text-align:left;line-height:1.44;overflow-wrap:anywhere}
+.rvCaseList canvas{width:clamp(34px,2.65em,56px)}
+.rvCaseList span{grid-column:1/-1;text-align:center;margin:.8em 0;color:#774359}
+@media(max-width:420px){
+ .rvCasePicks{padding:6px 3px;gap:3px}
+ .rvCasePage div{margin-left:auto}
+ #river .rvCaseList button{min-height:44px}
+ .rvCaseList canvas{width:36px}
+}

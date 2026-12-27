@@ -1,0 +1,76 @@
+.wve,.wve-note{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;margin:.35em auto .6em;
+ box-sizing:border-box;min-width:0;width:min(100%,38em);max-width:100%;border:3px solid #282038;
+ color:#301932;background:#251a34;box-shadow:0 3px #8c5345;
+ font:inherit;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.4;overflow-wrap:anywhere}
+.wve canvas,.wve-note canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.wve canvas[tabindex]{touch-action:pinch-zoom;cursor:grab;user-select:none;outline-offset:-4px}
+.wve canvas:active{cursor:grabbing}
+.wve canvas:focus-visible{outline:3px solid #ffe786}
+.wve-side,.wve-note>div{
+ box-sizing:border-box;align-self:stretch;min-width:0;padding:.5em .58em;background:#fff1d1;
+ color:#39243a;display:flex;flex-direction:column;justify-content:center;gap:.31em}
+.wve-head,.wve-links,.wve-keys,.wve-pad{
+ display:flex;align-items:center;min-width:0;flex-wrap:wrap;gap:.26em .32em}
+.wve-head{justify-content:space-between}
+.wve-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.wve-pad[data-pedals="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wve-pad[data-pedals="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.wve-head span:not(:empty){background:#125065;color:#fff7d7;white-space:nowrap;border-radius:2px;padding:0 .45em;font-weight:700}
+.wve-links{border-top:1px dashed #a86e54;gap:0 .6em;padding-top:.12em}
+:is(#web,#river) .wve b,#paper .wve-note b{display:block;font-size:1.04em;line-height:1.4;font-weight:700;color:#832d3c}
+:is(#web,#river) .wve .wve-line,#paper .wve-note p{color:#35213a;margin:0;line-height:1.47;font-size:1em}
+:is(#web,#river) .wve .wve-line{min-height:2.94em}
+:is(#web,#river) .wve button{
+ min-height:37px;max-width:100%;min-width:0;box-sizing:border-box;text-decoration:none;text-align:center;
+ font:600 1em/1.33 "Microsoft YaHei",sans-serif;white-space:normal;overflow-wrap:anywhere;
+ border:1px solid #885245;border-radius:3px;background:#fffbea;color:#3d2435;
+ box-shadow:inset 0 -2px #e6ba88;padding:.16em .38em;flex:1 1 auto}
+:is(#web,#river) .wve .wve-pad button{
+ min-height:43px;padding:.13em .19em;background:#ffcf76;color:#352238;
+ box-shadow:inset 0 -5px #b56641;border-color:#7c3926;font-weight:800;font-size:1.07em;flex:1 0 1.5em}
+:is(#web,#river) .wve button.wve-main{
+ color:#fffddc;background:#96344a;border-color:#60203b;box-shadow:inset 0 -3px #612037}
+:is(#web,#river) .wve button:is([aria-pressed=true],.wve-ok){
+ background:#145268;color:white;border-color:#153748;box-shadow:inset 0 -2px #162637}
+:is(#web,#river) .wve .wve-pad button[aria-pressed=true]{border-top:4px solid #062638;box-shadow:inset 0 -3px #76c9c0}
+:is(#web,#river) .wve .wve-pad button.wve-hint{outline:2px dashed #a91f47;outline-offset:1px}
+:is(#web,#river) .wve .wve-pad button.wve-hint[aria-pressed=false]{background:#96344a;color:#fffbea;border-color:#60203b;box-shadow:inset 0 -3px #612037}
+:is(#web,#river) .wve .wve-links button,#paper .wve-note button{
+ min-height:30px;padding:.12em 0;flex:none;
+ color:#6a2042;background:#fff1d1;box-shadow:none;border:0;text-decoration:underline;
+ font-size:.96em;font-weight:600}
+:is(#web,#river) .wve button:disabled{color:#6f5d52;background:#ebdfc3;box-shadow:none;opacity:1}
+:is(#web,#river) .wve button:not(:disabled):hover,#paper .wve-note button:hover{
+ outline:2px solid #cb633b;outline-offset:-2px;transform:none;filter:none}
+:is(#web,#river) .wve button:focus-visible,#paper .wve-note button:focus-visible{outline:3px solid #8f1940;outline-offset:1px}
+#rvPanel.rvWeave .rvBox{width:min(98%,53em)}
+#rvPanel.rvWeave .rvBody{padding:0;max-height:calc(100dvh - 124px)}
+#rvPanel.rvWeave .wve{margin:0;width:100%;box-shadow:none}
+#memo header:has(canvas.wve-mark){position:relative}
+#memo header canvas.wve-mark{position:absolute;left:calc(50% - .58em);top:-1.24em;width:1.36em;height:auto;image-rendering:pixelated;transform:rotate(-5deg)}
+#inside .duty-intro canvas.wve-mark{image-rendering:pixelated;width:2.35em;height:auto;float:right;margin:0 0 .3em .55em}
+@media(min-width:970px),(min-width:710px) and (max-height:625px){
+ #rvPanel.rvWeave .wve,#web .wve{grid-template-columns:minmax(0,1.84fr) minmax(0,1fr)}
+ #web .wve{width:min(100%,55em)}
+ .wve-note{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+}
+@media(max-width:520px),(pointer:coarse){
+ :is(#web,#river) .wve button,:is(#web,#river) .wve .wve-links button{min-height:42px;padding:.16em .21em}
+ :is(#web,#river) .wve .wve-line{min-height:0}
+ .wve-side{padding:.34em;gap:.29em}
+ .wve-keys,.wve-pad{gap:.23em}
+}
+/* 字号放大后织机和踏板各占一行，画布保持原比例，不在上下留黑边。 */
+body:has(#main.large-copy) #rvPanel.rvWeave .rvBox{width:min(98%,calc(36rem + 4px))}
+#main.large-copy #web .wve,
+body:has(#main.large-copy) #rvPanel.rvWeave .wve{
+ grid-template-columns:minmax(0,1fr);width:min(100%,36rem);background:#fff1d1}
+#main.large-copy #web .wve-pad[data-pedals="6"],
+body:has(#main.large-copy) #rvPanel.rvWeave .wve-pad[data-pedals="6"]{
+ grid-template-columns:repeat(3,minmax(0,1fr))}
+#main.large-copy #web .wve .wve-line{min-height:0}
+#main.large-copy #web .wve [data-act=wveKeep]{scroll-margin-block-end:.6em}
+@media(max-width:709px){
+ .wve-pad[data-pedals="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

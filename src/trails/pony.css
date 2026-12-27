@@ -1,0 +1,119 @@
+/* 周三棋摊。画布画木纹，格点的焦点、触控和读屏交给原生按钮。 */
+.web .pony {
+  min-width:0; margin:.9em auto; container-type:inline-size; color:var(--w-ink);
+  font-family:var(--w-sans); line-height:1.58; overflow-wrap:anywhere
+}
+.web .pony canvas {display:block; width:100%; height:auto; image-rendering:pixelated}
+.web .pony-row {display:flex; align-items:center; flex-wrap:wrap; gap:.47em; margin:.64em 0}
+.web .pony-row>* {min-width:0}
+.web .pony button {min-height:32px}
+.web .pony-table {
+  margin:auto; width:min(100%,684px); background:#f3e6cc; color:#4a261f;
+  box-shadow:inset 0 0 0 1px #fcefdc,1px 2px 0 #8360496b; border:2px solid #683f2e
+}
+.web .pony-banner {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 .52em;
+  color:#fff4d3; background:linear-gradient(#28645b,#17443e); padding:.31em .69em;
+  border-bottom:2px solid #663928; font-variant-numeric:tabular-nums
+}
+.web .pony-banner strong {letter-spacing:.026em}
+.web .pony-banner span {color:#ffecb1; font-size:.9em}
+.web .pony-mat {
+  display:grid; grid-template-columns:minmax(0,1.42fr) minmax(0,1fr); align-items:center;
+  gap:.66em; padding:.66em; background:repeating-linear-gradient(90deg,#fffcdf2b 0 2px,#d794560e 2px 4px)
+}
+.web .pony-card {min-width:0}
+.web .pony-wood {
+  position:relative; width:min(100%,390px); align-self:start; margin:0 auto; box-shadow:1px 2px 1px #794b3269;
+  background:#dba764; aspect-ratio:1
+}
+.web .pony-cells {
+  position:absolute; inset:7.74647887%; display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr))
+}
+.web .pony-cells button {
+  margin:0; padding:0; border:0; min-height:0; min-width:0; background:transparent;
+  border-radius:12%; touch-action:manipulation
+}
+.web .pony-cells button:hover {background:#fff7be48; box-shadow:inset 0 0 0 2px #562933}
+.web .pony-cells button:active {background:#fbebc669; transform:none}
+.web .pony-cells button:focus-visible {
+  outline:3px solid #143949; outline-offset:-3px; box-shadow:inset 0 0 0 5px #fffada
+}
+.web .pony-card ol {padding:0; margin:0; list-style:none; display:grid; gap:.28em}
+.web .pony-card li {
+  min-width:0; display:flex; align-items:center; flex-wrap:wrap; gap:.11em .49em;
+  padding:.22em .39em; color:#633a2a; background:#f8efdb; font-size:.95em;
+  border:1px solid #be9872; box-shadow:1px 1px #8053293d
+}
+.web .pony-card li canvas {width:2.1em; max-width:19%}
+.web .pony-card li b {margin-inline-start:auto; font:700 .94em/1.5 var(--w-sans)}
+.web .pony-card li.pony-due {background:#fff9c8; color:#872b21; border:2px solid #b6532b; font-weight:700}
+.web .pony-card li.pony-signed {background:#daebcf; color:#235649; border-color:#6a9077}
+.web .pony .pony-note {
+  margin:.6em 0; background:#fffbee; color:#552e21; border-left:.27em solid #9b4b32;
+  padding:.4em .61em; line-height:1.6; font-size:.93em
+}
+.web .pony-card .pony-note {min-height:4.02em}
+.web .pony-card .pony-row {margin-bottom:0; gap:.37em}
+.web .pony-card .tool {flex:1 0 auto; padding:.31em .57em; background:#fff5d9; color:#592b1e; border-color:#965135; box-shadow:1px 1px #b88352}
+.web .pony-card .tool:hover:not(:disabled) {background:#793124; color:#fff9e0}
+.web .pony-help,.web .pony-best {
+  padding:.27em .65em; border-top:1px dashed #a86e40; background:#fff5d7; color:#593125; font-size:.9em
+}
+.web .pony-help .jump {margin-left:.37em; color:#105449}
+.web .pony-help .jump:hover {background:#c7e5cf}
+.web .pony-letter {
+  width:min(100%,684px); margin:.85em auto; color:#463029; border:1px solid #bb9b66;
+  border-left:.32em solid #9e3d2d; background:#fffae9; padding:.58em .75em; box-shadow:1px 2px 0 #8c673b4a
+}
+.web .pony-letter strong {display:block; color:#823125}
+.web .pony-letter>div {margin-top:.34em}
+.web .pony-letter .pony-row {margin-bottom:0}
+.web .pony-letter .jump {color:#135444}
+.web .pony-letter .jump:hover {background:#dbecd8}
+.web .pony-sample,.web .pony-roster {
+  width:min(100%,490px); padding:6px; margin:.69em auto; background:#fff9e7;
+  border:1px solid #977458; box-shadow:1px 2px 0 #805e3a46; color:#563c27
+}
+.web .pony-sample figcaption,.web .pony-slip {padding:.43em .43em .14em; font-size:.92em}
+.web .pony-sample+.pony-row,.web .pony-roster+.pony-row {justify-content:center}
+.web .pony-view {
+  margin:.62em auto; width:min(100%,484px); color:#3b3355; background:#fffdf3;
+  border:1px solid #605475; padding:5px; box-shadow:1px 2px #50476445
+}
+.web .pony-view figcaption {padding:.44em .32em .05em; font-size:.93em}
+.web .pony-view+.pony-row {justify-content:center}
+.web .pony-roster strong {display:block; color:#654523; text-align:center}
+.web .pony-roster>.pony-row {justify-content:center}
+.web.pic .pony-roster .tool[aria-pressed=true] {
+  box-shadow:inset 2px 2px #123255; border:1px solid #163861; color:white;
+  background:#20558f; text-decoration:underline; text-underline-offset:.2em
+}
+.web .pony-hours {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#a5845a; border:1px solid #a5845a; border-top:0
+}
+.web .pony-hours>div {text-align:center; background:#fff7dc; padding:.31em .07em; color:#473129}
+.web .pony-hours span {display:block; font-size:.85em; font-variant-numeric:tabular-nums}
+.web .pony-hours strong {color:#873123}
+@container (max-width:542px) or (max-width:32em) {
+  .web .pony-mat {grid-template-columns:minmax(0,1fr); gap:.51em; padding:6px}
+  .web .pony-card li {min-height:1.96em; padding:.1em .4em}
+  .web .pony-card li canvas {width:1.71em}
+  .web .pony-card .pony-note {min-height:0}
+  .web .pony-card .pony-row {margin-top:.4em}
+  .web .pony-row {gap:.4em}
+}
+@container (max-width:355px) {
+  .web .pony-mat {padding:4px}
+  .web .pony-banner {padding:.25em .5em}
+  .web .pony-card .tool {padding:.28em .44em}
+  .web .pony-card li {font-size:.9em}
+}
+@media (max-width:660px) {
+  .web .pony :is(.tool,.primary,.jump) {min-height:42px}
+}
+@media (forced-colors:active) {
+  .web .pony-cells button {forced-color-adjust:none}
+  .web .pony-cells button:focus-visible {outline:3px solid Highlight}
+}

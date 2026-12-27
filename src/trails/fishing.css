@@ -1,0 +1,161 @@
+/* 芦桥钓摊。小屋里保留旧游戏机的硬边，识字卡沿用资料室的纸张。 */
+.web .rod-game {
+  max-width:720px; margin:1em auto; border:3px solid #25214b; padding:5px;
+  background:#7177b8; box-shadow:inset 2px 2px #c4ceff,inset -2px -2px #454275,3px 3px #130e385c;
+  color:#302855; font:500 1em/1.55 "Microsoft YaHei",sans-serif; container-type:inline-size
+}
+.web .rod-game .rod-hud {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.2em .8em; padding:.33em .65em;
+  color:#f1ecff; background:#323368; font-size:.94em; border:1px solid #1a1a42
+}
+.rod-hud strong {letter-spacing:.15em; color:#ffe899}
+.rod-hud span:last-child {margin-left:auto; color:#b5ffee}
+.web .rod-game .rod-water {width:100%; height:auto; display:block; image-rendering:pixelated; border-inline:1px solid #1a1a42}
+.web .rod-game .rod-places {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35em; padding:.45em; background:#34305b}
+.web .rod-game .rod-body {background:#fff5d2; padding:.63em .8em; border:1px solid #28214d}
+.web .rod-game .rod-key,.web .rod-book .rod-paper {
+  color:#30264e; background:#e6e3ff; border:2px solid #292551;
+  box-shadow:inset 2px 2px #fff9f2,inset -2px -2px #9994c9,1px 1px 0 #2b234f;
+  padding:.38em .8em; line-height:1.45; text-align:center; font-size:.95em; font-weight:700
+}
+.web .rod-game .rod-key[aria-pressed="true"] {
+  background:#abf1db; box-shadow:inset 2px 2px #68b6b7,inset -1px -1px white; color:#15394a
+}
+.web .rod-game .rod-key[aria-pressed="true"]::before {content:"▸ "}
+.web .rod-game .rod-go {background:#ffd47c; box-shadow:inset 2px 2px #fff2c0,inset -2px -2px #df8957,1px 1px 0 #2b234f}
+.web .rod-game .rod-key:hover:not(:disabled),.web .rod-book .rod-paper:hover {background:#fff4b4; text-decoration:underline}
+.web .rod-game .rod-key:active:not(:disabled),.web .rod-book .rod-paper:active {box-shadow:inset 2px 2px #b38073; transform:translate(1px,1px)}
+.web .rod-game .rod-key:disabled {opacity:.78}
+.rod-game .rod-actions,.rod-game .rod-access,.rod-switches,.rod-links,.rod-cards {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.55em; margin:.5em 0
+}
+.web .rod-game .rod-landed:not([hidden]) {
+  display:flex; align-items:center; justify-content:center; gap:.3em; min-width:4.5em; min-height:2.35em;
+  background:#fff0bf; color:#603a31; font-weight:700; border-block:1px dashed #ad7846
+}
+.web .rod-game .rod-landed canvas {width:2.5em; height:auto; image-rendering:pixelated}
+.web .rod-game .rod-actions [data-rod=slow] {margin-left:auto}
+.web .rod-game small {font-size:.88em; color:#544576}
+.web .rod-game .rod-access {padding-top:.55em; border-top:1px dashed #9d8772}
+.web .rod-game .rod-say {font-weight:600; line-height:1.55; color:#332750}
+.web .rod-game[data-phase="bite"] .rod-say {color:#8e3317; background:#ffda87}
+.web .rod-game[data-phase="bite"] .rod-go {background:#ff987d}
+.web .rod-game[data-phase="sent"] .rod-say {color:#006258}
+.web .rod-mat {max-width:592px; margin:.7em auto}
+.web .rod-mat canvas {width:100%; height:auto; image-rendering:pixelated; border:3px solid #312d54}
+.web .rod-book,.web .rod-follow {
+  position:relative; border:1px solid #cfb693; padding:.9em 1em; margin:.85em 0;
+  background:repeating-linear-gradient(0deg,#faf4d6 0 calc(1.85em - 1px),#d4dac2 0 1.85em);
+  box-shadow:2px 3px 0 #50351418; color:#414458; line-height:1.85
+}
+.web .rod-book .rod-note {display:flex; gap:.85em; flex-wrap:wrap; align-items:center}
+.web .rod-book .rod-note canvas {width:5.25em; height:auto; image-rendering:pixelated}
+.web .rod-book small {color:#536252}
+.web .rod-book .rod-quiz {
+  display:flex; gap:.36em; flex-wrap:wrap; align-items:center; margin:.38em 0;
+  font:600 1.45em/1.3 KaiTi,STKaiti,serif
+}
+.rod-grid {
+  display:inline-grid; place-items:center; width:1.7em; height:1.7em; font-size:1.4em;
+  background:linear-gradient(90deg,transparent 49%,#ae57576b 49% 51%,transparent 51%),
+    linear-gradient(transparent 49%,#ae57576b 49% 51%,transparent 51%),#fffdf1;
+  border:2px solid #b65850
+}
+.web .rod-book .rod-paper {
+  background:#fffdf6; border-color:#917551; box-shadow:inset 0 -2px #e0cfaa,1px 2px #5c3c1f55;
+  font:700 1.3em/1.25 KaiTi,STKaiti,serif; padding:.35em .65em
+}
+.web .rod-book .rod-reply {border-left:3px solid #318565; background:#fffdf7d9; padding:.6em .8em}
+.web .rod-book .rod-reply b,.web .rod-follow b {color:#1b644e}
+.web .rod-book .rod-links,.web .rod-follow .jump {color:#21604f}
+.web .rod-book .rod-links .jump {color:inherit}
+.rod-cards>span {display:inline-flex; align-items:center; gap:.38em; color:#302651; background:#fffefa; border:1px dashed #887265; padding:.28em .55em}
+.rod-cards canvas {width:2.6em; height:auto; image-rendering:pixelated}
+.rod-options {margin-block:.8em; border-block:1px dashed #9c90b5; padding:.6em 0}
+.rod-options small {color:#50506c}
+@container (max-width:26em) {
+  .web .rod-game .rod-key {padding:.42em .5em}
+  .web .rod-game .rod-places {gap:.22em; padding:.35em}
+  .web .rod-game .rod-body {padding:.54em}
+  .web .rod-game .rod-actions {gap:.4em}
+}
+@container (max-width:17em) {
+  .web .rod-game .rod-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3em}
+  .web .rod-game .rod-actions .rod-key {min-width:0; padding:.3em .08em; height:100%; text-wrap:balance}
+  .web .rod-game .rod-actions [data-rod=slow],.web .rod-game .rod-landed {grid-column:1/-1; margin:0}
+  .web .rod-game .rod-actions [data-rod=step] {font-size:.82em}
+  .web .rod-game[data-phase=caught] .rod-landed::after {content:'↓'}
+}
+@media (pointer:coarse) {
+  .web .rod-game .rod-key,.web .rod-book .rod-paper {min-height:42px}
+}
+
+/* 只有最小化后的桌面和预览窗能看到屏保。动画不依赖常驻计时循环。 */
+#rodDesk,.rod-screen {position:absolute; inset:0; overflow:hidden; display:block; pointer-events:none}
+#rodDesk {bottom:42px}
+.rod-screen {background:linear-gradient(#594b9d20,#4b7eb85c 43%,#10295eba)}
+.rod-screen.deep {background:linear-gradient(#122e60a8,#194663b5,#061939e3)}
+.rod-screen .rod-drift {
+  display:inline-flex; gap:.55em; position:absolute; left:16%; top:13%;
+  align-items:center; filter:drop-shadow(2px 3px 0 #17223555)
+}
+.rod-screen .drift-1 {left:auto; right:13%; top:46%}
+.rod-screen .drift-2 {left:29%; top:74%}
+.rod-screen canvas {display:block; width:clamp(64px,10vw,168px); height:auto; image-rendering:pixelated}
+.rod-screen .drift-1 canvas {transform:scaleX(-1)}
+.rod-screen .rod-name {
+  color:#2c244c; border:2px solid #28274e; padding:.35em .66em; line-height:1.6;
+  font:600 clamp(16px,1.5vw,26px)/1.35 KaiTi,STKaiti,"Microsoft YaHei",sans-serif; white-space:nowrap;
+  display:grid; background:#fff5ce; text-align:center; box-shadow:inset 2px 2px #fffcef,inset -2px -2px #d9b780
+}
+.rod-screen .rod-name small {font:500 .76em/1.5 "Microsoft YaHei",sans-serif; color:#614868}
+.rod-screen canvas.rod-cat {
+  position:absolute; bottom:4%; left:6%; width:clamp(64px,11vw,177px);
+  filter:drop-shadow(2px 3px 0 #17223555)
+}
+.rod-screen canvas.rod-shore {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:91% 47%}
+.rod-screen.deep canvas.rod-shore {filter:hue-rotate(16deg) brightness(.83)}
+.rod-screen .rod-rings {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 22px 32px,transparent 2px,#a0f8ffab 3px,transparent 4px) 20% 0/177px 133px,
+    radial-gradient(circle at 46px 47px,transparent 5px,#fff4c17a 6px,transparent 8px) 80% 60%/233px 189px;
+  clip-path:inset(48% 0 0)
+}
+#popup.rod-wide {
+  width:min(98vw,1680px); max-width:98vw; max-height:98dvh; padding:5px; background:#a7aff2
+}
+#popup.rod-wide #inside {padding:0; background:#f8f4eb}
+#popup.rod-wide .rod-switches {justify-content:center; padding:.45em; margin:0; color:#3e3c62}
+#popup.rod-wide .rod-view {
+  display:block; width:100%; height:clamp(220px,76dvh,960px); overflow:hidden; position:relative;
+  background:linear-gradient(#493e90,#ad75bd 29%,#ff9c8f 40%,#faca83 46%,#ad83b9 47%,#5474b1 58%,#222457);
+  cursor:pointer
+}
+#popup.rod-wide .rod-view:active {transform:none}
+#popup.rod-wide .rod-view .rod-screen:not(.deep) {background:linear-gradient(#52309933 0 45%,#08295570)}
+#popup.rod-wide .rod-view .rod-screen.deep {background:linear-gradient(#061b40,#276987,#0a304f 55%,#130f36)}
+@media (prefers-reduced-motion:no-preference) {
+  .rod-screen .rod-drift {animation:rodSwim 18s ease-in-out infinite alternate}
+  .rod-screen .drift-1 {animation:rodCross 22s ease-in-out -8s infinite alternate}
+  .rod-screen .drift-2 {animation-delay:-13s; animation-duration:27s}
+  .rod-screen .rod-rings {animation:rodLift 30s linear infinite}
+  .rod-screen .rod-cat {animation:rodBoat 6s ease-in-out infinite alternate}
+}
+@keyframes rodBoat {to {transform:translate(1.4vw,-.8vh) rotate(-2deg)}}
+@keyframes rodSwim {
+  from {left:9%; transform:translateY(0)}
+  42% {transform:translateY(2vh)}
+  70% {transform:translateY(-1.7vh)}
+  to {left:max(10%,min(66%,100% - 185px)); transform:translateY(0)}
+}
+@keyframes rodCross {
+  from {right:11%; transform:translateY(0)}
+  55% {transform:translateY(3vh)}
+  to {right:max(10%,min(66%,100% - 185px)); transform:translateY(0)}
+}
+@keyframes rodLift {to {background-position:20% -133px,80% calc(60% - 189px)}}
+.rod-screen.held *,body.asleep .rod-screen *,body.stationary .rod-screen * {animation-play-state:paused!important}
+@media (forced-colors:active) {
+  .rod-screen .rod-name,.rod-game .rod-key {border:2px solid ButtonText}
+}

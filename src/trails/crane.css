@@ -1,0 +1,173 @@
+/* 南门游艺场的菜单纸、玻璃柜和烤漆按钮。 */
+.crn {
+  --crn-ink:#312041;
+  --crn-berry:#8b2443;
+  --crn-rule:#955470;
+  --crn-green:#185657;
+  --crn-cream:#fffae4;
+  margin:.74em 0;
+  min-width:0;
+  max-width:100%;
+  border:1px solid var(--crn-rule);
+  box-shadow:1px 2px 0 #9c69823b;
+  background:var(--crn-cream);
+  color:var(--crn-ink);
+  line-height:1.5;
+  container-type:inline-size;
+  overflow-wrap:anywhere;
+}
+.crn canvas {display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.crn-sign {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:0 .3em;
+  padding:.18em .65em;
+  color:#fff5d3;
+  background:#97314a;
+  border-bottom:2px solid #ffb86d;
+}
+.crn-sign>span {font-size:.9em}
+.crn-sign b span {display:inline-block}
+.crn-set {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(14em,34%);
+  align-items:center;
+  min-width:0;
+  background:repeating-linear-gradient(110deg,#f8ded1 0 6px,#fdebdb 6px 12px);
+  border-bottom:1px solid var(--crn-rule);
+}
+.crn-set canvas {width:100%;max-width:540px;justify-self:center}
+.crn-set canvas[tabindex] {cursor:crosshair;touch-action:manipulation}
+.crn-pad {
+  display:grid;
+  gap:.42em;
+  min-width:0;
+  padding:.55em;
+  font-weight:normal;
+}
+.crn-pair,.crn-line {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.4em;
+  align-items:stretch;
+}
+.crn-line {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.crn-read {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.23em;
+  color:#ffe695;
+  background:#372845;
+  border:1px solid #3c2247;
+  box-shadow:inset 1px 1px #130f2e;
+  padding:.12em .4em;
+  font-variant-numeric:tabular-nums;
+  line-height:1.25;
+}
+.crn .tool,.crn .primary {
+  margin:0;
+  min-width:0;
+  max-width:100%;
+  min-height:2em;
+  line-height:1.4;
+  padding:.16em .4em;
+  white-space:normal;
+  border-radius:3px;
+  border:1px solid #6c3c58;
+  background:#fff5d3;
+  color:var(--crn-ink);
+  box-shadow:inset 1px 1px #fffef4,inset -1px -2px #e5aa89,0 1px #80526e;
+  overflow-wrap:anywhere;
+}
+.crn .tool[aria-pressed=true] {
+  color:#fbffe8;
+  background:#175a63;
+  border-color:#14334c;
+  box-shadow:inset 1px 2px #134252,inset -1px -1px #57aba5;
+}
+.crn .primary {
+  background:#ad2842;
+  color:#fff;
+  font-weight:bold;
+  box-shadow:inset 1px 1px #ff8b76,inset -1px -2px #741e35,0 1px #5e2350;
+}
+.crn-main .primary {min-height:2.3em}
+.crn .tool:enabled:hover,.crn .primary:enabled:hover {background:#f4be51;color:#492034}
+.crn .tool:enabled:active,.crn .primary:enabled:active {box-shadow:inset 1px 2px #814c56}
+.crn button:focus-visible,.crn canvas:focus-visible {outline:2px solid #0064a0;outline-offset:1px}
+.crn canvas:focus-visible {outline:3px solid #fff6a2;outline-offset:-5px}
+.crn .tool:disabled {color:#6b5c60;background:#ece5de;box-shadow:none}
+.crn-msg {
+  background:#fffcdf;
+  border:1px dashed #a45457;
+  color:var(--crn-berry);
+  min-height:3.45em;
+  line-height:1.45;
+  padding:.24em .45em;
+}
+.crn-how,.crn-empty,.crn-drawer,.crn-sample {padding:.42em .62em}
+.crn-how {background:#fef4d6;border-bottom:1px dotted #ae6952;color:#57394c}
+.crn-drawer .crn-empty {padding:0;color:#825037}
+.crn-items {display:flex;flex-wrap:wrap;gap:.28em .35em;align-items:center;min-width:0}
+.crn-items strong {color:var(--crn-green)}
+.crn> .crn-items {padding:0 .65em .5em}
+.crn-card {
+  display:grid;
+  grid-template-columns:minmax(5.8em,19%) minmax(0,1fr);
+  gap:.55em;
+  align-items:center;
+  padding:.6em;
+}
+.crn-drawer .crn-card {padding:.5em 0}
+.crn-card canvas {width:100%;max-width:185px;justify-self:center}
+.crn-caption {color:var(--crn-green);margin:.3em 0}
+.crn .jump {color:#6f2049;white-space:normal;overflow-wrap:anywhere}
+.crn .crn-photo {
+  display:block;
+  max-width:490px;
+  margin:.5em auto;
+  padding:0 .5em;
+  text-align:center;
+}
+.crn-photo canvas {width:100%}
+.crn-photo figcaption {color:#793147;padding-top:.32em;line-height:1.5}
+@container (max-width:535px) or (max-width:30em) {
+  .crn-set {grid-template-columns:minmax(0,1fr)}
+  .crn-set canvas {width:min(100%,422px)}
+  .crn-pad {padding:.4em;gap:.3em}
+  .crn .crn-msg {min-height:0}
+  .crn-read {padding:.1em .22em}
+  .crn-pad .tool,.crn-pad .primary {padding:.1em .22em}
+}
+@container (max-width:20em) {
+  .crn-card {grid-template-columns:minmax(0,1fr)}
+  .crn-card canvas {width:min(60%,147px)}
+  .crn-how,.crn-drawer,.crn-sample,.crn-card {padding:.35em}
+  .crn-line {grid-template-columns:minmax(0,1fr) 2.05em minmax(0,1fr);gap:.2em}
+  .crn-read span:first-child {display:none}
+}
+@container (min-width:14em) {
+  .crn-pad [data-act=crnRow][data-val="0"]::after {content:" ↑"}
+  .crn-pad [data-act=crnRow][data-val="1"]::after {content:" ↓"}
+}
+@container (max-width:11em) {
+  .crn-pad .tool[aria-pressed=true]::before {content:""}
+  .crn-pad .tool[aria-pressed=true] {text-decoration:underline;text-underline-offset:.15em}
+  .crn-pad .tool,.crn-pad .primary {padding-inline:.08em}
+}
+@media (max-height:680px) {
+  @container (max-width:535px) or (max-width:30em) {
+    .crn-set canvas {width:min(100%,48vh)}
+    .crn-pad {padding:.22em;gap:.2em}
+    .crn-pad .tool,.crn-pad .primary {line-height:1.25;min-height:1.65em}
+  }
+  @container (max-width:11em) {
+    .crn-set canvas {width:min(100%,34vh)}
+  }
+}
+@media (pointer:coarse) {
+  .crn .crn-pad .tool,.crn .crn-pad .primary {min-height:max(42px,1.55em)}
+}

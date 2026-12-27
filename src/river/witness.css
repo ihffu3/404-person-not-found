@@ -1,0 +1,86 @@
+.rvReader{container-type:inline-size}
+.rvReader h2{font-size:1.14em;margin:.1em 0 .65em;line-height:1.4}
+.rvRegistry{display:grid;grid-template-columns:minmax(0,1fr) minmax(9em,34%);gap:.75em;background:#fff4d8;padding:.65em .9em;color:#513a33;border-left:4px solid #a9774b;box-shadow:1px 1px #b9a28e;margin:.52em 0;line-height:1.52;align-items:center}
+#rvRolling .rvRegistry{background:#e6efff;border-color:#466594;color:#233a5a}
+.rvRegistry time{display:inline-block;font-family:Consolas,monospace;white-space:nowrap;font-weight:bold}
+.rvRegistry b{display:block;margin:.18em 0}
+.rvRegistry small{font-size:.87em}
+.rvPunch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.16em;align-self:center}
+.rvPunch i{font:700 1.2em Consolas,monospace;background:#fffef4;color:#253555;padding:.18em;text-align:center}
+.rvPunch i::after{content:"";display:block;height:44px;margin-top:4px;background:radial-gradient(circle at center calc(4px + var(--hole)*4px),#324460 3px,transparent 4px),repeating-linear-gradient(#a1857b 0 1px,#ebd99f 1px 4px)}
+#inside .rvReadHint{margin:.62em 0;color:#3f4664;text-wrap:balance}
+#inside .rvReader button{font-size:1em;min-height:2.1em}
+#inside .rvReader .primary{background:#245f53;color:#fff;border:1px solid #14403a;box-shadow:none}
+#inside .rvReader .primary:is(:hover,:focus-visible){text-decoration:underline}
+.rvCats{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:.8em}
+.rvCats figure{display:grid;justify-items:center;gap:.3em;margin:0}
+.rvCats canvas{image-rendering:pixelated;width:4.5em;height:4.5em;background:#fbeac8;border:3px double #ad8155}
+.rvCats figcaption{text-align:center}
+@container (max-width:24em){
+ .rvRegistry{grid-template-columns:minmax(0,1fr);padding:.62em;gap:.5em}
+ .rvPunch{width:min(100%,13em)}
+ .rvPunch i{font-size:1.1em}
+}
+.rvRedBath{margin:auto;width:min(425px,100%);background:#b74f4f;padding:12px;border:7px solid #5f3447;box-shadow:inset 0 0 0 4px #351e34;overflow:hidden}
+.rvRedBath canvas{display:block;width:100%;max-height:42vh;object-fit:contain;image-rendering:pixelated;transform:rotate(1deg)}
+.rvRedBath.dev0{background:#e7ba8e}
+.rvRedBath.dev0 canvas{opacity:0}
+.rvRedBath.dev1 canvas{mix-blend-mode:luminosity;opacity:.5;filter:grayscale(1) contrast(.75)}
+.rvRedBath.dev2 canvas{mix-blend-mode:luminosity;opacity:.91}
+.rvCabinet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3em;border:6px solid #573749;background:#573749}
+#river .rvCabinet button{font-size:1em;background:linear-gradient(90deg,#96644c 8%,#fff2c3 8% 92%,#96644c 92%);color:#4b2138;border:4px solid #96644c;box-shadow:inset 0 4px #ffd28c;white-space:normal;padding:12px 9%}
+#river .rvCabinet [aria-pressed=true]{background:#352343;color:#fff6d1;box-shadow:inset 0 4px #27152f}
+@media(max-width:540px){.rvReader .choices{gap:.4em}}
+@media(forced-colors:active){.rvRegistry{border:1px solid}.rvPunch i::after{display:none}}
+/* 署名卡的纸边与下面三枚投信键共用同一准线。 */
+.rvReader:has(.rvChecks) .rvPunch{outline:1px dashed currentColor;outline-offset:3px;cursor:grab;user-select:none;touch-action:none;background:#fffef4}
+.rvReader .rvPunch.is-held{position:relative;z-index:4;pointer-events:none;box-shadow:4px 5px #1f375635}
+.rvReader:has(.is-held){cursor:grabbing}
+#inside .rvChecks{display:grid;gap:.5em;grid-template-columns:1fr 1.65fr 1fr;margin:.55em 0}
+#inside .rvChecks .rvRivet{min-width:0;background:#fff2ca;color:#462914;border:1px solid #8b6644;box-shadow:0 3px #a47645,inset 0 -2px #efcf99;font-weight:bold;line-height:1.35;padding:.5em .26em;min-height:44px}
+#inside .rvChecks .rvRivet:is(:hover,:focus-visible,.is-under){background:#ffcf72;color:#402610}
+#inside .rvChecks .rvRivet.is-under{box-shadow:0 1px #986535;outline:2px dashed #834115}
+#inside .rvChecks .rvRivet[data-checked]{text-decoration:line-through 2px #9d3422;background:#f5eee7;color:#80533c}
+#inside .rvNames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;text-align:center}
+#inside .rvNames figure{margin:0;background:#fff2d0;padding:.65em .2em;color:#503720;box-shadow:1px 2px #b39e80}
+#inside .rvNames figure+figure{background:#e1ecfc;color:#213f61}
+#inside .rvNames time{font:700 .87em Consolas,monospace}
+#inside .rvCasebook figcaption b{letter-spacing:.12em;font:700 1.15em Consolas,monospace}
+#inside .rvRuler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(2px,1.1cqw,6px);max-width:23em;margin:.6em auto 0}
+#inside .rvRuler button{display:grid;justify-items:stretch;gap:3px;background:#fff4d5;padding:.25em 2px;color:#713d21;font:700 1.1em Consolas,monospace;border:1px solid #925a32;box-shadow:0 2px #b49c88;min-width:0}
+#inside .rvRuler button span:last-child{color:#16396a}
+#inside .rvRuler button:is(:hover,:focus-visible){background:#fff}
+#inside .rvRuler button[aria-pressed=true]{outline:2px solid #256451;outline-offset:0;background:#d4f7e5}
+.rvRuler i{display:block;height:56px;background:radial-gradient(circle at center calc(5px + var(--upper)*5px),#b94721 3px,transparent 4px),radial-gradient(circle at center calc(5px + var(--lower)*5px),#205779 5px,transparent 6px),repeating-linear-gradient(#b3a184 0 1px,#ecdbb0 1px 5px)}
+#inside .rvPinNote{margin:.55em 0;min-height:1.55em;color:#704328;text-align:center}
+#inside .rvPinNote.is-miss{color:#174f46;font-weight:700}
+#inside .rvCasebook .choices{justify-content:center}
+@container(max-width:16em){
+ /* 大字下把两排针孔放在相邻纸边，长来函不隔断手指的行程。 */
+ .rvReader:has(.rvChecks) #rvRolling .rvPunch{grid-row:1}
+ #inside .rvChecks{grid-template-columns:minmax(0,1fr)}
+ #inside .rvNames time{font-size:.8em}
+ #inside .rvCasebook figcaption b{font-size:1em;letter-spacing:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .parcel-card .rvIdSeal{display:inline-block;animation:rvSigned .26s steps(4,end) 1}
+ @keyframes rvSigned{0%{opacity:.2;transform:translateY(-4px) rotate(-4deg) scale(1.15)}75%{transform:rotate(2deg) scale(.96)}}
+}
+@media(forced-colors:active){#inside .rvRuler button[aria-pressed=true]{outline-color:Highlight}.rvRuler i{display:none}.rvReader .rvPunch{outline-color:CanvasText}}
+/* 代转收件灯 */
+.rvInkStrip{max-width:24em;margin:0 auto;background:#333951;border:3px double #6c6980;padding:.52em;color:#fff4cf}
+#inside .rvInkStrip time{display:block;text-align:center;font:bold .92em/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.rvInkCells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:.22em auto}
+.rvInkCells span{text-align:center;color:#d4d3d6;background:#464963;font:700 1.3em/1.4 Consolas,monospace}
+.rvInkCells i{display:block;height:42px;background:radial-gradient(circle at center calc(3px + var(--d)*4px),#2b2a37 3px,transparent 4px),repeating-linear-gradient(#918581 0 1px,#746974 1px 4px)}
+.rvInkCells .is-lit{background:#f9d488;color:#463f40;box-shadow:0 0 7px #ffdb85}
+.rvInkCells .is-lit i{background:radial-gradient(circle at center calc(3px + var(--d)*4px),#954726 3px,transparent 4px),repeating-linear-gradient(#f4da89 0 1px,#fff4cb 1px 4px)}
+.rvInkCells .is-lit i:last-child{background:radial-gradient(circle at center calc(3px + var(--d)*4px),#153e66 3px,transparent 4px),repeating-linear-gradient(#9bbac7 0 1px,#dcfaff 1px 4px)}
+.rvInkStrip label{display:grid;justify-items:center;font-size:.9em;margin-top:.46em;gap:0}
+#inside .rvInkStrip input{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0;height:44px;accent-color:#ffe297;cursor:ew-resize;touch-action:pan-y}
+#inside .rvInkStrip input:focus-visible{outline:2px solid #ffdb85}
+.rvInkSeal{text-align:center;margin:.5em auto;min-height:1.6em;color:#195941}
+.rvInkStamp{display:block;padding:.3em .45em;color:#236451;border:3px double #427e68;background:#ebf7df;text-align:center;font-size:.9em;line-height:1.35}
+@media(forced-colors:active){.rvInkCells .is-lit{outline:2px solid Highlight}}
+.rvReader .rvRegistry.is-under{outline:3px solid #a15322;outline-offset:-2px}
+#inside .rvCardName .jump{font-weight:400;font-size:.94em;padding:0 .12em}

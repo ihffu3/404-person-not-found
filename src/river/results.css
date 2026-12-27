@@ -1,0 +1,98 @@
+/* 搜索页沿用旧站蓝色页眉。栏宽按阅读区和字号变化。 */
+#paper .local.find-page {
+  --find-ink:#202947;
+  --find-blue:#294faa;
+  --find-mute:#505d7b;
+  color:var(--find-ink);
+  background:#fffefb;
+  padding:0 clamp(.62em,3.2%,2em) 1.4em;
+  overflow-wrap:anywhere;
+}
+#paper .find-page .find-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:.15em .8em; padding:.42em .85em; color:white; background:#232e53;
+  margin-bottom:.78em;
+}
+#paper .local.find-page .find-head {margin-inline:calc(-1 * clamp(.62em,3.42%,2em))}
+#paper .find-page .find-head h1 {font-family:inherit;font-size:1.18em;line-height:1.42;color:inherit;margin:0}
+#paper .find-page .find-head .find-return {color:inherit;font-size:.86em;text-decoration:none}
+#paper .web .find-page :is(.find-return,.find-refine .jump) {color:inherit}
+#paper .find-page .filters {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.36em .52em;margin:0 0 .48em}
+#paper .find-page .filters > * {min-inline-size:0;max-inline-size:100%}
+#paper .find-page .filters input[type=search] {
+  width:100%;height:2.42em;font:inherit;font-weight:600;line-height:1.35;
+  color:#202947;background:white;padding:.3em .65em;border:1px solid #506084;
+}
+#paper .find-page .filters .primary {
+  background:#3259ac;color:#fff;border:1px solid #3259ac;box-shadow:none;
+  font-size:1em;min-height:2.42em;font-weight:700;padding:.23em clamp(.55em,2.5vw,1.75em);
+}
+#paper .find-page .filters .primary:hover {background:#213f86}
+#paper .find-options {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4em .62em;
+  grid-column:1/-1;font-size:.88em;line-height:1.4;
+}
+#paper .find-options > * {max-width:100%;min-width:0;font:inherit}
+#paper .find-options input[name=author] {padding-inline:.38em}
+#paper .find-options select {flex:0 1 auto}
+#paper .find-options label {display:inline-flex;align-items:center;gap:.25em}
+#paper .find-page .find-filters {grid-column:1/-1;margin:0}
+#paper .find-page .find-filters summary {cursor:pointer;font-size:.9em}
+#paper .find-page .find-filters[open] .find-options {margin-block:.32em}
+#paper .find-options input[type=checkbox] {margin:0;inline-size:1em;block-size:1em}
+#paper .local.find-page :is(.rack,.find-refine,.find-sources,.find-tape,.find-verified) {
+  margin:.38em 0;line-height:1.65;color:var(--find-mute);
+  text-align:left;font-size:.94em;
+}
+#paper .find-page :is(.find-refine,.find-sources,.find-tape,.rack) button,
+#paper .find-return {color:var(--find-blue,#284f98);text-decoration:underline;text-underline-offset:.18em;margin-right:.86em}
+#paper .find-page .find-sources {padding:.35em .62em;border-left:3px solid #4364a9;background:#f2f6ff}
+#paper .find-page .find-sources div+div {margin-top:.14em}
+#paper .find-page .find-refine .jump {font-size:.94em}
+#paper .find-page .hit {border-top:1px solid #c1c9d9;padding:.7em 0}
+#paper .local.find-page .hit .hit-link {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .75em;
+  max-inline-size:100%;inline-size:100%;text-align:left;padding:.14em 0;
+}
+#paper .local.find-page .hit .hit-link b {
+  margin-right:auto;line-height:1.44;font-size:1.12em;
+  color:var(--find-blue);text-decoration:none;
+}
+#paper .local.find-page .hit .hit-link small {
+  font-size:max(14px,.86em);color:var(--find-mute);
+  font-variant-numeric:tabular-nums;line-height:1.55;
+}
+#paper .local.find-page .hit .hit-link span {
+  flex:1 1 100%;max-inline-size:42em;margin:.12em 0 0;
+  color:var(--find-ink);line-height:1.62;
+}
+#paper .local.find-page .hit .hit-link:hover b {text-decoration:underline}
+#paper .find-page .hit .hit-link:hover {background:#f3f7ff}
+#paper .find-page .hit mark {background:#ffedb4;color:inherit;padding:0}
+#paper .find-page .hit details {margin:.2em 0 0;color:#364d85}
+#paper .find-page .hit details summary {display:list-item;cursor:pointer;font-size:.91em}
+#paper .find-page .hit details .hit-link {margin-top:.4em;padding:.48em .7em;border-left:2px solid #bac7e2}
+#paper .find-page .hit .find-within {color:#315499;font-size:.9em;text-decoration:underline;text-underline-offset:.18em}
+#paper .find-page button:focus-visible,#paper .find-page summary:focus-visible {outline:3px solid #ad480c;outline-offset:2px}
+#paper .find-repair {display:flex;flex-wrap:wrap;gap:.42em 1em;margin-top:.6em;align-items:center}
+#paper .find-repair code {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#paper .find-repair .find-return {color:inherit}
+body.rvQuietDesk:has(#paper[data-page=dead] [data-find-fix]) #tools #urlbar {display:flex!important}
+@media(max-width:620px) {
+  #paper .find-page .find-head {padding:.42em .65em}
+  #paper .find-page .find-head h1 {font-size:1em}
+  #paper .find-options > * {min-height:1.95em}
+  #paper .find-page .find-options {gap:.3em .44em}
+  #paper .find-page .filters .primary {padding-inline:.52em}
+  #paper .find-page .hit .hit-link b {flex:1 1 100%}
+}
+/* 摘要只保留一处原句。来源和时刻单列，便于沿同一关键词比较不同文章。 */
+#paper .local.find-page.qr-read .find-options{gap:.45em .7em}
+#paper .local.find-page.qr-read .find-filters summary{width:fit-content;color:#354f78;padding:.3em .1em}
+#paper .local.find-page.qr-read .hit{padding:.88em .1em}
+#paper .local.find-page.qr-read .hit .hit-link{display:grid;grid-template-columns:minmax(0,1fr);gap:.18em}
+#paper .local.find-page.qr-read .hit .hit-link b{grid-row:1;font-size:1.14em}
+#paper .local.find-page.qr-read .hit .hit-link span{grid-row:2;font-size:1.02em;line-height:1.56;min-width:0;margin:0}
+#paper .local.find-page.qr-read .hit .hit-link small{grid-row:3;font-size:max(14px,.85em);color:#56617b}
+#paper .local.find-page.qr-read .hit .hit-link mark{border-bottom:2px solid #dca134;background:#ffedb9}
+#paper .local.find-page.qr-read .hit .hit-link:hover b{color:#19367a}

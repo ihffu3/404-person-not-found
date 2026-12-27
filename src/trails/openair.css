@@ -1,0 +1,142 @@
+/* 巷子电影。银幕、手轮和每一个刻度可以单独用键盘操作。 */
+.web .oac {
+  container-type:inline-size; margin:.78em auto; min-width:0; font-family:var(--w-sans);
+  overflow-wrap:anywhere; line-height:1.52
+}
+.web .oac canvas {display:block; margin:auto; width:100%; height:auto; image-rendering:pixelated}
+.web .oac button {min-width:0; min-height:32px; line-height:1.44}
+.web .oac-row,.web .oac-setup,.web .oac-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4em .57em; margin:.43em auto
+}
+.web .oac-row>*,.web .oac-setup>* {min-width:0}
+.web .oac-kit,.web .oac-paper,.web .oac-gift {
+  width:min(100%,782px); margin:auto; padding:5px; background:#171d36; color:#fff0cf;
+  border:2px solid #110f23; box-shadow:inset 0 0 0 1px #607a9a,1px 2px 0 #10102568
+}
+.web .oac-head {
+  justify-content:space-between; padding:.32em .65em; margin:0; background:#222e52;
+  color:#ffdda1; border-block:1px solid #475a7a
+}
+.web .oac-head b {letter-spacing:.14em}
+.web .oac-head span {color:#a4ecd8}
+.web .oac-picture {position:relative; width:100%; background:#121327}
+.web .oac-cord {
+  position:absolute; left:80.4%; top:17.18%; width:12.15%; height:73.66%; touch-action:pinch-zoom;
+  cursor:ns-resize
+}
+.web .oac-cord:hover {background:#ffffaa17; box-shadow:inset 0 0 0 1px #ffecbe91}
+.web .oac-height {
+  min-width:min(100%,6.5em); color:#a5f0dc; text-align:center; font-weight:700;
+  border:1px solid #39465f; background:#0e1527; padding:.24em .45em
+}
+.web .oac-transport {
+  padding:.35em .55em .07em; text-align:center; background:#232e4d; border-bottom:1px solid #56628a
+}
+.web .oac-readout {display:flex; flex-wrap:wrap; justify-content:center; gap:0 .6em; color:#fff1ca; font-size:.96em}
+.web .oac-counter {color:#a2f5d9; letter-spacing:.05em; font-family:Consolas,monospace; white-space:nowrap}
+.web .oac-track {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.45em;
+  align-items:center; margin:.4em auto
+}
+.web .oac .oac-track input {width:100%; margin:0; min-width:0; height:2em; max-width:none; accent-color:#fbb76b}
+.web .oac-note {
+  padding:.46em .72em; border-left:4px solid #e8ac61; margin:.46em auto;
+  background:#fff0ca; color:#562536
+}
+.web .oac-setup {padding:.22em; gap:.23em .8em; border-block:1px dashed #5d7287}
+.web .oac-setup .oac-row {margin:.21em 0}
+.web .oac-setup b {color:#f6d089}
+.web .oac-view {min-width:0}
+.web .oac-deck {margin-top:5px}
+.web .oac-kit .oac-setup .oac-height {min-width:0; padding:.23em .33em; font-size:.96em}
+.web .oac-kit small,.web .oac-gift small {display:block; font-size:.88em; text-align:center; color:#cddef1}
+.web .oac-still,.stationary .web .oac-motion {display:none}
+.stationary .web .oac-still {display:inline}
+.web .oac :is(.oac-paper,.oac-kit,.oac-gift) .tool {
+  color:#ecedff; background:#354668; padding:.3em .61em; box-shadow:inset 1px 1px #7286a2,1px 1px #0d1223;
+  border:1px solid #506281
+}
+.web .oac :is(.oac-paper,.oac-kit,.oac-gift) .tool:is(:hover,[aria-pressed=true]) {
+  background:#9cebd4; color:#142635; box-shadow:inset 0 0 0 2px #6bbcb9; border-color:#38595f
+}
+.web .oac .tool[aria-pressed=true]::before {content:"✓ "}
+.web .oac :is(.oac-paper,.oac-kit,.oac-gift) .primary {
+  background:#ffc96f; color:#422332; padding:.31em .76em;
+  box-shadow:inset 1px 1px #fff1ba,1px 1px #100f23; border:1px solid #96563b
+}
+.web .oac :is(.oac-paper,.oac-kit,.oac-gift) .primary:hover {background:#ffe598}
+.web .oac :is(.oac-paper,.oac-kit,.oac-gift) .jump {color:#a7f6d5}
+.web .oac :is(.oac-paper,.oac-kit,.oac-gift) .jump:hover {background:#345170; color:#fff0ba}
+.web .oac-paper {width:min(100%,622px)}
+.web .oac[data-oac-page="oacReel"] .oac-paper {width:min(100%,710px)}
+.web .oac-photo {
+  width:min(100%,611px); margin:auto; padding:7px; background:#fff1cb; color:#663e26;
+  box-shadow:1px 2px #3b263b5e; border:1px solid #bda17b
+}
+.web .oac-photo small {display:block; color:#663e26; text-align:center; margin:.36em auto 0}
+.web .oac-gift {width:min(100%,589px); padding:.7em .8em}
+.web .oac-gift>b {color:#ffcf90}
+.web .oac .oac-gift p {color:#f8efdb; margin:.47em auto}
+.web .oac-gift canvas {margin:.41em auto; border:2px solid #0e1428}
+.web .oac-slip {
+  margin:.42em auto; width:min(100%,439px); padding:.78em .94em; border:3px dashed #4a7a91;
+  color:#17435e; background:repeating-linear-gradient(-45deg,#cce7ed 0 3px,#d6ebef 3px 6px);
+  box-shadow:inset 0 0 0 2px #f1fbed,2px 2px #5546405b; font:1em/1.62 SimSun,'Songti SC',serif
+}
+.web .oac-slip header,.web .oac-print {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.34em;
+  margin:auto; border-bottom:1px solid currentColor
+}
+.web .oac-slip header>b {font-size:1.12em}
+.web .oac-print {justify-content:center; gap:.45em 1em; padding:.53em .2em}
+.web .oac-print b {font-size:1.55em; line-height:1.27; padding:.23em .27em; border:3px double currentColor}
+.web .oac-slip small {display:block; margin:.31em 0 0; color:inherit; text-align:center}
+.web .oac-slip .oac-tear::before,.web .oac-slip .oac-tear::after {
+  content:""; display:inline-block; vertical-align:middle; margin:0 .6em; width:16%; height:1em;
+  background:repeating-linear-gradient(90deg,#265472 0 2px,transparent 2px 5px,#265472 5px 6px,transparent 6px 8px)
+}
+.web .oac-correction {background:#fff1ce; border-color:#9d614f; color:#66342c}
+.web .oac-correction em {font-weight:900; font-size:1.25em; color:#a02836; border-bottom:3px double currentColor}
+.web .oac :is(button,input,.oac-cord):focus-visible {outline:3px solid #fff1ae; outline-offset:1px; box-shadow:0 0 0 5px #186494}
+@container (min-width:520px) and (min-width:33em) {
+  .web .oac-deck {
+    display:grid; grid-template-columns:minmax(0,2.08fr) minmax(13em,1fr); gap:6px; align-items:stretch
+  }
+  .web .oac-view {background:#232e4d; align-self:center}
+  .web .oac-kit .oac-setup {
+    min-width:0; display:flex; flex-direction:column; justify-content:space-evenly; align-items:stretch;
+    gap:.18em; margin:0; padding:.34em; background:#1f2c49; border:1px solid #455778
+  }
+  .web .oac-kit .oac-setup .oac-row {gap:.24em; margin:0; padding:.17em 0}
+  .web .oac-kit .oac-setup .oac-row:nth-child(4) {border-top:1px dashed #59788b; padding-top:.44em}
+  .web .oac-kit .oac-setup :is(.tool,.primary,.jump) {padding:.27em .34em; font-size:.93em}
+  .web .oac-kit .oac-setup :is(.tool,.primary) {flex:1 1 auto}
+  .web .oac-kit .oac-setup b {font-size:.94em; padding-inline:.2em}
+  .web .oac-kit .oac-transport {padding:.23em .35em .04em}
+  .web .oac-kit .oac-transport .oac-row {gap:.31em; margin:.28em 0}
+  .web .oac-kit .oac-transport :is(.tool,.primary) {padding:.23em .48em}
+  .web .oac-kit .oac-track {margin:.27em 0}
+  .web .oac-kit .oac-readout {font-size:.93em}
+  .web .oac-kit .oac-note {margin:.35em auto; padding:.36em .57em; font-size:.94em}
+}
+@container (max-width:28em) {
+  .web .oac-head {justify-content:center; gap:.19em .62em}
+  .web .oac-transport {padding:.15em .18em 0}
+  .web .oac-kit,.web .oac-paper {padding:4px}
+  .web .oac :is(.oac-kit,.oac-paper) .tool {padding:.3em .39em}
+  .web .oac-readout {font-size:.88em; gap:0 .36em}
+  .web .oac-row {gap:.31em}
+  .web .oac-transport .oac-row,.web .oac-track {margin:.22em 0}
+  .web .oac-setup {gap:.22em; padding:.19em 0; margin:.22em 0 0}
+  .web .oac-setup .oac-row {margin:0}
+}
+@container (max-width:19em) {
+  .web .oac-height {min-width:0}
+  .web .oac-slip {padding:.5em}
+}
+@container (max-width:13.5em) {
+  .web .oac-track {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.17em .51em}
+  .web .oac-track input {grid-area:1/1/2/3}
+}
+@media (max-width:650px) {.web .oac button {min-height:42px}}
+@media (forced-colors:active) {.web .oac button[aria-pressed=true] {outline:2px solid Highlight}}

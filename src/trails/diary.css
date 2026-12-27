@@ -1,0 +1,111 @@
+.dyrDesk,.dyrArt,.dyrEcho {
+  color:#412638;
+  margin:.9em 0;
+  line-height:1.6;
+  border:1px solid #775243;
+  background:#f9edd0;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+.dyrDesk canvas,.dyrArt canvas,.dyrEcho canvas {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  image-rendering:pixelated;
+}
+.dyrArt canvas {max-width:576px;margin:0 auto}
+.dyrArt figcaption,.dyrCaption {font-size:.92em;padding:.25em .48em;text-align:center;color:#4e3031}
+.dyrHead,.dyrGuide,.dyrRow {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.4em .65em;
+}
+.dyrHead {
+  justify-content:space-between;
+  color:#fff5d8;
+  background:linear-gradient(105deg,#612f47 50%,#27325a);
+  padding:.4em .8em;
+  border-bottom:3px double #ffde8f;
+}
+.dyrHead b {letter-spacing:.12em}
+.dyrHead span {font-size:.86em}
+.dyrBench {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:.7em;align-items:start;padding:.75em}
+.dyrStage,.dyrRight,.dyrTools,.dyrSlips {min-width:0}
+.dyrStage {background:#fffbe6;border:1px solid #b88b69;box-shadow:2px 2px 0 #d9b785}
+.dyrStage .dyrRow {gap:0}
+.dyrDesk .dyrBtn,.dyrDesk .dyrSlip {
+  font:inherit;
+  line-height:1.5;
+  min-width:0;
+  max-width:100%;
+  min-height:32px;
+  padding:.28em .6em;
+  color:#4f2b36;
+  background:#fff9df;
+  border:1px solid #885d4e;
+  box-shadow:inset 1px 1px 0 white,1px 1px 0 #b99677;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.dyrDesk .dyrStage .dyrBtn {flex:1 1 auto;border:none;box-shadow:none}
+.dyrDesk .dyrBtn[aria-pressed=true],.dyrDesk .dyrBtn[data-act=dyrPost],.dyrDesk .dyrBtn[data-act=dyrStand] {
+  color:#fff8df;
+  background:#623046;
+  box-shadow:inset 0 0 0 2px #ffda97;
+}
+.dyrDesk .dyrBtn[data-act=dyrSide][data-val="1"][aria-pressed=true] {background:#263d63}
+.dyrDesk .dyrBtn:hover,.dyrDesk .dyrSlip:hover {text-decoration:underline}
+.dyrDesk button:focus-visible,.dyrEcho button:focus-visible {
+  outline:3px solid #05669a;
+  outline-offset:2px;
+  z-index:1;
+  position:relative;
+}
+.dyrNote {background:#fffbe6;border-left:4px solid #ab462b;padding:.4em .6em;font-size:.96em;margin:0 0 .55em}
+.dyrTools strong {font-size:.94em;color:#633142}
+.dyrSlips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.47em;margin:.35em 0 .62em}
+.dyrDesk .dyrSlip {display:block;padding:.3em .16em;font-size:.9em;text-align:center}
+.dyrSlip canvas {width:93px;margin:0 auto .16em}
+.dyrSlip span,.dyrSlip small {display:block;line-height:1.45}
+.dyrSlip small {font-size:.9em;color:#604632}
+.dyrDesk .dyrSlip[aria-pressed=true] {
+  background:#ffdd82;
+  border:1px solid #61304a;
+  box-shadow:inset 0 0 0 2px #903d3c;
+}
+.dyrRow {gap:.38em}
+.dyrGuide {padding:.35em .75em .6em;border-top:1px dashed #a88870}
+.dyrGuide .jump,.dyrEcho .jump,.dyrKeep .jump {font-size:.94em;line-height:1.6;text-align:left;min-height:28px;white-space:normal;color:#225483}
+.dyrEcho,.dyrKeep {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7em;
+  padding:.65em;
+  color:#203646;
+  background:#eef5de;
+  align-items:center;
+}
+.dyrKeep {border-top:3px double #6f8b73}
+.dyrKeep canvas,.dyrEcho canvas {flex:1 1 12em;width:45%;max-width:min(288px,100%);margin-inline:auto}
+.dyrKeep>div,.dyrEcho>div {flex:1 1 15em;min-width:0}
+.dyrKeep p,.dyrEcho p,.dyrTools p {margin:.34em 0;line-height:1.6}
+@container (max-width:42em) {
+  .dyrBench {grid-template-columns:minmax(0,1fr)}
+  .dyrStage {width:min(100%,32em);margin-inline:auto}
+  .dyrSlips {grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr))}
+}
+@container (max-width:23em) {
+  .dyrBench {padding:.38em;gap:.4em}
+  .dyrDesk .dyrBtn,.dyrDesk .dyrSlip {padding:.24em .32em}
+  .dyrSlips {grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
+  .dyrGuide {padding:.35em}
+  .dyrHead {padding:.4em .5em}
+}
+@container (max-width:13em) {
+  .dyrSlips {grid-template-columns:minmax(0,1fr)}
+  .dyrDesk .dyrSlip {display:flex;align-items:center;gap:.2em}
+  .dyrSlip canvas {width:32%;margin:0}
+  .dyrSlip span {flex:1;min-width:0}
+}

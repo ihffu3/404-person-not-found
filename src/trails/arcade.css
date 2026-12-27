@@ -1,0 +1,121 @@
+/* 雨棚网吧柜台的小黑板，外沿整圈留给折线。 */
+.web .arc-game,.web .arc-card,.web .arc-mat {
+  min-width:0;max-width:100%;margin:.8em auto;box-sizing:border-box;overflow-wrap:anywhere;
+  color:#303345;font-size:.96em;line-height:1.55
+}
+.web .arc-game {
+  container-type:inline-size;width:476px;border:3px double #74503e;background:#f7e7c7;
+  box-shadow:inset 0 0 0 2px #fff9dd,0 3px #874f39;padding:4px
+}
+.web .arc-game canvas,.web .arc-card canvas,.web .arc-mat canvas {
+  display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:0
+}
+.web .arc-bar,.web .arc-tools,.web .arc-links,.web .arc-kept {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4em .7em
+}
+.web .arc-bar {
+  background:#1d4b4a;color:#fffcf0;padding:.48em .62em;
+  border-bottom:2px solid #123b3e;font-weight:bold;line-height:1.4
+}
+.web .arc-bar strong {margin-right:auto;color:#fffad9;letter-spacing:.05em}
+.web .arc-bar b {color:#fff2a4;border:1px solid #a6bc91;background:#153534;padding:.05em .54em}
+.web .arc-surface {
+  width:100%;aspect-ratio:8/6;position:relative;isolation:isolate;
+  background:
+    radial-gradient(circle,#70988c 1px,transparent 1.5px) 0 0/12.5% 16.66667%,
+    repeating-linear-gradient(-45deg,#d5e8cb 0 5px,#cce1c2 5px 10px);
+  box-shadow:inset 0 0 0 2px #508077,inset 0 0 0 4px #edf2c1
+}
+.web .arc-tiles {
+  position:absolute;inset:16.66667% 12.5%;display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));
+  background:#285f59;box-shadow:0 0 0 3px #1d4846,0 0 0 5px #e5c485
+}
+.web .arc-surface canvas[data-arc="trace"] {position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.web .arc-tiles .arc-cell,.web .arc-show,.web .arc-pick button {
+  display:grid;place-items:center;min-width:0;min-height:0;width:auto;height:auto;
+  margin:1px;padding:0;background:#fff1c7;border:1px solid #593e3c;
+  box-shadow:inset 2px 2px #fffdf1,inset -2px -3px #d3a36c;
+  border-radius:3px;line-height:1;transform:none
+}
+.web .arc-tiles canvas,.web .arc-pick canvas {width:84%;height:auto;pointer-events:none}
+.web .arc-gap {border:1px dotted #638981;margin:1px;background:#285451}
+.web .arc-tiles .arc-cell:hover,.web .arc-pick button:hover {background:#ffde99}
+.web .arc-tiles .arc-cell.arc-hint {
+  background:#fff88c;box-shadow:inset 0 0 0 3px #e48431
+}
+.web .arc-tiles .arc-cell[aria-pressed=true],.web .arc-pick button[aria-pressed=true] {
+  background:#93eddd;border-color:#192e3f;box-shadow:inset 0 0 0 3px #088377
+}
+.web .arc-game button:focus-visible {
+  position:relative;z-index:2;outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 4px #54289b
+}
+.web .arc-bottom {padding:.55em .6em .45em}
+.web .arc-tools {margin-top:.42em;color:#645040}
+.web .arc-tools span {margin-left:auto;font-size:.92em}
+.web .arc-key {
+  background:#fcf1d1;color:#332c42;border:1px solid #58433b;
+  box-shadow:inset 2px 2px #fff,inset -2px -2px #d3a16f,0 1px #684539;
+  padding:.3em .68em;min-height:32px;line-height:1.4;border-radius:2px
+}
+.web .arc-key:hover {background:#ffdd84}
+.web .arc-status {color:#234741;font-weight:bold;min-height:1.55em}
+.web .arc-say {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.web .arc-help {font-size:.9em;color:#604933;margin-top:.42em}
+.web .arc-bill {
+  display:grid;gap:.4em;justify-items:center;text-align:center;margin:12px auto 0;
+  width:min(90%,280px);padding:1em .5em;color:#694630;background:#fff9dd;
+  border-block:3px dashed #af8852;box-shadow:1px 2px 0 #d2b480
+}
+.web .arc-bill b {font:bold 2.6em/1 Consolas,monospace;color:#a53028}
+.web .arc-mat {
+  width:476px;background:#fff3db;border:1px dashed #815338;
+  padding:.55em .72em;box-shadow:inset 0 0 0 2px #eccda2
+}
+.web .arc-game .arc-mat {margin:0;font-size:inherit}
+.web .arc-kept {margin-bottom:.5em}
+.web .arc-kept>div {min-width:8em;flex:1}
+.web .arc-kept b {color:#853628}
+.web .arc-kept canvas {width:72px}
+.web .arc-pick {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:310px;margin:.5em auto}
+.web .arc-pick button {aspect-ratio:1}
+.web .arc-links {gap:.5em .8em}
+.web .arc-card {width:640px;padding:6px;border:1px solid #9f795f;background:#fff4db;box-shadow:1px 2px #c4a880}
+.web .arc-card canvas {width:100%}
+.web .arc-card figcaption {font-size:.94em;margin:.46em .4em .1em;color:#663d33}
+.web .arc-note {
+  width:430px;max-width:100%;min-width:0;margin:.8em auto;padding:.5em .65em;
+  color:#433144;background:#fff7e0;border:1px solid #ab885b;box-shadow:0 2px #c39d71;
+  line-height:1.65;overflow-wrap:anywhere
+}
+.web .arc-note details {margin:.35em 0}
+.web .arc-note summary {color:#7b3326;font-weight:bold;cursor:pointer}
+.web .arc-chalk {
+  padding:.26em .55em;background:#254744;color:#fff7cb;
+  font-weight:bold;text-align:center;border:3px solid #af714b
+}
+.web .arc-chalk b {color:#ffdc7b;font:700 1.36em/1.1 Consolas,monospace}
+.web .arc-stub>div {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6em;
+  color:#474669;border-block:1px solid #ad8170;padding:.3em
+}
+.web .arc-stub b {color:#903b32}
+.web .arc-demo summary span {display:block;color:#31594e;font-size:.92em;font-weight:normal}
+.web .arc-demo canvas {display:block;width:100%;height:auto;image-rendering:pixelated;margin:.45em 0}
+.web .arc-demo[open] summary canvas,.web .arc-demo[open] summary span {display:none}
+@media (max-width:480px) {
+  .web .arc-game {padding:2px;border-width:1px}
+  .web .arc-tiles .arc-cell,.web .arc-show,.web .arc-pick button {
+    margin:0;border-radius:1px;box-shadow:inset 1px 1px #fffefa,inset -1px -2px #d7a679
+  }
+  .web .arc-bar {gap:.3em .5em;padding:.38em .4em}
+  .web .arc-bottom,.web .arc-mat {padding:.4em}
+  .web .arc-kept canvas {width:52px}
+}
+/* 给两位数的余牌和三位数的分数留同一行，分数进位时不把整张桌面往下挤。 */
+@container (max-width:19em) {
+  .web .arc-bar {column-gap:.25em;padding-inline:.32em;font-variant-numeric:tabular-nums}
+  .web .arc-bar strong {flex-basis:100%}
+  .web .arc-bar span {margin-right:auto}
+  .web .arc-bar b {padding-inline:.22em}
+}

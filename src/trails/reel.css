@@ -1,0 +1,138 @@
+/* 逆光社的放映机与小港图床的裁片台共用一条片幅。 */
+.cap-projector,.cap-contact,.cap-editor {
+  container-type:inline-size;
+  margin-block:.9em; min-width:0
+}
+.web .cap-projector {
+  background:#0d1428; border:1px solid #76809c; color:#e0f2fb;
+  box-shadow:0 3px #080c1a,inset 0 0 0 2px #293754;
+  padding:.56em .65em .78em
+}
+.cap-perfs {
+  background:repeating-linear-gradient(90deg,#607089 0 10px,transparent 10px 17px);
+  height:5px; margin:.15em 0 .65em
+}
+.cap-projector .cap-perfs:not(:first-child) {margin:.9em 0 .25em}
+.cap-display {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65em}
+.cap-display.cap-single {grid-template-columns:minmax(0,1fr); max-width:512px; margin:auto}
+.cap-display figure,.cap-contact figure {margin:0; min-width:0}
+.web .cap-contact figure {max-width:512px; margin-inline:auto}
+.cap-display canvas,.cap-contact canvas {
+  width:100%; height:auto; background:#11162a; border:1px solid #545c76; image-rendering:pixelated
+}
+.cap-display figcaption,.cap-contact figcaption {
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:0 .3em;
+  padding:.16em .45em; line-height:1.5; align-items:center; font-size:.88em;
+  background:#202c46; color:#e0f1ff
+}
+.cap-display time,.cap-contact time,.cap-seek output {
+  font:600 1em/1.35 Consolas,monospace; color:#a7ffcb;
+  font-variant-numeric:tabular-nums
+}
+.cap-caption {
+  margin-top:.65em; padding:.5em .72em; line-height:1.55; color:#fff3d7;
+  background:#1a2742; border-left:3px solid #81e3af
+}
+.web .cap-seek {
+  display:grid; grid-template-columns:max-content minmax(0,1fr) 3.6em; align-items:center; gap:.6em;
+  margin:.5em 0; line-height:1.45
+}
+.web .cap-seek input[type="range"] {
+  display:block; margin:0; border:0; padding:0; width:100%; background:transparent;
+  height:2em; cursor:ew-resize
+}
+.web .cap-projector .cap-seek input {accent-color:#8ee4b6}
+.cap-controls,.cap-source {
+  display:flex; gap:.4em .55em; align-items:center; flex-wrap:wrap; margin:.5em 0
+}
+.cap-track small {display:block}
+.web .cap-reason,.web .cap-note {
+  margin-top:.65em; padding:.65em .78em; line-height:1.6; border:1px dashed var(--w-edge);
+  color:var(--w-ink); background:var(--w-paper)
+}
+.web.dv .cap-note b,.web.dv .cap-reason b {color:#a8f3cb}
+.web .cap-note .primary {margin:.15em 0}
+.web .cap-projector #capReply:not(:empty) {
+  margin:.65em 0 0; color:#ffe8bc; padding:.5em .65em; background:#4a343f; border-left:3px solid #efa172
+}
+.cap-contact .cap-frames {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:.6em 0;
+  gap:.3em; padding:.4em; background:#202936
+}
+.web .cap-frames button {
+  display:block; min-width:0; padding:2px; color:#f1f9ff; background:#394457; border:2px solid transparent
+}
+.web .cap-frames button:hover {border-color:#d7f3ff}
+.web .cap-frames button[aria-pressed="true"] {background:#fff2c7; color:#192447; border-color:#ffcb63}
+.web .cap-frames button[aria-pressed="true"] time {color:inherit}
+.web .cap-frames time {font-size:.9em}
+.web .cap-frames canvas {border:0}
+.web.pic .cap-contact #capPickNote {margin:.45em 0; padding:.4em .62em; background:#e1edf8; border-left:3px solid #526988; color:#263453}
+.web.pic .cap-editor {
+  background:#e9eef3; color:#172e50; border:1px solid #657c8e;
+  box-shadow:inset 2px 2px #fff,inset -2px -2px #c2ccd7; padding:.7em .8em
+}
+.cap-editor .cap-source b {font-size:.95em}
+.cap-editor .cap-seek output {color:#204773}
+.web.pic .cap-editor .cap-source .tool {font-size:.92em; padding:.3em .61em}
+.web.pic .cap-editor #capRange {
+  font-size:.93em; line-height:1.55; margin:.35em 0; font-weight:600; color:#284768
+}
+.web.pic .cap-editor:has([aria-invalid="true"]) #capRange {color:#8a2a21}
+.cap-editor .cap-preview {
+  padding:.75em; margin-block:.8em .42em;
+  background:repeating-conic-gradient(#323e52 0 25%,#283343 25% 50%) 0 0/16px 16px;
+  box-shadow:inset 0 1px 3px #060e21
+}
+.cap-own {
+  margin:1em 0; padding:.6em .78em;
+  border:1px dashed var(--w-edge); color:var(--w-ink); background:var(--w-paper)
+}
+.cap-own small {display:block; margin-bottom:.4em}
+.web .cap-band,.web .cap-blank {
+  width:min(100%,468px); aspect-ratio:234/56; position:relative; overflow:hidden;
+  box-shadow:0 0 0 1px #070b18; background:#0f1324
+}
+.cap-preview .cap-band,.cap-preview .cap-blank {margin:auto}
+.cap-blank {display:grid; place-items:center; color:#d8e8f4}
+.web .cap-band canvas {
+  display:block; max-width:none; height:100%; image-rendering:pixelated;
+  position:absolute; inset:0 auto auto 0
+}
+.web .cap-band span {
+  position:absolute; right:2%; bottom:7%; color:#fff6d0; background:#1b173adb;
+  border-left:2px solid #febe63; padding:.12em .4em;
+  font:600 clamp(12px,1.15vw,17px)/1.5 "Microsoft YaHei",sans-serif
+}
+@media (prefers-reduced-motion:no-preference) {
+  .web .cap-band canvas {animation:capFrames var(--film-time) steps(var(--film-frames),end) infinite}
+}
+.web .cap-band.paused canvas,body.stationary .web .cap-band canvas,body.asleep .web .cap-band canvas {animation-play-state:paused!important}
+@keyframes capFrames {to {transform:translateX(-100%)}}
+@container (max-width:30em) {
+  .cap-contact .cap-frames {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cap-display {grid-template-columns:minmax(0,1fr); gap:.48em}
+  .web .cap-seek {grid-template-columns:minmax(0,1fr) 3.6em; gap:0 .45em}
+  .web .cap-seek input {grid-row:2; grid-column:1/-1}
+  .cap-projector .cap-controls {gap:.48em}
+  .web .cap-projector .tool,.web .cap-projector .primary {font-size:.91em; padding:.39em .55em}
+}
+@media(pointer:coarse) {
+  .web .cap-seek input[type="range"] {min-height:42px}
+}
+@media(forced-colors:active) {
+  .web .cap-frames button[aria-pressed="true"] {border:2px solid Highlight}
+  .web .cap-band,.web .cap-projector {outline:1px solid CanvasText}
+}
+@container (max-width:15em){
+  .cap-projector .cap-perfs:first-child{display:none}
+  .cap-projector:has(#capStart) .cap-display time{display:none}
+  .cap-projector .cap-controls{margin-top:.14em}
+  .cap-display:not(.cap-single){grid-template-columns:repeat(2,minmax(0,1fr));gap:.22em}
+  .cap-display:not(.cap-single) figcaption{justify-content:center;padding:.12em 0;line-height:1.2}
+  .cap-projector .cap-caption{font-size:.94em;line-height:1.39;padding:.2em .32em;margin-top:.3em}
+  .web .cap-projector .cap-seek{margin:.15em 0;line-height:1.25}
+  .web .cap-projector .cap-seek input[type="range"]{height:max(42px,1.5em)}
+  .web .cap-projector .cap-controls{gap:.22em}
+  .web .cap-projector .cap-controls button{padding:.16em .28em}
+}

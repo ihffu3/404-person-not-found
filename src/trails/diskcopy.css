@@ -1,0 +1,53 @@
+/* 夜校旧机上的文件窗，贴着太阳和月亮的两个软盘袋。 */
+.dkp,.dkp-letter,.dkp-sample{
+ --w-link:#193e80;--w-tint:#ffedaf;--w-key:#344c7a;--w-on:#fff4d9;
+ color:#263345;background:#e2dfd5;line-height:1.44;min-width:0;margin:.42em auto;
+ padding:.5em;border:2px solid;border-color:white #414455 #414455 white;
+ box-shadow:0 0 0 1px #475678;overflow-wrap:anywhere
+}
+.dkp{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);align-items:center;gap:.58em;max-width:50em}
+.dkp>*{min-width:0}
+.dkp canvas,.dkp-letter canvas,.dkp-sample canvas{display:block;height:auto;max-width:100%;image-rendering:pixelated}
+.dkp-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fffef7;border:2px inset #bfbbaf;gap:.28em;padding:.35em}
+.web .dkp-file{position:relative;background:#fffef7;color:#263254;min-width:0;padding:.3em .14em;line-height:1.34;border:1px solid transparent}
+.web .dkp-file>*{display:block}
+.dkp-file canvas{width:4em;margin:0 auto .13em}
+.dkp-file code{font:.91em/1.44 Consolas,monospace}
+.web .dkp-file small{font-size:.81em;font-weight:bold;color:white;background:#314890;padding:.11em .32em}
+.web .dkp-file[data-place="0"] small{color:#585366;background:#e8e5e2}
+.dkp-file:not([data-place="0"]){background:#e2edff;border-color:#6681ad}
+.dkp-file[data-place="1"]{background:#ffe5cf;border-color:#a26946}
+.web .dkp-file[data-place="1"] small{background:#883535}
+.dkp-files [draggable=true]{cursor:grab}
+.dkp-unit{display:grid;gap:.38em}
+.web .dkp-drive,.web .dkp-btn{
+ border:2px outset #e9e8db;background:#ebe9d9;color:#272349;min-height:2.08em;line-height:1.38;padding:.24em .42em;
+ min-width:0;font-weight:bold;box-shadow:1px 1px #6f6769
+}
+.web .dkp-drive{display:grid;grid-template-columns:2.65em minmax(0,1fr);gap:.54em;align-items:center;text-align:left}
+.dkp-drive canvas{width:100%}
+.dkp-drive>span{min-width:0}
+.dkp-drive b,.dkp-drive .dkp-left{display:inline-block}
+.dkp-drive .dkp-left{white-space:nowrap;font-size:.94em}
+.web .dkp-drive[aria-pressed=true],.web .dkp-file[aria-pressed=true]{color:white;background:#21498c;border:2px inset #b5c2ed}
+.dkp-meter{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:.68em;background:#172442;gap:2px;padding:2px;margin-top:.22em;max-width:100%}
+.dkp-meter i{background:#6ee5c8}.dkp-meter .dkp-empty{background:#8d98aa}
+.web .dkp-file:hover,.web .dkp-drive:hover,.web .dkp-btn:hover,.web .dkp-drive.dkp-over{color:#292243;background:#fff3b6;box-shadow:inset 0 0 0 2px #b45c32}
+.web .dkp button:focus-visible{outline:3px solid #ae4331;outline-offset:0}
+.web .dkp button:active{box-shadow:inset 2px 2px #41395b;cursor:grabbing}
+.dkp .dkp-msg,.dkp p,.dkp-letter p{color:inherit;font:inherit;line-height:1.52;margin:.18em 0;text-indent:0}
+.dkp .dkp-msg{min-height:3.12em;background:#fff7cc;padding:.22em .44em;border:1px solid #a08c60;color:#523424}
+.dkp-hint{font-size:.94em}
+.dkp-row,.dkp-letter,.dkp-sample{display:flex;gap:.35em .57em;flex-wrap:wrap;align-items:center}
+.dkp-row .dkp-btn{flex:auto}
+.web .dkp-btn[data-act=dkpSeal]{background:#9fe1d4}
+.dkp-gift strong{display:block;color:#fff5d8;background:#194887;padding:.2em .5em}
+.dkp-photo{margin-top:.25em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22em .5em}
+.dkp-photo canvas{width:10.4em;border:3px solid white}
+.dkp-photo b{color:#683947}
+.dkp-letter,.dkp-sample{max-width:33em}
+.dkp-letter>div,.dkp-sample figcaption{flex:1 1 12em;min-width:0}
+.dkp-letter canvas{width:4em;margin:auto}.dkp-sample canvas{width:10em;margin:auto}
+@container(max-width:39em){.dkp{grid-template-columns:100%}.dkp-unit{grid-template-columns:repeat(2,minmax(0,1fr))}.dkp-unit>:not(.dkp-drive){grid-column:1/-1}}
+@container(max-width:18.6em){.dkp-files{grid-template-columns:repeat(2,minmax(0,1fr))}.web .dkp-drive{grid-template-columns:100%;text-align:center;padding:.25em}.dkp-drive canvas{width:2.25em;margin:auto}}
+@container(max-width:14em){.dkp-files,.dkp-unit{grid-template-columns:100%}.dkp{padding:.2em}}

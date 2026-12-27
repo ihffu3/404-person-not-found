@@ -1,0 +1,74 @@
+/* 书写社折页。照纸上写、跟笔、盖两个纸角都能用键盘完成。 */
+.dplDesk,.dplEcho,.dplPhoto{
+  box-sizing:border-box;
+  width:44rem;min-width:0;max-width:100%;
+  margin:12px auto;line-height:1.5;text-align:left;overflow-wrap:anywhere;
+  color:#49352c;border:1px solid #9b6b46;background:#fff6db;
+  box-shadow:3px 3px #552e1f22;
+}
+.dplDesk{border:2px solid #633530;background:repeating-linear-gradient(#fff3d4 0 26px,#efddbb 26px 27px)}
+.dplDesk p,.dplEcho p{margin:7px 0;text-indent:0;color:inherit}
+.dplDesk>p{margin:8px}
+.dplDesk canvas,.dplEcho canvas,.dplPhoto canvas{
+  max-width:100%;width:100%;height:auto;display:block;
+}
+.dplDesk [data-dpl=write]{
+  cursor:crosshair;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.dplPhoto,.dplEcho{padding:8px}
+.dplPhoto{width:35rem;background:#fdf3db}
+.dplPhoto figcaption{margin-top:6px;color:#543629}
+.dplEcho{width:35rem}
+.dplEcho>b{display:block;color:#843431;margin-bottom:6px}
+.dplEcho canvas+canvas{margin-top:5px}
+.dplHead,.dplRow,.dplSaved,.dplBar{
+  display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center;
+}
+.dplHead{justify-content:space-between;padding:6px 9px;background:#234945;color:#ffefc7}
+.dplHead b{letter-spacing:.16em;color:#ffec9c}
+.dplDesk button,.dplEcho button,.dplPhoto button{
+  box-sizing:border-box;min-width:0;max-width:100%;min-height:31px;white-space:normal;
+  padding:4px 8px;line-height:1.4;overflow-wrap:anywhere;
+}
+.dplDesk button.tool{background:#fff8e8;color:#5a392c;border:1px solid #a07351}
+.dplDesk button.tool[aria-pressed=true]{
+  box-shadow:inset 0 0 0 2px #fbc875;
+  background:#7f262e;color:#fff6da;border-color:#4c1521;
+}
+.dplDesk button.tool:hover{background:#fae39b;color:#542220}
+.dplDesk button.tool[aria-pressed=true]:hover{background:#65202b;color:#fff8ce}
+.web .dplDesk button.primary{background:#17504c;color:#fffceb;border:1px solid #173f37;font-weight:700}
+.web .dplDesk button.primary:is(:hover,:focus-visible){background:#0b413c;color:#fffceb}
+.dplPages{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}
+.dplPages button{font-weight:700}
+.dplNote{background:#e6f3e8;color:#213f36;font-weight:700;padding:6px 9px;border-bottom:1px solid #7aa588}
+.dplBar,.dplOptions,.dplStamp,.dplSmall,.dplSaved{margin:7px 9px}
+.dplBar>button:first-child,.dplRow button{flex:1 1 auto}
+.dplBar>button{min-height:35px}
+.dplOptions{padding:6px 7px;background:#fdf8e8;border:1px solid #c59469}
+.dplOptions .dplRow+.dplRow{margin-top:6px}
+.dplRow b{color:#75382e}
+.dplRow button[data-act=dplSeal]{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+.dplRow canvas[data-dpl]{width:28px;image-rendering:pixelated}
+.dplRow button[data-act=dplRed]:not([aria-pressed=true]){color:#941e2c;border-color:#b34249;background:#ffe9d8}
+.dplSmall{font-size:.94em;color:#5d392e}
+.dplSmall button{margin-left:4px}
+.dplSaved{padding:5px 7px;background:#fffdf4;border:1px solid #cf955e}
+.dplDesk button:focus-visible,.dplEcho button:focus-visible,.dplPhoto button:focus-visible{
+  outline:3px solid #1d2961;outline-offset:2px
+}
+@media(max-width:560px){
+  .dplBar,.dplOptions,.dplStamp,.dplSmall,.dplSaved{margin:6px 5px}
+  .dplDesk button{padding:4px 5px}
+  .dplHead{gap:2px;font-size:.95em}
+  .dplStamp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dplBar>button{flex-grow:1}
+  .dplRow b{width:100%}
+  .dplRow button[data-act=dplSeal]{flex-direction:column;gap:2px}
+  .dplOptions{padding:5px}
+  .dplSmall button{margin-left:0}
+}
+@media(forced-colors:active){
+  .dplDesk button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+  .dplDesk button[aria-pressed=true]::before{content:"✓ "}
+}

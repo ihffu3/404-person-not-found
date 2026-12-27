@@ -1,0 +1,65 @@
+/* 菱形标记让开实物。悬停时地名出现，标记原处仍能点。 */
+#rvSites [data-spot^="nn"] i {
+ position:relative;
+ left:clamp(12px,2.4vw,34px);
+ top:clamp(-34px,-4dvh,-12px);
+}
+#rvSites [data-spot^="nn"]:is(:focus-visible,:hover) i {opacity:0}
+#rvPanel.nn-detail .rvBox {width:min(100%,32em)}
+#rvPanel.nn-detail .rvBody {max-height:none}
+#rvPanel .nn-object {
+ display:flex;flex-wrap:wrap;gap:1em;align-items:center;justify-content:center;
+}
+#rvPanel .nn-object canvas {
+ width:min(11em,100%,30dvh);height:auto;image-rendering:pixelated;
+ background:repeating-linear-gradient(0deg,transparent 0 8px,#34205016 8px 9px),#e8d6ae;
+ border:1px solid #8c705e;box-shadow:0 2px #a88463,inset 0 0 0 4px #fff3ce;
+}
+#rvPanel .nn-object p {flex:1 1 12em;min-width:min(12em,100%);margin:0}
+#rvPanel .nn-object div {
+ flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+ padding-top:.86em;border-top:1px dashed #9e7f60;
+}
+#rvPanel .nn-object button {max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+@media (max-width:420px) {
+ #rvPanel .nn-object {gap:.48em}
+ #rvPanel .nn-object p {line-height:1.48}
+ #rvPanel .nn-object canvas {width:min(10em,39vw,23dvh)}
+ #rvPanel .nn-object div {padding-top:.48em;gap:10px}
+ #rvPanel .nn-object button {padding-inline:.42em}
+}
+
+/* 站内侧记自带查阅日期，独立于原来的署名、老楼时间和回信邮戳。 */
+#paper .nn-note {
+ container-type:inline-size;
+ margin:.65em 0 1em;padding:.52em .8em;
+ background:var(--w-tint,#e9f2ed);color:var(--w-ink,#293f42);
+ border-inline-start:3px solid var(--w-key,#396666);
+ min-width:0;overflow-wrap:anywhere;line-height:1.58;scroll-margin-block:6px;
+}
+#paper .nn-note:focus-visible {outline:2px solid var(--w-link,#175988);outline-offset:2px}
+#paper .nn-line {
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .7em;
+}
+#paper .nn-line :is(time,span) {font-size:max(.88em,13px);color:inherit}
+#paper .nn-line time {margin-inline-start:auto;font-variant-numeric:tabular-nums}
+#paper .nn-body {
+ display:grid;grid-template-columns:clamp(3em,12%,4.5em) minmax(0,1fr);
+ gap:.65em;align-items:start;
+}
+#paper .nn-body canvas {width:100%;height:auto;image-rendering:pixelated}
+#paper .nn-body p {color:inherit;margin:.22em 0 .14em;font-size:1em;line-height:1.64}
+#paper .nn-note button.jump {
+ display:inline-block;white-space:normal;line-height:1.5;max-width:100%;
+ font-size:1em;overflow-wrap:anywhere;text-align:start;text-wrap:balance;
+}
+#paper .nn-body button.jump {padding:.25em .35em .25em 0;min-height:2.25em}
+@container (width < 18em) {
+ #paper .nn-line time {margin-inline-start:0}
+ #paper .nn-body {display:block}
+ #paper .nn-body canvas {display:none}
+ #paper .nn-body p {line-height:1.52}
+}
+@media (max-width:360px) {
+ #paper .nn-note {padding:.36em .4em}
+}

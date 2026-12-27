@@ -1,0 +1,24 @@
+# Keep local playtest notes, design drafts, and working copies off the public branch.
+/*
+!/.gitignore
+!/.gitattributes
+!/.nojekyll
+!/README.md
+!/LICENSE*
+!/《404：此人不存在》.html
+!/src/
+!/tests/
+!/index.html
+!/showcase/
+
+**/__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.env
+.env.*
+*.pem
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

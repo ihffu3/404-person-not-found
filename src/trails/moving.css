@@ -1,0 +1,100 @@
+/* 两头忙随车借物册。箱盖为签袋，箱底可直接按格挪动。 */
+.movBox{
+  --w-link:#833029;--w-key:#1b5956;--w-quiet:#655035;--w-on:#fffbe5;--w-edge:#9b633c;
+  font:1em/1.55 "Microsoft YaHei",sans-serif;max-width:100%;margin:.9em 0;padding:.83em;
+  overflow-wrap:anywhere;text-align:left;background:#f6e7be;color:#382833;
+  border:1px solid #6b4031;box-shadow:inset 0 0 0 3px #fff6d2,2px 3px #4f2d282e
+}
+.movBox,.movBox *{box-sizing:border-box;min-width:0}
+.movBox canvas{display:block;width:100%;max-width:100%;height:auto;image-rendering:pixelated}
+.movBox button{white-space:normal;line-height:1.5;min-height:26px;max-width:100%;overflow-wrap:anywhere}
+.movRows,.movHead,.movTickets,.movPack,.movSend,.movView,.movLog,.movAnswer{
+  display:flex;flex-wrap:wrap;gap:.42em;align-items:center
+}
+.movRows{margin:.48em 0}
+.movHead{justify-content:space-between;color:#fff8d5;background:#523335;padding:.33em .64em;border-block:2px solid #8d5636;margin-bottom:.63em}
+.movHead span{color:#ffdb82;font-size:.95em}
+.movBox .movBtn,.movBox .movItem{
+  font:inherit;color:#4c2b24;background:#fff7d9;border:1px solid #825535;border-radius:0;
+  padding:.23em .52em;min-height:max(2em,26px);box-shadow:inset 1px 1px #fff,inset -2px -2px #d7ae7b
+}
+.movBox .movBtn:hover,.movBox .movItem:hover{color:#672123;background:#ffe4a4}
+.movBox .movBtn[aria-pressed=true],.movBox .movItem[aria-pressed=true]{
+  background:#1c5953;color:#fffae2;border-color:#193e40;box-shadow:inset 0 -3px #ffba53
+}
+.movBox button:focus-visible{outline:2px solid #93292b;outline-offset:2px}
+.movLabels{background:#8c543a;color:#fff1c7;border:2px solid #572e2b;padding:.34em .46em .51em}
+.movLabels>b{display:block;text-align:center;letter-spacing:.09em;margin-bottom:.26em}
+.movTickets{align-items:stretch;gap:.57em}
+.movSlip{
+  flex:1 1 16.4em;padding:.46em .58em;border:1px dashed #714632;color:#49322c;
+  background:#fff3cd;box-shadow:0 2px #542f2a
+}
+.movSlip .movBtn{flex:1 1 7em;font-size:.93em}
+.movSlip .movRows{gap:.25em}
+.web .movSlip small,.web .movSend small,.web .movWork>small{display:block;color:#604936;line-height:1.5}
+.web .movWork p{margin:.44em 0;color:#392322;line-height:1.55}
+.movHint,.movNote{
+  background:#fff6d9;color:#6e2c25;border-left:4px solid #933c2f;line-height:1.5;padding:.39em .55em;margin:.45em 0
+}
+.movPack{align-items:flex-start;gap:.8em}
+.movTray{flex:1 1 17em}
+.movItems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+.movBox .movItem{font-size:.92em;padding:.32em .16em .4em;text-align:center}
+.movItem canvas{width:100%;height:3.12em;object-fit:contain;display:block;margin:0 auto .22em}
+.web .movItem small{display:block;color:#6d4e38;font-size:.9em}
+.web .movItem[aria-pressed=true] small{color:#fff0aa}
+.movBag{flex:1.18 1 19em}
+.movRim{
+  position:relative;padding:3.4% 3.6%;border:2px solid #301820;
+  background:#aa6b41;box-shadow:inset 0 0 0 3px #77422e,inset 0 0 0 5px #df9859,0 3px #603735;
+  border-radius:.45em;margin:0 auto .65em;max-width:29em
+}
+.movRim::before,.movRim::after{
+  position:absolute;content:"";width:10%;left:11%;bottom:-2.5%;height:4%;
+  background:#edbc68;border:1px solid #633928;box-shadow:inset 0 -3px #a56438,inset 0 2px #ffdf8d
+}
+.movRim::after{left:auto;right:11%}
+.movCells{
+  position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
+  aspect-ratio:4/3;outline:2px solid #553232
+}
+.movCells canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.movBox .movCell{
+  position:relative;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;
+  color:#593222;font:inherit;min-height:24px
+}
+.movBox .movCell span{
+  position:absolute;top:.16em;left:.16em;font-size:clamp(11px,.8em,16px);
+  background:#fffaddc9;padding:0 .18em;line-height:1.25;pointer-events:none
+}
+.movBox .movCell.movFilled span{opacity:0}
+.movBox .movCell.movFilled:focus-visible span,.movBox .movCell.movFilled:hover span{opacity:1}
+.movBox .movCell.movMark{background:#a7fad044;box-shadow:inset 0 0 0 2px #25604f}
+.movBox .movCell.movBlock{background:#ed735149;box-shadow:inset 0 0 0 3px #ad372e}
+.movBox .movCell:focus-visible{outline:3px solid #16265c;outline-offset:-4px}
+.movBox .movCell:focus-visible span{background:#1f416c;color:#fff}
+.movSend{margin-top:.68em;border-top:1px dashed #8c5e44;padding-top:.7em;align-items:flex-start;gap:.9em}
+.movSend>div{flex:1 1 14em}
+.movSend .movRibbon{font-size:.93em}
+.movRibbon canvas{width:2.65em;margin:auto auto .2em}
+.movPhoto canvas{max-width:33em;margin:auto auto .5em}
+.movView,.movLog,.movAnswer{gap:.84em}
+.movView{padding:.5em;background:#fff4d1}
+.movView canvas{flex:1.5 1 18em;width:min(100%,24em)}
+.movView>div,.movLog>div,.movAnswer>div{flex:1 1 13em}
+.movLog{border-block:1px dashed #b58354;padding:.56em 0;margin:.68em 0}
+.movLog canvas,.movAnswer canvas{flex:0 1 12em;width:min(100%,12em)}
+@media(max-width:520px){
+  .movBox{padding:.5em}
+  .movItems{gap:.24em}
+  .movBox .movItem{font-size:.87em}
+  .movBag{max-width:100%}
+  .movLabels{padding:.34em}
+  .movSlip{padding:.35em}
+  .movTray,.movBag{flex-basis:100%}
+}
+.movWork .movKeys{margin:.56em 0 .82em;font-size:.95em}
+.movWork .movKeys summary{color:#713120;text-decoration:underline;text-underline-offset:.2em;padding:.24em .1em;cursor:pointer;width:fit-content;max-width:100%}
+.movSlip .movFiled{font-weight:700;color:#1b5848}
+.movWork .movItem small:empty{display:none}

@@ -1,0 +1,129 @@
+/* 江面电台旧值机窗。表盘上的透明旋钮与数字控制完全等价。 */
+.web .clk {
+  margin:.85em auto; line-height:1.55; min-width:0; font-family:var(--w-sans);
+  overflow-wrap:anywhere; container-type:inline-size
+}
+.web .clk canvas {display:block; margin:auto; width:100%; height:auto; image-rendering:pixelated}
+.web .clk button {min-height:33px; min-width:0; line-height:1.43}
+.web .clk-strip,.web .clk-move,.web .clk-options {
+  display:flex; align-items:center; justify-content:center; gap:.46em; flex-wrap:wrap; margin:.45em 0
+}
+.web .clk-note {
+  padding:.44em .7em; color:#fff2c1; background:#1e354a; border-left:4px solid #e6aa65;
+  margin:.49em auto; width:min(100%,624px); text-align:left
+}
+.web .clk-pencil,.web .clk-samples,.web .clk-photo,.web .clk-slot {
+  margin:auto; padding:5px; border:2px solid #1a1b35; background:#143449; color:#ffe5b0;
+  box-shadow:inset 0 0 0 1px #6ca6a8,1px 2px #14102663
+}
+.web .clk-samples {width:min(100%,554px)}
+.web .clk-photo {width:min(100%,686px)}
+.web .clk-pencil {width:min(100%,462px)}
+.web .clk-slot {width:min(100%,494px); text-align:center; padding:.58em .63em}
+.web .clk .clk-slot small,.web .clk .clk-kit small {font-size:.89em; color:#cbe7e4}
+.web .clk-wheels {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.33em;
+  min-width:0; margin:.43em 0
+}
+.web .clk-wheels>* {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0;
+  color:#512a24; background:#ffedd0; border:1px solid #a5714c; padding:.26em .17em; font-weight:600;
+  box-shadow:inset 1px 1px #fff8e9,inset -1px -1px #bc916b
+}
+.web .clk-wheels canvas {max-width:180px; margin:0 auto .15em}
+.web .clk-wheels button:hover {background:#ffd78a; text-decoration:underline}
+.web .clk-wheels button[aria-pressed=true] {color:#fff; background:#91442f; box-shadow:inset 0 0 0 2px #ffbf6c}
+.web .clk-wheels button[aria-pressed=true] span::before {content:"✓ "}
+.web .clk-slot .clk-wheels b {font:700 1.22em/1.45 Consolas,monospace}
+.web .clk-kit,.web .clk-letter {
+  color:#ffebbf; background:#112e42; padding:6px; border:2px solid #10192e;
+  box-shadow:inset 0 0 0 1px #69b4ae,2px 2px 0 #040e2288; width:min(100%,804px); margin:auto
+}
+.web .clk-head {
+  display:flex; flex-wrap:wrap; justify-content:space-between; padding:.33em .64em;
+  gap:.24em; color:#ffda99; background:#245263; border-bottom:1px solid #609da6
+}
+.web .clk-head b {letter-spacing:.08em}
+.web .clk-head span {color:#cef8df}
+.web .clk-grid {
+  display:grid; grid-template-columns:minmax(0,1.82fr) minmax(0,1fr); gap:6px;
+  align-items:start; margin-top:6px
+}
+.web .clk-grid>* {min-width:0}
+.web .clk-left {align-self:start}
+.web .clk-view {display:flex; align-items:center; border:2px solid #081829; background:#081829; aspect-ratio:336/194}
+.web .clk-view canvas {min-width:0}
+.web .clk-watch {position:relative; width:100%}
+.web .clk-knob {
+  position:absolute; left:31.25%; top:20.62%; width:35.71%; height:61.86%;
+  touch-action:pinch-zoom; border-radius:50%; cursor:grab
+}
+.web .clk-knob:active {cursor:grabbing}
+.web .clk-knob:hover {box-shadow:0 0 0 2px #fff29e91}
+.web .clk-move output {
+  font:700 1.42em/1.15 Consolas,monospace; letter-spacing:.06em; color:#9cffe6;
+  padding:.16em .31em; background:#041c29; border:1px inset #4a6a75
+}
+.web .clk-parts {
+  padding:.52em .4em; color:#ffedbd; border:1px solid #437584;
+  background:repeating-linear-gradient(0deg,#1e4151 0 2px,#214556 2px 4px); text-align:center
+}
+.web .clk-parts .clk-wheels {font-size:.91em}
+.web .clk-parts .clk-wheels canvas {max-width:90px}
+.web .clk-parts>b {display:block; font-weight:700; color:#ffdc98}
+.web .clk-parts>b:not(:first-child) {padding-top:.43em; margin-top:.36em; border-top:1px dashed #659ba2}
+.web .clk-parts p {text-align:left}
+.web .clk-kit .clk-note {width:100%; margin:.34em 0; color:#532822; background:#fff0c7; border-left-color:#e98a54}
+.web .clk-kit small {display:block; text-align:center}
+.web .clk-kit .tool,.web .clk-photo .tool,.web .clk-letter .tool {
+  color:#d9fcfa; background:#243f59; border:1px solid #75a2a4; padding:.32em .61em;
+  box-shadow:inset 1px 1px #4a7481,1px 1px #0a1420
+}
+.web .clk-options .tool {padding:.26em .45em; font-size:.94em}
+.web .clk :is(.clk-kit,.clk-photo,.clk-letter) .tool:is(:hover,[aria-pressed=true]),
+.web .clk :is(.clk-letter,.clk-kit) .primary {
+  color:#432329; background:#ffca74; border:1px solid #a9673a; box-shadow:inset 1px 1px #fff6cb,1px 1px #121129
+}
+.web .clk-options [aria-pressed=true]::before {content:"✓ "}
+.web .clk :is(.clk-letter,.clk-kit) .jump {color:#a4e8f1}
+.web .clk :is(.clk-letter,.clk-kit) .jump:hover {color:#fff2c5; background:#345e6e}
+.web .clk-letter {width:min(100%,547px); padding:.66em .82em}
+.web .clk-letter b {color:#ffd38a}
+.web .clk .clk-letter p,.web .clk .clk-parts p {margin:.42em 0 .57em; color:#f4f4df}
+.web .clk-joke {padding:.37em .64em; margin:.52em auto; background:#22445a; border-left:3px solid #eb9b64}
+.web .clk .clk-joke p {margin-bottom:.2em}
+.web .clk :is(button,.clk-knob):focus-visible {outline:3px solid #fffacc; outline-offset:1px; box-shadow:0 0 0 5px #2268a4}
+@container (max-width:602px) or (max-width:37em) {
+  .web .clk-grid {grid-template-columns:minmax(0,1fr)}
+  .web .clk-parts .clk-wheels {width:min(100%,374px); margin-inline:auto}
+  .web .clk-parts .clk-wheels canvas {max-width:109px}
+}
+@container (max-width:22em) {
+  .web .clk-kit {padding:4px}
+  .web .clk-head {justify-content:center}
+  .web .clk-move {gap:.34em}
+  .web .clk-move .tool {padding:.29em .23em}
+  .web .clk-move output {font-size:1.13em}
+  .web .clk-strip,.web .clk-options {gap:.31em}
+}
+@container (max-width:15em) {
+  .web .clk-slot .clk-wheels {grid-template-columns:minmax(0,1fr)}
+  .web .clk-slot .clk-wheels>* {flex-direction:row; gap:.45em; flex-wrap:wrap}
+  .web .clk :is(.clk-parts,.clk-samples) .clk-wheels [aria-pressed=true] {position:relative}
+  .web .clk :is(.clk-parts,.clk-samples) .clk-wheels [aria-pressed=true] span::before {
+    position:absolute; top:0; right:0; width:1.34em; background:#91442f; color:white
+  }
+}
+@container (max-width:12.5em) {
+  .web .clk-wheels {grid-template-columns:minmax(0,1fr)}
+  .web .clk-wheels>* {flex-direction:row; gap:.45em; flex-wrap:wrap}
+  .web .clk .clk-wheels canvas {width:min(40%,80px); margin:0}
+  .web .clk-move {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .web .clk-move output {grid-area:1/1/2/3; text-align:center}
+}
+@media (max-width:650px) {
+  .web .clk button {min-height:42px}
+}
+@media (forced-colors:active) {
+  .web .clk button[aria-pressed=true] {outline:2px solid Highlight}
+}

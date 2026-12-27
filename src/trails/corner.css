@@ -1,0 +1,20 @@
+.cnrCard,.cnrFig{max-width:36em;margin:1em auto}
+.cnrCard{width:100%;box-sizing:border-box}
+.cnrDock b{width:5.5em;max-width:100%;text-align:center;white-space:nowrap}
+.cnrCard,.cnrReceipt{padding:clamp(7px,2%,16px);border:1px solid #956543;background:#fff4d4;color:#3e2b35;box-shadow:2px 3px 0 #90663732;overflow-wrap:anywhere}
+.cnrLabel,.cnrDock,.cnrFoot{display:flex;align-items:center;gap:6px 1em;flex-wrap:wrap;justify-content:space-between}
+.cnrLabel{border-bottom:3px double #955649;color:#772825;padding-bottom:.3em}
+.cnrCard canvas,.cnrReceipt canvas,.cnrFig canvas{width:100%;height:auto;image-rendering:pixelated;display:block;margin:.6em auto}
+.cnrPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5em,100%),1fr));gap:.65em;margin:.9em 0}
+.cnrCard .cnrPick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;padding:.65em .25em .8em;color:#432a35;background:#fffae9;border:1px solid #ba9364;box-shadow:1px 2px 0 #ac8055;font:inherit}
+.cnrCard .cnrPick button:hover{background:#fff9b6}
+.cnrCard .cnrPick button:active{transform:translateY(1px)}
+.cnrPick b,.cnrPick span{display:block}.cnrPick span{font-size:.83em;letter-spacing:.02em;border-block:1px dotted #9b7b62}
+.cnrCard button[aria-pressed="true"]{background:#f7d7ad;border-color:#953521;box-shadow:inset 0 0 0 2px #953521}
+.cnrNote{margin:.6em 0;background:#fbebc1;color:#652321;padding:.4em .7em;border-left:3px solid #a24135}
+.cnrRig small{display:block;margin-top:.5em;color:#3e2b35}
+.cnrFoot{justify-content:start;margin-top:.6em}
+.cnrReceipt{display:flex;gap:.4em .75em;align-items:center;flex-wrap:wrap;margin-top:.6em}
+.cnrReceipt>div:first-child{flex:1 1 13em;max-width:20em;min-width:0}
+.cnrReceipt>div+div{flex:1 1 11em;min-width:0}
+.cnrReceipt p{margin:.2em 0}

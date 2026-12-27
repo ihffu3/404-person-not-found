@@ -1,0 +1,65 @@
+/* 逆光社的八角伞与馆藏处的借伞牌 */
+[data-umb-slot]{container:umb / inline-size;max-width:100%;min-width:0;margin:.6em 0;text-align:left;line-height:1.52}
+[data-umb-slot] canvas{max-width:100%;height:auto;image-rendering:pixelated;display:block}
+[data-umb-slot] button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.umbPrint{max-width:550px;margin:.2em auto;background:#222143;color:#fcf7df;border:2px solid #5a4472;padding:6px;text-align:center}
+.umbPrint canvas{width:100%;margin:auto}
+.umbPrint figcaption{padding:.3em;font-size:.94em}
+.umbFilm{background:#151632;color:#fcf3d9;max-width:630px;padding:clamp(4px,1.5cqi,11px);margin:auto;border:1px solid #5364a4;box-shadow:inset 0 0 0 2px #282554}
+.umbBar,.umbAim,.umbPoint,.umbTags,.umbTabs,.umbRow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35em .66em;margin:.38em 0}
+.umbBar{color:#92f7cc;justify-content:space-between;font-weight:bold}
+.umbBar small{color:#fff7cf}
+.umbTabs{gap:4px}
+[data-umb-slot] .umbBtn{cursor:pointer;flex:1 1 0;min-width:4.1em;border:1px solid #8186b9;background:#303565;color:#fffae7;box-shadow:0 2px 0 #090d22;border-radius:1px;padding:.27em .32em;font:inherit;line-height:1.38}
+[data-umb-slot] .umbBtn[aria-pressed=true]{background:#97f2d2;color:#122445;border-color:#cbffea;font-weight:bold}
+[data-umb-slot] .umbBtn:hover,[data-umb-slot] .umbBtn:focus-visible{background:#ffca66;color:#282447}
+[data-umb-slot] .umbBtn:active{transform:translateY(2px);box-shadow:none}
+.umbAim{font-weight:bold;margin:.46em 0}
+.umbAim span{display:inline-flex;align-items:center;justify-content:center;color:#ffd878;column-gap:.28em;flex-wrap:wrap}
+.umbAim span+span,.umbKeys>div+div>b{color:#95e8fe}
+.umbAim canvas.umbBadge{width:2.2em;background:#fff5c4;border:1px solid #f6c687}
+.umbDisc{width:min(548px,100%);position:relative;margin-inline:auto;outline:1px solid #817db5}
+.umbDisc canvas{width:100%;aspect-ratio:274 / 156}
+.umbFilm .umbDisc button{position:absolute;width:14%;height:23%;min-height:0;max-width:none;background:transparent;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;box-shadow:none;cursor:pointer}
+.umbFilm .umbDisc button:is(:hover,:focus-visible){background:#fff2;outline:2px dotted #fff9b9;box-shadow:0 0 0 2px #292442}
+.umbFilm .umbDisc button:active{background:#fff6}
+.umbKeys{display:flex;flex-wrap:wrap;gap:.3em 1em;margin:.5em auto 0}
+.umbKeys>div{flex:1 1 10em;text-align:center;border-top:2px solid #59539b;color:#ffd67a}
+.umbKeys .umbBtn{min-width:3.9em}
+.umbPoint>.umbTabs{flex:1 1 9em;margin:0}
+.umbWords{padding:.46em .5em;background:#252950;border-left:3px solid #9eeddb;color:#fff6e4;min-height:2.3em}
+.umbHint{color:#ffd47a;padding:.34em}
+.umbFilm .jump{color:#90ece6}
+.umbMail,.umbRack{padding:.7em;background:#fff6d8;border:1px solid #ae8153;color:#4c3040}
+.umbMail{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.umbMail>div,.umbRow>div{flex:1 1 11em;min-width:0}
+.umbCard{width:min(48%,224px)}
+.umbMail button.jump,.umbRack button.jump{color:#52317a}
+.umbRack .umbTabs .umbBtn{background:#fae6b9;border-color:#a87651;box-shadow:0 2px 0 #a37b5d;color:#532d41}
+.umbRack .umbTabs .umbBtn:is(:focus-visible,:hover){outline:2px solid #943457}
+.umbRack .umbTabs .umbBtn[aria-pressed=true]{background:#275958;color:#efffda}
+@container umb (max-width:22em){
+ .umbFilm .umbPoint,.umbKeys .umbTabs{gap:.25em}
+ .umbDisc{overflow:visible}
+ .umbFilm .umbDisc button{width:16.3%;height:25.2%}
+ .umbFilm .umbBtn{min-width:3.5em}
+ .umbKeys{gap:.15em}
+ .umbMail .umbCard,.umbRow .umbCard{width:min(100%,224px)}
+}
+
+@container umb (min-width:37em){
+ .umbFilm{display:grid;max-width:850px;grid-template-columns:minmax(0,2.25fr) minmax(11em,1fr);column-gap:.7em;align-items:center}
+ .umbBar{grid-column:1;grid-row:1}
+ .umbFilm>.umbTabs{grid-column:1/-1;grid-row:2;margin:.1em 0 .45em}
+ .umbAim{grid-column:2;grid-row:3;gap:.2em;display:grid;justify-items:center}
+ .umbAim>b{display:none}
+ .umbDisc{grid-column:1;grid-row:3/6}
+ .umbKeys{grid-column:2;grid-row:4;gap:.2em;width:100%;margin:0}
+ .umbKeys .umbTabs{margin:.12em 0}
+ .umbPick{grid-column:2;grid-row:5;gap:.2em}
+ .umbPick>span{font-size:.92em}
+ .umbFilm>.umbPoint:last-child{grid-column:1/-1;margin-bottom:0}
+ .umbWords,.umbHint{grid-column:1/-1}
+ .umbWords{margin-top:.35em}
+ .umbFilm>.umbBar{grid-column:1/-1;margin:0}
+}

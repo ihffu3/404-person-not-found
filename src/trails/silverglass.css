@@ -1,0 +1,30 @@
+.rfl,.rfl-reply{
+ --w-link:#773044;--w-tint:#f3d599;--w-key:#663352;--w-on:#ffefbb;
+ box-sizing:border-box;width:min(100%,35em);min-width:0;margin:.5em auto;line-height:1.45;background:#28243f;color:#fff6e2;text-align:center;
+ padding:.48em;border:2px solid #52314b;box-shadow:inset 0 0 0 3px #6e5662;overflow-wrap:anywhere
+}
+.rfl strong{display:block;margin:0 0 .35em}
+.rfl-card,.rfl-live{display:block;margin-inline:auto;width:100%;height:auto;max-width:100%;image-rendering:pixelated}
+.rfl-reply{max-width:25em;background:#fff4d2;color:#422942;box-shadow:inset 0 0 0 3px #d79765}
+.rfl-reply p{margin:.2em 0}
+.rfl-tools{display:grid;grid-template-columns:1fr 1fr;gap:.42em;margin-top:.38em}
+.rfl-pair,.rfl-delivered,.rfl-move{display:flex;justify-content:center;align-items:center;gap:.38em}
+.rfl-move{min-width:0;gap:.24em}
+.rfl-move span{font-weight:bold}
+.rfl-pair,.rfl-delivered{margin-top:.32em;flex-wrap:wrap}
+.rfl-delivered{background:#fff0d1;color:#602849;padding:.3em}
+.rfl-hint{min-height:1.45em;margin-top:.3em;color:#feefbd}
+.web .rfl button:is(.rfl-key,.rfl-snap){font:inherit;line-height:1.3;font-weight:bold;padding:.25em .5em;min-width:0;min-height:38px;white-space:normal;color:#2b2141;background:#ffeabd;border:1px solid #bf8e72;box-shadow:inset 0 -3px #c28f64;touch-action:manipulation}
+.web .rfl button.rfl-snap{color:#fffad4;background:#a03345;border-color:#f59c72;box-shadow:inset 0 -3px #711c36;min-width:6.6em}
+.web .rfl .rfl-move button{flex:1;max-width:5em;padding-inline:0}
+.web .rfl button.rfl-key[aria-pressed=true],.web .rfl button:is(.rfl-snap,.rfl-key):hover:not(:disabled){color:#193657;background:#91efdf;box-shadow:inset 0 -3px #4eb5a5}
+.web .rfl button:disabled{opacity:.46}
+.web .rfl button:focus-visible{outline:2px solid #55ede9;outline-offset:1px}
+.web .rfl-delivered button:focus-visible{outline-color:#31366e}
+#web:not(.qr-read,.qb-on) .rfl{max-width:31em}
+@container (max-width:17em){
+ .rfl-tools{grid-template-columns:minmax(0,1fr)}
+ .web .rfl .rfl-move button{min-width:42px;min-height:42px}
+ .rfl{padding:.28em}
+}
+@media(max-width:440px){.rfl-move span{font-size:.91em}.rfl-tools{gap:.3em}}

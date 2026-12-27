@@ -1,0 +1,118 @@
+/* 栖川晚报的小栏花。纸带与撑伞是报内的两件小玩意，不占用桌面按键。 */
+.weather-column{
+ --wc-ink:#214652; --wc-red:#903221; --wc-page:#fff6d9;
+ container-type:inline-size; margin:.47em 0; min-width:0; max-width:100%;
+ color:var(--wc-ink); background:var(--wc-page); border-block:3px double var(--wc-ink);
+ font-family:SimSun,"Songti SC",serif; line-height:1.38; text-align:left; text-indent:0;
+ overflow-wrap:anywhere
+}
+#inside .weather-column[open]{scroll-margin-bottom:3.5em}
+:is(#inside,#paper) .weather-column summary{
+ cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:.12em .58em;
+ padding:.16em .38em; min-height:32px; list-style:none;
+ color:var(--wc-ink); text-decoration:none; background:linear-gradient(90deg,#ecf2dc,#fff5db)
+}
+.weather-column summary::-webkit-details-marker{display:none}
+.weather-column summary::before{
+ content:""; border:.36em solid transparent; border-left:.53em solid var(--wc-red); margin-right:-.55em
+}
+.weather-column[open] summary::before{
+ border-top:.53em solid var(--wc-red); border-left:.36em solid transparent;
+ margin:.36em -.21em 0 0
+}
+.weather-column summary b{color:var(--wc-red); font-size:1.04em; letter-spacing:.06em; white-space:nowrap}
+.weather-column time{color:#365a5b; font-size:.9em; line-height:1.2; white-space:nowrap}
+.weather-column .wc-pull,.weather-column .wc-fold{
+ margin-left:auto; text-decoration:underline; text-underline-offset:.17em;
+ font-size:.9em; white-space:nowrap
+}
+.weather-column[open] .wc-pull,.weather-column:not([open]) .wc-fold{display:none}
+:is(#inside,#paper) .weather-column summary:hover{background:#ffe9a6}
+.wc-sheet{
+ display:grid; grid-template-columns:minmax(0,38%) minmax(0,1fr);
+ align-items:center; border-top:1px solid #627c78
+}
+.weather-column canvas{
+ display:block; width:100%; height:auto; max-width:100%; margin:0; image-rendering:pixelated
+}
+.wc-print{min-width:0; padding:.27em .54em; display:grid; gap:.24em}
+.wc-controls{display:flex; flex-wrap:wrap; gap:.35em; align-items:stretch}
+.wc-tape,.wc-try{
+ position:relative; display:grid; align-items:stretch; min-width:0; min-height:34px;
+ overflow-wrap:normal; font-weight:bold; color:#37505c; line-height:1.26;
+ font-family:var(--w-sans,"Microsoft YaHei",sans-serif); text-align:center;
+ border:1px solid #567474; background:#f8fbeb;
+}
+.wc-tape{
+ grid-template-columns:repeat(3,minmax(0,1fr)); flex:1 1 9em;
+ background:repeating-linear-gradient(to right,#759394 0 3px,transparent 3px 8px) 0 1px / 100% 2px repeat-x,#f8fbeb
+}
+.wc-tape span,.wc-try span{display:grid; place-content:center; padding:.22em 0; font-size:.96em}
+.wc-tape span{display:flex; align-items:center; gap:.35em}
+.wc-tape svg{width:1.08em; height:1em; flex:none}
+.wc-tape .wc-now svg{color:#ffd386}
+.wc-tape span+span{border-left:1px dashed #627977}
+.wc-tape .wc-now{background:var(--wc-ink); color:white; box-shadow:inset 0 -3px #efae57}
+.wc-try{background:#ffe2a1; color:#652e1c; border-color:#9d6743; box-shadow:inset -1px -1px #bb845a,inset 1px 1px #fffef4}
+.wc-try span{padding-inline:.56em}
+.wc-try:has(:checked){background:#98382c; color:#fff8e0}
+.wc-try:hover{border-color:#511419; text-decoration:underline}
+.weather-column .wc-controls input{
+ position:absolute; inset:0; margin:0; padding:0; width:100%; height:100%; min-width:0;
+ opacity:0; cursor:pointer; border:0
+}
+/* 让滑块中心与每段印字的中心重合。仍用原生滑杆处理拖动、触屏和键盘。 */
+.weather-column .wc-tape input{appearance:none; cursor:ew-resize}
+.wc-tape input::-webkit-slider-runnable-track{height:100%}
+.wc-tape input::-webkit-slider-thumb{appearance:none; width:33.333%; height:100%}
+.wc-tape input::-moz-range-thumb{border:none; width:33.333%; height:100%}
+.wc-lines{display:grid; gap:.08em}
+.wc-lines b{color:#214653}
+.wc-lines span{color:#70422e}
+:is(#inside,#paper) .weather-column :is(summary:focus-visible,label:has(input:focus-visible)){
+ outline:3px solid #932450; outline-offset:1px; box-shadow:0 0 0 2px #fff;
+}
+@container (max-width:33em){
+ .wc-sheet{grid-template-columns:minmax(0,1fr)}
+ .weather-column canvas{max-width:420px; margin-inline:auto}
+ .wc-print{padding:.3em .2em}
+}
+@container (max-width:19em){
+ .weather-column:not([open]) time,.weather-column time span{display:none}
+ .wc-tape svg{display:none}
+ .weather-column summary b{letter-spacing:0}
+ :is(#inside,#paper) .weather-column summary{padding-inline:.08em; column-gap:.32em}
+ .wc-controls{gap:.18em}
+}
+@container (min-width:7.56em) and (max-width:13.8em){
+ .wc-print{padding-inline:0}
+ .wc-lines{padding-inline:.18em}
+ .wc-controls{display:grid; grid-template-columns:3fr 1fr; gap:.12em}
+ .wc-controls span{font-size:.9em; padding-inline:0}
+}
+@container (max-width:10em){
+ :is(#inside,#paper) .weather-column summary{padding-inline:0; column-gap:.12em}
+ .weather-column summary b{font-size:1em}
+ .weather-column summary::before{margin-right:-.31em}
+ .weather-column[open] summary::before{margin-right:0}
+}
+@container (max-width:12.8em){
+ .weather-column[open] time{flex-basis:100%; order:1; font-size:.85em; text-align:center}
+ .weather-column[open] time span{display:inline}
+}
+/* 横持手机，大字时让江景与纸带并排。报亭的两行字借满栏宽。 */
+@media (orientation:landscape) and (max-height:480px){
+ #inside .weather-column[open]{scroll-margin-bottom:.4em}
+ @container (min-width:12.8em) and (max-width:33em){
+  .wc-sheet{grid-template-columns:minmax(0,1fr) 7.6em; gap:.13em; padding:.12em 0}
+  .weather-column canvas{max-width:260px}
+  .wc-print{display:contents}
+  .wc-controls{display:grid; grid-template-columns:3fr 1fr; gap:.12em}
+  .wc-controls span{font-size:.88em; padding-inline:0}
+  .wc-tape svg{display:none}
+  .wc-lines{grid-column:1/-1; line-height:1.24; padding-inline:0}
+ }
+}
+@media (forced-colors:active){
+ .wc-tape .wc-now,.wc-try:has(:checked){outline:2px solid Highlight; outline-offset:-3px; text-decoration:underline}
+}

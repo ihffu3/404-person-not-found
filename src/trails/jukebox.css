@@ -1,0 +1,64 @@
+.juk,.juk-menu,.juk-stub,.juk-found{max-width:100%;margin:11px auto;padding:8px;border:1px solid #8d6a50;box-shadow:1px 2px #15193459;background:#fff1c8;color:#422f42;overflow-wrap:anywhere;line-height:1.5}
+.juk{width:min(100%,644px);background:#213357;color:#ffeacb;box-shadow:inset 0 0 0 3px #ad684f,2px 3px #07123180;border-color:#f7d798;container-type:inline-size}
+.juk-red,.juk-head,.juk-row,.juk-out,.juk-list-head,.juk-side{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.juk-red{background:#9c3241;border-bottom:2px solid #ffc579;color:#ffefbc;padding:3px 9px;letter-spacing:.04em}
+.juk button,.juk-menu button,.juk-stub button{white-space:normal;line-height:1.45;max-width:100%}
+.juk-songs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:7px auto}
+.juk-songs .juk-pick{display:flex;align-items:center;gap:5px;min-width:0;padding:3px 4px;background:#294869;border:1px solid #85aabb;box-shadow:inset 1px 1px #445982,1px 2px #120d2a;color:#e4fbf9}
+.juk-pick[data-val="3"]{color:#fff1a6}
+.juk-pick canvas{max-width:36%;width:44px;flex:none}
+.juk-pick span{flex:1;min-width:0}
+.juk canvas,.juk-stub canvas,.juk-menu canvas{display:block;image-rendering:pixelated;height:auto;max-width:100%}
+.juk .juk-pick[aria-pressed=true],.juk .juk-pick:hover,.juk .juk-pick:focus-visible{background:#ffda87;color:#3b2341;border-color:#fff6bc;box-shadow:inset 0 0 0 2px #f0aa62}
+.juk-deck{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:8px;align-items:start}
+.juk-shell,.juk-slot{min-width:0}
+.juk-slot{padding:6px;background:#111a39;color:#ffdda2;border:1px solid #574476;box-shadow:inset 1px 2px #0a0d2a}
+.juk-head{font-size:.94em;font-variant-numeric:tabular-nums;line-height:1.45}
+.juk-shell canvas,.juk-menu canvas,.juk-slot canvas{width:100%}
+.juk-side{justify-content:flex-start;padding:5px 6px;gap:6px;font-size:.92em;background:#1b2648;color:#ffefce}
+.juk-side span{flex:1 1 7em;min-width:0}
+.juk-slot canvas{margin:4px auto 0;max-height:42px}
+.juk-slot [data-juk=seek]{width:100%;min-width:0;height:25px;accent-color:#ffb262;margin:0 0 2px;cursor:ew-resize}
+.juk-row{justify-content:center}
+.juk .juk-row button,.juk .juk-side button,.juk-list .tool,.juk-list .primary{padding:4px 7px;font-size:inherit;min-height:29px}
+.juk .juk-row .primary{background:#9fe5bf;color:#172942;border-color:#ffeecb}
+.juk .juk-row .primary[aria-pressed=true]::before{content:''}
+.juk-sub{color:#ffefa6;min-height:3em;margin:4px 0;font-size:.95em}
+.juk-mute{font-size:.86em;color:#a4dbdf}
+.juk-note:not(:empty),.juk-response:not(:empty){margin-top:5px;padding:4px 5px;background:#fff4ce;color:#743041;border-left:4px solid #e56f48}
+.juk-note:empty,.juk-response:empty{display:none}
+.juk-list{margin-top:6px;padding:6px 8px;background:#fff0cb;color:#3f2b45;border:1px dashed #b28563}
+.juk-list ol{margin:4px 0;padding:0;display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap;counter-reset:juk}
+.juk-list li{display:flex;gap:2px;flex-wrap:wrap;min-width:0;max-width:100%;align-items:center;background:#f2dca6;counter-increment:juk;padding:2px}
+.juk-list li:before{content:counter(juk);color:#713c43;padding:0 3px}
+.juk-list li button{min-width:27px;min-height:28px;padding:3px 5px;font-size:inherit}
+.juk-list li .juk-song{color:#104571;background:#fff9db;text-decoration:underline;border:0}
+.juk-list li .juk-song[aria-pressed=true]{color:#8a3242;background:#fff}
+.juk .juk-list .tool:disabled{opacity:.55}
+.juk .juk-list small,.web .juk-stub small{display:block;color:#624536;line-height:1.5;font-size:.91em;margin:4px 0}
+.juk .juk-out,.juk-list-head{justify-content:flex-start;margin:2px 0}
+.juk-list-head b{margin-right:auto}
+.juk .juk-check{padding-top:4px;border-top:1px dashed #9d7963;margin-top:4px}
+.juk .juk-check .jump,.juk-stub .jump,.juk-found .jump{color:#134d7b}
+.juk .juk-list .primary{background:#903340;color:#fff4cd;border-color:#651929}
+.juk-stub{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border:2px dotted #a35f41}
+.juk-pieces{display:flex;flex-wrap:wrap;flex:0 1 110px;gap:3px}
+.juk-pieces canvas{width:64px;max-width:100%;border:2px solid #fff8e2;box-shadow:1px 1px #68426c}
+.juk-pieces canvas:first-child{width:94px}
+.juk-stub>div+div{flex:1 1 14em;min-width:0}
+.juk-stub p{color:#49344e;margin:.3em 0!important}
+.juk-menu{width:min(100%,476px);text-align:center}
+.juk-menu figcaption{margin:5px 0;color:#593544}
+@container (max-width:493px){
+ .juk-deck{grid-template-columns:minmax(0,1fr)}
+ .juk-songs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .juk-pick canvas{max-width:38px}
+ .juk-shell canvas{max-width:352px;margin:auto}
+ .juk-slot{padding:4px}
+ .juk-slot canvas{max-height:30px}
+ .juk .juk-row .tool,.juk .juk-row .primary{padding:3px 5px}
+}
+@container (max-width:210px){
+ .juk .juk-songs .juk-pick{flex-direction:column;padding:2px}
+ .juk-pick canvas{max-width:75%}
+}

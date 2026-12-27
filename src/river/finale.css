@@ -1,0 +1,184 @@
+#inside .ending-book .seen{padding:0;display:flex;align-items:stretch}
+#inside .ending-book .seen::before{content:none}
+#inside .ending-book .rvSavedReel{display:block;width:100%;text-align:center;padding:.38em .08em;line-height:1.45;font:inherit;color:inherit;border:0;text-decoration:underline;text-underline-offset:.16em;background:transparent;cursor:pointer;box-shadow:none}
+#inside .ending-book .rvSavedReel::before{content:"▶ ";font-weight:400;font-size:.8em}
+#inside .ending-book .rvSavedReel:hover{background:#fde4ad}
+#inside .rvCopyBox{margin:0 auto .74em;color:#f8f0df;background:#25223a;text-align:center;border:2px solid #292744}
+.rvCopyBox canvas{display:block;margin:auto;max-width:100%;width:min(100%,92vh);height:auto;image-rendering:pixelated}
+.rvCopyBox figcaption{display:grid;gap:.3em;padding:.64em}
+#inside .rvCopyBox #rvCopyMark{color:#ffd289;font-size:max(.9em,14px)}
+.rvCopyBox strong{font-size:max(17px,1.06em);font-weight:500;line-height:1.5}
+.rvCopyControls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45em}
+.rvComposing{position:relative;container:decision / inline-size;margin:.22em 0 .6em;line-height:1.45;color:#20294b;font:normal calc(var(--sz,1)*17px)/1.48 "Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}
+.rvFlying{position:absolute;z-index:3;transform:translate(-50%,-105%);pointer-events:none;user-select:none;width:max-content;max-width:98%;padding:.2em .65em;background:#fff6d2;color:#532f2c;border:1px solid #87513d;box-shadow:2px 3px #2f213142;font-weight:700}
+.rvLayoutChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.76em}
+.rvLeaf{display:grid;grid-template-rows:auto 1fr 1fr auto;gap:.38em;min-width:0;box-shadow:.18em .18em #2a35412b;border:1px solid #bdb8a8;background:#fff9e9;padding:.56em;color:#1e2749}
+.rvLeaf+.rvLeaf{background:#e6efea;border-color:#b2c3b7}
+.rvLeaf>*{min-width:0}
+.rvLeaf header{display:grid;grid-template-columns:minmax(0,1fr) clamp(112px,6.5em,142px);align-items:center;gap:.4em}
+.rvLeaf header b{display:block;font-size:1.02em;color:#ac372c;margin-bottom:.25em}
+.rvLeaf+.rvLeaf header b{color:#156557}
+.rvLeaf header strong{display:block;font-size:1.08em;text-wrap:balance}
+[data-rv-print]{width:100%;display:block;image-rendering:pixelated;border:1px solid #583448;box-shadow:1px 2px #2a1e3d44}
+.rvLeaf.rvHover header{outline:2px dashed #9c453b;outline-offset:.16em}
+.rvLeaf.rvOver header{outline-style:solid;background:#ffedaf}
+#web .rvLeaf .rvStrip{display:grid;grid-template-columns:1.14em 1fr;align-content:center;gap:.15em .46em;width:100%;border:1px solid #bbc4d4;border-radius:0;background:#fffefc;color:#1c2546;text-align:left;box-shadow:none;padding:.41em .54em;font:inherit;line-height:1.45;cursor:grab;touch-action:pan-y pinch-zoom;white-space:normal;overflow-wrap:anywhere;user-select:none}
+#web .rvLeaf .rvStrip::before{content:"";border:2px solid #727995;border-radius:50%;display:grid;place-items:center;align-self:center;width:1em;height:1em;font-size:.96em;font-weight:bold;line-height:1}
+#web .rvLeaf .rvStrip span{font-size:.96em;color:#50597a;grid-column:2;text-wrap:pretty}
+#web .rvLeaf .rvStrip strong{font-size:1.09em;touch-action:none}
+#web .rvLeaf .rvStrip strong::after{content:"";float:right;width:.66em;height:.96em;background:radial-gradient(circle,#65708a 1px,transparent 1.6px) 0 0/.33em .32em;margin-top:.25em}
+#web .rvLeaf .rvStrip[aria-pressed=true]{background:#ffebc6;border-color:#9d382d;box-shadow:inset .2em 0 #a1472f}
+#web .rvLeaf .rvStrip[aria-pressed=true]::before{content:'✓';border-color:#963a2c;color:#fff;background:#963a2c}
+#web .rvLeaf+.rvLeaf .rvStrip[aria-pressed=true]{background:#cfe7dc;border-color:#146050;box-shadow:inset .2em 0 #146050}
+#web .rvLeaf+.rvLeaf .rvStrip[aria-pressed=true]::before{background:#146050;border-color:#146050}
+#web .rvLeaf .rvStrip:hover:not([aria-pressed=true]){background:#f6f9ff;border-color:#59628a}
+#web .rvLeaf .rvStrip:focus-visible{outline:3px solid #384888;outline-offset:1px}
+#web .rvLeaf .rvStrip:active{cursor:grabbing}
+.rvLeaf .rvRefs,.rvLayoutActions,.rvReturnVisit{display:flex;gap:.14em .64em;align-items:center;flex-wrap:wrap}
+.rvLeaf .rvRefs{justify-content:space-between;font-size:.9em}
+#web .rvRefs button,#web .rvLayoutActions button{white-space:normal;max-width:100%;min-height:2.24em}
+#web .rvComposing button:disabled{opacity:1;cursor:default;background:#eeeae4;color:#746f71;box-shadow:none;border-color:#c5bdb3;text-decoration:none}
+.rvLayoutActions{margin-top:.46em;padding:.42em 0;border-top:1px solid #b4b7c5}
+.rvLayoutActions>span{font-size:.94em;flex:1 1 14em}
+#web .rvLayoutActions .primary:enabled{background:#222951;color:white;box-shadow:1px 2px #161936;border:1px solid #141b3b;padding:.4em .84em}
+#web .rvLayoutActions .primary:enabled:hover{background:#373e70;color:#ffecaf}
+@container decision (35em < width < 46em) {
+ .rvLeaf .rvRefs{gap:.15em .3em}
+ .rvLeaf header{grid-template-columns:minmax(0,1fr) clamp(112px,6.1em,142px)}
+ .rvLeaf header [data-rv-print]{width:100%;height:auto}
+ .rvLayoutActions{margin-top:.35em;padding-block:.34em}
+}
+@container decision (max-width:35em) {
+ .rvLayoutChoices{grid-template-columns:minmax(0,1fr);gap:.72em}
+ .rvLeaf{padding:.54em;grid-template-rows:auto}
+ .rvLayoutActions{justify-content:space-between;gap:.45em}
+ .rvLeaf header{grid-template-columns:minmax(0,1fr) 112px;min-height:3em}
+ .rvLayoutActions>span{flex-basis:100%}
+}
+@container decision (max-width:14em){
+ .rvLeaf header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+ .rvLeaf header span{flex:1 1 8em}
+ .rvLeaf{padding:.29em}
+ [data-rv-print]{width:112px}
+ #web .rvLeaf .rvStrip{padding:.34em;gap:.18em}
+ #web .rvLeaf .rvStrip span{grid-column:1/-1}
+}
+@container decision (max-width:9em){
+ .rvLeaf{padding:.23em}
+ #web .rvLeaf .rvStrip{grid-template-columns:1em minmax(0,1fr);line-height:1.32;padding:.26em}
+ #web .rvLeaf .rvStrip strong{font-size:1em}
+ #web .rvLeaf .rvStrip strong::after{display:none}
+}
+.rvReturnVisit{margin:.55em 0}
+.rvPrintFrames{margin:.64em 0;border:1px solid #b7a17d;padding:.46em .68em;background:#fff8e5;color:#362a42}
+.rvPrintFrames summary{cursor:pointer;color:#7b3929}
+.rvPrintFrames time{font-weight:bold;color:#694930;font-variant-numeric:tabular-nums}
+#web .rvPrintFrames p{margin:.52em 0;text-indent:0}
+.rvReturnVisit [data-w^=walk]{font-weight:600}
+#rvStory .rvReel{padding-bottom:3vh}
+.rvReel #rvSubtitle{font-weight:500;margin-bottom:.25em}
+.rvReel #rvSubtitle+.rvAccept{margin-top:.56em}
+/* 坐下时收起路标和菜单。窄屏只裁去两侧，整把长椅、夕阳和江面仍在同一幅景里。 */
+#river.rvWalk.rvSitting{display:block;background:#211d40}
+#river.rvSitting :is(#rvHeader,#rvSites,#rvNearby,#rvGuide,#rvCaption,#rvFoot,.rvPan){display:none!important}
+#river.rvWalk.rvSitting #rvField{position:absolute;inset:0;height:auto;transform:none;pointer-events:none;
+ background:linear-gradient(#1e1a39,#36468c 30%,#333361 70%,#191630)}
+#river.rvSitting #rvPlane{top:50%;left:50%;width:min(177.7778dvh,210vw)!important;height:auto!important;
+ aspect-ratio:16/9;transform:translate(-50%,-50%)!important}
+#river.rvSitting button.rvRise{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;
+ width:100%;height:100%;padding:0 6vw max(5dvh,env(safe-area-inset-bottom),10px);
+ border:none;border-radius:0;background:none;box-shadow:none;transform:none;filter:none;cursor:pointer;touch-action:manipulation}
+#river.rvSitting .rvRise span{padding:.32em .9em;background:#251e40ec;color:#fff2ca;font-size:min(1em,19px);
+ border:1px solid #e8b580;border-radius:4px;transition:opacity .65s ease-out;text-wrap:balance}
+#river.rvSitting .rvRise.quiet span{opacity:0}
+#river.rvSitting .rvRise:focus-visible{outline:2px solid #ffe098;outline-offset:-4px}
+/* 画框只用格子实际留下的高度。原带的竖屏画框更高，不应盖住片尾字幕。 */
+@media(max-aspect-ratio:6/5),(min-aspect-ratio:2/1),(max-height:555px){
+ #river[data-scene=finale]:not(.rvWalk){display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(max-content,.54fr) min(48dvh,56.25vw) minmax(0,1fr);
+  background:linear-gradient(#292345,#191835 54%,#100e23)}
+ #river[data-scene=finale]:not(.rvWalk) #rvHeader{position:static;grid-row:1;align-self:end;
+  padding:max(12px,env(safe-area-inset-top)) 14px clamp(14px,3vh,30px);gap:8px;flex-wrap:wrap;align-items:center}
+ #river[data-scene=finale]:not(.rvWalk) .rvPlace{min-width:0;max-width:none;background:none;box-shadow:none}
+ #river[data-scene=finale]:not(.rvWalk) .rvPlace time{font-size:clamp(15px,.9em,20px);letter-spacing:0}
+ #river[data-scene=finale] .rvTools{max-width:100%;margin-left:auto}
+ #river[data-scene=finale]:not(.rvWalk) #rvField{position:relative;inset:auto;transform:none;
+  height:auto;min-height:0;grid-row:2;border:none;background:#100f23}
+ #river[data-scene=finale] #rvGuide{position:relative;display:block;min-height:0;overflow:auto;grid-row:3;
+  overscroll-behavior:contain;pointer-events:auto}
+ #river[data-scene=finale]:not(.rvWalk) #rvStory{position:static;pointer-events:auto;overflow:visible}
+ #river[data-scene=finale]:not(.rvWalk) .rvReel{padding:clamp(14px,5dvh,48px) 5% max(14px,env(safe-area-inset-bottom));background:none}
+ #river[data-scene=finale] .rvReel .rvDate{display:block;font-size:clamp(15px,.9em,24px);letter-spacing:.15em}
+ #river[data-scene=finale]:not(.rvWalk) #rvSubtitle{font-size:clamp(19px,1.28em,32px);line-height:1.54;
+  margin:.52em auto .32em;text-wrap:balance;max-width:26em;letter-spacing:.025em}
+ #river[data-scene=finale] #rvStory .rvAccept{min-height:44px;margin-top:.7em}
+}
+/* 横放的手机和超宽屏把字幕排到右边，给江面和椅脚让出完整的 16:9 画幅。 */
+@media(min-aspect-ratio:2/1),(min-aspect-ratio:6/5) and (max-height:555px){
+ #river[data-scene=finale]:not(.rvWalk){grid-template-columns:minmax(0,min(177.778dvh,67vw)) minmax(0,min(40vw,38em));
+  grid-template-rows:minmax(max-content,.84fr) minmax(0,1.16fr);justify-content:center}
+ #river[data-scene=finale]:not(.rvWalk) #rvField{grid-area:1/1/-1/2;background:none}
+ #river[data-scene=finale]:not(.rvWalk) #rvHeader{grid-column:2;flex-direction:column;gap:1em;flex-wrap:nowrap;
+  padding:10px 3% .8em;text-align:center}
+ #river[data-scene=finale] .rvTools{margin:0;justify-content:center}
+ #river[data-scene=finale]:not(.rvWalk) .rvPlace{padding:0;border:0;align-items:center;line-height:1.45}
+ #river[data-scene=finale] .rvPlace time{justify-content:center}
+ #river[data-scene=finale] #rvGuide{grid-area:2/2/3/3}
+ #river[data-scene=finale]:not(.rvWalk) .rvReel{padding:1em 6% 12px}
+}
+@media(max-aspect-ratio:6/5) and (max-height:730px){
+ #river[data-scene=finale]:not(.rvWalk) #rvHeader{gap:4px;padding:8px 10px}
+ #river[data-scene=finale]:not(.rvWalk) .rvReel{padding:12px 4%}
+ #river[data-scene=finale] .rvReel .rvDate{font-size:clamp(15px,.86em,20px);letter-spacing:.1em}
+ #river[data-scene=finale]:not(.rvWalk) #rvSubtitle{font-size:clamp(19px,1.25em,min(30px,4.75dvh));
+  line-height:1.38;margin:.32em auto .2em}
+ #river[data-scene=finale] #rvStory .rvAccept{margin-top:.35em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:555px){
+ #river[data-scene=finale]:not(.rvWalk){grid-template-rows:minmax(max-content,.75fr) minmax(0,1.25fr)}
+ #river[data-scene=finale]:not(.rvWalk) #rvHeader{gap:7px;padding:8px 6px}
+ #river[data-scene=finale]:not(.rvWalk) .rvPlace{flex-direction:column;gap:0}
+ #river[data-scene=finale]:not(.rvWalk) .rvPlace time{font-size:clamp(14px,.8em,17px)}
+ #river[data-scene=finale] .rvPlace strong{font-size:clamp(16px,1.08em,19px)}
+ #river[data-scene=finale]:not(.rvWalk) .rvReel{padding:6px 5% 8px}
+ #river[data-scene=finale] .rvReel .rvDate{font-size:clamp(15px,.86em,min(18px,2.8vw));letter-spacing:.06em}
+ #river[data-scene=finale]:not(.rvWalk) #rvSubtitle{font-size:clamp(16px,1.15em,min(22px,3.65vw));
+  line-height:1.36;letter-spacing:0;margin:.36em auto .18em}
+ #river[data-scene=finale] #rvStory .rvAccept{margin-top:.2em;padding:.2em .64em;min-height:40px}
+}
+/* 只在有实物时出现的桌边纸夹。 */
+#web .rvLeaf .rvClipButton{display:inline-block;max-width:100%;background:#ffe7b2;color:#6a301d;vertical-align:middle;border:1px solid #b47c43;border-left:4px double #7b4732;font:bold .88em/1.36 "Microsoft YaHei",sans-serif;box-shadow:1px 1px #bc947e66;padding:.16em .46em;margin:.14em .28em;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+#web .rvLeaf+.rvLeaf .rvClipButton{background:#f4ffe4;color:#194d44;border-color:#578976}
+#web .rvLeaf .rvClipButton:is(:hover,:focus-visible){text-decoration:underline;background:#fff}
+#inside .rvMemos{container-type:inline-size}
+#inside .rvMemoTabs{display:flex;flex-wrap:wrap;gap:.32em;margin-bottom:.55em;justify-content:center}
+#inside .rvMemos button{min-height:2.35em;margin:0;font-size:1em;max-width:100%;padding:.34em .6em;word-break:normal;white-space:normal;overflow-wrap:anywhere}
+#inside .rvMemoTabs button[aria-pressed=true]{background:#315860;color:#fff;box-shadow:none;border-color:#1b3d47}
+#inside .rvMemos figure{margin:0 auto;padding:.38em .44em .64em;background:#fff1cd;border:1px solid #c59a6c;box-shadow:2px 2px #69423040}
+#inside .rvMemos canvas{display:block;image-rendering:pixelated;width:100%;max-width:480px;height:auto;margin:auto}
+#inside .rvMemos figcaption{max-width:28em;margin:.5em auto 0;line-height:1.6;text-wrap:pretty;color:#3a302c}
+#inside .rvMemos .choices{align-items:center;justify-content:center;gap:.52em}
+#inside .rvMemos .choices small{color:#4a506b}
+#inside .rvCostMemo{display:block;color:#663825;margin-bottom:.35em;font-weight:bold}
+@container decision (max-width:22em){#web .rvLeaf .rvClipButton{display:block;margin:.22em 0}}
+@media(pointer:coarse){#web .rvLeaf .rvClipButton,#inside .rvMemos button{min-height:44px}}
+
+/* 双倍字下把纸样放在栏号右侧，问题仍占一整行。完整阅读保留四个站内链接。 */
+@container (max-width:15em){
+ #paper #web:has(.rvComposing)>.site-mast{padding:.12em .21em;gap:.12em;min-height:0}
+ #paper #web:has(.rvComposing) .site-title{font-size:1em;gap:.22em;letter-spacing:0;min-height:44px}
+ #paper #web:has(.rvComposing) .site-mark{width:28px;height:28px}
+ #paper #web:has(.rvComposing) .site-title small{display:none}
+ #paper #web:has(.rvComposing) .site-mast>nav{width:100%;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));display:grid;gap:0}
+ #paper #web:has(.rvComposing) .site-mast>nav button{padding:.06em 0;min-height:44px;line-height:1.36}
+ #paper #web:has(.rvComposing) .sheet{padding-block-start:.18em}
+ #paper #r-release:has(.rvComposing)>h1{font-size:1.04em;line-height:1.36;padding-left:.26em;margin-bottom:0}
+}
+@container decision (max-width:14em){
+ .rvLeaf header{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:.15em}
+ .rvLeaf header>span{display:contents}
+ .rvLeaf header b{line-height:1.34;margin:0;word-break:keep-all;text-wrap:balance}
+ .rvLeaf header [data-rv-print]{grid-area:1/2;width:100%;height:auto}
+ .rvLeaf header strong{grid-column:1/-1;line-height:1.36;font-size:1em}
+ #web .rvLeaf .rvClipButton{margin:.1em 0;padding:.1em .22em}
+}

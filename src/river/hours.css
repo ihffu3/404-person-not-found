@@ -1,0 +1,46 @@
+/* 街道与室内的三张分时小相。 */
+#river #rvHeader .rvTimeKey{pointer-events:auto;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:.28em;line-height:1.3;padding:.28em .52em;text-shadow:none;font:inherit;font-weight:700;letter-spacing:0;background:#fff0bd;color:#493152;border:1px solid #ac7142;border-radius:2px;box-shadow:0 2px #ad7246;white-space:nowrap;min-height:2em;margin:0 0 2px}
+#rvHeader .rvTimeKey::before{content:"";display:inline-block;background:#eeba4e;border:1px solid #7d403c;box-shadow:inset -.24em -.16em #fff4d2;border-radius:50%;width:.78em;height:.78em}
+#rvHeader .rvTimeKey:focus-visible{outline:3px solid #82bafe}
+#river #rvHeader .rvTimeKey:is(:hover,:active){color:#281b33;background:#fff8d6}
+#rvPanel.rvHours .rvBox{width:min(98%,53em)}
+#rvPanel.rvHours .rvHoursBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.1vw,16px);margin:.12em}
+#rvPanel.rvHours .rvHourCard{display:grid;grid-template-columns:minmax(0,1fr);padding:.31em;gap:.3em;min-width:0;background:#fff4d4;border:2px solid #94644d;color:#56373d;box-shadow:0 3px #9d6349;line-height:1.2}
+#rvPanel.rvHours .rvHourCard span{font-size:1.08em;font-weight:bold;padding:.17em}
+#rvPanel.rvHours .rvHourCard canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+#rvPanel.rvHours .rvHourCard[aria-pressed=true]{background:#276052;border-color:#55b091;color:#fff}
+#rvPanel.rvHours .rvHourCard[aria-pressed=true] span:before{content:"✓ ";font-size:.87em}
+#rvPanel.rvHours .rvHourCard:is(:hover,:focus-visible){outline:3px solid #ffc753;outline-offset:1px}
+.rvHourFoot{display:flex;flex-wrap:wrap;align-items:center;margin-top:.85em;gap:.64em;line-height:1.5}
+.rvHourFoot small{flex:1 1 12em;font-size:.91em}
+@media(max-width:560px) and (min-height:460px){
+ #rvPanel.rvHours .rvHoursBoard{grid-template-columns:minmax(0,1fr)}
+ #rvPanel.rvHours .rvHourCard{grid-template-columns:minmax(0,1.7fr) minmax(4.4em,1fr);align-items:center;text-align:center}
+}
+@media(max-width:420px){
+ #river #rvHeader .rvTimeKey{font-size:14px;min-height:32px;padding:.24em .35em}
+}
+@media(max-height:450px){
+ #rvPanel.rvHours .rvHourCard canvas{max-height:27vh;object-fit:contain}
+ #rvPanel.rvHours .rvHourCard span{font-size:15px}
+ .rvHourFoot{margin-top:.6em;font-size:15px}
+}
+@media(forced-colors:active){#rvPanel.rvHours .rvHourCard[aria-pressed=true]{border:2px solid Highlight}}
+#rvPanel.rvHours .rvHourName{display:inline-block;vertical-align:middle;font-size:.82em;line-height:1.45;margin-inline-start:.5em;padding:.05em .52em;background:#ffe0a6;border:1px solid #a25439;color:#672837;box-shadow:1px 1px #994a39;transform:rotate(-3deg)}
+#rvPanel.rvHours .rvMeetHere{display:block;margin-top:.33em;font-size:.88em;line-height:1.45}
+#rvPanel.rvHours .rvHourFriends{display:flex;align-items:center;gap:.42em;flex-wrap:wrap;margin:0 .15em .72em;font-weight:bold}
+#rvPanel.rvHours .rvHourFriends button[aria-pressed=true]{background:#276052;border-color:#55b091;color:#fff}
+@media(max-width:560px){
+ #rvPanel.rvHours .rvHourName{display:block;width:fit-content;margin:.28em auto 0;padding-inline:.22em}
+ #rvPanel.rvHours .rvHourCard span{font-size:min(1em,5vw);white-space:normal}
+ #rvPanel.rvHours .rvHourFriends{font-size:min(1em,5.4vw)}
+}
+@media(max-width:430px),(max-height:450px){
+ .rvHourFoot,.rvHourFoot small{font-size:min(1em,5.25vw,18px);gap:.46em}
+}
+@media(max-height:450px){
+ #rvPanel.rvHours .rvHourFriends{font-size:17px;margin-bottom:.52em}
+ #rvPanel.rvHours .rvHourFriends+.rvHoursBoard canvas{max-height:22vh}
+ #rvPanel.rvHours .rvMeetHere{margin-top:.08em}
+ .rvHourFoot{font-size:15px}
+}

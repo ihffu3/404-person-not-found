@@ -1,0 +1,63 @@
+/* 西巷纸上放映室。放映机与刻度卡用正文容器决定是否并排。 */
+@container (min-width:43em){
+ #r-grtDesk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.55em;padding-block:.68em}
+ #r-grtDesk>h1,#r-grtDesk>.by{margin:0}
+ #r-grtDesk>:not(.by,h1){grid-column:1/-1}
+ #r-grtDesk>.quote-text{margin:.32em 0}
+ #r-grtDesk .grt-desk{margin:.28em 0}
+}
+.grt-desk{container-type:inline-size;border:1px solid #7087ae;padding:.68em;background:#182545;box-shadow:inset 0 1px #a8c7dc55;margin-block:.7em;color:#f1edff}
+.grt-table{display:grid;grid-template-columns:minmax(0,1fr) min(17em,39%);align-items:center;gap:.78em}
+.grt-machine{min-width:0;max-width:40em;justify-self:center;width:100%;background:#364578;border:2px solid #9dadc9;border-color:#92a6d2 #121736 #121736 #92a6d2;padding:.4em .55em .28em}
+.grt-heading,.grt-lever,.grt-ask{display:flex;align-items:center;gap:.42em;justify-content:space-between}
+.grt-heading,.grt-ask{flex-wrap:wrap}
+.grt-heading{font-size:.9em;color:#e3f5fc;margin-bottom:.36em}
+.grt-heading span{font-variant-numeric:tabular-nums;color:#ffe394}
+.grt-screen{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #131a34;box-shadow:0 2px #62739c}
+.grt-lever{margin-top:.35em}
+.grt-lever input{min-width:0;flex:1;width:0;height:2.35em;accent-color:#ffcb72;cursor:ew-resize}
+.web .grt-lever .tool{font-size:.9em;padding:.25em .58em;min-height:36px}
+.web .grt-lever .tool[aria-disabled=true]{color:#b6bad4;background:#232f54;box-shadow:none;cursor:default;border-color:#626f93}
+.web .grt-panel{padding:.68em .65em;color:#4d3434;background:repeating-linear-gradient(0deg,#e6c99955 0 1px,transparent 1px 1.55em),#fdf1d2;box-shadow:3px 3px #101638}
+.grt-panel>b{letter-spacing:.16em;color:#944230}
+.grt-tools{min-width:0}
+.grt-rule{display:flex;align-items:flex-end;justify-content:space-between;height:3.5em;border-bottom:2px solid #6c4953;padding-inline:.4em;margin:.2em 0 .52em;background:#f8deaa}
+.grt-rule i{width:2px;height:.82em;background:#6c4953;position:relative}
+.grt-rule i:nth-child(odd){height:1.44em}
+.grt-rule .grt-red:before{content:"";position:absolute;top:-1.1em;left:50%;transform:translateX(-50%);width:.72em;height:.72em;background:#b93832;box-shadow:inset -.13em -.13em #822030;border-radius:50%}
+.grt-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.28em;margin-top:.42em}
+.web .grt-options .grt-pitch{padding:.38em .16em;min-height:38px;font-size:.94em;color:#303153;background:#fff6dc;border:1px solid #8e7560;font-weight:700;white-space:nowrap;cursor:pointer}
+.web .grt-options .grt-pitch[aria-pressed=true]{background:#97382e;color:#fffaf3;border-color:#772b36}
+.grt-options .grt-pitch[aria-pressed=true]::before{content:"✓ "}
+.web .grt-options .grt-pitch:hover:not([aria-pressed=true]){background:#e7ac6c;color:#372342}
+.web .grt-options .grt-pitch[aria-pressed=true]:hover{background:#712c26}
+.web .grt-options .grt-pitch:focus-visible{outline:3px solid #182b83;outline-offset:1px}
+.web .grt-options .grt-pitch:active:not(:disabled){box-shadow:inset 1px 2px #57301999}
+.web .grt-say{margin:.55em 0 0;color:#f8edc8;font-size:.96em;line-height:1.6}
+.grt-ask,.grt-gift{margin-top:.6em;padding-top:.55em;border-top:1px dashed #869ac1}
+.grt-ask b{margin-right:auto}
+.grt-gift b{color:#ffda94}
+.web .grt-answer{padding:.58em .8em;margin-top:.65em;border:1px dashed var(--w-edge);background:var(--w-tint);color:var(--w-ink)}
+.web .grt-answer p{margin:.3em 0}
+.grt-answer .jump+.jump{margin-left:.65em}
+@container(max-width:32em){
+ .grt-table{grid-template-columns:minmax(0,1fr)}
+ .grt-rule{height:2.8em}
+ .grt-panel>b{margin-right:.55em}
+ .grt-ask{justify-content:flex-start}
+}
+@container(max-width:15em){
+ .grt-machine,.web .grt-panel{padding:.32em}
+ .grt-lever{gap:.18em}
+ .web .grt-lever .tool{padding:.22em .31em}
+ .grt-options{gap:.2em}
+ .web .grt-options .grt-pitch[aria-pressed=true]::before{content:none}
+ .web .grt-options .grt-pitch[aria-pressed=true]{border-bottom:.16em solid #f9b92d}
+ .web .grt-options .grt-pitch{padding:.32em 0;font-size:.82em}
+ .grt-rule{padding-inline:.16em}
+ .grt-rule .grt-red:before{width:.53em;height:.53em;top:-.86em}
+}
+@media(forced-colors:active){
+ .grt-rule i,.grt-rule .grt-red:before{background:CanvasText;forced-color-adjust:none}
+ .grt-options button[aria-pressed=true]{outline:2px solid Highlight}
+}

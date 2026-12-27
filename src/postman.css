@@ -1,0 +1,113 @@
+.postTabs,.postWays,.postPicks{display:flex;flex-wrap:wrap;align-items:center;gap:.45em;margin:.55em 0 1em}
+.postTabs{border-bottom:1px solid #7784a8;padding-bottom:.65em}
+.post-inbox{container-type:inline-size}
+.post-inbox .postTabs .tool:first-child{margin-inline-end:auto}
+.post-inbox .postTabs .tool{max-width:100%;text-wrap:balance}
+.postTabs .tool[aria-pressed=true]{border-color:#494879;background:#474679;color:#fff9d8;box-shadow:inset 1px 1px #2b2d62}
+.postHint,.postWait{font-size:.94em;color:#4d4560;padding:.45em .15em;margin:0 0 .4em}
+.post-sort{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.46em .65em;background:#e7e9fa;color:#363052;padding:.64em .72em;margin:.3em 0 .8em;border-block:1px solid #959ac3}
+.post-sort label{font-weight:700}
+#post-term{font:inherit;min-width:0;width:100%;padding:.38em .45em;border:1px solid #68678b;background:#fffef6;color:#342b4e;box-shadow:inset 2px 2px #b9bad2}
+#post-term:focus-visible{outline:2px solid #50379d;outline-offset:1px}
+.post-sort .jump{color:#413084;text-underline-offset:.2em}
+.post-sort .jump:hover{color:#7d2647;background:#fff0ba}
+.post-kinds,.post-miss{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.38em}
+.post-miss{background:#fff3cf;padding:.36em .54em;line-height:1.55}
+.post-kinds .tool{padding:.28em .68em;min-height:2em}
+.post-kinds .tool[aria-pressed=true]{background:#474679;border-color:#383363;color:#fffef2}
+.post-count{font-size:.93em;color:#4f486e;margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .post-sort{padding:.46em;gap:.36em .45em;grid-template-columns:minmax(0,1fr) auto}
+ .post-sort label{grid-column:1/-1}
+ .post-kinds .tool{padding:.22em .34em}
+}
+.postRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5em),1fr));gap:.54em;align-items:stretch}
+.postRow,.postPick{display:flex;align-items:center;gap:.78em;background:#fffef2;color:#302842;border:1px solid #9b91b8;box-shadow:inset -2px -2px #e3dceb,inset 2px 2px #fff;text-align:left;line-height:1.5;padding:.65em .72em;overflow-wrap:anywhere}
+.postRow:hover,.postPick:hover{background:#ffedb9;border-color:#79608f}
+.postRow:focus-visible,.postPick:focus-visible,.postGo:focus-visible{outline:3px solid #4636af;outline-offset:1px}
+.postRow:active,.postPick[aria-pressed=true]{background:#e5fff0;color:#124e52;border:1px solid #186460;box-shadow:inset 2px 2px #80b99e,inset -2px -2px #d2f1e0}
+.postRow>span{min-width:0;flex:1}
+.postRow b{display:flex;flex-wrap:wrap;column-gap:.8em;align-items:baseline;color:#392c77}
+.postRow b small,.postMark small{font-weight:400;color:#655574}
+.postRow b .postNew{color:#942947;font-weight:bold}
+.postRow>span>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis;overflow:hidden}
+.post-story-group{display:contents}
+.postRows .post-reply{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25em .62em;align-content:start}
+.post-reply .post-story,.post-received{grid-column:1/-1}
+.post-reply .post-story{color:#25437d;padding-bottom:.17em;border-bottom:1px dashed #c0b3bf}
+.postRow.post-reply>span>span{display:block;overflow:visible}
+.post-received{font-variant-numeric:tabular-nums;color:#70516a;line-height:1.45;font-size:.88em}
+.post-received time span{white-space:nowrap}
+.post-received time::after{content:" 收"}
+/* 夹在旧帖正文下的邮戳沿用本站墨色，照相簿、信箱和实物回条各用原来的纸面。 */
+.web article>.post-received[data-echo-target]{
+ color:inherit;display:flex;align-items:baseline;flex-wrap:wrap;gap:.08em .65em;
+ border-top:1px dashed currentColor;padding-top:.32em;margin-top:.48em;overflow-wrap:anywhere
+}
+.web article>.post-received[data-echo-target] time{max-width:100%}
+.web article>.post-received[data-echo-target] time::after{content:"\a0收"}
+/* 卡片的浅色纸底与深色站点不同，专属回条只跟随卡内的正文。 */
+.web [data-echo-target] small.post-received{display:block;color:inherit}
+.post-pages{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.36em;justify-content:center}
+.postRows+.post-pages{margin:.8em auto 0}
+.post-pages :is(select,.tool){min-width:0;max-width:100%;min-height:2em;padding:.12em .55em;font:inherit;white-space:nowrap}
+.post-pages select{border:1px solid #6b6b96;background:#fffef2;color:#31234f;font-variant-numeric:tabular-nums}
+.post-pages :focus-visible{outline:2px solid #50379d;outline-offset:2px}
+.post-inbox [hidden]{display:none}
+@container(max-width:17em){
+ .post-inbox>h1{font-size:1.12em;margin:0 0 .3em}
+ .post-inbox .postTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:.2em;margin:.2em 0;padding-bottom:.24em}
+ .post-inbox .postTabs .tool{width:100%;font-size:.88em;line-height:1.4;text-wrap:wrap;padding:.14em .08em}
+ .postTabs .tool:last-child{grid-column:1/-1}
+ .post-sort{grid-template-columns:minmax(0,1fr) auto;padding:.28em}
+ .post-sort label,.post-count span{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+ #post-term{padding:.16em .21em}
+ #post-term::placeholder{font-size:.85em}
+ .post-count{font-size:.86em}
+ .postRow.post-reply{padding:.42em;gap:.2em}
+ .post-pages{gap:.23em}
+ .post-pages :is(select,.tool){padding-inline:.25em;font-size:.92em}
+}
+@container(max-width:11.5em){
+ .post-inbox .postTabs .tool{font-size:.82em}
+ .post-pages{gap:.1em}
+ .post-pages :is(select,.tool){padding-inline:.08em;font-size:.79em}
+ .post-sort{padding:.22em .08em;gap:.18em}
+}
+.postNote{color:#412f48;margin:.8em 0;padding:.78em 1em;width:100%;background:repeating-linear-gradient(120deg,#b14b5f 0 7px,#fff6e4 7px 14px,#447a9b 14px 21px,#fff6e4 21px 28px) left top/100% 4px no-repeat,#fff9e9;border:1px solid #9e7f69;box-shadow:2px 3px #3c15461a;overflow-wrap:anywhere;text-align:left}
+.postNote .postMark{display:flex;gap:.66em;align-items:center}
+.postMark small{display:block}
+canvas[data-post-stamp]{image-rendering:pixelated;width:54px;height:48px;flex:0 0 54px}
+#postForm{container-type:inline-size}
+.postPicks{gap:8px;margin:.5em 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.postPicks:has(>:nth-child(4)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.postPicks .postPick{min-width:0;padding-inline:.2em;text-wrap:balance}
+@container(max-width:34em){.postPicks:has(>:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:15.5em){.postPicks:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:10em){.postPicks .postPick{padding-inline:0}.postPicks .postPick span{font-size:.88em}}
+.postPick{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.2em;padding:.35em .4em;text-align:center;min-width:4.5em;line-height:1.4}
+.postLine{margin:.5em 0;padding:.32em 0 .32em .72em;border-left:3px solid #cb6f56}
+.postNote > .postLine:focus{outline:2px solid #856030;outline-offset:1px;background:#fff0bc}
+.postNote .postLine small,.postNote .postMark small{color:#654856}
+.postNote .postGo{color:#174f83;font-weight:bold}
+.postNote .choices .jump{color:#66345b}
+.postNote .choices .jump:hover{background:#ffedb9}
+.postLine small{color:#725457;margin-left:.8em;font-size:.87em}
+.postLine p{margin:.12em 0;color:#31283a;line-height:1.72;white-space:pre-wrap}
+.postMe{border-left-color:#65939b}
+.postMe b{color:#226268}
+.postGo{display:block;font-weight:bold;line-height:1.6;background:transparent;text-align:left;border:none;text-decoration:underline;text-underline-offset:.2em;color:#174f83;padding:.25em .92em}
+.postGo:hover{color:#812453;background:#fff0c9}
+.postNote .choices{margin-bottom:.15em}
+#postExample{display:block;line-height:1.6;color:#50425e;margin:.35em 0 .65em}
+@media(max-width:540px){.postRows{grid-template-columns:1fr}.postNote,.postRow{padding:.55em}.postMark small{font-size:.84em}.postPick{min-width:62px}.postPicks{gap:5px}.postPick span{font-size:.88em}.postRow{gap:.55em}}
+/* 大字号窄窗把空白让给正文，保留玩家选的字号。 */
+@container (max-width:13em){
+ .web .sheet > .postNote{width:auto;margin-inline:calc(4px - var(--w-gutter));padding:.28em .16em}
+ .postNote .postLine{margin:.2em 0;padding:.1em .12em;line-height:1.4}
+ .postNote .postLine p{margin:.1em 0;line-height:1.4}
+ .postNote .postLine small{margin-left:.3em}
+ .postNote .postGo{padding:.12em .18em;line-height:1.35}
+ .postNote .choices{margin-top:.25em;gap:.26em}
+ .postNote .choices .primary{padding:.24em .3em}
+}

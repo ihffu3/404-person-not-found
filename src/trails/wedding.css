@@ -1,0 +1,74 @@
+.wedDesk,.wedArt,.wedEcho {
+  margin:.8em 0;
+  border:1px solid #782342;
+  color:#4e2639;
+  background:#ffefd7;
+  overflow-wrap:anywhere;
+  line-height:1.55;
+  container-type:inline-size;
+}
+.wedDesk canvas,.wedArt canvas,.wedEcho canvas {display:block;width:100%;max-width:100%;height:auto;image-rendering:pixelated}
+.wedArt {max-width:496px;margin:.8em auto}
+.wedArt figcaption {padding:.35em .68em;text-align:center}
+.wedHead,.wedRow,.wedNav {display:flex;align-items:center;flex-wrap:wrap;gap:.42em}
+.wedHead {
+  color:#fff7d8;
+  padding:.38em .8em;
+  border-block:3px double #ffbf72;
+  background:linear-gradient(115deg,#842340,#ac2339 55%,#722344);
+  justify-content:space-between;
+}
+.wedHead b {letter-spacing:.2em}
+.wedHead span {font-size:.88em}
+.wedWork {display:grid;align-items:start;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:.68em;padding:.68em}
+.wedStage,.wedRight {min-width:0}
+.wedStage {border:1px solid #813c36;background:#fffbe6;box-shadow:2px 2px 0 #cd975b}
+.wedStage .wedRow {justify-content:space-around;padding:.3em;gap:.25em}
+.wedStage b {color:#722344;font-size:.9em}
+.wedDesk .wedBtn,.wedDesk .wedSweet {
+  font:inherit;
+  line-height:1.45;
+  color:#5d2639;
+  background:#fff9df;
+  min-height:32px;
+  max-width:100%;
+  min-width:0;
+  padding:.28em .6em;
+  border:1px solid #995340;
+  box-shadow:inset 1px 1px 0 white,1px 1px 0 #bd896e;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.wedRight {display:grid;gap:.52em}
+.wedNote {padding:.5em .65em;color:#602039;background:#fffbe6;border-left:4px solid #bb2846}
+.wedTray {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42em}
+.wedTray+.wedRow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.wedDesk .wedSweet {display:flex;flex-wrap:wrap;gap:.15em .35em;align-items:center;justify-content:center;font-size:.93em;padding:.24em .3em}
+.wedSweet canvas {width:66px}
+.wedDesk [aria-pressed=true],.wedDesk [data-act=wedGive],.wedDesk [data-act=wedSave] {
+  color:#fff9dc;
+  background:#8a203f;
+  border-color:#7b1434;
+  box-shadow:inset 0 0 0 1px #ffc775;
+}
+.wedDesk .wedBtn:hover,.wedDesk .wedSweet:hover {text-decoration:underline}
+.wedDesk button:focus-visible,.wedEcho button:focus-visible {outline:3px solid #0d5180;outline-offset:2px;z-index:3}
+.wedNav {border-top:1px dashed #c58e65;padding:.43em .8em;gap:.3em .85em}
+.wedDesk .jump,.wedEcho .jump {font-size:.94em;color:#1b4d7a;white-space:normal;text-align:left;line-height:1.6;min-height:28px}
+.wedGift,.wedEcho {display:flex;gap:.75em;align-items:center;flex-wrap:wrap;padding:.6em;background:#fff6e2}
+.wedGift {border-top:3px double #bf785b}
+.wedGift canvas,.wedEcho canvas {flex:1 1 12em;width:45%;max-width:min(248px,100%);margin-inline:auto}
+.wedGift>div,.wedEcho>div {flex:1 1 14em;min-width:0}
+.wedGift p,.wedEcho p {margin:.3em 0;line-height:1.5}
+@container (max-width:42em) {
+  .wedWork {grid-template-columns:minmax(0,1fr)}
+  .wedStage {width:min(100%,27em);margin-inline:auto}
+  .wedTray {grid-template-columns:repeat(auto-fit,minmax(min(100%,7.7em),1fr))}
+}
+@container (max-width:22em) {
+  .wedWork {padding:.4em;gap:.5em}
+  .wedHead,.wedNav {padding:.36em}
+  .wedDesk .wedBtn {padding:.25em .4em}
+  .wedTray {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wedStage b {order:-1;width:100%;text-align:center}
+}

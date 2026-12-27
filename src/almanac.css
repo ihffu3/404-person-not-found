@@ -1,0 +1,80 @@
+/* 栖川晚报 · 合订本日历 */
+.alc-book{container-type:inline-size;--alc-red:#862621;--alc-rule:#baa584;--alc-sheet:#fffcf1;color:#392f25;line-height:1.55;overflow-wrap:anywhere}
+.alc-book *{min-width:0;box-sizing:border-box}
+.alc-book :is(h1,h2,h3,p){margin:0}
+.alc-head,.alc-tools,.alc-exact,.alc-legend,.alc-pages,.alc-foot,.alc-bundle h3,.alc-ledger h2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35em}
+.alc-head{border-bottom:4px double var(--alc-red);padding:.45em .1em;color:var(--alc-red)}
+.alc-book .alc-head h1{font:900 1.68em/1.25 STKaiti,KaiTi,var(--w-song);letter-spacing:.1em}
+.alc-head span{font-weight:bold}
+.alc-tools{justify-content:flex-start;padding:.58em 0;margin-bottom:.85em;border-bottom:1px solid var(--alc-rule)}
+.alc-tools span,.alc-guide,.alc-calendar small,.alc-list p,.alc-book footer,.alc-legend,.alc-exact span{font-size:.89em;color:#6b523f}
+.alc-tools span{margin-left:auto}
+.alc-book :is(select,button){color:inherit;max-width:100%;font:inherit;white-space:normal;line-height:1.35}
+.alc-book :is(.alc-btn,select){background:linear-gradient(#fffef8,#f3e7ce);border:1px solid #a89271;border-radius:0;padding:.25em .48em}
+.alc-book select{padding:.22em .1em;min-height:1.95em}
+.alc-book .alc-btn[aria-pressed=true]{background:var(--alc-red);color:#fff8df;border-color:var(--alc-red);font-weight:700}
+.alc-book #alcMain::before{content:"□ ";font-weight:bold}
+.alc-book #alcMain[aria-pressed=true]::before{content:"☑ "}
+.alc-book button:disabled{opacity:.48;cursor:default}
+.alc-spread{display:grid;grid-template-columns:minmax(19em,37%) minmax(0,1fr);align-items:start;gap:1em 1.25em;grid-template-rows:auto 1fr}
+.alc-calendar{background:var(--alc-sheet);border:1px solid var(--alc-rule);padding:.62em;box-shadow:0 3px 0 -1px #e1d1ad,0 4px 0 -1px var(--alc-rule)}
+.alc-mode,.alc-turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25em}
+.alc-month{display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr) auto;gap:.2em;align-items:center;margin:.5em 0}
+.alc-month select{width:100%}
+.alc-month button{padding-inline:.3em}
+.alc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;border-block:1px solid var(--alc-rule);gap:1px;background:#e7dac1}
+.alc-grid>span{background:#f9f0d9;font-weight:bold}
+.alc-grid>:nth-child(7n+1),.alc-grid>:nth-child(7n){color:var(--alc-red)}
+.alc-book .alc-day{background:#fdf9eb;color:#6a5d4f;position:relative;min-height:2.1em;padding:.16em 0 .3em;border:none;font-family:Georgia,serif;font-variant-numeric:tabular-nums}
+.alc-book .alc-day.alc-ink{font-weight:bold;background:#fffefb}
+.alc-ink::after,.alc-legend i{display:inline-block;width:.65em;height:.2em;background:#962e26}
+.alc-ink::after{content:"";position:absolute;bottom:.18em;left:calc(50% - .325em)}
+.alc-book .alc-day[aria-pressed=true]{background:#962e26;color:white}
+.alc-day[aria-pressed=true]::after{background:#fff0ac}
+.alc-legend{margin:.45em 0}
+.alc-legend i{vertical-align:middle}
+.alc-calendar small{display:block;margin-top:.45em}
+.alc-list{grid-column:1;align-self:start;padding:.5em 0;border-top:3px double var(--alc-rule)}
+.alc-list h3,.alc-note h3{font-size:1em;color:var(--alc-red)}
+.alc-list div,.alc-blank div,.alc-note div{display:flex;flex-wrap:wrap;gap:.3em .55em;margin-top:.45em}
+.alc-list button,.alc-book .alc-ref,.alc-bundle button.alc-btn{color:var(--alc-red);background:transparent;border:none;border-bottom:1px dotted currentColor;padding:.2em 0}
+.alc-ledger{grid-column:2;grid-row:1/3}
+.alc-ledger h2{font-size:1.35em;line-height:1.38;color:var(--alc-red);border-top:3px solid var(--alc-red);border-bottom:1px solid var(--alc-rule);padding:.25em 0;scroll-margin:.4em}
+.alc-ledger h2 small{font-size:.7em;font-weight:400}
+.alc-note{padding:.55em .7em;margin:.55em 0;background:#f5e8d1;border-left:3px solid var(--alc-red)}
+.alc-note p{margin-top:.15em}
+.alc-note div{gap:.25em 1em;margin-top:.1em;font-size:.95em}
+.alc-bundle h3{font-size:1em;background:#f1e4c8;padding:.2em .55em;margin-top:.65em}
+.alc-bundle h3 span{font-size:.86em;font-weight:400}
+.alc-book .alc-entry{display:grid;width:100%;text-align:left;padding:.55em .45em;border:0;border-bottom:1px dashed var(--alc-rule);border-radius:0;background:none;gap:.15em}
+.alc-entry .alc-meta{font-size:.88em;color:#66513f}
+.alc-meta time{font-variant-numeric:tabular-nums;font-weight:bold}
+.alc-entry[aria-current=true]{background:#f8e6b6;box-shadow:inset 3px 0 var(--alc-red)}
+.alc-meta em{background:var(--alc-red);color:white;padding:.12em .28em;font-style:normal}
+.alc-book button:enabled:hover{background:#f3dbb1;color:#631c18;text-decoration:underline}
+.alc-book :is(select,button,h2,h3):focus-visible{outline:2px solid #104d76;outline-offset:-2px}
+.alc-book .alc-day:focus-visible{outline-offset:1px;z-index:1}
+.alc-exact,.alc-pages,.alc-foot,.alc-blank{margin:.72em 0}
+.alc-book footer{padding-top:.6em;border-top:3px double var(--alc-rule)}
+@container (max-width:40em){
+ .alc-spread{display:flex;flex-direction:column}
+ .alc-spread>*{width:100%}
+ .alc-calendar{max-width:27em;margin:auto}
+ .alc-tools span{margin-left:0}
+ .alc-head span{display:none}
+}
+@container (max-width:20em){
+ .alc-calendar{padding:.28em}
+ .alc-month{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .alc-month label{grid-row:1}
+ .alc-grid .alc-day{font-size:.93em;min-height:2.15em}
+ .alc-month button,.alc-mode button,.alc-turn button{padding-inline:.05em}
+ .alc-book .alc-head h1{font-size:1.45em}
+ .alc-legend button{padding-inline:.15em}
+}
+@container (max-width:13em){
+ .alc-grid .alc-day{font-size:.83em}
+ .alc-calendar{border:0;padding:0}
+ .alc-month,.alc-turn,.alc-mode{grid-template-columns:1fr}
+ .alc-month label{grid-row:auto}
+}

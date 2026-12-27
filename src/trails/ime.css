@@ -1,0 +1,56 @@
+/* 机房字条，模拟窗口和候选条，不截取网页之外的按键。 */
+.ime-game,.ime-back,.ime-photo{container-type:inline-size;max-width:49em;margin:.8em auto;padding:.65em;background:#e3ebda;color:#183657;border:1px solid #334b5a;box-shadow:inset 2px 2px #fffeef,inset -2px -2px #92a1a3;font-family:var(--w-sans);overflow-wrap:anywhere;line-height:1.48}
+.ime-game *,.ime-back *,.ime-photo *{min-width:0;box-sizing:border-box}
+.ime-game :is(h3,p),.ime-photo figcaption,.ime-back p{font-size:1em;line-height:1.55;text-align:left;text-indent:0;margin:.36em 0}
+.ime-game canvas,.ime-back canvas,.ime-photo canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+.ime-photo canvas{width:100%;max-width:36em;margin:auto}
+.ime-title,.ime-spell,.ime-pages,.ime-acts,.ime-caps,.ime-links,.ime-row{display:flex;align-items:center;flex-wrap:wrap;gap:.38em}
+.ime-title{background:linear-gradient(90deg,#1a3875,#3167a7);color:white;padding:.3em .5em}
+.ime-title span,.ime-caps b{background:#fff3ce;color:#9f3b21;padding:.06em .32em;font-weight:bold}
+.ime-game .ime-title small{margin-left:auto;color:#fff5d9}
+.ime-case{display:grid;grid-template-columns:1fr;gap:.42em;margin:.5em 0}
+.ime-guide{display:flex;align-items:center;gap:.8em}
+.ime-guide canvas{width:min(65%,25em)}
+.ime-edit{padding:.58em;background:#fffdf1;border:2px inset #a4b8c9}
+.ime-game p.ime-line{margin:0 0 .45em;font-weight:700}
+.ime-game .ime-key,.ime-back .ime-key{background:#f9f7e8;color:#23416b;border:1px solid #5b708a;box-shadow:inset 1px 1px white,inset -1px -1px #b5b8b4;padding:.24em .55em;font:inherit;line-height:1.35;white-space:normal;border-radius:0}
+.ime-game .ime-key[aria-pressed=true],.ime-back .ime-key[aria-pressed=true],.ime-game .ime-key[data-act=imeCheck],.ime-game .ime-key[data-act=imeKeep]{background:#244b8c;color:#fffadb;border-color:#152d59}
+.ime-line .ime-key{margin:.15em .2em;color:#174699;background:#d8eeff;border-color:#a4c6d2;box-shadow:none;border-bottom:2px solid #285088}
+.ime-strip{background:#e3f1ff;border:2px solid #436097;box-shadow:2px 2px #c4c2af;padding:.36em .5em}
+.ime-spell{justify-content:space-between;color:#1e3962;border-bottom:1px solid #a1bdd7;padding-bottom:.26em}
+.ime-spell b{font:700 1.05em/1.2 Consolas,monospace}
+.ime-spell i{border-left:2px solid #ca453d;margin-left:.12em}
+.ime-spell .ime-key{font-size:.93em;background:#fff1c8;color:#7b311d}
+.ime-row{margin:.3em 0}
+.ime-strip .ime-row .ime-key{font-size:1.05em;font-weight:700;box-shadow:none;background:white;color:#14365c;border:1px solid #9cb7d7}
+.ime-strip .ime-row .ime-key:first-child{color:#af3826}
+.ime-pages{justify-content:flex-end;font-size:.88em}
+.ime-pages .ime-key{padding:.15em .45em}
+.ime-acts{margin:.45em 0}
+.ime-acts .ime-key{flex:1 1 auto}
+.ime-game .ime-key:disabled{opacity:.58}
+.ime-game .ime-key:enabled:hover,.ime-back .ime-key:enabled:hover{background:#ffdd95;color:#60271c}
+.ime-game button:focus-visible,.ime-back button:focus-visible{outline:2px solid #93375b;outline-offset:1px}
+.ime-game .ime-status{color:#6a3a24;background:#fff3cf;padding:.35em .55em;border-left:3px solid #c38954}
+.ime-game small,.ime-photo figcaption{font-size:.9em}
+.ime-gift{border-top:3px double #859969;margin-top:.6em;padding-top:.4em}
+.ime-gift h3{color:#7e3b34}
+.ime-maker{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.ime-maker canvas,.ime-back canvas{width:14em;margin:.4em 0}
+.ime-caps{background:#d9edfe;border:2px solid #6f87a9;padding:.4em;margin:.5em 0}
+.ime-links{gap:.3em 1em}
+.ime-links button{white-space:normal;text-align:left;text-decoration:underline}
+@container (max-width:31em){
+ .ime-guide{display:block}
+ .ime-guide canvas{width:100%;margin:auto}
+ .ime-game .ime-key,.ime-back .ime-key{padding:.3em .37em}
+}
+@container (max-width:20em){
+ .ime-edit,.ime-strip{padding:.35em}
+ .ime-game .ime-row{gap:.22em}
+ .ime-game .ime-row .ime-key{font-size:1em;padding:.32em .22em}
+ .ime-game .ime-key{padding-inline:.25em}
+ .ime-game p.ime-line{line-height:1.8}
+ .ime-pages{justify-content:space-between;font-size:.94em}
+ .ime-spell{align-items:flex-start}
+}

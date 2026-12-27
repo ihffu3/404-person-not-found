@@ -1,0 +1,42 @@
+.kal,.kal-note{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+ max-width:100%;width:min(100%,36em);margin:.35em auto .55em;
+ border:3px solid #292044;box-shadow:0 3px #aa685e;background:#20152f;color:#fff1cb;
+ font:inherit;font-family:"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;line-height:1.48}
+.kal canvas,.kal-note canvas{display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated}
+.kal canvas[tabindex]{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.kal canvas[tabindex]:active{cursor:grabbing}
+#paper .kal canvas:focus-visible{outline:3px solid #fff28f;outline-offset:-4px}
+.kal-side,.kal-note>div{
+ box-sizing:border-box;min-width:0;align-self:stretch;align-content:center;background:#fff3d8;
+ color:#332343;padding:.44em .55em .6em}
+#paper :is(.kal,.kal-note) b{display:block;margin:0;color:#791c45;font-weight:700;font-size:1.065em}
+#paper :is(.kal,.kal-note) p,#paper .kal-status{margin:.25em 0 .4em;color:#332343;font-size:1em;line-height:1.5}
+.kal-status span{display:block;color:#664560;font-weight:600;font-size:.94em}
+#web.qb-on .kal{width:100%}
+@container (min-width:38em){
+ #web.qb-on .kal{grid-template-columns:minmax(0,1.33fr) minmax(0,1fr)}
+}
+.kal-keys,.kal-letters{display:flex;gap:.27em .31em;flex-wrap:wrap;align-items:center}
+.kal-keys+.kal-keys{margin-top:.29em}
+.kal-letters{border-top:1px dashed #b68276;margin-top:.5em;padding-top:.29em;gap:0 .6em}
+#paper .kal button{min-width:0;max-width:100%;font:600 .99em/1.45 "Microsoft YaHei",sans-serif;
+ padding:.18em .52em;min-height:36px;color:#492b56;background:#fff9e9;border:1px solid #965763;
+ border-radius:2px;box-shadow:inset 0 -2px #edc78d;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
+#paper .kal .kal-rotate button,#paper .kal button.kal-go{
+ background:#493267;color:#fff0bb;border-color:#452449;box-shadow:inset 0 -2px #221a40}
+#paper .kal .kal-rotate button{flex:1}
+#paper .kal button:disabled{box-shadow:none;background:#eadbdb;color:#67465a;cursor:default}
+#paper .kal .kal-letters button,#paper .kal-note button{
+ background:#fff3d8;color:#752340;font-size:.97em;font-weight:500;min-height:30px;
+ line-height:1.46;padding:.09em .04em;box-shadow:none;border:none;text-decoration:underline;text-underline-offset:.2em}
+#paper .kal button:enabled:hover,#paper .kal-note button:hover{
+ background:#ffd891;color:#2d123c;box-shadow:none;transform:none;filter:none}
+#paper :is(.kal,.kal-note) button:focus-visible{outline:3px solid #8c204b;outline-offset:1px}
+@media(min-width:980px){
+ #web:not(.qb-on) .kal{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);width:min(100%,48em)}
+ .kal-note{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:550px),(pointer:coarse){
+ #paper .kal button,#paper .kal .kal-letters button,#paper .kal-note button{min-height:42px;padding:.14em .38em}
+ .kal-side{padding:.3em .35em .42em}
+}

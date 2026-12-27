@@ -1,0 +1,43 @@
+/* 让小物自己露在街面上，走近或聚焦时再露出名字。 */
+#rvSites :is([data-spot=toyBoat],[data-spot=toyRain],[data-spot=toyWheel],[data-spot=toyDisc]) {
+ --toy-gap:max(32px,min(5.6vw,10vh))
+}
+#rvSites [data-spot=toyBulbs] {--toy-gap:max(28px,min(4.8vw,8.6vh))}
+#rvSites :is([data-spot=toyBoat],[data-spot=toyRain],[data-spot=toyWheel],[data-spot=toyDisc]) span {
+ bottom:calc(50% + var(--toy-gap))
+}
+#rvSites [data-spot=toyBulbs].lower span {top:calc(50% + var(--toy-gap))}
+#rvSites :is([data-spot=toyBoat],[data-spot=toyRain],[data-spot=toyWheel],[data-spot=toyDisc],[data-spot=toyBulbs]) i {
+ visibility:hidden;position:absolute;top:calc(50% - var(--toy-gap) + 3px);width:8px;height:8px
+}
+#rvSites [data-spot=toyBulbs].lower i {top:calc(50% + var(--toy-gap) - 11px)}
+#rvSites :is([data-spot=toyBoat],[data-spot=toyRain],[data-spot=toyWheel],[data-spot=toyDisc],[data-spot=toyBulbs]):is(:hover,:focus-visible,.near) i {
+ visibility:visible
+}
+#rvPanel.rvStreetToy .rvBox {width:min(100%,560px)}
+#rvPanel.rvStreetToy .rvBody {
+ max-height:none;padding:clamp(10px,2vw,20px);text-align:center;line-height:1.45;
+ background:linear-gradient(#eddac4,#fff7e4 80%);overflow-wrap:anywhere;text-wrap:balance
+}
+.rvStreetToy canvas {
+ display:block;inline-size:min(100%,max(260px,calc((100dvh - 7em - 98px) * 16 / 9)));
+ max-inline-size:100%;block-size:auto;aspect-ratio:16/9;margin:auto;touch-action:pinch-zoom;
+ user-select:none;image-rendering:pixelated;cursor:grab;background:#282244;
+ box-shadow:0 0 0 2px #322442,0 3px #b89479
+}
+.rvStreetToy canvas:active {cursor:grabbing}
+.rvStreetToy canvas:focus-visible {outline:3px solid #006460;outline-offset:3px}
+#toyState {margin-block:.65em .1em;font-weight:bold;color:#493251}
+#toyHint {color:#485069;font-size:.93em}
+@media (orientation:landscape) and (max-height:490px) and (min-width:540px) {
+ #rvPanel.rvStreetToy .rvBox {width:min(100%,860px)}
+ #rvPanel.rvStreetToy .rvBody {
+  display:grid;grid-template-columns:minmax(228px,49%) minmax(0,1fr);
+  column-gap:clamp(14px,3vw,28px);align-content:safe center
+ }
+ .rvStreetToy canvas {
+  grid-row:1 / 3;align-self:center;inline-size:min(100%,max(228px,calc((100dvh - 120px) * 16 / 9)))
+ }
+ #toyState {align-self:end;margin-block:0 .2em}
+ #toyHint {align-self:start}
+}

@@ -1,0 +1,81 @@
+.rvListen .rvTapeKeys{display:flex;align-items:center;justify-content:center;gap:.55em;flex-wrap:wrap}
+.rvListen .rvTapeKeys>span{font:600 1em/1.2 Consolas,monospace;color:#ffdf9b;letter-spacing:.06em}
+#rvStory .rvListen .rvDate{font-size:min(1em,16px);letter-spacing:.1em}
+#rvStory .rvListen #rvSubtitle{margin:.32em auto .58em;max-width:25em;text-wrap:balance}
+#rvStory .rvListen .rvTapeKeys button{min-height:2.3em;padding:.2em .8em}
+@media (max-width:540px){#rvStory .rvListen #rvSubtitle{font-size:clamp(17px,5vw,21px)}}
+#r-show .rvNotice{line-height:1.82;color:var(--w-ink);font-size:max(17px,1.08em);font-weight:600}
+#paper .qr-case .rvAlternate small{font-size:max(14px,.92em)}
+#paper .qr-case .rvAlternate{box-shadow:none;margin-block:.65em}
+#paper .qr-case .rvAlternate b{font-size:1em}
+#paper .qr-case .rvBehind blockquote{white-space:pre-line;line-height:1.7}
+#paper .qr-case .qr-talk .reply .quote-text{user-select:text}
+#inside .inq-sort details{font-size:.94em;margin:.12em 0 .25em}
+#inside .inq-sort details summary{cursor:pointer;color:#5b406a}
+#inside .inq-sort details[open] summary{margin-bottom:.5em}
+#inside .inq-sort .rvCutline{margin:.18em 0 .25em;font-weight:600;color:#47313b;font-size:1.08em}
+#inside .inq-sort .rvCutline mark{background:#fff0ba;color:inherit}
+#inside .inq-sort fieldset:has([aria-pressed=true]){border-color:#418567;background:#f3faeb}
+/* 主线只在台面放当下能操作的实物，来处与全部原文保留在翻页下。 */
+#paper .qr-case .lead>h1{font-size:max(21px,1.5em);line-height:1.33;letter-spacing:.012em}
+#paper .qr-case .lead>.by{margin:.15em 0 .56em}
+#paper .qr-case .lead>.quote-text{font-size:max(16px,1.075em);line-height:1.75}
+#paper .qr-case .lead>.rvBehind>:is(.quote-text,.by){color:var(--w-ink);font-size:1em;margin:.5em 0}
+#paper .qr-case .lead>.rvBehind>.quote-text{user-select:text;white-space:pre-line}
+#paper .qr-case .ledger-check:has(.rvChanges){align-items:center;gap:.9em}
+#paper .rvChanges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em;min-width:0;padding:.6em;background:#f2e8d4;border:1px solid #a18e82;color:#422d41;box-shadow:2px 2px #79657633}
+#paper .rvChanges figure{margin:0;border:1px solid #bdaea4;padding:.25em .25em .38em;background:#fffdf6;box-shadow:1px 2px #79657640}
+#paper .rvChanges canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+#paper .rvChanges figcaption{font-size:max(13px,.86em);line-height:1.4;text-align:center}
+#paper .rvChanges time{display:block;color:#672d33;font-weight:bold;font-size:1.05em;margin-top:.34em;font-variant-numeric:tabular-nums}
+#paper .rvChanges kbd{grid-column:1/-1;justify-self:center;max-width:100%;overflow-wrap:anywhere;font:bold .94em/1.35 Consolas,monospace;color:#432d4d;background:#fff6c7;border:0;border-bottom:2px solid #c58a4d}
+#paper .rvChanges+.verdict>b{font-size:max(18px,1.15em);line-height:1.48}
+#paper .rvChanges+.verdict .choices{margin-top:.66em}
+#paper .relay-slip .rvFiled{margin:.32em 0 0;padding:.25em 0}
+#paper .relay-slip .rvFiled summary{color:#205548}
+#paper .relay-slip .rvFiled .relay-list{grid-template-columns:1fr}
+#paper .relay-slip .relay-check>button.primary{margin:.15em 0 .28em}
+#paper .relay-slip .relay-list li{overflow-wrap:anywhere}
+#paper .relay-slip .relay-list button{white-space:normal}
+#inside .rvSnap details{margin-top:.25em}
+#inside .rvSnap summary{font-size:max(.88em,13px);color:#614e66;cursor:pointer}
+#inside .rvSnap .scrap-top b{font-size:1.04em}
+#inside .rvReturn{margin:.7em auto 1em;color:#382848;max-inline-size:34em;line-height:1.8;font-size:max(16px,1.04em);padding-left:.9em;border-left:2px solid #baa1b0}
+#inside .rvReturn p{margin:.62em 0;font-size:inherit;line-height:inherit;color:inherit}
+#inside .rvReturn>div{color:#66313d;background:#fff0c4;font-weight:bold;padding:.36em .58em;border-left:3px solid #ba664a}
+#inside .rvReturn>div p{margin:0}
+#inside .rvReturn details{margin-top:.65em}
+#inside .rvReturn summary{cursor:pointer;line-height:1.6;font-size:.95em;color:#60466f}
+@container (max-width:30em){
+ #paper .rvChanges{gap:.3em;padding:.35em}
+ #paper .rvChanges time{font-size:1em}
+ #paper .rvChanges figure{padding:.16em;min-width:0}
+ #inside .rvReturn{padding-left:.5em}
+}
+.rvFragment{border:1px solid #9f7254;background:repeating-linear-gradient(#fff1c8 0 1.92em,#ddbf8c 1.92em 2em);line-height:2;display:grid;padding:.7em 1em;color:#3c2937;box-shadow:1px 2px #84544c}
+.rvFragment b{font:bold 1.24em/1.6 Consolas,monospace}
+.rvFragment i{font-style:normal;color:#62423b;text-shadow:1px 2px #fff7cb;letter-spacing:.05em}
+.rvTorn details{margin-top:1em;font-size:.9em;color:#64414a}
+/* 剪报上的两眼钉孔。原帖与图床不沿用这个遮罩。 */
+.rvClippingStaple{
+ display:inline-block;position:relative;color:#947654;font:700 1em/1.1 monospace;
+ text-decoration:none;vertical-align:baseline;white-space:nowrap
+}
+.rvClippingStaple::before{
+ content:"";position:absolute;z-index:1;left:6%;width:88%;height:.19em;top:38%;
+ transform:rotate(-9deg);border:1px solid #524339;
+ background:linear-gradient(#fff 35%,#b6ae9d 35%);box-shadow:1px 2px #a0845c;
+ pointer-events:none
+}
+.rvClippingStaple::after{
+ content:"";position:absolute;left:0;right:0;top:12%;height:80%;transform:rotate(-9deg);
+ background:radial-gradient(circle at 13% 50%,#553825 0 .18em,transparent .19em),
+   radial-gradient(circle at 87% 50%,#553825 0 .18em,transparent .19em);
+ pointer-events:none
+}
+#paper .rvStub{display:grid;gap:.25em;padding:.72em .85em;background:#fff6d4;color:#492d38;border-left:4px solid #bc7552;box-shadow:2px 2px #24142543}
+#paper .rvStub time{font-size:.92em;font-weight:500}
+#paper .rvHeadlineTrail{padding:0;margin:.8em 0;list-style:none}
+#paper .rvHeadlineTrail li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .75em;border-bottom:1px dashed #a4947b;padding:.25em 0}
+#paper .rvHeadlineTrail time{color:inherit;min-width:6em;font-size:.91em}
+#paper .rvHeadlineTrail li:first-child b{color:#823629}

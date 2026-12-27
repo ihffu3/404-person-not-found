@@ -1,0 +1,158 @@
+/* 八一八的街景、饭铃和灶间。图像保留整数像素，控件随阅读字号伸缩。 */
+.web .win-story {
+  container-type:inline-size; margin:.8em auto; min-width:0;
+  color:var(--w-ink); font-family:var(--w-sans); line-height:1.65
+}
+.web .win-story canvas {
+  display:block; width:100%; height:auto; image-rendering:pixelated; margin:auto
+}
+.web .win-note,.web .win-return {
+  font-size:.94em; margin:.62em 0; padding:.52em .72em; line-height:1.7;
+  color:var(--w-ink); background:var(--w-tint); border-left:.22em solid var(--w-link)
+}
+.web .win-film {
+  margin:.45em auto; max-width:520px; padding:.5em; border:1px solid #454871;
+  background:#0a1025; box-shadow:inset 0 0 0 2px #1a1932
+}
+.web .win-band,.web .win-scale {
+  display:flex; flex-wrap:wrap; gap:.18em .75em; justify-content:space-between;
+  align-items:baseline; padding:.16em .25em .41em; font:.87em/1.5 var(--w-mono),var(--w-sans); color:#acf2cf
+}
+.web .win-crop {position:relative; padding-bottom:2.65em}
+.web .win-grid {position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+.web .win-grid button {
+  display:flex; flex-direction:column; justify-content:flex-end; padding:0 .12em; border:0;
+  color:#b5f7cf; font:600 .95em/1.57 var(--w-sans); position:relative
+}
+.web .win-grid button span {
+  display:grid; place-content:center; height:2.37em; background:#202b40; border:1px solid #45647c
+}
+.web .win-grid button::before {
+  display:block; position:absolute; content:""; left:16%; width:68%; top:calc(42% - 1.11em);
+  height:calc(41% - 1.09em); border:2px dashed transparent; pointer-events:none
+}
+.web .win-grid :is(button:hover,button:focus-visible,button[aria-pressed=true])::before {
+  border-color:#faffbf; box-shadow:0 0 0 1px #22294d,inset 0 0 0 1px #22294d
+}
+.web .win-grid :is(button:hover,button[aria-pressed=true]) span {color:#151e29; background:#9cf1c4}
+.web .win-grid button[aria-pressed=true] span {text-decoration:underline; text-underline-offset:.16em}
+.web .win-log,.web .win-tuner,.web .win-studio {
+  padding:.79em .88em; color:#def8ff; background:#112b42; border:1px solid #54809a;
+  box-shadow:inset 0 0 0 2px #0a1b31
+}
+.web .win-log {max-width:31em; margin:auto}
+.web .win-log b,.web .win-studio>b {
+  display:block; font-size:.93em; letter-spacing:.04em; margin-bottom:.6em; color:#ffcb83
+}
+.web .win-log button {
+  width:100%; display:grid; grid-template-columns:minmax(7.5em,.85fr) minmax(0,1fr);
+  align-items:center; margin:.42em 0 0; padding:.4em .57em; text-align:left; background:#1c3e56;
+  border:1px solid #526f83; font:600 1em/1.5 var(--w-mono),var(--w-sans)
+}
+.web .win-log button:hover {border-color:#ffcb83}
+.web .win-log button[aria-pressed=true] {background:#ead99c; color:#1a3547; text-decoration:underline}
+.web .win-bars {
+  display:flex; gap:2px; align-items:center; height:2em; padding:.18em .24em;
+  background:#0b1e32; border-inline:1px solid #708b94
+}
+.web .win-bars i {flex:1; min-width:0; background:#ffae57}
+.web .win-meters {border:1px solid #62798c; color:#eaffea; background:#091f2b; line-height:1.6}
+.web .win-line {
+  display:grid; grid-template-columns:1fr .9fr repeat(3,1.15fr); align-items:center;
+  font-family:var(--w-mono),var(--w-sans); text-align:center; padding:.25em .05em
+}
+.web .win-line:first-child {color:#a5c3d0;font-size:.92em}
+.web .win-line:nth-child(even) {background:#133047}
+.web .win-line strong {color:#ffd38a; font-size:1.06em; letter-spacing:.02em}
+.web .win-meters[data-aligned=true] .win-line:not(:first-child) :nth-child(n+4) {
+  color:#9bf3bd; background:#123c41; text-decoration:underline; text-underline-offset:.18em
+}
+.web .win-scale {font-family:var(--w-sans); color:#dbeef4; margin-top:.6em; font-size:.94em}
+.web .win-scale output {color:#ffc478; font-weight:bold}
+.web .win-dial {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.52em; align-items:center
+}
+.web .win-dial input {
+  appearance:auto; min-width:0; width:100%; height:2em; cursor:ew-resize; margin:0;
+  accent-color:#ffb556; background:transparent; padding:0
+}
+.web .win-times {
+  display:grid; gap:.3em; grid-template-columns:repeat(auto-fit,minmax(min(8.1em,100%),1fr));
+  font:1em/1.55 var(--w-mono)
+}
+.web .win-times span {padding:.43em .4em; background:#091b2b; color:#b3d2dc; text-align:center}
+.web .win-times strong {color:#ffe5a5; font-size:1.08em}
+.web .win-answer {display:grid; gap:.36em; margin-top:.74em}
+.web .win-guess {
+  display:block; line-height:1.58; font-size:.96em; padding:.4em .65em .4em 2.2em; text-align:left;
+  background:#1d445d; color:#f0fbff; border:1px solid #588198; position:relative
+}
+.web .win-guess::before {position:absolute; left:.62em; top:.45em; content:"◇"; color:#ffce83}
+.web .win-guess:hover {background:#275573; border-color:#f6ba67}
+.web .win-guess[aria-pressed=true] {background:#ffe1ab; border-color:#fff1b5; color:#192f49}
+.web .win-guess[aria-pressed=true]::before {content:"◆"; color:#704338}
+.web .win-turn {
+  display:block; margin:.73em auto; background:#7b6754; border:1px solid #5f4b40;
+  padding:.74em 1em; width:min(100%,24em); box-shadow:inset 0 0 0 2px #b6a084
+}
+.web .win-tag {
+  max-width:26em; display:block; padding:.69em .9em; color:#52322a; font:1em/1.68 var(--w-song);
+  background:#fff5ce; border:1px dashed #91634d; outline:2px solid #ead9b1; box-shadow:2px 3px 0 #554132
+}
+.web .win-tag canvas {max-width:296px}
+.web .win-tag b,.web .win-tag span {display:block; margin:.42em 0 .08em}
+.web .win-tag b {font-size:1.16em; color:#833b2c}
+.web .win-tag .win-stamp {border-top:1px dashed #926554; padding-top:.56em; color:#9a3029; font-weight:bold}
+.web .win-flip {display:inline-block; margin-top:.78em; color:#fffcda; font-weight:bold; font-size:.93em}
+.web .win-turn:hover .win-flip {color:#ffdb94; text-decoration:underline}
+.web .win-turn:active {box-shadow:inset 2px 2px 0 #45352a}
+.web .win-gift {
+  display:grid; grid-template-columns:minmax(4em,7em) 1fr; align-items:center; gap:1em;
+  background:linear-gradient(115deg,#32305c,#162947); padding:1em; color:#fff4d5; border:1px solid #7b718b
+}
+.web .win-gift canvas {background:linear-gradient(#5d518b,#c78491 70%,#ffcf8a); border-bottom:4px solid #151737}
+.web .win-gift p {margin:.46em 0; line-height:1.65}
+@container (max-width:26em) {
+  .web .win-studio,.web .win-tuner,.web .win-log {padding:.55em .48em}
+  .web .win-dial {grid-template-columns:1fr 1fr}
+  .web .win-dial input {grid-column:1/-1; grid-row:1}
+  .web .win-line {font-size:.93em}
+  .web .win-gift {grid-template-columns:1fr; gap:.62em; padding:.72em}
+  .web .win-gift canvas {width:min(6em,100%)}
+  .web .win-turn {padding:.7em .76em}
+  .web .win-tag {padding:.55em}
+}
+@container (max-width:19.4em) {
+  .web .win-line {grid-template-columns:1fr .88fr repeat(3,1.2fr); font-size:.88em}
+  .web .win-log button {grid-template-columns:1fr; gap:.32em}
+  .web .win-film {padding:.26em}
+}
+@container (max-width:16.7em) {
+  .web .win-line {grid-template-columns:repeat(6,minmax(0,1fr)); padding:.25em .12em; line-height:1.48; border-bottom:1px solid #4e7088}
+  .web .win-line:first-child {display:none}
+  .web .win-line :nth-child(-n+2) {grid-column:span 3; color:#ffe7ba}
+  .web .win-line :first-child {text-align:right; padding-right:.33em}
+  .web .win-line :nth-child(2) {text-align:left; padding-left:.33em}
+  .web .win-line :nth-child(n+3) {grid-column:span 2}
+  .web .win-line :nth-child(n+3)::before {display:block; color:#b5d7eb; font:.9em/1.35 var(--w-sans)}
+  .web .win-line :nth-child(3)::before {content:"铃响"}
+  .web .win-line :nth-child(4)::before {content:"留言"}
+  .web .win-line strong::before {content:"试灯"}
+  .web .win-line strong {font-size:1em; letter-spacing:0}
+  .web .win-dial .tool {padding:.38em .23em}
+}
+@container (max-width:9.6em) {
+  .web .win-line {font-size:.84em}
+  .web .win-line :nth-child(n+3) {grid-column:1/-1}
+  .web .win-line :nth-child(n+3)::before {display:inline; margin-right:.5em}
+}
+@container (max-width:21em){
+  .web .win-studio{padding:.32em}
+  .web .win-studio>b{margin-bottom:.36em;line-height:1.4;letter-spacing:0}
+  .web .win-studio .choices{margin-block:.28em;gap:.32em}
+  .web .win-times{grid-template-columns:repeat(2,minmax(0,1fr));gap:.24em}
+  .web .win-times span{padding:.16em .12em;line-height:1.33}
+  .web .win-times strong{display:block}
+  .web .win-guess{padding:.26em .26em .26em 1.55em;line-height:1.38}
+  .web .win-guess::before{left:.32em;top:.26em}
+}

@@ -1,0 +1,49 @@
+/* 木框靠近画面。顾客只留眼前这一张纸条。 */
+.wnd,.wnd-mail{box-sizing:border-box;width:min(100%,28em,max(352px,52vh));margin:.3em auto .6em;
+ color:#3c2946;background:#fdf0cf;border:2px solid #372340;box-shadow:0 2px #9c7166;line-height:1.46;
+ font-family:"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.wnd canvas,.wnd-mail canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.wnd-display{overflow:hidden;background:#2d203d}
+.wnd-card{padding:.35em .5em .42em}
+.wnd-card>[role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em;margin-bottom:.28em}
+#paper .wnd button{font:inherit;color:#472f4d;min-height:34px;min-width:0;max-width:100%;
+ padding:.13em .38em;white-space:normal;line-height:1.45;border:1px solid #aa836c;text-decoration:none;
+ background:#fffbef;box-shadow:inset 0 -2px #efca8c}
+#paper .wnd .wnd-tab[aria-pressed=true]{color:#fff9d7;background:#306264;font-weight:bold;border-color:#1f3440;box-shadow:inset 0 -3px #18374c}
+#paper .wnd .wnd-lit{padding:.28em .72em;color:#fff6cd;background:#943949;font-weight:bold;border:1px solid #5e2940;
+ box-shadow:inset 0 -3px #6a263c;min-height:38px}
+#paper .wnd button:hover,#paper .wnd summary:hover{color:#47253e;background:#ffdb83}
+#paper .wnd :is(button,summary):focus-visible{outline:3px solid #235675;outline-offset:1px}
+.wnd-last,.wnd-want,.wnd-saved>div{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap}
+.wnd-last{margin:.2em 0 .32em}
+.wnd-last span{min-width:0;flex:1 1 10em}
+.wnd-want{font-size:max(.92em,14px);border-top:1px dashed #b98662;padding:.36em 0 .1em}
+.wnd-want>span{flex:1 1 12em}
+.wnd-want b{color:#883148}
+.wnd-want details[open]{flex-basis:100%;color:#583646}
+#paper .wnd summary{cursor:pointer;color:#563566;line-height:1.66;font-weight:600}
+.wnd-saved{margin-top:.25em}
+.wnd-saved>div{justify-content:flex-start;margin:.28em 0}
+.wnd-mail{display:flex;flex-wrap:wrap;align-items:center;gap:.55em;padding:.4em;margin:.5em 0}
+.wnd-mail canvas{flex:0 1 12em;max-width:100%}
+.wnd-mail>div{flex:1 1 12em}
+#paper .wnd-mail p{line-height:1.5;margin:.15em 0}
+@media(min-width:1040px){
+ #web:not(.qb-on) .wnd{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);
+  width:min(100%,45em);align-items:center;box-shadow:2px 3px #9c7166}
+ #web:not(.qb-on) .wnd-card{padding:.6em .64em}
+ #web:not(.qb-on) .wnd-display{align-self:stretch;display:grid;align-items:center}
+ #web:not(.qb-on) .wnd :is(.wnd-tab,.wnd-lit){padding:.25em .18em;min-height:38px}
+ #web:not(.qb-on) .wnd-last{margin:.5em 0}
+}
+@media(max-width:485px){
+ .wnd-card{padding:.3em}
+ #paper .wnd button{min-height:42px;padding:.15em .14em}
+ .wnd-card>[role=group]{gap:.22em}
+ .wnd-last span{flex-basis:8em}
+ .wnd-want{gap:.2em}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.stationary) .wnd-open canvas{animation:wnd-shine .55s ease-out}
+ @keyframes wnd-shine{from{opacity:.44;transform:translateY(-7px)}to{opacity:1;transform:none}}
+}

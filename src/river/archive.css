@@ -1,0 +1,87 @@
+/* 闸口附页与散场单。底片原始日期、附页日期和整理者各有自己的位置。 */
+.gate-slip{display:flex;flex-wrap:wrap;gap:1em;align-items:center;margin:.7em 0}
+.gate-slip button{display:grid;flex:0 1 13em;padding:4px;min-width:0;max-width:100%;border:1px solid #584335;background:#fffaf0;box-shadow:2px 2px #7343352b}
+.gate-slip button:hover{background:#ffefb8}
+.gate-slip button img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.gate-slip button span{margin:.45em 0 .2em;font-size:max(.83em,14px);font-weight:bold;color:#49323a}
+.gate-slip figcaption{flex:1 1 13em;line-height:1.65;color:#59352d;background:#fff3be;padding:.55em .8em;border-left:3px solid #af5736}
+.gate-slip figcaption b{display:block;font-size:.88em;margin-bottom:.2em;color:#703a24}
+#paper .dv .gate-paper{display:flex;flex-wrap:wrap;gap:.8em;align-items:stretch;margin:1em auto 1.2em;max-width:42em;text-align:left;font-family:"SimSun","Songti SC",serif;color:#332a3e;background:repeating-linear-gradient(0deg,#70402a06 0 1px,transparent 1px 4px),#fff4cf;border:1px solid #49304b;box-shadow:0 0 0 3px #f3d6ad,0 5px 2px #090e29,0 0 48px #7ea8ea29}
+#paper .gate-paper>div{flex:1 1 18em;padding:1.15em 0 1em 1.35em;max-width:100%}
+#paper .gate-paper>div>b{display:block;color:#783239;letter-spacing:.18em;font-weight:900}
+#paper .dv .gate-paper blockquote{background:none;color:#251a36;border:0;margin:.65em 0;padding:0;line-height:1.65;font-size:clamp(21px,1.2em,48px);font-weight:bold;letter-spacing:.02em;text-wrap:pretty}
+#paper .gate-paper small{display:block;color:#625142;font-family:inherit;font-size:max(14px,.88em)}
+#paper .dv .gate-stub{display:flex;justify-content:center;align-items:center;flex:0 1 auto;min-height:48px;padding:1em;background:#ffe4a6;color:#7b2926;border:0;border-radius:0;border-left:2px dashed #b0785e;letter-spacing:.03em;font-weight:bold;font-family:inherit;box-shadow:none;text-decoration:underline;text-underline-offset:.3em}
+#paper .dv .gate-stub:is(:hover,:focus-visible){color:#452455;background:#ffd67f}
+#paper .dv .gate-notes{margin-top:.6em}
+#paper .dv .gate-notes .qr-talk{margin:1em 0}
+#paper .forum h1 .archive-mark{display:inline-flex;align-items:center;padding:.3em .5em;max-width:100%;min-height:32px;font-size:max(.58em,14px);vertical-align:middle;font-weight:500;margin-left:.65em;border-radius:2px;border:1px solid #a1aabd;background:#f1f4f9;color:#485468;text-decoration:none;box-shadow:none}
+#paper .forum h1 .archive-mark:hover{background:#dde9fa;color:#1e4679}
+#paper .ticketPost .ticketOriginal{order:5;max-width:40em;min-width:0;margin:.25em 0;line-height:1.52;font-size:max(15px,.9em);color:#41577b}
+#paper .ticketPost .ticketOriginal summary{width:fit-content;max-width:100%;padding:.35em .2em;cursor:pointer}
+#paper .ticketPost .ticketOriginal blockquote{margin:.25em 0 .7em;padding:.5em .75em;border-left:3px solid #758bb2;background:#e8eef8;white-space:pre-wrap;overflow-wrap:anywhere}
+#paper .archive-correction{margin:.35em 0 .8em;border-left:3px solid #a4774a;padding:.35em .7em;color:#604220;background:#fff4d7;line-height:1.6;overflow-wrap:anywhere}
+#paper .archive-correction>span{font-weight:bold}
+.archive-compare{display:flex;align-items:center;gap:.65em;flex-wrap:wrap;margin:.6em 0}
+.archive-compare del{padding:.25em .6em;background:#fff0b8;color:#802d29;font-weight:bold;text-decoration-thickness:2px}
+.archive-note{background:#fff6d5;border-left:3px solid #9c702d;padding:.8em 1em;margin:1em 0 .25em;text-align:left}
+.archive-note>div:first-child{color:#664120;font-weight:bold;font-size:.9em}
+.archive-note summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em;color:#634021}
+#paper .gate-paper{container-type:inline-size}
+@container (max-width:28em){
+ #paper .gate-paper>div{padding:1em 1em 0}
+ #paper .dv .gate-stub{flex:1 1 100%;border:0;border-top:2px dashed #b0785e;padding:.78em}
+}
+/* 帖子的蓝色横格笺、冲印店的取片联和报社的来函纸。原话始终是可选、可摘录的正文。 */
+#paper .forum .rvFirstPost:not(.qr-uncut)>.qr-thread~:is(.reply,.qr-fold){display:none}
+#paper .forum .rvFirstPost #r-seek>.quote-text,
+#paper .forum .rvCounterNotice>.quote-text{
+  box-sizing:border-box;max-width:31em;line-height:1.8;font-size:1.17em;
+  margin:.82em 0 .88em;padding:.75em 1em;border:1px solid #afc5e1;border-left:5px solid #4066a0;
+  background:repeating-linear-gradient(to bottom,#fcfdff 0 calc(1.8em - 1px),#d9e4f4 calc(1.8em - 1px) 1.8em);
+  background-origin:content-box;color:#132d52;font-family:SimSun,"Songti SC",serif;font-weight:700
+}
+#paper .forum .rvCounterNotice>.quote-text{font-size:1.08em}
+#paper .rvFirstPost #r-seek>.archive-voice{margin-bottom:.5em}
+#paper .rvFirstPost #r-seek>.archive-compare{font-size:max(.9em,15px);margin:.65em 0 0}
+#paper .rvFirstPost .qr-thread button{min-height:2em}
+#paper .rvFirstPost .qr-thread button:focus-visible{outline:3px solid #184b93;outline-offset:2px}
+#paper .forum #r-claim .rvBehind>.quote-text{font-size:var(--qr-body);line-height:1.65;max-inline-size:35em;user-select:text}
+#paper .forum .rvPrintOrder,#paper .press .rvLetterStub{
+  position:relative;background:#fffdf4;
+  border:1px solid #ac9472;box-shadow:3px 3px 0 #62513e21;
+  color:#35281e;text-align:left
+}
+#paper .forum .rvPrintOrder{margin:.48em 0 1.1em;padding:1em clamp(.75em,2vw,1.6em);border-top:5px double #997d56}
+#paper .forum .rvPrintOrder>.by,#paper .press .rvLetterStub>.by{
+  padding:.18em 0 .56em;margin:0 0 .88em;border-bottom:1px dashed #b49a77
+}
+#paper .forum .rvPrintOrder>.quote-text,#paper .press .rvLetterStub>.quote-text{
+  max-width:28em;color:#362719;line-height:1.75;font-size:1.17em;
+  font-family:SimSun,"Songti SC",serif;font-weight:600;letter-spacing:.02em
+}
+#paper :is(.rvLetterStub,.rvPrintOrder) .by .rvSealControl{
+  padding:.4em .65em;font-size:1.05em;font-weight:700;
+  color:#822d1e;background:#ffefd2;border:1px solid #a84c30;box-shadow:1px 1px #af82525c
+}
+#paper :is(.rvLetterStub,.rvPrintOrder) .by .rvSealControl:hover{color:white;background:#822d1e}
+#paper .press .rvLetterStub{padding:1.05em clamp(.8em,2.5vw,2em);border-top:6px double #a74230}
+#paper .press .rvLetterStub h1{margin-top:0;text-align:left}
+#paper .press .rvLetterStub>.rvBehind{margin-block:.55em}
+#paper .press .rvLetterStub .rvBehind>.qr-action{display:flex;flex-wrap:wrap;gap:.5em .9em}
+@media(max-width:540px){
+  #paper .forum .rvFirstPost #r-seek>.quote-text,#paper .forum .rvCounterNotice>.quote-text{padding:.5em .6em}
+}
+#paper .web .rvHeldProof{
+  margin:1.15em 0;padding:1.1em 1.3em;max-width:34em;box-sizing:border-box;
+  border:1px solid #c5aa82;border-top:4px double #a3543a;background:#fff7da;
+  box-shadow:3px 3px 0 #73433522
+}
+#paper .web .rvHeldProof p{font-size:var(--qr-quote);font-family:var(--w-song);line-height:1.64;color:#533224;margin:0 0 .7em}
+#paper .web .rvHeldProof .choices{margin:0}
+#paper .web #r-l62 .opt-photo>.quote-text{
+  overflow:hidden;font-size:var(--qr-body);color:#333359;line-height:1.64;margin:.65em 0;max-inline-size:35em
+}
+#paper .web #r-l62 .rvBehind>blockquote{white-space:pre-wrap;font-size:var(--qr-body);line-height:1.62;max-inline-size:35em}
+#paper .web #r-l62 .opt-photo>.opt-hints{font-size:max(14px,.88em)}
+#paper .web #r-l62 .opt-photo{display:flow-root}

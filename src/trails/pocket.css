@@ -1,0 +1,52 @@
+.web .pkt{container-type:inline-size;min-width:0;margin:.9em auto;line-height:1.48;letter-spacing:normal;overflow-wrap:anywhere}
+.web .pkt-machine,.web .pkt-card,.web .pkt-gift{margin:.65em auto;max-width:795px;border:2px solid #153444;box-shadow:inset 2px 2px #95d3cc,inset -2px -2px #215c69,0 3px 0 #17364c;background:#42868c;color:#fffce3;padding:8px;border-radius:13px 13px 20px 13px}
+.web .pkt-head,.web .pkt-rack,.web .pkt-links,.web .pkt-row,.web .pkt-log{display:flex;align-items:center;flex-wrap:wrap;gap:.32em}
+.web .pkt-head{justify-content:space-between;background:#15394b;color:#ffe6a6;border-radius:6px;padding:.22em .65em;margin-bottom:6px}
+.web .pkt-head span{font-size:.91em;color:#bcf1df}
+.web .pkt-bay{display:grid;grid-template-columns:minmax(0,1fr) minmax(15em,34%);gap:7px}
+.web .pkt-view{position:relative;display:grid;align-items:center;min-width:0;background:#18263e;border:3px solid #1b4255;border-radius:6px;box-shadow:0 2px #96d5c9,inset 0 2px #0b1625}
+.web .pkt canvas{display:block;width:100%;height:auto;min-width:0;image-rendering:pixelated;margin:0 auto}
+.web .pkt canvas[tabindex]{cursor:pointer;touch-action:manipulation}
+.web .pkt canvas.pkt-feeding{touch-action:pinch-zoom}
+.web .pkt .pkt-morsel{position:absolute;width:12%;max-width:68px;transform:translate(-50%,-65%);pointer-events:none;filter:drop-shadow(0 3px 1px #261d4188)}
+.web .pkt-pad,.web .pkt-select{display:flex;flex-direction:column;justify-content:center;gap:.36em;min-width:0}
+.web .pkt-pad,.web .pkt-card figcaption,.web .pkt-gift{background:#d7efe2;color:#133449;border-radius:5px;box-shadow:inset 1px 2px #fffef1,inset -2px -2px #a4cfc4;padding:.48em}
+.web .pkt-pad{text-align:center}
+.web .pkt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.26em}
+.web .pkt .pkt-row,.web .pkt-links{justify-content:center}
+.web .pkt .pkt-row button{flex:1 1 auto}
+.web .pkt .tool,.web .pkt .primary{font-size:1em;line-height:1.45;min-height:2.05em;margin:0;white-space:normal;overflow-wrap:anywhere;padding:.2em .32em;color:#18364d;border:1px solid #426278;border-radius:4px;background:#fffbe1;box-shadow:inset 1px 1px #fff,inset -1px -2px #c8c5a3}
+.web .pkt .primary{background:#ffcf6c;color:#3d2b25;box-shadow:inset 1px 2px #ffee9c,inset -1px -2px #d48e40}
+.web .pkt .jump{color:#005076;padding:.1em;white-space:normal;overflow-wrap:anywhere}
+.web .pkt .tool:hover,.web .pkt .primary:hover{background:#fff;color:#073858}
+.web .pkt button[aria-pressed=true]{background:#214867;color:#fffbd7;box-shadow:inset 2px 2px #112c46,inset -1px -1px #78afbf}
+.web .pkt :focus-visible{outline:3px solid #ee632e;outline-offset:1px}
+.web .pkt-log{justify-content:space-evenly;color:#ecf7d6;background:#264858;font-size:.89em;padding:.15em;border-radius:2px}
+.web .pkt-tip{background:#fff2c6;color:#493126;border:1px solid #8d6749;padding:.27em .56em;margin-top:7px;border-radius:5px}
+.web .pkt-rack{margin-top:6px;color:#fff6cb;background:#1d4657;padding:.25em .45em;border-radius:5px 5px 10px 5px;justify-content:center}
+.web .pkt-rack .pkt-row{flex:1 1 auto}
+.web .pkt-rack button[aria-pressed=true]{background:#ffe089;color:#4c3520;box-shadow:inset 2px 2px #ce8b42}
+.web .pkt .pkt-tabs .tool[aria-pressed=true]::before{content:none}
+.web .pkt .pkt-tabs .tool[aria-pressed=true]{text-decoration:underline 2px;text-underline-offset:.14em}
+.web .pkt-gift,.web .pkt-card{max-width:530px;text-align:center}
+.web .pkt-card figcaption,.web .pkt-gift canvas,.web .pkt-links{margin-top:.4em}
+.web .pkt-card canvas,.web .pkt-gift canvas{border:2px solid #152944}
+.web .pkt-gift .pkt-links{gap:.45em 1em}
+@container (max-width:555px) or (max-width:30em){
+ .web .pkt-bay{grid-template-columns:minmax(0,1fr)}
+ .web .pkt-machine,.web .pkt-card{padding:5px}
+ .web .pkt-pad{padding:.35em}
+ .web .pkt .tool,.web .pkt .primary{padding:.17em .18em}
+ .web .pkt-rack,.web .pkt-head{justify-content:center}
+ .web .pkt .pkt-rack .pkt-row{flex-basis:100%}
+}
+@container (max-width:12em){
+ .web .pkt-pad{gap:.24em;padding:.22em}
+ .web .pkt-log{order:1}
+ .web .pkt .pkt-tabs,.web .pkt .pkt-row:has(>:nth-child(3)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.14em}
+ .web .pkt .pkt-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.14em}
+ .web .pkt .tool,.web .pkt .primary{padding:.13em .03em;line-height:1.3;min-height:1.7em}
+ .web .pkt-pad b{line-height:1.26}
+ .web .pkt-select .tool[aria-pressed=true]::before,.web .pkt-row .tool[data-act=pktLamp][aria-pressed=true]::before{content:none}
+ .web .pkt-select .tool[aria-pressed=true]{text-decoration:underline 2px;text-underline-offset:.1em}
+}

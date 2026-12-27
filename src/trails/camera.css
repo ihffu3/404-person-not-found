@@ -1,0 +1,72 @@
+/* 西堤旧货场。暗房接片台，银壳机的黑皮与滚花压边。 */
+.web .ocm{container-type:inline-size;color:#243243;line-height:1.55;min-width:0;margin:.78em auto}
+.ocm-top,.ocm-menu,.ocm-hinge,.ocm-answer,.ocm-power{display:flex;flex-wrap:wrap;align-items:center;gap:.45em .64em;min-width:0}
+.ocm-top,.ocm-box,.ocm-instruction,.ocm-folder,.ocm-judge,.ocm-gift,.ocm-answer{border:1px solid #212137;padding:.54em .66em}
+.ocm-top{padding-block:.3em;background:linear-gradient(#fff,#ced1d5 50%,#b1b1bc);box-shadow:inset 0 2px white}
+.ocm-top b{margin-right:auto;color:#282438}
+.ocm-top span{font-size:.91em;font-weight:bold;background:#242335;color:#ffda8b;padding:.19em .54em}
+.ocm-instruction,.ocm-judge,.ocm-gift,.ocm-answer{background:#fff5d4;border-top:0}
+.ocm-top canvas{width:38px;height:29px}
+.ocm-box{display:grid;grid-template-columns:minmax(0,1fr) 13.6em;align-items:center;gap:.76em;color:#f8eacf;
+ background:repeating-linear-gradient(135deg,#ffffff07 0 2px,#0000 2px 5px),#302e3b;box-shadow:inset 1px 1px #676579}
+.ocm-left,.ocm-controls{display:grid;align-content:center;gap:.6em;min-width:0}
+.ocm-left canvas,.ocm-strip canvas,.ocm-print canvas{width:100%;height:auto}
+.ocm-left canvas{outline:2px solid #0e0c1e;box-shadow:0 0 0 3px #918492;cursor:crosshair}
+.ocm-set,.ocm-cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em}
+.ocm-set:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.web .ocm .ocm-button,.web .ocm .ocm-shoot{
+ background:linear-gradient(#fff9e8,#c6bcc0);border:1px solid #181527;box-shadow:inset 1px 1px #fff,inset -2px -2px #7a7380;
+ color:#30253a;font-size:.9em;padding:.36em .27em;min-height:2.15em;line-height:1.4;font-weight:bold
+}
+.web .ocm .ocm-button[aria-pressed=true]{color:#221936;background:#ffcc60;box-shadow:inset 1px 2px #a36136;text-decoration:underline;text-underline-offset:.21em}
+.web .ocm .ocm-shoot{color:#fff6db;background:linear-gradient(#bd4939,#93282f);box-shadow:inset 1px 1px #ffa678,inset -2px -2px #63182b}
+.web .ocm .ocm-shoot::before{content:'● ';color:#ffce70}
+.web .ocm .ocm-button:hover,.web .ocm .ocm-shoot:hover{background:#fff1b8;color:#642335}
+.web .ocm :is(.ocm-button,.ocm-shoot):active{box-shadow:inset 2px 2px #68384b}
+.web .ocm button:focus-visible,.web .ocm input:focus-visible{outline:3px solid #59bdf5;outline-offset:1px;z-index:1}
+.ocm-hinge{justify-content:center;font-size:.83em}
+.ocm-hinge canvas{width:48%;height:auto}
+.ocm-power{font-size:.88em;gap:.36em}
+.ocm-power input{min-width:0;flex:1 1 4em;min-height:24px;margin:0}
+.ocm-mode{font-size:.87em;line-height:1.25}
+.ocm-folder{font-size:.9em;color:#4d3431;background:#f0e8d0;box-shadow:inset 1px 1px white}
+.ocm-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12em,100%),1fr));gap:.64em;margin-top:.4em}
+.ocm-strip figure,.ocm-print{margin:0;padding:4px;background:#fffdf5;border:1px solid #8d785d;box-shadow:1px 2px #8c7c6d57}
+.ocm-strip figure{max-width:360px}
+.ocm-strip figcaption,.ocm-print figcaption{text-align:center;margin:.28em .16em;color:#593841}
+.ocm-menu{margin-top:.38em}
+.web .ocm .ocm-menu .jump{color:#234a84}
+.web .ocm .ocm-menu .jump:hover{color:#482952;background:#ffce6a}
+.web .ocm .ocm-gift small{color:#4c4262}
+.ocm-answer{border-top:1px solid #232238}
+.ocm-answer canvas{width:46%;height:auto;margin-inline:auto;box-shadow:2px 3px #987363}
+.ocm-answer>div{flex:1 1 14em}
+.ocm-keys{display:block;margin-top:.25em}
+.ocm-print{max-width:560px;margin-inline:auto}
+@container (max-width:42em){
+ .ocm-box{grid-template-columns:minmax(0,1fr)}
+ .ocm-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5em}
+ .ocm-hinge{display:none}
+ .ocm-controls :is(.ocm-set,.ocm-cap){flex:1 1 13em}
+ .ocm-controls .ocm-shoot{flex:1 1 8em}
+ .ocm-left canvas{max-width:580px;margin-inline:auto}
+ .ocm-answer canvas{width:90%;max-width:360px}
+}
+@container(max-width:26em){
+ .ocm-top,.ocm-box,.ocm-instruction,.ocm-folder,.ocm-judge,.ocm-gift,.ocm-answer{padding:.42em}
+ .ocm-top canvas{display:none}
+ .ocm-set,.ocm-cap{gap:.22em}
+ .ocm-box,.ocm-left,.ocm-controls{gap:.35em}
+ .ocm-controls .ocm-set{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ocm-controls .ocm-set:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ocm-controls .ocm-shoot{order:-1;flex-basis:100%}
+ .web .ocm .ocm-button,.web .ocm .ocm-shoot{padding:.24em .18em;font-size:.85em;min-height:1.87em}
+ .ocm-mode{display:none}
+}
+@container(max-width:15em){
+ .ocm-left,.ocm-controls{display:contents}
+ .ocm-left canvas{order:-2}
+ .ocm-left .ocm-set{order:2}
+ .ocm-box{gap:.25em}
+ .ocm-set,.ocm-cap{gap:.16em}
+}

@@ -1,0 +1,50 @@
+/* 北栈旧灯台的两条压片槽。相片宽度按像素图三倍留出，窄窗整张缩放。 */
+#popup.lsWindow{width:min(96vw,638px);max-width:96vw;max-height:95dvh;background:#a1accc}
+#popup.lsWindow #inside{padding:0;background:#30324d;container:lightbox / inline-size;border-color:#192039}
+[data-ls-box]{padding:clamp(6px,2cqi,14px);color:#fff7ce;background:
+ repeating-linear-gradient(0deg,#d6ebff09 0 1px,transparent 1px 4px),#313953;
+ box-shadow:inset 0 2px #7782a3,inset 0 -2px #181f39}
+#inside .lsGate{position:relative;margin:0;background:#1a1e33;border:2px solid #16162f;
+ padding:12px 6px 0;box-shadow:1px 2px #7982a1,-1px -1px #19233a}
+.lsGate::before{content:"";position:absolute;height:5px;top:3px;left:7px;right:7px;
+ background:repeating-linear-gradient(to right,#8c96a5 0 9px,transparent 9px 15px)}
+.lsGate canvas{display:block;width:min(100%,576px);height:auto;image-rendering:pixelated;margin:auto}
+.lsGate figcaption{display:block;padding:.44em .5em;color:#fff4cc;line-height:1.45;
+ font-size:max(16px,1em);text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.lsLit .lsGate{border-color:#fab365;box-shadow:0 0 6px #ffd693}
+.lsLit .lsGate::before{background:repeating-linear-gradient(to right,#ffe29d 0 9px,transparent 9px 15px)}
+.lsBack .lsGate::before{background-position-x:6px}
+#inside .lsTools,#inside .lsTray{display:flex;align-items:stretch;gap:clamp(4px,1.4cqi,10px)}
+#inside .lsTools{flex-wrap:wrap;margin-top:12px}
+#inside [data-ls-box] button{min-width:0;min-height:40px;max-width:100%;margin:0;
+ font:inherit;font-weight:bold;line-height:1.3;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;
+ padding:.34em .8em;border:1px solid #121931;background:#d9deeb;color:#272b50;
+ box-shadow:inset 2px 2px #fff9f2,inset -2px -2px #868cab}
+#inside .lsTools button[data-ls=put]{margin-left:auto;background:#b2e5d8;color:#174445;
+ box-shadow:inset 2px 2px #ebffea,inset -2px -2px #579691}
+#inside .lsTools button[aria-pressed=true]{background:#ffe0a3;color:#613424;
+ box-shadow:inset 2px 2px #b97a53,inset -2px -2px #fff7ca}
+#inside .lsTray{margin-top:12px;padding-top:10px;justify-content:center;border-top:2px groove #65779b;flex-wrap:wrap}
+#inside .lsTray button{position:relative;flex:1 1 20%;display:flex;align-items:center;justify-content:center;gap:.38em;
+ padding:.42em .25em;max-width:45%;font-weight:500}
+.lsTray canvas{display:block;width:min(38%,46px);height:auto;flex:none;border:1px solid #171c3b;image-rendering:pixelated}
+#inside .lsTray button[aria-pressed=true]{background:#ffdf97;color:#402435;
+ box-shadow:inset 0 0 0 2px #fff4cb,inset 0 0 0 3px #b47442}
+#inside .lsTray button[aria-pressed=true]::after{content:"";position:absolute;top:1px;right:1px;
+ border-top:9px solid #77334b;border-left:9px solid transparent}
+#inside [data-ls-box] button:focus-visible{outline:2px solid #84f8ff;outline-offset:1px}
+#inside [data-ls-box] button:hover{filter:brightness(1.08)}
+.lsHint{margin-top:.4em;text-align:center;color:#edf6ff;line-height:1.4}
+@container lightbox (max-width:29em){
+ #inside .lsTray button{flex:1 1 42%;max-width:calc(50% - 2px)}
+ #inside .lsTools button{padding:.32em .42em}
+}
+@container lightbox (max-width:16em){
+ .lsGate figcaption{padding:.2em .04em;line-height:1.3;text-wrap:pretty}
+ #inside .lsTools{display:grid;grid-template-columns:1fr 1fr 2fr}
+ #inside .lsTools button{padding:.28em .03em;text-wrap:balance}
+ #inside .lsTools button[data-ls=put]{margin-left:0}
+ #inside .lsTray button{padding:.3em .06em;gap:.18em}
+ .lsTray canvas{width:min(22%,36px)}
+ .lsHint{margin-top:.24em}
+}

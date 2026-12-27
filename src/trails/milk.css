@@ -1,0 +1,81 @@
+/* 桥湾站 · 暖黄送奶簿和蓝漆车筐 */
+.mlkGame,.mlkPhoto,.mlkEcho{
+  box-sizing:border-box;min-width:0;max-width:100%;margin:12px auto;
+  color:#312e38;line-height:1.55;text-align:left;overflow-wrap:anywhere;
+}
+.mlkGame{
+  border:2px solid #294565;width:39.25rem;background:#fff6dc;
+  box-shadow:2px 3px 0 #6148432e;scroll-margin-top:4px;
+}
+.mlkGame canvas,.mlkEcho canvas,.mlkPhoto canvas{
+  display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated;
+}
+.mlkBar,.mlkRow,.mlkLinks{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.mlkBar{
+  background:#27365d;color:#fff5bf;padding:5px 10px;
+  justify-content:space-between;letter-spacing:.06em;
+}
+.mlkBar strong{color:#fffdf1}
+.mlkDesk{padding:10px;background:repeating-linear-gradient(#fff8dd 0 25px,#efe6c4 25px 26px)}
+.mlkBill{padding:5px 9px;background:#fffdf1;border:1px solid #d7bb8b;border-left:4px solid #b34240}
+.mlkBill b,.mlkEnd b,.mlkEcho b{color:#833239;display:block}
+.mlkBill small,.mlkBill span,.mlkTap strong,.mlkTap small{display:block}
+.mlkBill small,.mlkTap small{font-size:.92em}
+.mlkTrio,.mlkKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.mlkKeys{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mlkTap{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  background:#f2fcff;border:1px solid #34587a;border-radius:0;box-shadow:inset 1px 1px #fff,1px 2px #3950712f;
+  padding:6px 7px;min-height:34px;color:#223e61;font:inherit;font-size:1em;
+  text-align:center;cursor:pointer;
+}
+.mlkGame button,.mlkEcho button{
+  box-sizing:border-box;min-width:0;max-width:100%;white-space:normal;
+  word-break:normal;overflow-wrap:anywhere;line-height:1.45;
+}
+.mlkTap:hover{background:#fff4be;color:#5b3021}
+.mlkTap[aria-pressed=true]{
+  color:#671f28;background:#ffe9a1;border-color:#9e4938;
+  box-shadow:inset 0 0 0 2px #ba5341;font-weight:bold;
+}
+.mlkTap[aria-pressed=true]:not(.mlkTool)::before,
+.mlkTool[aria-pressed=true] strong::before{content:'✓ '}
+.mlkGame button:focus-visible,.mlkEcho button:focus-visible{
+  outline:3px solid #221c64;outline-offset:1px;position:relative;z-index:2;
+}
+.mlkTool,.mlkHouse{padding:4px 2px;justify-content:flex-start;flex-direction:column}
+.mlkShort{display:none}
+.mlkGame .mlkTool canvas{width:2rem;margin:0 auto 3px}
+.mlkHouse{background:#fffdf1}
+.mlkGame .mlkHouse canvas{width:100%;margin-bottom:4px}
+.mlkHouse small{color:#553737}
+.mlkRow,.mlkLinks{margin-top:8px}
+.mlkRow .mlkTap{flex:1 1 8em}
+.mlkGame p,.mlkEcho p{margin:6px 0;line-height:inherit;text-indent:0;color:inherit}
+.mlkGuest p{padding:4px 9px}
+.mlkHint{padding:6px 9px;background:#eaf4f2;border-left:4px solid #27665c;color:#22433f;margin-top:9px}
+.mlkGame canvas[data-mlk^=ticket]{width:100%;margin:7px auto;max-width:33rem}
+.mlkPhoto{width:36rem;background:#fff9dd;padding:8px;border:1px solid #af967a}
+.mlkPhoto figcaption{margin-top:5px;color:#55403c;font-size:.93em}
+.mlkEnd,.mlkEcho{display:flex;flex-wrap:wrap;align-items:center;gap:7px 13px}
+.mlkEnd>div,.mlkEcho>div{flex:1 1 14em;min-width:0}
+.mlkEcho{background:#fff9db;border:1px solid #c5a470;padding:10px}
+.mlkEcho canvas{width:15rem}
+.mlkEcho .jump{margin-right:7px}
+@media(max-width:560px){
+  .mlkDesk,.mlkPhoto{padding:5px}
+  .mlkTrio,.mlkKeys{gap:4px}
+  .mlkTool,.mlkHouse{font-size:.91em}
+  .mlkShort{display:inline}
+  .mlkLong{display:none}
+  .mlkRow .mlkTap{flex-basis:100%}
+  .mlkEcho canvas{width:100%}
+}
+@media(min-width:800px){
+  .mlkGame .mlkTool{display:grid;grid-template-columns:auto minmax(0,1fr);padding:5px 8px}
+  .mlkGame .mlkTool canvas{grid-row:1/3;align-self:center;margin:0}
+  .mlkGame .mlkHouse canvas{max-width:7.75rem}
+}
+@media(forced-colors:active){
+  .mlkTap[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+}

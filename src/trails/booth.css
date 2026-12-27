@@ -1,0 +1,112 @@
+/* 汽水摊大头贴，奶油玻璃柜和亮红色气囊键。 */
+.web .bth {
+  container-type:inline-size; margin:.82em auto; min-width:0;
+  font:1em/1.52 var(--w-sans); overflow-wrap:anywhere; text-align:left;
+}
+.bth canvas {display:block; width:100%; height:auto; margin:auto; image-rendering:pixelated}
+.bth button {min-width:0; white-space:normal; overflow-wrap:anywhere; min-height:32px}
+.web .bth-machine,.web .bth-gift,.web .bth-reward {
+  width:min(100%,790px); margin:.62em auto; padding:6px; border:2px solid #281832;
+  color:#342341; background:#ffdeb7; box-shadow:inset 0 0 0 2px #ffffe8,2px 2px #3216325c;
+}
+.web .bth-machine {
+  background:repeating-linear-gradient(135deg,#ffcd99 0 8px,#ffe4b4 8px 16px);
+}
+.web .bth-bar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.15em .65em;
+  padding:.26em .56em; background:#713254; color:#fff5bf; border:1px solid #4b1941;
+}
+.web .bth-bar b {letter-spacing:.12em}
+.web .bth-bar b::before {content:"✦"; color:#ffc766; margin-right:.45em}
+.web .bth-bar span {color:#fff1d9}
+.web .bth-bay {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(16.7em,36%); gap:6px;
+  align-items:stretch; margin-block:6px;
+}
+.web .bth-bay>* {min-width:0}
+.web .bth-lens {
+  display:grid; align-items:center; background:#251c3d;
+  border:2px inset #81475c; box-shadow:inset 0 0 0 2px #130d24;
+}
+.web .bth-lens canvas[tabindex] {cursor:crosshair; touch-action:pinch-zoom}
+.web .bth-lens canvas[tabindex]:focus-visible {outline:3px solid #00ffc8; outline-offset:-4px}
+.web .bth-tools {
+  display:flex; flex-direction:column; justify-content:center; gap:.42em;
+  background:#393051; border:1px solid #230e21; color:#ffe292; text-align:center;
+  padding:.46em .4em; box-shadow:inset 0 0 0 2px #54436d;
+}
+.web .bth-tools small {color:#fff2db; font-size:.89em; line-height:1.43}
+.bth .bth-row,.web .bth-links {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.36em; align-items:center;
+}
+.web .bth-names {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.34em}
+.web .bth-row>:is(.tool,.primary) {flex:1 1 auto}
+.web .bth .tool,.web .bth .primary {
+  padding:.31em .42em; border:1px solid #452741; line-height:1.45;
+  color:#391e39; background:#f8dcbb; box-shadow:inset 1px 1px #fff7e9,inset -1px -2px #c9857f,1px 2px #20142b;
+}
+.web .bth .tool[aria-pressed=true] {color:#0e3641; background:#8fe6d9; box-shadow:inset 2px 2px #4e939c,inset -1px -1px #e1ffed}
+.web .bth .primary {color:#fff7db; background:#9e2843; border-color:#4e143a; box-shadow:inset 1px 2px #df6975,inset -2px -2px #6e1639,1px 2px #291732; font-weight:700}
+.web .bth :is(.tool,.primary):hover {color:#401d35; background:#ffc85b; text-decoration:underline}
+.web .bth :is(.tool,.primary):active {box-shadow:inset 1px 2px #662046}
+.web .bth button:focus-visible,.bth-large button:focus-visible {outline:3px solid #ffb53c; outline-offset:1px; box-shadow:0 0 0 5px #402040; z-index:1}
+.web .bth-stamps {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px}
+.web .bth-stamp {padding:0; border:1px solid #a698ba; background:#514065; box-shadow:1px 1px #100d27}
+.web .bth-stamp canvas {max-width:32px}
+.web .bth-stamp:hover,.web .bth-stamp[aria-pressed=true] {background:#20596a; border-color:#ffdb76; box-shadow:inset 0 0 0 2px #ffcf65}
+.web .bth-tip,.bth-large .bth-tip {padding:.36em .52em; background:#fffbdd; color:#5c2640; border-left:4px solid #bd404c}
+.web .bth-links {padding:.32em .46em; margin-top:.32em; gap:.28em .88em; background:#fff1d3}
+.web .bth .jump {color:#623153; background:transparent; padding:0; font:inherit}
+.web .bth .jump:hover {color:#1c2639; background:#ffd37a}
+.web .bth-film {display:flex; align-items:center; gap:.42em; margin-top:.34em; padding:.32em; background:#563250}
+.web .bth-slots {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.36em; flex:1; min-width:0}
+.web .bth-print {
+  aspect-ratio:248/148; background:#291f40; border:2px dashed #bd92a8; color:#fce7c5; width:100%; padding:0;
+}
+.web .bth-print:has(canvas) {border:2px solid #fff6d8}
+.web .bth-print[aria-pressed=true] {border:2px solid #ffd057; outline:1px solid #ffb147; background:#634168}
+.web .bth-print:hover,.web .bth-shot:hover {filter:brightness(1.14); border-color:#9bffdc}
+.web .bth-film > .primary {min-width:6.7em}
+.web .bth-card {
+  width:min(100%,508px); margin:auto; padding:6px; color:#4c3145;
+  border:1px solid #9c736b; background:#fff4ce; box-shadow:2px 3px #26143f57;
+}
+.web .bth-photo {overflow:hidden; border:1px solid #533247}
+.web .bth-close canvas {transform:scale(2.3); transform-origin:49% 71%}
+.web .bth-card figcaption {display:flex; flex-wrap:wrap; align-items:center; gap:.55em; margin:.46em .28em .15em}
+.web .bth-card figcaption span {flex:1 1 11em}
+.web .bth-gift,.web .bth-reward {padding:.72em; text-align:center; max-width:646px}
+.web .bth-reward .bth-row {margin:.47em auto; max-width:23em}
+.web .bth-gift p,.web .bth-gift small,.web .bth-reward small {color:#512941}
+.web .bth-gift > canvas {max-width:396px; margin:.5em auto; border:5px solid #fff7da}
+.web .bth-pins {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px;
+  margin:.74em auto .37em; max-width:520px; padding:7px; background:#fffdf0;
+  box-shadow:2px 2px #82445566; border-top:4px solid #8a514d; position:relative;
+}
+.web .bth-pins::before,.web .bth-pins::after {content:""; position:absolute; top:-11px; width:12px; height:17px; box-shadow:1px 1px #321e38; background:#32b9a4; left:6%; pointer-events:none}
+.web .bth-pins::after {left:auto; right:6%; background:#e86569}
+.web .bth-shot {padding:0; border:1px solid #6c3d4a}
+.bth-large .bth-row {margin:.6em auto}
+.bth-large canvas {max-width:744px}
+@container (max-width:585px) or (max-width:30em) {
+  .web .bth-bay {grid-template-columns:minmax(0,1fr)}
+  .web .bth-tools {gap:.36em}
+  .web .bth-film {flex-direction:column; align-items:stretch}
+  .web .bth-stamps {gap:.15em}
+  .web .bth .tool {padding:.33em .4em}
+}
+@container (max-width:19em) {
+  .web .bth-names {grid-template-columns:1fr}
+  .web .bth .bth-row {gap:.36em}
+  .web .bth-stamps {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .web .bth-bar {font-size:.94em}
+  .web .bth-slots {gap:.26em}
+  .web .bth-print span {font-size:.83em}
+}
+@media (pointer:coarse) {
+  .web .bth button {min-height:42px}
+}
+@media (forced-colors:active) {
+  .web .bth button[aria-pressed=true] {outline:2px solid Highlight}
+}

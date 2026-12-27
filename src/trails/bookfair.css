@@ -1,0 +1,115 @@
+/* 西门书市。借读本的页码跟随原书。 */
+.bkfBox,.bkfSmall,.bkfPhoto,.bkfMargin{
+  --w-link:#87381f;--w-key:#225c51;--w-on:#fffbe2;--w-quiet:#725a45;--w-edge:#967255;
+  margin:.86em 0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:left;
+  border:1px solid #73442d;box-shadow:inset 0 0 0 2px #ffedbc,2px 3px 0 #42353238;
+  padding:.8em;background:#ead6ac;color:#452f28;font:1em/1.58 "Microsoft YaHei",sans-serif
+}
+.bkfTitle,.bkfStrip,.bkfWork,.bkfTab,.bkfSpread,.bkfRow,.bkfChain,.bkfSmall,.bkfReward{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.42em
+}
+.bkfBox canvas,.bkfPhoto canvas,.bkfSmall canvas{
+  display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated
+}
+.bkfTitle{justify-content:space-between;padding:.3em .54em;margin-bottom:.44em;background:#22594e;color:#fff2cb;border-bottom:2px solid #132f29}
+.web .bkfBox .bkfTitle small{color:#ffe8a9}
+.bkfMarket{--cover:#d45132;margin-top:.32em;padding:.58em}
+.bkfMarket[data-book="1"]{--cover:#43818b}
+.bkfMarket[data-book="2"]{--cover:#ebb353}
+.bkfMarket[data-book="3"]{--cover:#5c933c}
+.bkfMarket .bkfTitle b::before{content:'';display:inline-block;width:.87em;height:1.08em;background:var(--cover);box-shadow:inset .14em 0 #713936,inset 0 -.16em #fff2cc,0 0 0 1px #462b21;vertical-align:-.14em;margin-right:.46em}
+.bkfShelf{display:flex;gap:.28em;width:min(100%,9em);align-items:end;padding-top:.3em;border-bottom:.18em solid #dc9e5f;box-shadow:0 2px #1a342b}
+.bkfShelf span{flex:1;min-width:0}
+.bkfShelf canvas{aspect-ratio:4/5;object-fit:cover}
+.bkfShelf [aria-current=true]{transform:translateY(-.25em);outline:2px solid #ffe47c}
+.bkfShelf .bkfGiven{opacity:.6;filter:grayscale(1)}
+.bkfMarket .bkfMsg{margin:.3em 0}
+.bkfMarket details summary{color:#74331c}
+.bkfMarket .bkfStrip{margin:.3em 0}
+.bkfStrip{font-size:.9em;gap:.2em .5em}
+.bkfStrip span{border:1px dotted #9a6f4e;padding:.13em .33em;background:#f9e8c6}
+.bkfStrip .bkfHeld{color:#fff6d6;background:#983728;border-color:#70221a}
+.bkfMsg,.bkfLabel,.bkfMargin{
+  border-left:3px solid #a13b29;background:#fff3d3;color:#712b1c;padding:.36em .54em;line-height:1.52
+}
+.bkfMsg{margin:.55em 0}
+.bkfWork{align-items:flex-start;gap:.8em}
+.bkfWork>*{min-width:0;max-width:100%}
+.bkfRead{flex:1.8 1 23em}
+.bkfStalls{flex:1 1 13.5em}
+/* 三页共用一格，按本书最高的那页撑开，换字号后也不会裁掉正文。 */
+.bkfBook{display:grid;grid-template-columns:minmax(0,1fr);background:#935039;padding:.26em;border-bottom:4px double #733c2f;box-shadow:0 3px #8c6046}
+.bkfSpread{grid-area:1/1;min-width:0;gap:0;align-items:stretch}
+.bkfSpread[aria-hidden=true]{visibility:hidden;pointer-events:none}
+.bkfTab{gap:.18em .26em;padding:0 .25em}
+.bkfTab button.bkfLeaf{
+  box-sizing:border-box;color:#61422e;background:#f8ddb0;border:1px solid #93684b;border-bottom:0;
+  font-size:.92em;line-height:1.6;padding:.14em .5em;min-height:2.1em;box-shadow:inset 1px 1px #fff4d6
+}
+.bkfTab button.bkfLeaf[aria-pressed=true]{color:#fff9d8;background:#873e2d;box-shadow:inset 0 3px #f0bd63}
+.bkfLeft,.bkfRight{
+  min-width:0;position:relative;box-sizing:border-box;padding:.71em .6em;flex:1 1 10em;
+  background:linear-gradient(90deg,#dec096,#fff7dc 8%,#feefc5 93%,#d6aa75);
+  border:1px solid #825531;box-shadow:inset 0 -2px #fff4d0
+}
+.bkfLeft{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6em;color:#6a5036;text-align:center}
+.bkfLeft small,.bkfRight small{font-size:.86em}
+.bkfRight{font:1em/1.75 var(--w-song);background:linear-gradient(90deg,#cea36f,#fff0c7 9%,#fff7db 97%,#e6bf8f)}
+.bkfRight b{display:block;border-bottom:1px solid #c2936c;font-size:1.16em;color:#802d1c;margin-bottom:.3em}
+.bkfRight small{display:block;padding-right:.8em}
+.bkfThread{
+  position:absolute;top:-.4em;right:.3em;width:.72em;height:2.7em;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);background:#b7312b;box-shadow:inset .15em 0 #f47653
+}
+.bkfIndex{margin-top:.4em}
+.bkfIndex span{display:block;color:#654930;border-top:1px dotted #ba9564}
+.bkfRow,.bkfLabel,.bkfChain{margin-top:.56em}
+.bkfRow>*,.bkfTab>*,.bkfTitle>*,.bkfChain>*{max-width:100%;min-width:0}
+.bkfBox .bkfPin,.bkfBox .bkfPick{
+  font:inherit;line-height:1.45;background:#fff1c9;color:#75412c;border:1px solid #986343;
+  padding:.24em .44em;min-height:2.15em;box-shadow:inset 1px 1px #fff,inset -2px -2px #cdad71
+}
+.bkfBox :is(.bkfPin,.bkfPick)[aria-pressed=true]{
+  color:#fff8dc;background:#995135;box-shadow:inset 2px 2px #672920
+}
+.bkfBox :is(.bkfPin,.bkfPick)[aria-pressed=true]::before{content:'✓ '}
+.bkfBox :is(.bkfLeaf,.bkfPin,.bkfPick):hover{filter:brightness(1.1);text-decoration:underline}
+.bkfBox button:focus-visible,.bkfSmall button:focus-visible,.bkfPhoto button:focus-visible,.bkfMargin button:focus-visible{
+  outline:3px solid #006257;outline-offset:2px;position:relative;z-index:1
+}
+.bkfOwner,.bkfInsert,.bkfCopy{
+  padding:.44em .53em;border:1px solid #c59c68;background:#fff2c9;line-height:1.46
+}
+.bkfOwner+.bkfOwner,.bkfCopy{margin-top:.44em}
+.bkfOwner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.35em;align-items:center;padding:.36em .44em}
+.bkfOwner>div:first-child{grid-column:1/-1}
+.bkfOwner.bkfPast{background:#cddcb3;border-color:#88a07b}
+.bkfMarket .bkfOwner>.tool{white-space:nowrap}
+.bkfRead:has(.bkfLeaf[data-val="0"][aria-pressed=true]):not(:has(.bkfLabel)) [data-act=bkfNext],
+.bkfRead:has(.bkfLeaf:not([data-val="0"])[aria-pressed=true]) .bkfPin[aria-pressed=false]{background:#22594e;color:#fff8d5;box-shadow:inset 1px 1px #669389,inset -2px -2px #123832}
+.bkfInsert canvas{max-width:19em;margin:.4em auto}
+.bkfMargin{border-block:3px double #873e2d;background:#fff6da;padding:.78em}
+.bkfMargin>b{display:block;margin-bottom:.38em}
+.bkfChain{border-top:1px dashed #bb8c67;padding-top:.46em}
+.bkfPhoto,.bkfSmall,.bkfReward{background:#fff3d1}
+.bkfPhoto canvas{max-width:32em;margin:0 auto .5em}
+.bkfReward{gap:.85em;padding:.6em}
+.bkfSmall canvas{width:min(13em,100%);flex:0 1 13em}
+.bkfReward canvas{width:min(22em,100%);flex:1.35 1 17em}
+.bkfSmall>div,.bkfReward>div{flex:1 1 13em;min-width:0}
+.bkfGuest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:.48em;text-align:center}
+.bkfGuest>div{background:#fff0cd;padding:.35em}
+.bkfGuest b,.bkfGuest small{display:block}
+@media(max-width:480px){
+  .bkfBox,.bkfSmall,.bkfPhoto,.bkfMargin{padding:.55em}
+  .bkfLeft canvas{max-width:15em}
+}
+@container(max-width:16em){
+  .bkfMarket .bkfOwner{display:block}
+  .bkfMarket .bkfOwner>.tool{margin-top:.2em}
+  .bkfMarket .bkfTitle{gap:.15em}
+  .bkfMarket .bkfShelf{order:-1;width:100%}
+  .bkfMarket .bkfTitle b::before{content:none}
+  .bkfMarket .bkfTitle small{white-space:nowrap}
+}
+

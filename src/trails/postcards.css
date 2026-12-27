@@ -1,0 +1,111 @@
+/* 听众会的来回片。露出齿孔的部分是装饰，落款和花戳都可用键盘阅读。 */
+.pcd-align,.pcd-table,.pcd-return,.pcd-guest,.pcd-joined,.pcd-archive,.pcd-tins{
+ color:#473749;background:#fef4d6;border:1px solid #846447;box-shadow:inset 0 0 0 3px #fff9e6,2px 2px #643f6759;
+ padding:.7em;margin:.7em auto;line-height:1.53;overflow-wrap:anywhere;text-align:left;min-width:0;
+}
+.pcd-table,.pcd-return{container-type:inline-size}
+.pcd-align,.pcd-guest,.pcd-archive{max-width:34em}
+.pcd-editor,.pcd-line,.pcd-tools>div,.pcd-years,.pcd-file,.pcd-tins,.pcd-pairname{display:flex;align-items:center;gap:.28em .44em;flex-wrap:wrap}
+.pcd-years,.pcd-pairname{justify-content:space-between;padding-bottom:.4em}
+.pcd-years{color:#334e89;font:bold .95em/1.5 Consolas,"Microsoft YaHei",sans-serif}
+.pcd-align .pcd-line{justify-content:center;margin:.5em 0}
+.pcd-hint{margin-top:.38em;border-top:1px dashed #ac8067;color:#473749;font-size:.94em}
+.pcd-hint summary{cursor:pointer;color:#2e4989;padding:.3em 0;text-decoration:underline;text-underline-offset:3px}
+.pcd-hint summary:focus-visible{outline:3px solid #175bc5;outline-offset:1px;background:#fff9e6}
+.pcd-hint details,.pcd-hint [role=status]{margin-left:1em}
+.pcd-log{margin:0 auto .66em;padding:.33em .6em;border-left:3px solid #3b567e;background:#fffbeb;font-size:.92em}
+.pcd-log,.pcd-log [role=status]{display:flex;align-items:baseline;flex-wrap:wrap;gap:.12em 1em}
+.pcd-log>:last-child{margin-left:auto}
+.pcd-log b{color:#274877;font-variant-numeric:tabular-nums}
+.pcd-log [role=status]>span{color:#633830}
+.pcd-log [role=status]>span+span{color:#5b456d}
+.pcd-log :is(b,span)>span{display:inline-block;max-width:100%}
+.pcd-align .pcd-log{margin-block:.5em}
+.pcd-tins{justify-content:space-evenly;max-width:28em}
+.pcd-tins canvas{width:4em;max-width:100%}
+.pcd-tins div{text-align:center}
+.pcd-glass,.pcd-art{position:relative;border:1px solid #473e62;background:#e1b783;box-shadow:0 0 0 3px #fffdf3,1px 2px 0 3px #ac867e;overflow:hidden;margin:4px auto}
+.pcd-glass{display:grid;grid-template-columns:1fr 1fr;background:repeating-linear-gradient(0deg,#c68c68 0 13px,#cd9873 13px 16px,#a87058 16px 17px)}
+.pcd-glass>div{min-width:0}
+.pcd-glass>div+div{border-left:1px dashed #f6e1b7}
+.pcd-off-2{transform:translateY(-22%)}.pcd-off-1{transform:translateY(-11%)}.pcd-off1{transform:translateY(11%)}.pcd-off2{transform:translateY(22%)}
+body:not(.stationary) .pcd-glass>div{transition:transform .15s ease}
+.pcd-art canvas,.pcd-glass canvas,.pcd-archive canvas,.pcd-joined canvas{width:100%;height:auto}
+.pcd-art i{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #fff6dda8}
+.pcd-art span{position:absolute;top:70%;left:50%;right:0;font-size:.91em;color:#715b55;text-align:center;font-weight:bold}
+.pcd-line button.pcd-b,.pcd-file button.pcd-b,button.pcd-b,.pcd-line .pcd-send,.pcd-table .pcd-send{
+ color:#593d36;background:#fffbeb;border:1px solid #855f58;padding:.19em .46em;font-size:.94em;line-height:1.5;box-shadow:inset 1px 1px white,inset -1px -1px #cfb898;max-width:100%;
+}
+.pcd-line .pcd-b[aria-pressed=true],.pcd-file .pcd-b[aria-pressed=true]{color:#253c6d;background:#bfe6ea;border-color:#345183;box-shadow:inset 1px 2px #69a4ae}
+.pcd-table .pcd-send,.pcd-line .pcd-send{color:#fffcf0;background:#244f80;border-color:#243560;box-shadow:inset 1px 1px #7b9dcc,inset -1px -1px #202f52;font-weight:bold;padding:.31em .68em}
+.web :is(.pcd-table,.pcd-align,.pcd-joined,.pcd-return) .jump:is(:hover,:focus-visible){background:#ffe9a4}
+.pcd-table .jump,.pcd-align .jump,.pcd-joined .jump,.pcd-return .jump{color:#2e4989!important;background:none;text-decoration:underline;text-underline-offset:2px}
+.pcd-line .pcd-b:hover,.pcd-file .pcd-b:hover{outline:1px solid #755646}
+.pcd-editor{align-items:stretch;gap:.75em}
+.pcd-editor>div,.pcd-tools>div,.pcd-tools>.pcd-send{min-width:0;width:100%}
+.pcd-tools{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5em}
+.pcd-tools>div{align-items:flex-start}
+.pcd-tools>div>b{color:#893f39;font-size:.9em}
+.pcd-tools .pcd-line{gap:.24em .31em}
+.pcd-tools .pcd-b{font-size:.9em;padding:.21em .36em}
+.pcd-line.pcd-seals button{display:grid;justify-items:center;padding:.13em .29em;font-size:.83em}
+.pcd-seals canvas{width:2.55em;max-width:100%;height:auto}
+.pcd-side{margin:0 0 .58em}
+.pcd-side small{margin-left:auto}
+.pcd-message{font-size:.93em;color:#79362e;padding-top:.38em;min-height:1.86em}
+.pcd-note,.pcd-file{font-size:.88em;color:#5f4b50;border-top:1px dashed #a17767;padding-top:.47em;margin-top:.55em}
+.pcd-back{display:grid;grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);gap:.54em;align-items:stretch;background:#fffdf2;border:1px solid #927566;padding:.55em;min-height:13em}
+.pcd-write,.pcd-mail{display:flex;flex-direction:column;min-width:0;gap:.28em;align-items:flex-start;justify-content:center}
+.pcd-write label{width:100%;font-weight:bold}
+.pcd-write small{display:block;font-weight:400;color:#755553}
+.pcd-write textarea{width:100%;resize:vertical;font-size:.96em;line-height:1.6;border:1px solid #c49888;color:#383057;padding:.3em;background:repeating-linear-gradient(0deg,#fefbec 0 calc(1.6em - 1px),#d7c5a7 calc(1.6em - 1px) 1.6em) 0 .3em}
+.pcd-mail{padding-left:.55em;border-left:1px solid #d1ad8b}
+.pcd-mail>div+div{border-bottom:1px solid #c27c6d}
+.pcd-stamp{height:4.5em;width:4.5em;max-width:100%;border:1px dashed #ab7f73;position:relative;display:grid;place-items:center;align-self:flex-end;color:#94584b}
+.pcd-stamp canvas{width:100%;height:auto}
+.pcd-stamp span{position:absolute;bottom:0;left:-1.5em;rotate:-15deg;border:2px double #9a3937;color:#812121;border-radius:50%;text-align:center;font:bold .82em/1.2 Consolas,"Microsoft YaHei",sans-serif;padding:.38em;background:#fff4d781}
+.pcd-received,.pcd-wait{max-width:36em;margin:0 auto}
+.pcd-rear{display:grid;grid-template-columns:3em minmax(0,1fr);gap:.5em;margin:.7em 0 .5em}
+.pcd-rear canvas{width:3em;max-width:100%;height:auto}
+.pcd-user{font-size:.9em;margin-bottom:.25em;white-space:pre-wrap;color:#664a5b}
+.pcd-joined{display:flex;flex-wrap:wrap;align-items:center;gap:.8em}
+.pcd-joined>canvas,.pcd-joined>div{min-width:0;flex:1 1 14em}
+.pcd-joined>canvas{max-width:100%}
+@container (min-width:40em){
+ .pcd-editor{display:grid;grid-template-columns:minmax(0,1fr) 15.7em;gap:.92em}
+ .pcd-tools{font-size:.98em}
+}
+@container (max-width:20em){
+ .pcd-log{padding-inline:.35em}
+ .pcd-back{grid-template-columns:minmax(0,1fr)}
+ .pcd-mail{border-top:1px solid #ad8e81;border-left:0;padding:.54em 0}
+ .pcd-rear{display:block}
+ .pcd-stamp{align-self:center}
+}
+@media(max-width:420px){
+ .pcd-table,.pcd-return,.pcd-align{padding-inline:.35em}
+}
+#paper :is(.pcd-table,.pcd-align,.pcd-return,.pcd-guest,.pcd-joined) small{color:#60435d}
+#paper :is(.pcd-table,.pcd-align,.pcd-return,.pcd-joined) p{color:inherit}
+#paper .pcd-write textarea::placeholder{color:#765950;opacity:1}
+#paper .pcd-archive figcaption{color:#695249}
+/* 竖桌面把整幅画留在任务栏上沿，画纸上方续出同色的夜空。 */
+@media(max-aspect-ratio:1/1),(max-width:670px){
+ #sky[data-pcd-wall]{
+  --pcd-high:#21205c;--pcd-edge:#4e52ad;
+  object-fit:contain;object-position:center bottom;height:calc(100% - 42px);
+  background:
+   radial-gradient(circle at 13% 33%,#fff9dc 1px,transparent 1.5px) 0 0/101px 157px,
+   radial-gradient(circle at 61% 17%,#f6eeffa6 1px,transparent 1.5px) 0 0/189px 79px,
+   radial-gradient(circle at 93% 53%,#fcdfb29c 1px,transparent 1.5px) 0 0/71px 113px,
+   linear-gradient(var(--pcd-high),var(--pcd-edge) max(0px,100% - 52.94vw));
+ }
+ #sky[data-pcd-wall="1"]{--pcd-high:#25366b;--pcd-edge:#4a80b0}
+ #sky[data-pcd-wall="2"]{--pcd-high:#110f36;--pcd-edge:#241b58}
+}
+@media(max-width:670px) and (orientation:portrait){
+ #sky[data-pcd-wall]~.desk #main[hidden]+#memo{margin-top:clamp(18px,50dvh - 26.47vw - 225px,16vh)}
+}
+@media(min-width:876px) and (orientation:portrait){
+ #sky[data-pcd-wall]~.desk #main[hidden]+#memo{top:calc(50dvh - 26.47vw - 21px)}
+}
