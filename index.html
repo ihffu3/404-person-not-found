@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151530">
+  <meta name="description" content="北栈停航十五年，寻人帖又被顶了起来。翻旧网页、比对照片、走进栖川的像素街巷。中文单人叙事推理游戏，可在线游玩或离线下载。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="404：此人不存在">
+  <meta property="og:description" content="十五年前的寻人帖，今晚又被顶上来了。">
+  <meta property="og:url" content="https://ihffu3.github.io/404-person-not-found/">
+  <meta property="og:image" content="https://ihffu3.github.io/404-person-not-found/showcase/cover.png">
+  <meta property="og:image:alt" content="夕阳照着栖川北栈，渡船停在岸边，黄雨衣走过长椅。">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>404：此人不存在 · 夏末机房</title>
+  <link rel="icon" href="showcase/ferry.svg" type="image/svg+xml">
+  <link rel="preload" href="showcase/opening.png" as="image">
+  <link rel="stylesheet" href="showcase/site.css">
+  <script src="showcase/site.js" defer></script>
+</head>
+<body id="top">
+  <a href="#play" class="skip">跳至开始游戏</a>
+  <header>
+    <nav class="wrap" aria-label="首页导航">
+      <a href="#top" class="brand"><img src="showcase/ferry.svg" width="44" height="36" alt="">栖川在线</a>
+      <a href="#gallery">实机画面</a>
+      <a href="#guide">游玩指南</a>
+      <a class="repo" href="https://github.com/ihffu3/404-person-not-found" aria-label="GitHub 源码仓库">GitHub
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="quay" aria-labelledby="game-name">
+      <div class="scenery" aria-hidden="true">
+        <img src="showcase/opening.png" width="480" height="270" alt="" fetchpriority="high">
+        <img class="later" src="showcase/jetty.png" width="480" height="270" alt="">
+      </div>
+      <div class="wrap dock">
+        <div class="pitch">
+          <h1 id="game-name"><img src="showcase/title.svg" width="100" height="67" alt="404：此人不存在"></h1>
+          <p>十五年前的寻人帖，<wbr>今晚又被顶上来了。</p>
+          <div class="actions">
+            <a class="play" id="play" href="./《404：此人不存在》.html">
+              <svg class="pixel" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg>
+              开始游戏
+            </a>
+            <a class="download" href="https://github.com/ihffu3/404-person-not-found/releases/download/baseline-20261227/404-summer-night-20261227.zip" aria-label="下载离线版 ZIP，8.83 MiB">
+              <svg class="pixel" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M7 0h2v7h2V5h2v3h-2v2H9v2H7v-2H5V8H3V5h2v2h2zM0 11h2v3h12v-3h2v5H0z"/></svg>
+              下载离线版
+            </a>
+          </div>
+        </div>
+        <div class="time-machine" hidden>
+          <span class="stamp"><span class="dot"></span> 北栈渡口 <time datetime="2008-08-16">2008.08.16</time></span>
+          <button id="year" type="button"><span>看十五年后</span>
+            <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <span role="status" class="sr-only" id="year-note"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap album" id="gallery" aria-labelledby="pictures">
+      <div class="section-head">
+        <h2 id="pictures"><svg class="pixel" width="30" height="25" viewBox="0 0 24 20" aria-hidden="true"><path fill-rule="evenodd" d="M2 4h5V2h10v2h5v2h2v12h-2v2H2v-2H0V6h2zm1 3v10h18V7zm7 1h4v2h2v4h-2v2h-4v-2H8v-4h2zm0 3v2h4v-2z"/></svg>实机画面</h2>
+        <p>7 个虚构网站<span>·</span>111 条街坊故事<span>·</span>4 个结局</p>
+      </div>
+      <div class="album-layout">
+        <figure>
+          <a class="view" id="enlarge" href="showcase/room-play.png" aria-label="放大当前画面">
+            <img id="main-shot" src="showcase/room-play.png" width="1280" height="720" alt="阁楼里的台灯亮着，桌上的旧电脑收到一条新消息。" loading="lazy">
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+          </a>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <span id="number">01 / 06</span>
+            <span id="caption">值班的第一封消息，来自晚报的向晚。</span>
+          </figcaption>
+        </figure>
+        <div class="strip" aria-label="选择实机画面" role="group">
+          <a href="showcase/room-play.png" aria-current="true" data-caption="值班的第一封消息，来自晚报的向晚。">
+            <img src="showcase/room-play.png" width="1280" height="720" alt="阁楼里的台灯亮着，桌上的旧电脑收到一条新消息。" loading="lazy">
+            <span>值班阁楼</span>
+          </a>
+          <a href="showcase/web.png" data-caption="打开摄影版，七楼还留着一张小图。">
+            <img src="showcase/web.png" width="1280" height="720" alt="电脑桌面上打开了栖川在线的摄影版旧帖。" loading="lazy">
+            <span>摄影版旧帖</span>
+          </a>
+          <a href="showcase/comparison.png" data-caption="拖动透光板上的分界线，找出两张照片的差别。">
+            <img src="showcase/comparison.png" width="1280" height="720" alt="在透光板上叠起新旧照片，放大北栈的招牌。" loading="lazy">
+            <span>叠图比对</span>
+          </a>
+          <a href="showcase/market-play.png" data-caption="南门亮灯了。去面摊坐坐，听街坊聊聊那年夏天。">
+            <img src="showcase/market-play.png" width="1280" height="720" alt="晚霞下的南门夜市，面摊的灯笼刚刚亮起。" loading="lazy">
+            <span>南门夜市</span>
+          </a>
+          <a href="showcase/coolbox-play.png" data-caption="两张没寄出的明信片，都指向冰室里同一张桌子。">
+            <img src="showcase/coolbox-play.png" width="1280" height="720" alt="江堤边的冰室，靠窗摆着几只刨冰碗。" loading="lazy">
+            <span>江堤冰室</span>
+          </a>
+          <a href="showcase/roof-play.png" data-caption="忙完了，去天台等一场露天电影。">
+            <img src="showcase/roof-play.png" width="1280" height="720" alt="天台上的望远镜、晾衣绳和星光下的露天银幕。" loading="lazy">
+            <span>水塔下的天台</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap guide" id="guide" aria-labelledby="handbook">
+      <div>
+        <h2 id="handbook"><svg class="pixel" width="30" height="25" viewBox="0 0 24 20" aria-hidden="true"><path fill-rule="evenodd" d="M0 1h10v1h4V1h10v17H14v2h-4v-2H0zm2 2v13h8V4H9V3zm20 0h-7v1h-1v12h8zM4 6h4v2H4zm0 4h4v2H4zm12-4h4v2h-4zm0 4h4v2h-4z"/></svg>游玩指南</h2>
+        <p>简体中文 · 单人叙事推理</p>
+      </div>
+      <div class="notes">
+        <details open>
+          <summary>第一次来栖川，从哪里开始？</summary>
+          <p>跟着片头走到北栈，把红船票放在长椅上，拍张照片。第二天去晚报值班，留意摄影版七楼那句回帖。</p>
+          <p>点击地面行走，点击物件调查。也可以用方向键移动，按 <kbd>E</kbd> 互动，按 <kbd>Esc</kbd> 返回。</p>
+        </details>
+        <details>
+          <summary>离线版怎么打开？</summary>
+          <p>完整解压 <a href="https://github.com/ihffu3/404-person-not-found/releases/download/baseline-20261227/404-summer-night-20261227.zip">离线包</a>，双击《404：此人不存在》.html。保留同一目录下的 <code>src</code> 文件夹。推荐在电脑上使用 Edge 或 Chrome。</p>
+        </details>
+        <details>
+          <summary>怎么把进度带到离线版或另一台电脑？</summary>
+          <p>进度自动保存在当前浏览器里。在游戏的「菜单」或「开始」里打开「存档与重玩」，点「导出个人备份」。到新环境里点「导入备份」，选取保存的文件。</p>
+          <p>一份备份只带当前路线和它的封版前存档。想保留多条路线，请分别导出。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>404：此人不存在 <i>·</i> 夏末机房</span>
+      <a href="https://github.com/ihffu3/404-person-not-found/releases/tag/baseline-20261227">版本说明</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+  <dialog aria-label="实机画面大图" id="viewer">
+    <form method="dialog"><button aria-label="关闭大图" autofocus><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+    <img id="large-shot" width="1280" height="720" alt="">
+    <div class="viewer-nav">
+      <button id="prev" type="button" aria-label="上一张"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H2m6-6L2 9l6 6"/></svg></button>
+      <span id="viewer-title" aria-live="polite"></span>
+      <button id="next" type="button" aria-label="下一张"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
