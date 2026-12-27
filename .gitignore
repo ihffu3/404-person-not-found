@@ -10,6 +10,7 @@
 !/tests/
 !/index.html
 !/showcase/
+!/build_pages.py
 
 **/__pycache__/
 *.py[cod]

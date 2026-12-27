@@ -46,7 +46,10 @@
 | --- | --- |
 | `《404：此人不存在》.html`、`src/` | 游戏入口、站点、故事、像素场景与音效 |
 | `index.html`、`showcase/` | 展示页、封面和实机截图 |
+| `build_pages.py` | 将展示页和游戏打包到独立目录，供 GitHub Pages 发布 |
 | `tests/` | 独立浏览器环境中的回归测试，内含剧情剧透 |
+
+线上版从 `gh-pages` 分支发布。运行 `python -B build_pages.py` 可在 `work/pages/` 生成同样的站点。脚本按入口中的顺序合并样式和脚本，保留原有音频路径。输出目录需为空，源码和离线版可以直接打开。
 
 测试使用 Python、Playwright 和 Microsoft Edge。在项目根目录运行以下命令，可分别检查开场与同档四结局。
 
