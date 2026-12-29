@@ -2301,7 +2301,8 @@ function searchView(v){
  const pickOpt=(entries,chosen)=>entries.map(([key,val])=>`<option value="${esc(key)}" ${key==chosen?'selected':''}>${esc(val)}</option>`).join('');
  const changed=Q.searchNotices(q,v,res),extra=columnButtons(q,site);
  const direct=!site&&!author&&!year&&Q.deskQuery?.(q);
- const direction=direct==='duty'?dutyAnswer():'';
+ const place=!site&&!author&&!year&&!direct&&window.QCWorld?.photoShop?.(q,'jump');
+ const direction=direct==='duty'?dutyAnswer():place&&!res.length?'<div class="rack station-links">'+place+'</div>':'';
  const foldFilters=Q.compactReading?.()||innerWidth<=620||S.size>=1.5;
  const filtersOpen=v.open?.includes('find/filters')||site||year||author||!fold;
  const inner=`<header class="find-head"><h1>${site?esc(Q.sites[site])+'　/　站内检索':'栖川在线　/　搜全城'}</h1>${Q.searchTrail(v)}</header>
@@ -2317,7 +2318,7 @@ function searchView(v){
  ${changed}${direction}
  ${!direct?Q.searchExtras(v,res,n):''}
  ${extra}${!extra&&!direct?(Q.atlasSuggest?.(q,site,res.length)||'')+(Q.denFind?.(q,site,author,res.length)||''):''}
- ${has&&(!direction||res.length)?`<div class="rack" role="status"><span class="byline">${res.length?'找到 '+res.length+' 项 · 第 '+(n+1)+' 页':extra?'上面可以直接打开栏目。原帖和回帖里没找到同名内容。':'这组条件没有找到记录。'}</span>${site||year||author?b('search','清掉筛选',q):''}</div>`:''}
+ ${has&&(!direction||res.length)?`<div class="rack" role="status"><span class="byline">${res.length?'找到 '+res.length+' 项 · 第 '+(n+1)+' 页':extra?'上面可以直接打开栏目。原帖和回帖里没找到同名内容。':'这组条件没有找到记录。'}</span>${site||year||author?b('search','清掉筛选',q):place||''}</div>`:''}
  ${Q.searchRows(v,res,n)}
  ${!res.length&&!extra&&!direction?`<p>${has?'换个叫法，或只留一个词。':'也可以搜年份、楼主名字，或加空格同时查几个词。'}</p><div class="choices">${suggestions.map(x=>b('search',x,x)).join('')}</div>`:''}
  <div class="threadEnd">${n>0?b('page','← 上页',n-1):''}${(n+1)*10<res.length?b('page','下一页 →',n+1):''}</div>`;
@@ -3125,7 +3126,8 @@ function letterTime(id){
  return `<time class="sent" datetime="${at.replace(' ','T')}">${at}</time>`
 }
 function nextUnread(){
- // 收件箱仍将近信摆在最上方。连续拆信则从最早一封开始。
+ // 交班后优先拆本次回执和后续来信。值班时仍按来信的先后读。
+ if(S.ending)for(const id of [S.ending,'dawn'+S.ending])if(received(id)&&!S.read.includes(id))return id;
  for(let i=S.mail.length-1;i>=0;i--)if(!S.read.includes(S.mail[i]))return S.mail[i];
  return ''
 }
@@ -3379,7 +3381,7 @@ function matchNumbers(){QCWorld.checkSignature()}
 function storyAction(key,v,el){
  const c=S.clues,s=S.story;
  switch(key){
- case 'letter':openMail();break;
+ case 'letter':openMail(dlg.open?nextUnread():'');break;
  case 'mail':openMail(v);break;
  case 'nextMail':
   if(S.guest||practice||!received('request'))return;
@@ -4288,7 +4290,7 @@ function hint(){
   const left=papers();
   const extra=left?'<nav class="job-papers" aria-label="未完稿"><b>还夹在桌边</b>'+left+'</nav>':'';
   return extra+`<section class="job-section" aria-label="已发现的支线">
-    <header><h3>支线 · 已发现 ${list.length}</h3>${QCWorld.doorNote?.()?QCWorld.button('stepOut','下楼逛逛 ↗','jump'):a('atlas','逛街坊图 ↗')}</header>
+    <header><h3>支线 · 已发现 ${list.length}</h3>${QCWorld.doorNote?.()?QCWorld.button('stepOut',QCWorld.doorLabel(),'jump'):a('atlas','逛街坊图 ↗')}</header>
     ${add}${box}<div id="jobPages" aria-live="polite">${section(list,'')}</div>${rest}</section>`
  };
  ins.addEventListener('input',e=>{
@@ -21500,8 +21502,12 @@ Q.doorGreetings={
  const stampIndex=n=>Number.isInteger(n)&&n>=0&&(n<basics.length||n<postage().length)?n:0;
  const valid=id=>!!P[id]&&Q.people[P[id].author]?.id===id;
  const thanks=['那天我差一点就关机了。多录了几秒，想不到有人等了这么久。谢谢你捎话。','当时在等什么？','候船室的灯熄了，江面上还有一小截。我想等它走到对岸。','guest-blue','再看她留在后排的那句话'];
- const canThank=id=>id==='huthalf'&&S.ending&&S.clues.consent&&!S.guest&&!practice;
- const isThanks=(id,line)=>canThank(id)&&/谢谢|多谢|道谢|谢了|辛苦你/.test(line);
+ const canThank=id=>id==='huthalf'&&Q.canPassNote()&&(S.ending||S.river.flags.sawThanks);
+ // 主动写起后窗那晚的手信也能先到。只问好、尚未收到本人来信时仍走普通回踩。
+ const isThanks=(id,line)=>id==='huthalf'&&/谢谢|多谢|道谢|谢了|辛苦你|感谢/.test(line)&&
+  (canThank(id)||S.clues.consent&&!S.guest&&!practice&&S.read.includes('return')&&/关机|停机|机器|那几秒|后窗|摄像|重楼|船钟/.test(line));
+ const passed='话捎到了。下回去北栈，我去找重楼。';
+ const canAdd=(id,s)=>canThank(id)&&[2,4].includes(s.stage)&&!s.slip&&s.greeting!==thanks[0];
  // 回信写下时定下后续。改脚印不会重写已收到的对话。
  const script=id=>id==='huthalf'&&S.tasks.bell?.[id]?.greeting===thanks[0]?thanks:
   valid(id)&&Array.isArray(Q.doorbell?.[id])?Q.doorbell[id]:null;
@@ -21520,11 +21526,14 @@ Q.doorGreetings={
   const [year,month,date]=day.split('-');
   return year+' 年 '+Number(month)+' 月 '+Number(date)+' 日'
  };
- // 只有主人的两次回音可推进。来访次数、打开窗口和反复编辑不会重复派信。
+ // 原对话按两次回音推进。后来补捎的便条单独夹在当时那句话后面。
  function read(id){
   const s=S.tasks.bell?.[id]||{};
   const stage=script(id)?([1,2,3,4].includes(s.stage)?s.stage:1):0;
-  return {
+  const note=s.slip;
+  const slip=id==='huthalf'&&[2,4].includes(note?.at)&&note.at<=stage&&note.day===Q.recordedDay(note.day)?
+   {at:note.at,day:note.day,reply:note.reply===Q.recordedDay(note.reply)?note.reply:undefined}:undefined;
+  return {slip,
    stage,stamp:stampIndex(s.stamp),seen:s.seen===true,
    day:Q.recordedDay(s.day),editDay:s.editDay===Q.recordedDay(s.editDay)?s.editDay:undefined,
    answerDay:stage>=2?Q.recordedDay(s.answerDay):undefined,
@@ -21540,7 +21549,8 @@ Q.doorGreetings={
   if(!s.order)s.order=1+Math.max(0,...watchers().map(k=>read(k).order));
   d[id]=s;
  }
- const waiting=s=>s.stage===1||s.stage===3;
+ const passing=s=>s.slip&&!s.slip.reply;
+ const waiting=s=>s.stage===1||s.stage===3||passing(s);
  const fresh=s=>s.stage>0&&!waiting(s)&&!s.seen;
  const news=()=>S.guest?0:watchers().filter(id=>fresh(read(id))).length;
  Q.doorUnread=news;
@@ -21582,18 +21592,23 @@ Q.doorGreetings={
   if(!talk||s.stage===1)return '';
   const [answer,ask,next,to,title]=talk;
   const dated=(name,day)=>day===s.day?name:name+' · '+dateLabel(day);
-  let body=message(who,dated('回踩',s.answerDay),s.greeting||answer);
+  const extra=at=>s.slip?.at===at?message('值班校对员',dated('补一张纸条',s.slip.day),'当年后窗那几秒，有人托我说声谢谢。','postMe')+
+    (s.slip.reply?message(who,dated('回条',s.slip.reply),passed):''):'';
+  let body=message(who,dated('回踩',s.answerDay),s.greeting||answer)+extra(2);
   if(s.stage>=3)body+=message('值班校对员',dated('留给屋主',s.askDay),ask,'postMe');
   if(s.stage===4){
    body+=message(who,dated('又回了一趟',s.followDay),next);
    if(pageAllowed(R[to])&&pageAllowed(P[R[to].page]))body+=a(to,title,'postGo');
+   if(talk===thanks&&pageAllowed(R['rhsMark-1']))body+=a('rhsMark-1','小半卷的放映室 · 桌下那把尺','postGo');
+   body+=extra(4);
   }
   return body
  }
  Q.doorNote=id=>{
   const s=read(id),talk=script(id);
   const actions=[
-   s.stage===2&&b('postAsk',talk[1],id,'primary'),
+   canAdd(id,s)&&b('postPass','替她补一句谢谢',id,'jump'),
+   s.stage===2&&!waiting(s)&&b('postAsk',talk[1],id,'primary'),
    waiting(s)&&b('postCheck','到信箱看看',id,'primary'),
    !waiting(s)&&b('postBox','翻我的留言本',1),
    b('greet','改脚印',id,'jump'),b('postErase','收回脚印',id,'jump')].filter(Boolean).join('');
@@ -21711,11 +21726,15 @@ Q.doorGreetings={
   for(const id of watchers()){
    const s=read(id);
    if(id!==v.id&&waiting(s)){
-    if(s.stage===1){
-     s.greeting=isThanks(id,S.ink[id])?thanks[0]:Q.doorGreetings?.[id]?.(S.tasks)||undefined;
-     s.answerDay=Q.playerDay()
-    }else s.followDay=Q.playerDay();
-    s.stage++;s.seen=false;s.order=0;write(id,s);arrived=true
+    if(passing(s))s.slip.reply=Q.playerDay();
+    else{
+     if(s.stage===1){
+      s.greeting=isThanks(id,S.ink[id])?thanks[0]:Q.doorGreetings?.[id]?.(S.tasks)||undefined;
+      s.answerDay=Q.playerDay()
+     }else s.followDay=Q.playerDay();
+     s.stage++
+    }
+    s.seen=false;s.order=0;write(id,s);arrived=true
    }else if(id===v.id&&fresh(s)&&openNote){s.seen=true;write(id,s)}
   }
   if(arrived){S.night++;Q.audio?.door?.()}
@@ -21723,9 +21742,12 @@ Q.doorGreetings={
  }
  const hub=(view=1)=>go('mailbox',{postView:view});
  Q.doorOpen=()=>{
-  if(S.guest||S.mail.some(k=>!S.read.includes(k)))return false;
+  if(S.guest)return false;
+  const next=nextUnread();
+  if(next&&(!S.ending||next===S.ending||next==='dawn'+S.ending))return false;
   if(watchers().some(id=>waiting(read(id))||fresh(read(id)))){hub(1);return true}
-  if(watchers().length||pulse().length){hub(0);return true}
+  // 已封版的旧催办保留未读和原件，不再抢在新回话前弹出。
+  if(next||watchers().length||pulse().length){hub(0);return true}
   return false
  };
  Q.doorLink=()=>S.guest?'':`<div class="postWays">${b('postBox','风铃留言'+(news()?' ('+news()+')':''),1)}${b('postBox','旧帖有动静',2)}</div>`;
@@ -21840,7 +21862,7 @@ Q.doorGreetings={
   const rows=homes.map(id=>{
    const s=read(id),talk=script(id),person=P[id].author;
    const tag=fresh(s)?'● 新回话':!s.stage?'脚印':waiting(s)?'等回音':s.stage===2?'可追问':'有回信';
-   const text=!talk||s.stage<2?S.ink[id]:s.stage===4?talk[2]:s.greeting||talk[0];
+   const text=!talk||s.stage<2?S.ink[id]:s.slip?.at===s.stage&&s.slip.reply?passed:s.stage===4?talk[2]:s.greeting||talk[0];
    return `<button type="button" class="postRow" data-post-door data-go="${id}">${stamp(s.stamp)}<span><b>${esc(person)}<small class="${fresh(s)?'postNew':''}">${tag}</small></b><span>${esc(text)}</span></span></button>`
   });
   return `<div class="postHint">只在校对席可见。点开门牌读回话，也能在屋里接着问。</div>${sorter(homes.length,true)}<div class="postRows">${rows.join('')}</div><div class="choices">${a('home','再去串串门')}</div>`
@@ -21871,7 +21893,7 @@ Q.doorGreetings={
    ${view===0?'<div class="shelf">'+mainList+'</div>':view===1?incoming():revisit(updates)}${view>0?Q.denMail?.(view)||'':''}</section>`
  };
  function action(k,val,btn){
-  if(!['postThanks','postPick','postRead','postCheck','postAsk','postErase','postConfirm','postBox'].includes(k))return false;
+  if(!['postPass','postThanks','postPick','postRead','postCheck','postAsk','postErase','postConfirm','postBox'].includes(k))return false;
   if(S.guest)return true;
   if(k==='postThanks'){
    const field=$('greetingText'),line='北栈那晚，多亏你没关机。有人托我说声谢谢。';
@@ -21899,8 +21921,10 @@ Q.doorGreetings={
    if(fresh(s)){s.seen=true;write(val,s);badge()}
    locate();persist()
   }else if(k==='postCheck')hub(1);
-  else if(k==='postAsk'&&s.stage===2){
-   s.stage=3;s.askDay=Q.playerDay();s.seen=true;write(val,s);refresh();
+  else if((k==='postPass'&&canAdd(val,s))||(k==='postAsk'&&s.stage===2&&!waiting(s))){
+   if(k==='postPass')s.slip={at:s.stage,day:Q.playerDay()};
+   else{s.stage=3;s.askDay=Q.playerDay()}
+   s.seen=true;write(val,s);refresh();
    const next=paper.querySelector('[data-act=postCheck]');next?.focus({preventScroll:true});next?.scrollIntoView({block:'nearest'});
   }else if(k==='postErase'){
    modal('收回脚印',`<p>清掉你留在「${esc(P[val].author)}」小屋的脚印和这次回话？</p>
@@ -30757,6 +30781,7 @@ Q.doorGreetings={
  }
  Q.atlas=v=>{
   const {area,mode,kind,local,rows,query,words}=view(v);
+  const photoShop=mode==='all'&&kind==='all'&&window.QCWorld?.photoShop?.(query,'at-play',area)||'';
   const tip=area?'再按一次蓝牌，就能看全城。':'点一块蓝牌选地方，点店名看原帖。';
   const blank=!local.length?'这片地方没有这一类故事。':mode==='echo'?'还没有回信，替街坊搭把手，再回来看。':mode==='more'?'没留下玩到一半的网页。':mode==='star'?'点店名边的小星星，或在网页上按 ☆ 收藏。':'这片地方已经逛过一遍了。';
   const widen=b('atlasWiden','清除筛选','','at-whole');
@@ -30791,8 +30816,8 @@ Q.doorGreetings={
     <button type="submit" class="at-whole">查找</button>${query?b('atlasClear','清除','','at-tab'):''}
    </form>
    <nav class="at-kinds" aria-label="按玩法找故事">${genres}</nav>
-   <nav class="at-tabs" aria-label="筛选街坊的网页">${filters}<span id="at-count" tabindex="-1" role="status">${areas[area]}${kind==='all'?'':' · '+kinds[kind]} · <span>${rows.length} 处</span></span>${photoMap?b('top','回图 ↑','','jump at-return'):''}</nav>
-   ${mode==='echo'?Q.denMail?.(2)||'':''}${pager}<div class="at-list">${list||none}</div>${pager}
+   <nav class="at-tabs" aria-label="筛选街坊的网页">${filters}<span id="at-count" tabindex="-1" role="status">${areas[area]}${kind==='all'?'':' · '+kinds[kind]} · <span>${rows.length+(photoShop?1:0)} 处</span></span>${photoMap?b('top','回图 ↑','','jump at-return'):''}</nav>
+   ${mode==='echo'?Q.denMail?.(2)||'':''}${pager}<div class="at-list">${page===0?photoShop:''}${list||(photoShop?'':none)}</div>${pager}
    <footer><span>北一号，南二号，三号留给机房。要问路，还是来${a('hutmap','我家')}。</span>${b('top','回到图上 ↑')}</footer>
   </section>`
  };
@@ -78437,7 +78462,8 @@ function paintArea(p){
   layout:()=>W.roomLayout,paint:(c,e)=>W.roomPaint(c,e),dir:'up',
   env:r=>({phase:roomStatus()?'night':Q.morningSky?.()?'morning':'night'}),
   header:()=>place(roomStatus()?'2023 / 08 / 17　18:42':Q.playerStamp().slice(0,16).replaceAll('-',' / '),roomStatus()?'第二天 · 值班阁楼':'我的阁楼',roomStatus()?discover():actions()),
-  story:()=>roomStatus()?'<div class="rvMission"><b>向晚</b>　发来一条消息。</div>':'',
+  story:()=>roomStatus()?'<div class="rvMission"><b>向晚</b>　发来一条消息。</div>':
+    W.showIceShop()?'<div class="rvMission">江堤冰室收桌子前，想把两张明信片摆回老座位。</div>':'',
   spots:()=>[
    {id:'pc',label:roomStatus()?'读向晚的消息':'坐到电脑前',main:roomStatus(),face:'up',act:()=>roomStatus()?contact():W.web()},
    {id:'window',label:W.has('letterboat')?'窗外 · 窗台':'窗外',face:'up',
@@ -78454,7 +78480,7 @@ function paintArea(p){
     (W.access().folder||W.access().location)&&{id:'board',label:'软木板',face:'up',act:()=>W.act('board')},
     (W.access().gift||W.has('letterboat'))&&{id:'drawer',label:W.atticLabel?.()||'抽屉',face:'up',act:()=>W.act('curios')},
     W.access().radio&&{id:'radio',label:'收音机',sound:'tapeSwitch',face:'up',act:()=>W.act('radio')},
-    W.access().street&&{id:'door',label:'出门',main:!!W.streetSeat(),face:'up',act:()=>W.act('places')},
+    W.access().street&&{id:'door',label:W.showIceShop()?'出门 · 去江堤':'出门',main:!!W.streetSeat(),face:'up',act:()=>W.act('places')},
     W.access().gift&&{id:'shelf',label:'书架',face:'up',act:()=>W.act('roomStyle')},
     ...(W.access().gift&&W.atticSpots?.()||[])
    ]:[])
@@ -78577,6 +78603,8 @@ function paintArea(p){
      received('request')&&!S.clues.consent||S.clues.sync&&!S.clues.cut)return false;
   return W.flags().renewed||S.clues.proof
  }
+ const iceOpen=()=>!W.flags().been_coolbox&&!hasRead('smmAsk')&&!S.tasks.smm?.done;
+ W.doorLabel=()=>iceOpen()?'下楼看冰室的旧明信片 · 回来接着查':'下楼走走 · 回来接着查';
  function syncDoor(){
   const home=$('rvHome'),f=W.ensure().flags;
   if(offered&&(offered.page!==here()||offered.mode!==S.river.mode||!offHours()||W.live()))offered=null;
@@ -78586,18 +78614,32 @@ function paintArea(p){
   const invite=!!offered&&!S.hidden&&offHours()&&!W.live();
   const inBook=invite&&dlg.open&&!!ins.querySelector('[data-w=stepOut]');
   const button=invite&&!inBook&&!home.hidden&&home.offsetWidth>0;
-  home.textContent=button?'阁楼 · 可出门':'阁楼';
+  home.textContent=button?W.doorLabel():'阁楼';
   if(button)home.title='下楼走走，回来还在这一页。';
   else home.removeAttribute('title');
   home.classList.toggle('rvDoorLit',button);
   home.dataset.w=button?'stepOut':'room';
   let link=$('rvStreetNote');
   if(!link&&invite&&!button){
-   $('sideNotes').insertAdjacentHTML('beforebegin',W.button('stepOut','下楼逛逛 · 随时可回','jump','id="rvStreetNote"'));
+   $('sideNotes').insertAdjacentHTML('beforebegin',W.button('stepOut',W.doorLabel(),'jump','id="rvStreetNote"'));
    link=$('rvStreetNote')
   }
-  if(link)link.hidden=!invite||button;
-  $('logKey').classList.toggle('rvDoorLit',invite&&!button&&!inBook&&!link?.offsetWidth)
+  if(link){
+   link.hidden=!invite||button;
+   if(invite)link.textContent=W.doorLabel()
+  }
+  // 窄屏不把邀请藏到任务本里。贴在窗口下沿，不挡住原页，也不接管焦点。
+  const narrow=invite&&!button&&!inBook&&!link?.offsetWidth;
+  let pocket=$('rvPocketInvite');
+  if(narrow&&!pocket){
+   $('paper').insertAdjacentHTML('afterend',W.button('stepOut',W.doorLabel(),'rvDoorLit','id="rvPocketInvite"'));
+   pocket=$('rvPocketInvite')
+  }
+  if(pocket){
+   pocket.hidden=!narrow;
+   if(narrow)pocket.textContent=W.doorLabel()
+  }
+  $('logKey').classList.toggle('rvDoorLit',narrow&&!pocket?.offsetWidth)
  }
  W.doorNote=()=>offered&&offHours()&&!$('rvHome').offsetWidth;
  W.streetSeat=()=>{
@@ -78608,7 +78650,7 @@ function paintArea(p){
   }
   return null
  };
- W.showIceShop=()=>!!W.streetSeat()&&!W.flags().been_coolbox&&!hasRead('smmAsk')&&!S.tasks.smm?.done;
+ W.showIceShop=()=>!!W.streetSeat()&&iceOpen();
  // 没点临时邀请，稍后自己从阁楼、任务本或菜单出发，同样能接上桌面的活。
  W.keepSeat=()=>{
   if(!offHours()||W.live()||W.flags().onWalk||!W.access().street||here().id==='atlas')return;
@@ -78691,7 +78733,7 @@ function paintArea(p){
   tray.classList.toggle('mergedBar',join);
   if(focused!==document.body&&focused.isConnected&&focused.getClientRects().length&&document.activeElement===document.body)focused.focus({preventScroll:true})
  };
- lowDesk.addEventListener('change',joinBar);
+ lowDesk.addEventListener('change',()=>{joinBar();if(offered)syncDoor()});
  function toggles(){
   joinBar();
   const r=W.ensure(),modern=!W.classic(),allow=!S.guest&&!practice,a=W.access();
@@ -93068,8 +93110,22 @@ function paintArea(p){
   const saved=W.under([...all(lead,':scope>.by'),detail?.querySelector('blockquote')],'照相丁的原帖和参数',doc,detail?.open);
   if(saved&&saved.querySelector('blockquote'))detail.remove()
  }
+ // 街坊图、全城搜索和屋主门牌共用同一条路。门牌不占支线名额。
+ W.photoShop=(query,style='jump',area=0)=>{
+  if(S.guest||practice||!query||!W.streets.darkroom||area&&area!==W.streets.darkroom.area)return '';
+  const word=query.replace(/\s+/gu,'');
+  if(!/^(?:(?:照相丁|丁叔|丁师傅|西堤照相馆|照相馆)(?:的?暗房)?|暗房|西堤暗房)$/u.test(word))return '';
+  if(!W.access().street&&!hasRead('l62')&&!S.clues.l62)return '';
+  return W.classic()?a('l62','照相丁的暗房 · 晾片架 L62 ↗',style):key('walk:darkroom','去照相丁的暗房 ↗',style)
+ };
  W.casePage=(box,v)=>{
-  if(S.guest||practice||S.ending||v.missing)return;
+  if(S.guest||practice||v.missing)return;
+  if(v.id==='hutding')box.querySelector('.home-strip')?.insertAdjacentHTML('beforeend',W.photoShop('照相丁'));
+  if(v.id==='l62'&&(S.ending||S.clues.l62)&&!W.classic()&&!box.querySelector('[data-w="walk:darkroom"]')){
+   const photo=box.querySelector('.opt-photo');
+   photo?.insertAdjacentHTML('afterend',W.photoShop('暗房'))
+  }
+  if(S.ending)return;
   const lead=box.querySelector('.sheet>.lead');if(!lead)return;
   index(lead,v);
   if(v.id==='ledger')focusLedger(lead);
@@ -98685,7 +98741,9 @@ function paintArea(p){
   h:['凭号自取','等我敢听了，就带着票回北栈。','取件号在她票背。她能等到想听的那天，也可能一直不来。']
  };
  function choice(group,k){
-  const [name,reason]=choices[k];
+  const [name,excerpt]=choices[k];
+  // 纸条直接引用当班材料。没收到向晚来电记录的旧存档，仍看 2011 年删帖回话。
+  const reason=k==='x'&&received('checked')?'今年在哪儿能见着她？':excerpt;
   return `<button type="button" data-act="${group}" data-val="${k}" class="ed-choice rvStrip" aria-pressed="${S.story[group]===k}" aria-label="${name}" aria-describedby="strip-${k}"><strong>${name}</strong><span id="strip-${k}">「${reason}」</span></button>`
  }
  const choicesFor=(group,heading,prompt,keys,reference)=>{
@@ -98729,7 +98787,7 @@ function paintArea(p){
     <article class="ed-private">
      <b>仅校对席能看见</b>
      <h2>${send?'站方转交 · 本人签收':'留在资料室 · 旧号有效'}</h2>
-     <p>${send?'只寄给二两冰本人。':'不寄录音。本人凭取件号和原会员号领取。'}只装七秒，原带留馆。</p>
+     <p>${send?'只寄给二两冰本人。':'不寄录音，通知发到原信箱。本人凭取件号和原会员号领取。'}只装七秒，原带留馆。</p>
      <small>乙卷　<span>00:49–00:56</span>　·　${p==='c'?'匿名更正':'专题退出检索'}，不登原图</small>
     </article>
     <p class="ed-cost">${weight(p)}</p><p class="ed-cost">${weight(m)}</p>
@@ -99941,16 +99999,25 @@ function paintArea(p){
     '有人举着一张报错图来认人。说专题撤了，叫我翻开簿子，他只看一眼姓什么。',
     '我把簿子合上了。等了会儿，他跟门外的人对起表来。','rumor','去茶馆看他们在对哪只表']
  };
+ // 看过附言，也已经查清摄影者，才给出代捎口信的入口。
+ Q.canPassNote=()=>!S.guest&&!practice&&!!S.clues.consent&&
+   !!(S.ending||S.read.includes('return')&&(S.clues.l62Operator||S.clues.terms));
+ document.addEventListener('toggle',event=>{
+  const fold=event.target;
+  if(!fold.isConnected||!fold.matches('details.ed-claim-fold[open]')||S.guest||practice||
+    !S.read.includes('return')||S.river.flags.sawThanks)return;
+  S.river.flags.sawThanks=true;persist(false)
+ },true);
  // 附言先夹在当年的回信里。次年能核对原话，不能据此断定她为何又续挂。
  Q.attachedThanks=(again=false)=>{
   if(S.guest||practice||!received('return')||!S.read.includes('return')||again&&S.ending!=='ch')return '';
   return `<details class="ed-claim-fold">
-    <summary>${again?'翻自取联背面 · 她当年的附言':'随信便条 · 请重楼留着'}</summary>
+    <summary>${again?'又写了“还找” · 翻去年那张附言':'随信便条 · 请重楼留着'}</summary>
     <blockquote>要是拍长椅的姑娘也来取东西，能帮我留个口信吗？我还想当面跟她说声谢谢。</blockquote>
     <small>二两冰　·　2023.08.17</small>
     ${S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}
     ${again?a('seek','去看她次年的那一楼 ↗'):''}
-    ${S.ending?a('huthalf','到小半卷家留句话 ↗'):''}
+    ${Q.canPassNote()?a('huthalf','到小半卷家留句话 ↗'):''}
    </details>`
  };
  function current(){
