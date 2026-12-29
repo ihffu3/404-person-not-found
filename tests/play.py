@@ -2,6 +2,7 @@
 from pathlib import Path
 from contextlib import contextmanager
 import sys
+import time
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent.parent
 FILE=ROOT/'《404：此人不存在》.html'
@@ -81,6 +82,15 @@ def game(w=1366,h=768,init=None,story=False,pure=False,**opts):
                 page.screenshot(path=OUT/'current.png')
             raise
         finally: context.close()
+
+def wait_read(page,condition,timeout=2500):
+    """等待真实页面的异步阅读标志。离线页面禁止字符串 eval，保持浏览器内容策略不变。"""
+    deadline=time.monotonic()+timeout/1000
+    while not page.evaluate(condition):
+        if time.monotonic()>=deadline:
+            raise AssertionError('等待阅读状态超时 '+condition)
+        page.wait_for_timeout(25)
+
 
 class Player:
     def __init__(self,page):
@@ -177,6 +187,8 @@ class Player:
             self.cmd('inqCard','photo')
             self.evidence('seek')
         else:self.evidence(id,'seek')
+        assert self.p.is_visible('.inq[data-step=paired]')
+        self.cmd('titleTimeline')
         for key in [id,'source','reprint','seek']:self.cmd('inqOrder',key)
         self.cmd('inqCheck')
         assert self.active(id)

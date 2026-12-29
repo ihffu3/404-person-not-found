@@ -116,7 +116,7 @@
   }
   status.textContent=info||'点照片看局部。';
   const nextPart=found?(active+1)%Q.printDetails.length:0;
-  root.querySelector('.rvInspect').textContent='看局部 · '+Q.printDetails[nextPart][0];
+  root.querySelector('.rvInspect').textContent=(found?'下一处 · ':'看局部 · ')+Q.printDetails[nextPart][0];
   root.querySelectorAll('.rvRegion').forEach((btn,i)=>{
    btn.setAttribute('aria-pressed',String(pins.includes(i)));
    btn.classList.toggle('rvPinned',held.includes(i));

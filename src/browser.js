@@ -85,6 +85,8 @@ function pageTitle(id){
 // 状态栏优先回到离开的那一楼。还没点过楼层时，写明实际的上一页。
 function returnPoint(){
  const t=tab(),v=here(),prev=t.stack[t.at-1],floor=S.guest?null:S.lastFloor;
+ const seat=window.QCWorld?.streetSeat?.();
+ if(seat&&seat.v!==v)return {label:seat.v.id==='proof'?'回到校样':'回电脑',title:'接着看 · '+pageTitle(seat.v.id),seat:true};
  const k=Q.titleReturn?.();
  if(k)return {label:'回 3716 题名沿革',title:'继续核四版 · '+S.tasks.inquiry[k].line.length+'/4',desk:k};
  const row=floor&&R[floor.anchor];
@@ -107,6 +109,7 @@ function returnPoint(){
 }
 function returnToSource(){
  const pt=returnPoint();
+ if(pt.seat)return QCWorld.returnToSeat();
  if(pt.desk)return Q.openInquiry(pt.desk);
  if(pt.delta)return travel(pt.delta);
  const {id,...rest}=pt.target;go(id,rest)
@@ -162,9 +165,21 @@ function pageAllowed(r){
  if(S.guest&&r.page==='topic'&&(r.id!=='topic'||S.ending.startsWith('x')))return false;
  return addOns.every(m=>!m.allowed||m.allowed(r)!==false)
 }
+function placeToast(){
+ const toast=$('toast');
+ if(!toast.textContent)return;
+ const top=Math.min(...[$('tray'),$('status')].filter(el=>el.offsetHeight).map(el=>el.getBoundingClientRect().top));
+ toast.style.setProperty('--above-tools',Math.max(12,Math.ceil(innerHeight-top)+9)+'px')
+}
+window.addEventListener('resize',placeToast);
+if(typeof ResizeObserver!=='undefined'){
+ const toolsObserver=new ResizeObserver(placeToast);
+ for(const el of [$('tray'),$('status')])toolsObserver.observe(el)
+}
 function notify(text,ms=3400){
  clearTimeout(toastTimer);const el=$(dlg.open?'insideToast':'toast');
- el.textContent=text;toastTimer=setTimeout(()=>el.textContent='',ms)
+ el.textContent=text;if(!dlg.open)placeToast();
+ toastTimer=setTimeout(()=>el.textContent='',ms)
 }
 function modal(title,body,cls=''){
  ++fxId;$('spark').width=1;$('toast').textContent=$('insideToast').textContent='';
@@ -206,9 +221,14 @@ function badge(){
  const current=here(),unread=S.mail.filter(k=>!S.read.includes(k)).length+(Q.doorUnread?.()||0);
  $('mailKey').classList.toggle('new',unread>0);$('mailLabel').textContent='信箱'+(unread?' ('+unread+')':'');
  $('task').classList.toggle('on',!S.hidden);
- $('taskLabel').textContent=['photo','quote'].includes(current.id)?'摄影版':(Q.sites[P[current.id]?.site]||pageTitle(current.id)).slice(0,6);
+ const fullTitle=pageTitle(current.id);
+ $('taskLabel').textContent=['photo','quote'].includes(current.id)?'摄影版':(Q.sites[P[current.id]?.site]||fullTitle).slice(0,6).replace(/[\s·]+$/,'');
+ const shortTitle=$('taskLabel').textContent;
+ $('task').title=fullTitle;
+ $('task').setAttribute('aria-label',fullTitle.includes(shortTitle)?fullTitle:shortTitle+' · '+fullTitle);
  $('count').textContent='剪贴簿 ('+S.clips.length+')';
  const point=returnPoint(),back=$('status').querySelector('[data-act=last]');
+ back.classList.toggle('rvSeat',!!point.seat);
  back.textContent='↩ '+point.label;back.title=point.title||point.label;
  $('pet').hidden=!S.pet||S.wide&&!S.hidden;
  if($('petHome'))$('petHome').hidden=!S.pet||S.guest;
@@ -375,8 +395,10 @@ function visitorTip(r){
 function pressCorrected(){return S.guest&&S.ending[0]==='c'}
 // 档案标题保留迁站时的文字，校记与原档分栏，互不覆盖。
 function seekHeading(){return pressCorrected()?'找拍黄雨衣的姑娘':P.seek.title}
-function privateDesk(){
- return '<section class="local"><h1>这是值班席的页面。</h1><p>访客只能看公开内容。</p>'+b('exitGuest','回校对席')+'</section>';
+function privateDesk(overlay=false){
+ const stay=overlay&&!privateVisit(here().id)&&here().id!=='correction';
+ const actions=stay?b('exitGuest','切回校对身份')+b('exitGuest',S.ending?'回交班回执':'回游客版试样','return','jump'):b('exitGuest','回校对席');
+ return '<section class="local"><h1>这是值班席的页面。</h1><p>访客只能看公开内容。</p><div class="choices">'+actions+'</div></section>';
 }
 // 只给输错的站内地址指路。迁站的旧小屋另有原帖和核验入口。
 const lostStops={
@@ -595,11 +617,13 @@ function more(){
  <h3>最近访问</h3>${shelf(tab().stack.slice(0,tab().at).reverse().slice(0,8),(v,i)=>b('history',pageTitle(visitKey(v)),-1-i,''))}`)
 }
 function settings(){
+ const desktop=S.river?.flags?.pc||hasRead('photo')||S.clues.path||S.ending||
+  S.wall!=='sky'||S.pet||(!window.QCWorld?.live()&&here().id!=='camera');
  const sliders=Object.entries({music:'配乐',world:'环境与船钟',keys:'按键与提示'}).map(([key,name])=>`<label for="s-${key}">${name}</label><input id="s-${key}" data-volume="${key}" type="range" min="0" max="100" value="${S.sound[key]}"><output for="s-${key}">${S.sound[key]}%</output>`).join('');
  modal('值班电脑　/　声音与显示',`${window.QCWorld?.preferencePanel?.()||''}<div class="choices">${b('mute',S.sound.all?'取消静音':'全部静音')}${b('motion',S.quiet?'恢复动画':'暂停动画')}</div>
  <div class="controls">${sliders}</div>${plug('soundPanel')}
  <h3>网页字号</h3><div class="choices">${[1,1.25,1.5,2].map(n=>b('size',n*100+'%',n,'tool','aria-pressed="'+(n===S.size)+'"')).join('')}</div>
- <div class="choices">${b('wall','夏末机房','sky')}${a(Q.gallery?'gallery':'pic','去图床挑壁纸') }${S.pet?b('rest','让小蟹回家'):a('cabbage','去领小蟹')}</div>`)
+ ${desktop?`<div class="choices">${b('wall','夏末机房','sky')}${a(Q.gallery?'gallery':'pic','去图床挑壁纸')}${S.pet?b('rest','让小蟹回家'):a('cabbage','去领小蟹')}</div>`:''}`)
 }
 function endingBook(){
  if(S.guest||Q.practicing?.())return '';

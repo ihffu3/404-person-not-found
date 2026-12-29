@@ -218,6 +218,11 @@
 #inside .ed-claim-fold small{display:block;color:#635140;margin-bottom:.35em}
 #inside .ed-claim-fold button{max-width:100%;text-align:left;white-space:normal}
 #web .ed-receipt button{color:#702927;min-height:1.8em}
+#web .ed-receipt [data-act=edCall][data-unread]{
+ background:#ffe6aa;border:1px solid #ae6a37;box-shadow:0 2px #cd9557;
+ padding:.22em .62em;font-weight:700;text-decoration:none;min-height:2.35em
+}
+#web .ed-receipt [data-act=edCall][data-unread]:hover{background:#ffd888;text-decoration:underline}
 .ed-line-card{max-width:29em;margin:auto;overflow-wrap:anywhere}
 .ed-line-card header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15em .6em}
 .ed-line-card header time{font-size:.9em;color:#633f44;font-variant-numeric:tabular-nums}

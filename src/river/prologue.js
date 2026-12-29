@@ -6,6 +6,7 @@
  const back=()=>b('web','回电脑');
  const mapKey=()=>b('places','街坊图');
  const discover=()=>b('discover','环顾');
+ const inspectHint=()=>W.still()?'点物件直接调查。':Q.inputHint('轻点物件走近调查，连点两下可直达。','单击物件走近调查，双击可直达。');
  const actions=()=>discover()+(flags().returned||flags().met?W.bagBtn?.()||'':'')+((S.clues.path&&flags().gate||flags().met||W.classic()||flags().free||S.ending||W.streets?.[R().scene])?mapKey():'')+back();
  const pier=(ctx,env)=>W.pierPaint(ctx,env);
  const jetty=()=>({...W.pierLayout,approach:{
@@ -208,7 +209,7 @@
     (W.access().folder||W.access().location)&&{id:'board',label:'软木板',face:'up',act:()=>W.act('board')},
     (W.access().gift||W.has('letterboat'))&&{id:'drawer',label:W.atticLabel?.()||'抽屉',face:'up',act:()=>W.act('curios')},
     W.access().radio&&{id:'radio',label:'收音机',sound:'tapeSwitch',face:'up',act:()=>W.act('radio')},
-    W.access().street&&{id:'door',label:'出门',face:'up',act:()=>W.act('places')},
+    W.access().street&&{id:'door',label:'出门',main:!!W.streetSeat(),face:'up',act:()=>W.act('places')},
     W.access().gift&&{id:'shelf',label:'书架',face:'up',act:()=>W.act('roomStyle')},
     ...(W.access().gift&&W.atticSpots?.()||[])
    ]:[])
@@ -243,22 +244,21 @@
   },
   room(){
    if(!S.shot&&!hasRead('photo')&&W.classic()){W.enter('jetty');return}
-   flags().pc=true;W.enter('room')
+   W.keepSeat?.();flags().pc=true;W.enter('room')
   },
   replay,
   past(){if(S.clues.path||S.ending||evidencePath())W.enter('past')},
   discover(){
    const items=W.current()?.spots?.(R())||[];
    W.pop('环顾四周',`<div class="rvPoints">${items.filter(Boolean).map(t=>b('seek:'+t.id,t.label,t.main?'rvAccept':'')).join('')}</div>`+
-   '<small>'+(W.still()?'点物件直接调查。':Q.inputHint('轻点物件走过去，连点两下可直达。',
-    matchMedia('(max-width:720px)').matches?'单击物件走过去，双击可直达。':'双击物件可直达。也可以用方向键移动、E 调查。'))+'</small>')
+   '<small>'+inspectHint()+'</small>')
   },
   pause(){
    const opening=R().scene==='opening';
    W.pop('栖川 · 夏末',row(main('resume','继续'),b('openSave','存档与重玩'),b('openSettings','声音与显示'))+
     (opening?'<p class="rvLine">'+(manual()?Q.inputHint('轻点画面翻到下一张。','点画面或按回车翻到下一张。'):
      Q.inputHint('轻点画面暂停，再点继续。','点画面或按空格，可以停下来读字幕。'))+'</p>':
-     '<p class="rvHow">'+Q.inputHint(W.still()?'点物件直接调查，点右上角的叉返回。':'轻点地面走过去，点物件调查。连点两下可直达。','点一处走过去，点物件调查。也可用方向键或 WASD 行走，E 互动，Esc 返回。')+'</p>')+
+     '<p class="rvHow">'+inspectHint()+Q.inputHint('点地面移动，点右上角的叉返回。','方向键或 WASD 行走，E 调查，Esc 返回。')+'</p>')+
     (loadReport||!storageOK?slip($('warningText').textContent):'')+
     (opening?row(b('skip',watch()?'回到原处':'跳过片头')):flags().pc?row(b('web','回电脑'),b('room','回阁楼'),b('replay','重看片头')):''))
   },

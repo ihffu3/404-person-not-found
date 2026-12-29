@@ -146,14 +146,17 @@
     <div>${sight('coat')}<span>少了一个“拍”，<span>读起来像在找镜头里的人。</span></span></div>
     <div>${sight('camera')}<strong>补回这个“拍”，<span>找的是镜头后面的人。</span></strong></div>
    </div>`:known?overlay():trials();
+  const missing=locked&&Q.missingEdition();
+  const edition=missing==='reprint'?a('reprint','对照 08:25 港口快讯 ↗'):a('source','查看刊成的 B4 ↗');
+  const sorting=['sub','print'].some(k=>S.tasks.inquiry?.[k]?.line?.length);
   const trail=Q.titleTimelineDone()?`<details class="rvProofTrail" data-expand="proof/trail" ${here().open?.includes('proof/trail')?'open':''}>
     <summary>四版题名沿革 · 已核对</summary><ol class="rvHeadlineTrail">${Q.titleHistory()}</ol></details>`:
-    have&&!S.ending?Q.titleLink():'';
+    have&&!S.ending&&(!missing||sorting)?Q.titleLink():'';
   return `${heading}
    <div class="rvTypeGrid"><section>${strip(printed,-1,space)}
    ${have||locked?`<div class="rvPressHead"><span>2008　${locked?'八字原题':known?'原件对印':'八格试排'}</span>${locked?'<b class="rvSeal">校讫 · 2023.08.17</b>':''}</div>${task}`:''}
    </section>${slip(known)}</div>
-   <div class="rvTypeFoot">${trail}${a('source','查看刊成的 B4 ↗')}</div>
+   <div class="rvTypeFoot">${trail}${edition}</div>
    ${locked?afterPrint():''}`
  }
  W.typestick=()=>`<section class="rvType" aria-label="B4 排字单">${frame()}</section>`;

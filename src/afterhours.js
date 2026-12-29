@@ -66,7 +66,8 @@
   const [from,subject,body,start]=details;
   const ids=routes[path];
   const title={cs:'玻璃板下那一排钉子',xs:'图栏的两行新日期',ch:'三块五的新报夹',xh:'站务收到的三封信'}[path];
-  letters['dawn'+path]=[from,subject,body,[[ids[0],start],[ids[path==='xh'||path==='ch'?4:3],title],[ids.at(-1),'最后那条回帖']]];
+  const last={cs:'图床上老贺的回帖',xs:'照相丁的水纹书签',ch:'三块五在勘误栏的回帖',xh:'蚊香卷的茶馆回帖'}[path];
+  letters['dawn'+path]=[from,subject,body,[[ids[0],start],[ids[path==='xh'||path==='ch'?4:3],title],[ids.at(-1),last]]];
  }
  const branch=()=>owns(heads,S.ending)?S.ending:'';
  const opened=()=>!!branch()&&S.tasks.dawn===branch();

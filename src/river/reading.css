@@ -631,6 +631,12 @@
   display:inline-block;font:500 var(--qr-small)/1.45 var(--w-sans);
   color:var(--w-on);background:var(--w-key);padding-inline:.25em;margin-inline-end:.4em;
 }
+/* 小桌面仍给两幅报图留整行，缩短题头旁的栏目胶片。 */
+@container (min-width:40em) and (max-width:55em) {
+  #paper .qr-focus.press .sheet > .lead.qr-portal {padding-inline:.32em;column-gap:.63em}
+  #paper .qr-focus.press .qr-sections {column-gap:.63em}
+  #paper .qr-focus.press .qr-film canvas {width:min(5.4cqi,62px)}
+}
 #paper .qr-focus.press .guide .g-paper > b {font-size:var(--qr-quote);line-height:1.45;text-wrap:balance}
 #paper .qr-focus.press .guide .g-paper > time {font-size:var(--qr-body)}
 #paper .qr-focus .guide [data-impression] {

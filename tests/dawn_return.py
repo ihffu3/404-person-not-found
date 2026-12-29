@@ -13,6 +13,7 @@ def cross_reference(t, origin='sub'):
     visit(p, origin)
     t.cmd('original',origin)
     t.evidence(origin,'seek')
+    t.cmd('titleTimeline')
     t.cmd('inqOrder',origin)
     t.click('.inq-reading summary')
     t.link('source','#inside ')

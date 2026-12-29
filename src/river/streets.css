@@ -1,4 +1,12 @@
 /* 夜里看底片，留出灯下的桌面和身后的街景。 */
+#river .rvBag::before{content:"";display:inline-block;width:13px;height:9px;box-sizing:border-box;vertical-align:middle;margin:0 .42em 2px 1px;
+ background:linear-gradient(#ebb278 42%,#71433f 42% 60%,#d89157 60%);border:1px solid #ffdf9d;
+ box-shadow:0 -4px 0 -2px #302645,0 -5px 0 -2px #ffdf9d}
+#river .rvBag span[aria-hidden]{display:none}
+@media(max-width:900px),(max-height:555px){
+ #river .rvBag span:first-child{display:none}
+ #river .rvBag span[aria-hidden]{display:inline}
+}
 .rvGoOut{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.35em 0}
 #paper .rvGoOut .rvPortal{font-size:1em;padding:.35em .9em;border:1px solid #7b5366;background:#ffdfa1;color:#4b2d44;box-shadow:0 2px #a06d65}
 #paper .rvGoOut .rvPortal:hover{background:#fff2b4;color:#4a2442}

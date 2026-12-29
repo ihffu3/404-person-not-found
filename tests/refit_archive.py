@@ -1,5 +1,5 @@
 """档案附页、旧档补记、馆藏去向。核查跨年顺序和读取边界。"""
-from play import game, Player
+from play import wait_read, game, Player
 
 def ticket():
     with game(story=True) as p:
@@ -18,7 +18,7 @@ def ticket():
         p.reload()
         assert not p.evaluate('S.story.sawTransfer')
         t.click('.archive-supplement > summary')
-        p.wait_for_function('S.story.sawTransfer')
+        wait_read(p,'S.story.sawTransfer')
         t.cmd('back')
         assert p.inner_text('.archive-mark')=='2017 迁站借题'
         t.cmd('only')
@@ -38,7 +38,7 @@ def boundaries():
         p.evaluate("deliver('return'); openMail('return')")
         assert p.is_visible('.parcel-response') and not p.evaluate('S.story.returnNote')
         p.click('.mail-archive summary')
-        p.wait_for_function('S.story.returnNote')
+        wait_read(p,'S.story.returnNote')
         p.reload()
         assert p.evaluate('S.story.returnNote')
         p.evaluate("S.clues.camera=true; S.clues.catalog=true; S.clues.sync=true")
@@ -57,7 +57,7 @@ def printed_source():
             }""",source)
             t=Player(p)
             t.click('details[data-expand="'+source+'"] > summary')
-            p.wait_for_function('S.clues.postNo===true')
+            wait_read(p,'S.clues.postNo===true')
             assert p.get_attribute('#rvFact','data-go')==source
             p.reload()
             assert p.get_attribute('#rvFact','data-go')==source and '3716' in p.inner_text('#rvFact')
@@ -69,7 +69,7 @@ def hidden_ticket():
         assert not p.is_visible('.gate-stub')
         assert not p.evaluate('!!S.clues.postNo')
         t.click('.gate-notes > summary')
-        p.wait_for_function('here().open?.includes("show")')
+        wait_read(p,'here().open?.includes("show")')
         # 全文也写着楼号，确实看见原话才可给出楼号。
         assert p.evaluate('!!S.clues.postNo')
     with game(story=True) as p:
@@ -77,7 +77,7 @@ def hidden_ticket():
         assert not p.is_visible('.gate-stub')
         assert not p.evaluate('!!S.clues.postNo')
         Player(p).click('details:has(> .gate-paper) > summary')
-        p.wait_for_function('!!S.clues.postNo')
+        wait_read(p,'!!S.clues.postNo')
         assert p.is_visible('.gate-stub')
 
 def quote_text():

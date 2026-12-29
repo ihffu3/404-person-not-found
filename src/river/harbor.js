@@ -16,7 +16,7 @@
   if(s.done){
    if(!f().ate)label='芦花伯在面馆给你留了碗面。'
   }else if(s.seen!==3){
-   label='收摊前后，凳子在哪儿？';
+   label='收摊前后，照片里那摞白杠凳去哪儿了？';
    if(f().touchedTime)button=b('film','对照底片')
   }else if(s.bits!==7)label='阿芳的三对凳子，底下贴着什么？';
   else if(!W.has('paper'))label=S.river.scene==='noodle'?'拓下眼前招牌右端的斜口。':noodleWay()+'看招牌右端的缺口。';
@@ -277,7 +277,7 @@
    prop('plum',plumLabel(),plumStop,{story:true,bounds:[286,57,398,152]}),
    prop('exit','去江边',()=>W.pop('灯下的巷口',row(W.road('hall','候船室'),S.clues.path?main('past','北栈渡口'):'',W.road('rails','芦桥钓摊'),b('game:jug','去后来的汤摊'),b('places','街坊图'))),{bounds:[427,131,466,165]})
   ]});
- W.addPlace('rails',{title:'芦桥钓摊',area:1,phase:'morning',keys:['rod','trn'],water:.63,date:'芦桥 · 清晨',
+ W.addPlace('rails',{title:'芦桥钓摊',area:1,phase:'morning',keys:['rod','trn'],water:.63,date:'芦桥 · 回看清晨',
   spots:[
    board('rod','小鱼干爸','她最喜欢我把鼠标挪给她。第四格那个旧存档，你能帮忙接着钓一竿吗？','有一条鱼她一直没舍得卖。橘猫蹲在这里等。','接过钓竿'),
    board('trn','站台值班员','进站和出站的车头对不上？上去吧。就坐蓝帘旁边，别换座。','你拍过的那节车厢回来了。车头还会换到另一边。','坐绿皮车'),

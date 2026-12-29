@@ -145,6 +145,13 @@ def album(p):
     assert '最小的那个' in p.inner_text('.reuCard details[open]')
     t.enter('reupick',0)
     assert '最小的那个' in p.inner_text('.reuCard details[open]')
+    # 在浏览器送达原生 toggle 前取放卡片，不应折回或重新翻开上一张。
+    for opened in (False, True):
+        p.evaluate("""()=>{
+            paper.querySelector('.reuCard details summary').click()
+            paper.querySelector('[data-act="reupick"][data-val="1"]').click()
+        }""")
+        assert p.locator('.reuCard details').first.evaluate('el=>el.open') == opened
     t.enter('reupick',1)
     t.enter('reupick',2)
     assert p.is_visible('[data-act=reupreview].primary')

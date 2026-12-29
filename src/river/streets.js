@@ -291,5 +291,11 @@
    '<div class="rvPoints">'+facts.slice(-3).map(([k,v])=>b('page:'+k,v)).join('')+'</div>'+
    row(main('resume','回到现场'),b('book','回电脑翻全本')))
  };
- W.bagBtn=()=>b('bag',heldItem(f().carry)?.[0]||'挎包','rvBag');
+ W.bagBtn=()=>{
+  const k=f().carry,item=heldItem(k)?.[0];
+  if(!item)return b('bag','挎包','rvBag');
+  const short={negative:'五寸样',contact:'L62',spool:'乙卷卡',leadType:f().lentType?'借条':'拍字印',newsCut:'剪报'}[k]||item.slice(-4);
+  const label=esc('挎包 · '+item);
+  return `<button type="button" data-w="bag" class="rvBag" title="${label}" aria-label="${label}"><span>${label}</span><span aria-hidden="true">${esc(short)}</span></button>`
+ };
 })();

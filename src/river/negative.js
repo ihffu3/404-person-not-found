@@ -74,7 +74,7 @@
    </div>
    <div class="lightFilm">
     ${sample(true)}
-    <div class="lightCard" id="lightNote" role="status"><b id="lightAsk"></b><span id="lightRead"></span></div>
+    <div class="lightCard" id="lightNote" role="status"><small>留样 · 可选</small><b id="lightAsk"></b><span id="lightRead"></span></div>
     ${sample(false)}
     <div id="lightMarks" role="group" aria-label="点留样回看同一处" hidden></div>
    </div>
@@ -98,7 +98,7 @@
    ctx.drawImage(imgSets[old?'old':S.side],cx-halfW,cy-halfH,halfW*2,halfH*2,0,0,canvas.width,canvas.height)
   }
   function feedback(key='',wrong='',far=false){
-   const full=marks.childElementCount===4;
+   const full=marks.querySelectorAll('[data-mark]').length===4;
    const message=key||(far?wrong||'skyline':full?'':wrong);
    if(reported===message)return;
    reported=message;
@@ -122,7 +122,7 @@
    x=clamp(cx,halfW,width-halfW);y=clamp(cy,halfH,height-halfH);
    frame.style.left=(x-halfW)/width*100+'%';frame.style.top=(y-halfH)/height*100+'%';
    let saved='';
-   for(const button of marks.children){
+   for(const button of marks.querySelectorAll('[data-mark]')){
     const id=button.dataset.mark,selected=track[id]===y*width+x;
     button.setAttribute('aria-pressed',String(selected));
     if(selected)saved=id
@@ -156,7 +156,11 @@
     button.innerHTML=`<canvas width="${halfW*2}" height="${halfH*2}" aria-hidden="true"></canvas><span>${title(key)}</span>`;
     button.title='重看留样，'+title(key);button.setAttribute('aria-label',button.title);
     button.onclick=()=>{track.lightLast=key;restore(key);change();persist(false)};
-    marks.append(button);marks.hidden=false
+    if(marks.hidden){
+     marks.innerHTML='<span class="lightEmpty" aria-hidden="true"></span>'.repeat(4);
+     marks.hidden=false
+    }
+    marks.querySelector('.lightEmpty').replaceWith(button)
    }
    expose(button.querySelector('canvas'),details[key].old,at%width,Math.floor(at/width))
   }

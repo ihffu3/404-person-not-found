@@ -212,7 +212,7 @@ document.addEventListener('click',e=>{
  const visit=here(),fromDialog=dlg.open;
  const {act,go:id,val=''}=btn.dataset;
  if(S.guest&&['letter','mail','folder','hint','clip','crop','cropAt','pair','origin','compare','touch','adopt','intent','greet'].includes(act)){
-  modal('访客身份',privateDesk());return
+  modal('访客身份',privateDesk(true));return
  }
  Q.audio?.key?.(act);
  if(id||['hit','author','adopt','search','whole'].includes(act))saveLastFloor(btn);
@@ -276,7 +276,10 @@ dlg.addEventListener('close',()=>{
  oldFocus=null
 });
 dlg.addEventListener('click',e=>{
- if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()}
+ // 双击桌面图标时第一下已打开窗口，别让第二下落在遮罩上又关掉它。
+ if(e.target!==dlg||e.detail>1&&oldFocus?.classList.contains('shortcut'))return;
+ const r=dlg.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()
 });
 // 只记录亲手打开的附件。站内搜索命中、重绘和后退也会触发原生 toggle。
 // 进机位图时节目单常折在背面。能读到票根或代读全文时才记住楼号。
@@ -291,28 +294,38 @@ Q.readPostNumber=()=>{
   !el.closest('details:not([open])')&&el.getClientRects().length&&el.textContent.includes('3716'));
  if(shown)Q.notePostSource('show')
 };
-const openingByHand=new WeakSet();
+const pendingFolds=new Map();
 paper.addEventListener('click',e=>{
  const el=e.target.closest('summary')?.parentElement;
- if(el?.dataset.expand&&!el.open)openingByHand.add(el);
+ if(el?.dataset.expand)pendingFolds.set(el,el.open)
 },true);
-paper.addEventListener('toggle',e=>{
- const el=e.target;
- if(!el.dataset.expand||!paper.contains(el))return;
+function recordFold(el){
+ const openedByHand=pendingFolds.get(el)===false;
+ pendingFolds.delete(el);
+ if(!el.dataset.expand||!paper.contains(el))return false;
  const id=el.dataset.expand,v=here();
  if(!Array.isArray(v.open))v.open=[];
  v.open=v.open.filter(k=>k!==id);
  // 展开原件只是阅读。只有把留底与原帖、题名版本对上，才能带去校样。
  if(el.open){
   v.open.push(id);
-  if(openingByHand.has(el)&&!S.guest&&!practice){
+  if(openedByHand&&!S.guest&&!practice){
    if(id==='transfer'&&v.id==='migrate'&&el.closest('[data-record="migrate-3"]'))S.story.sawTransfer=true;
    if(v.id==='show')Q.readPostNumber();
    else if(['source','print','sub'].includes(id))Q.notePostSource(id)
   }
-  openingByHand.delete(el)
  }
- persist()
+ return true
+}
+// 原生 toggle 可能晚于下一次取卡或跳转。只补记已经实际改变的折页。
+Q.rememberFolds=()=>{
+ for(const [el,wasOpen] of pendingFolds){
+  if(!paper.contains(el))pendingFolds.delete(el);
+  else if(wasOpen!==el.open)recordFold(el)
+ }
+};
+paper.addEventListener('toggle',e=>{
+ if(recordFold(e.target))persist()
 },true);
 paper.addEventListener('scroll',()=>{
  if(S.hidden)return;

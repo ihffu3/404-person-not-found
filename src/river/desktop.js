@@ -22,6 +22,87 @@
    lookup:sites||!!r.flags.tools
   }
  };
+ // 只在这一页发出一次邀请。读档和换模式不重播；旅途中用原页本身作书签。
+ let offered=null;
+ const offHours=()=>!S.guest&&!practice&&!S.ending;
+ // 复原图能直达当年的面馆，没有经过今夜的街坊图。
+ function firstWalk(){
+  const f=W.flags();
+  if(hasRead('atlas')||f.leftStreet)return false;
+  const shop=id=>W.streets[id]?.keys?.length&&W.streets[id].year!==2008;
+  return !shop(W.houses[f.met])&&!Object.keys(f).some(k=>k.startsWith('been_')&&f[k]&&shop(k.slice(5)))
+ }
+ function quietMoment(){
+  if(!offHours()||S.hidden||W.live()||dlg.open||!W.access().street||!firstWalk())return false;
+  const id=here().id;
+  if(['seek','missing','proof','deck','release','mailbox','camera'].includes(id)||
+     received('request')&&!S.clues.consent||S.clues.sync&&!S.clues.cut)return false;
+  return W.flags().renewed||S.clues.proof
+ }
+ function syncDoor(){
+  const home=$('rvHome'),f=W.ensure().flags;
+  if(offered&&(offered.page!==here()||offered.mode!==S.river.mode||!offHours()||W.live()))offered=null;
+  if(!f.doorShown&&quietMoment()){
+   offered={page:here(),mode:S.river.mode};f.doorShown=true;persist(false)
+  }
+  const invite=!!offered&&!S.hidden&&offHours()&&!W.live();
+  const inBook=invite&&dlg.open&&!!ins.querySelector('[data-w=stepOut]');
+  const button=invite&&!inBook&&!home.hidden&&home.offsetWidth>0;
+  home.textContent=button?'阁楼 · 可出门':'阁楼';
+  if(button)home.title='下楼走走，回来还在这一页。';
+  else home.removeAttribute('title');
+  home.classList.toggle('rvDoorLit',button);
+  home.dataset.w=button?'stepOut':'room';
+  let link=$('rvStreetNote');
+  if(!link&&invite&&!button){
+   $('sideNotes').insertAdjacentHTML('beforebegin',W.button('stepOut','下楼逛逛 · 随时可回','jump','id="rvStreetNote"'));
+   link=$('rvStreetNote')
+  }
+  if(link)link.hidden=!invite||button;
+  $('logKey').classList.toggle('rvDoorLit',invite&&!button&&!inBook&&!link?.offsetWidth)
+ }
+ W.doorNote=()=>offered&&offHours()&&!$('rvHome').offsetWidth;
+ W.streetSeat=()=>{
+  if(!offHours()||!S.river?.flags?.onWalk)return null;
+  for(const [i,t] of S.tabs.entries()){
+   const at=t.stack.findIndex(v=>v.streetSeat===true);
+   if(at!==-1)return {i,at,v:t.stack[at]}
+  }
+  return null
+ };
+ W.showIceShop=()=>!!W.streetSeat()&&!W.flags().been_coolbox&&!hasRead('smmAsk')&&!S.tasks.smm?.done;
+ // 没点临时邀请，稍后自己从阁楼、任务本或菜单出发，同样能接上桌面的活。
+ W.keepSeat=()=>{
+  if(!offHours()||W.live()||W.flags().onWalk||!W.access().street||here().id==='atlas')return;
+  if(!offered&&!W.flags().doorShown&&!W.flags().renewed&&!S.clues.proof)return;
+  if(!offered&&(hasRead('atlas')||W.flags().leftStreet))return;
+  rememberScroll();offered=null;
+  here().streetSeat=true;W.flags().onWalk=true
+ };
+ W.handlers.stepOut=()=>{
+  if(!offered||!offHours()||!W.access().street||W.live())return;
+  W.keepSeat();
+  syncDoor();
+  if(W.classic())go('atlas',{},S.tabs.length<10);
+  else W.handlers.room()
+ };
+ W.returnToSeat=()=>{
+  const seat=W.streetSeat();
+  if(!seat)return;
+  rememberScroll();shut();
+  S.active=seat.i;tab().at=seat.at;S.hidden=false;render();
+  paper.focus({preventScroll:true})
+ };
+ function endWalk(v){
+  if(!offHours()||!W.flags().onWalk||W.live())return;
+  const seat=W.streetSeat();
+  if(!seat||seat.v===v){
+   if(seat)delete v.streetSeat;
+   delete W.flags().onWalk
+  }
+ }
+ dlg.addEventListener('close',()=>{if(!dlg.open&&!W.live())syncDoor()});
+ window.addEventListener('resize',()=>{if(offered)syncDoor()});
  W.handlers.tools=()=>{
   const r=W.ensure();r.flags.free=!r.flags.free;refresh();
   notify(r.flags.free?'全部工具已经放回桌面。':'只显示当前会用到的工具。')
@@ -95,6 +176,7 @@
   decide.lastChild.nodeValue=Q.compactReading()?'精简阅读 · 展开网页':'完整网页 · 精简阅读';
   decide.setAttribute('aria-pressed',String(!Q.compactReading()));
   $('rvHome').hidden=!allow||!modern||!a.local;
+  syncDoor();
   W.refreshFact()
  }
  W.refreshFact=()=>{
@@ -189,6 +271,7 @@
   W.chapter?.(box,v);W.street?.(box,v);
  };
  Q.modules.push({
+  arrive:endWalk,
   after(){W.afterPage?.(here())}
  });
  W.handlers.now=()=>W.web('photo');

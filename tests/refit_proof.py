@@ -1,6 +1,6 @@
 """第三幕。使用 play.game 的临时 Edge 会话，按玩家能操作的纸页验收。"""
 import sys
-from play import game, browser_pool, Player
+from play import wait_read, game, browser_pool, Player
 
 
 def visit(t, page):
@@ -266,6 +266,7 @@ def original(t):
     t.cmd('original','sub')
     t.evidence('sub','seek')
     assert t.active('sub') and not p.evaluate('Q.titleTimelineDone()')
+    t.cmd('titleTimeline')
     for id in ['sub','source','reprint','seek']:
         t.cmd('inqOrder',id)
     assert not p.evaluate('Q.titleTimelineDone()')
@@ -296,7 +297,7 @@ def known(t):
     assert not p.evaluate("S.story.sawFullTitle")
     assert '找拍黄雨衣的姑娘' not in p.inner_text('#paper')
     t.key('details[data-expand=print] > summary','Enter')
-    p.wait_for_function('S.story.sawFullTitle===true')
+    wait_read(p,'S.story.sawFullTitle===true')
     assert '找拍黄雨衣的姑娘' in p.inner_text('#paper')
     t.cmd('original','print')
     assert '找拍黄雨衣的姑娘' in p.inner_text('#inside')
@@ -322,6 +323,7 @@ def steady(t):
     visit(t,'print')
     t.cmd('original','print')
     t.evidence('print','seek')
+    t.cmd('titleTimeline')
     cards=p.locator('.inq-tags button')
     def bounds():
         return cards.evaluate_all("""items=>items.map(el=>{
@@ -363,6 +365,7 @@ def pure(t):
     for id in ['seek','sub']:t.enter('inqCard',id)
     t.enter('inqCheck')
     assert t.active('sub') and not p.evaluate('Q.titleTimelineDone()')
+    t.enter('titleTimeline')
     for id in ['sub','source','seek','reprint']:t.enter('inqOrder',id)
     t.enter('inqCheck')
     assert not p.evaluate('Q.titleTimelineDone()')

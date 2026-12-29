@@ -1,6 +1,6 @@
 """摄影帖、交接簿和放映单。正式入口、独立离线档，按页面行为复核。"""
 import sys
-from play import Player, browser_pool, game
+from play import wait_read, Player, browser_pool, game
 from refit_ticket import begin, address
 from ticket_touch import unbroken
 
@@ -134,7 +134,7 @@ def direction(p,source='stool'):
     t.cmd('optPlace','window')
     assert not t.active('camera') and not t.active('postNo')
     t.key('details:has(> .gate-paper) > summary','Enter')
-    p.wait_for_function('S.clues.postNo')
+    wait_read(p,'S.clues.postNo')
     t.link('seek','.gate-paper ')
     t.cmd('back')
     assert p.is_visible('.gate-stub') and p.is_visible('.opt-map')

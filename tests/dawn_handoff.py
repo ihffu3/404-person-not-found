@@ -22,6 +22,7 @@ def handoff(t, tag, typed=False):
     t.enter('close')
     call='.ed-reader [data-act=edCall]'
     assert '未读' in p.inner_text(call)
+    assert p.locator(call).get_attribute('data-unread') == 'true'
     t.click(call)
     t.enter('close')
     assert '未读' in p.inner_text(call), '只读来电上半页不认作看过答复'
@@ -29,6 +30,7 @@ def handoff(t, tag, typed=False):
     t.enter('edAnswer')
     t.enter('close')
     assert '未读' not in p.inner_text(call)
+    assert p.locator(call).get_attribute('data-unread') is None
     p.reload()
     t.route('correction')
     assert '未读' not in p.inner_text(call)

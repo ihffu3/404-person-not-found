@@ -53,8 +53,13 @@
   for(const s of ['.desk','#drawer','#tray','#pet','.skip'])document.querySelector(s).inert=on;
   document.body.classList.toggle('rvAway',on);W.cardSync?.()
  }
+ function markTarget(id=''){
+  aim=id;
+  for(const el of spots.children)el.classList.toggle('approaching',!!id&&el.dataset.spot===id);
+  for(const el of stops.children)el.classList.toggle('approaching',!!id&&el.dataset.stop===id)
+ }
  function stop(){
-  going=[];aim='';walking=false;keys.clear();foot.hidden=true
+  going=[];if(aim)markTarget();walking=false;keys.clear();foot.hidden=true
  }
  function park(){
   if(frame)cancelAnimationFrame(frame);frame=0;clearTimeout(wakeup);wakeup=0;
@@ -122,7 +127,7 @@
   W.redraw();
   going=floor.path(xy(),p);
   if(!going.length){W.note('这里过不去。沿着路试试。');return}
-  aim=spot?.id||'';
+  if(spot)markTarget(spot.id);
   if(W.still()){arrive(going.at(-1),spot);return}
   if(!aim||span<480){place(foot,going[going.length-1]);foot.hidden=false}
   area.focus({preventScroll:true})
@@ -192,6 +197,7 @@
     stops.append(btn)
    }
   }
+  if(aim)markTarget(aim);
   nearUI(true)
  }
  // 场景换过招牌，或纸面换页后，按控件的动作找回焦点。
@@ -381,7 +387,9 @@
   if(owner){owner.scene='';delete owner.journey}
   leave();
   S.hidden=false;
-  if(dest)go(dest,opts);
+  const seat=W.streetSeat?.();
+  if(dest)go(dest,opts,seat?.v===here()&&S.tabs.length<10);
+  else if(seat)W.returnToSeat();
   else{render();(back&&back.isConnected&&back.offsetWidth?back:paper).focus({preventScroll:true})}
   Q.audio?.mode?.()
  };
@@ -416,7 +424,7 @@
   if(!keys.size&&!going.length&&(aim||walking||was)){
    foot.hidden=true;walking=false;
    if(aim){
-    const chosen=spotBy(aim);aim='';
+    const chosen=spotBy(aim);markTarget();
     persist(false);interact(chosen);
    }else persist(false)
   }
@@ -570,7 +578,7 @@
   }
   if(!panel.hidden){panelController?.key?.(e);return}
   if(k in moveKeys&&floor){
-   e.preventDefault();going=[];aim='';trigger=null;viewX=null;foot.hidden=true;keys.add(k);run();area.focus({preventScroll:true});
+   e.preventDefault();going=[];if(aim)markTarget();trigger=null;viewX=null;foot.hidden=true;keys.add(k);run();area.focus({preventScroll:true});
   }else if(k==='e'||(k==='Enter'||k===' ')&&!e.target.closest('button,summary')){
    e.preventDefault();
    if(!e.repeat){

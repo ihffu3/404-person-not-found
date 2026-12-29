@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong><a href="https://ihffu3.github.io/404-person-not-found/《404：此人不存在》.html">▶ 在线游玩</a></strong>
-  　·　<a href="https://github.com/ihffu3/404-person-not-found/releases/download/baseline-20261227/404-summer-night-20261227.zip">下载离线版（8.83 MiB）</a>
+  　·　<a href="https://ihffu3.github.io/404-person-not-found/downloads/404-summer-night.zip">下载离线版（ZIP）</a>
   　·　<a href="https://ihffu3.github.io/404-person-not-found/">游戏展示页</a>
 </p>
 
@@ -40,6 +40,8 @@
 <details>
 <summary>版本、源码与回归测试</summary>
 
+当前在线版与[离线包](https://ihffu3.github.io/404-person-not-found/downloads/404-summer-night.zip)由同一份源码生成，可下载 [SHA-256 校验文件](https://ihffu3.github.io/404-person-not-found/downloads/404-summer-night.zip.sha256)。包内只有游戏入口与运行资源。升级前请先在游戏中导出个人备份。
+
 游戏基线为 [baseline-20261227](https://github.com/ihffu3/404-person-not-found/tree/baseline-20261227)，对应 [03f3a82](https://github.com/ihffu3/404-person-not-found/commit/03f3a8265f03339d60d7a7655c6eded9c0f81fab)。可在[发行页](https://github.com/ihffu3/404-person-not-found/releases/tag/baseline-20261227)核对离线包校验值。
 
 | 路径 | 内容 |
@@ -49,7 +51,7 @@
 | `build_pages.py` | 将展示页和游戏打包到独立目录，供 GitHub Pages 发布 |
 | `tests/` | 独立浏览器环境中的回归测试，内含剧情剧透 |
 
-线上版从 `gh-pages` 分支发布。运行 `python -B build_pages.py` 可在 `work/pages/` 生成同样的站点。脚本按入口中的顺序合并样式和脚本，保留原有音频路径。输出目录需为空，源码和离线版可以直接打开。
+线上版从 `gh-pages` 分支发布。运行 `python -B build_pages.py` 可在 `work/pages/` 生成同样的站点。脚本按入口中的顺序合并样式和脚本，保留原有音频路径，并在 `downloads/` 中生成离线包及校验文件。输出目录需为空，源码和离线版可以直接打开。
 
 测试使用 Python、Playwright 和 Microsoft Edge。在项目根目录运行以下命令，可分别检查开场与同档四结局。
 

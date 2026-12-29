@@ -94,7 +94,7 @@ function loosePage(id){
  if(id==='image'){
   const w=window.QCWorld;
   const corner=latePicture()?a('copies','三块五的剪报桌 ↗'):w.numberTorn()?w.button('torn','翻桌样下的剪报','primary'):a('show','逆光社 · 散场代读 ↗');
-  const meet=w.modern()?w.button('walk:editor','来编辑室找我拿清样 ↗','jump'):'';
+  const meet=w.modern()?w.button('walk:editor','去编辑室问向晚 ↗','jump'):'';
   return `<div class="choices">${corner}${meet}</div>`
  }
  if(id!=='return')return '';
@@ -207,9 +207,9 @@ function storyBlock(r,n){
  case 'migrate':return links([['claim','查摄影版取片单'],['errata','找晚报回条']]);
  case 'source':return `<div class="pressSlip proof-source">${Q.archivedPress(r.id)?'':'<p>图注　北浅候船室外，身穿黄雨衣的姑娘疑似失踪。</p>'}
   <small>值班编辑　／　引文 B4-0816-07</small>
-  <div class="choices">${a('seek','按引文回失物版 3716 ↗')}${a('reprint','08:25 港口快讯 ↗')}${a('copies','读者剪报桌 ↗')}</div></div>`;
+  <div class="choices">${a('seek','按引文回失物版 3716 ↗')}${a('reprint','08:25 港口快讯 ↗')}${a('copies','读者剪报桌 ↗')}${Q.editionTrail()}</div></div>`;
  case 'reprint':return `<div class="pressSlip proof-source">摘编自 ${a('source','栖川晚报 · B4-0816-07 ↗')}
-  <div class="choices">${a('copies','带回剪报桌 ↗')}${a('seek','按三块五抄的楼号找原帖 ↗')}</div></div>`;
+  <div class="choices">${a('copies','带回剪报桌 ↗')}${a('seek','按三块五抄的楼号找原帖 ↗')}${Q.editionTrail()}</div></div>`;
  case 'copies':return S.guest?links([['reprint','港口快讯'],['source','晚报原刊']]):Q.clippingDesk();
  case 'topic':return S.guest||S.ending?visitorNotice():headerCaption();
  case 'proof':return proofDesk();

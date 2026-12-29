@@ -455,7 +455,8 @@
   // 老版只有排完四张才能记下副本。新档另记按下核对键的时刻。
   return !!(S.clues[k]&&s?.open&&s.chronology!==false&&order(k).every((id,i)=>s.line[i]===id))
  });
- const originalId=()=>S.clues.sub?'sub':'print';
+ const originalId=()=>['sub','print'].find(k=>S.clues[k]&&S.tasks.inquiry?.[k]?.line?.length)||(S.clues.sub?'sub':'print');
+ Q.missingEdition=()=>!hasRead('source')?'source':!hasRead('reprint')?'reprint':'';
  // 只有从四版题签点出去查原件，才在同一页签留下回桌的路。页内搜索和另开的标签各有自己的来处。
  Q.titleReturn=()=>{
   if(S.guest||S.ending||Q.practicing?.()||!oldTitle()||Q.titleTimelineDone())return;
@@ -468,8 +469,10 @@
  };
  Q.titleLink=(k=originalId())=>{
   const n=S.tasks.inquiry?.[k]?.line?.length;
-  return b('titleTimeline',n?'继续核四版 · '+n+'/4':'核对四版题名沿革',k,'jump')
+  return b('titleTimeline',n?'继续核四版 · '+n+'/4':
+    S.clues.proof&&!Q.missingEdition()?'四版题名怎么变的？':'自己查四版题名',k,'jump')
  };
+ Q.editionTrail=()=>atDesk()&&S.clues.proof&&oldTitle()&&!Q.missingEdition()&&!Q.titleTimelineDone()&&!Q.titleReturn()?Q.titleLink():'';
  const timing=['2008 · 首发','2011 · 06:30','2011 · 08:25','2017 · 迁入页'];
  Q.titleHistory=()=>order(originalId()).map((id,i)=>'<li><time>'+timing[i]+'</time><b>'+lineLabel(id)+'</b>'+a(id==='seek'?'migrate-3':id,'查看出处 ↗')+'</li>').join('');
  Q.originalSlip=id=>{
@@ -480,10 +483,22 @@
    <time>${id==='sub'?'寄出　2008.08.17 08:37':'剪存　2008.08.18 15:40'}</time></div>
    <div class="choices">${S.ending?a('seek','看 3716 原帖 ↗')+a('proof','翻校样留底 ↗'):done?a('proof',S.clues.proof?'查看校样留底 ↗':'带去七格校样 ↗',S.clues.proof?'jump':'primary'):
     hasRead('seek')?b('original','对照原件与旧帖',id,'primary'):a('seek','按 3716 找原楼 ↗','primary')}
-    ${!S.ending&&done&&!S.guest&&S.clues[id]&&!Q.titleTimelineDone()&&S.tasks.inquiry?.[id]?.open?Q.titleLink(id):''}
+    ${!S.ending&&done&&!S.guest&&S.clues[id]&&!Q.titleTimelineDone()?Q.titleLink(id):''}
    ${!S.ending&&done&&!S.clues.consent&&!received('request')?a('relay','给楼主写信 ↗'):''}
    </div></section>`
  };
+ // 对上楼号还没摊开四版。没拆开过题签的玩家可以留着封口，直接去试排。
+ function paired(k){
+  const title=Q.foldHead()?b('inqReadTitle','翻开八字题签','','jump'):esc(titles[k]);
+  const mail=received('request')||S.clues.consent?'':a('relay','给楼主写信 ↗');
+  modal(headers[k],`<section class="inq inq-paired" data-file="${k}" data-step="paired">
+   <div class="inq-stub"><small>失物版　3716　·　${titleName(k)}</small>
+    <span class="inq-seal">原件已核</span><strong>${title}</strong></div>
+   <p class="inq-ask">报上只排得下七个字。少了哪一个？</p>
+   <div class="choices">${b('inqSkipTime','带去七格校样 ↗','','primary')}</div>
+   <footer>${Q.titleLink(k)}${mail}</footer></section>`,'inquiry');
+  ins.scrollTop=0;focusChoice(ins.querySelector('.primary'));persist()
+ }
  function timeline(k,s){
   const source=k==='print'?'单背剪贴':'订阅信';
   return `<p class="inq-ask">按先后夹起题签。<small>再点可取下。</small></p>
@@ -570,10 +585,10 @@
      tell('还没见过原楼，先按主题号找正文。');
      $('inqFeedback').insertAdjacentHTML('beforeend',a('seek','失物版 3716 ↗'));return
     }
-    flag(k);s.chronology=false;
+    flag(k);s.chronology=false;s.help=0;
     if(!Q.foldHead()&&!S.clips.some(c=>c.id===k&&c.quote.includes(titles[k]))&&S.clips.length<clipLimit)
      addClip(makeClip(k,R[k].detail,{pagePos:{anchor:k,open:[k]}}));
-    refresh()
+    refresh();paired(k);return
    }
    s.open=true;s.help=0;draw(k);return
   }
@@ -637,7 +652,7 @@
  const strikeOut=['time','lost','last'];
  const pencil=()=>S.story.struck||[];
  Q.goodPencil=items=>group(items,Object.keys(inkWords),6);
- const hold=()=>S.story.heldDraft?`<span class="proof-held">已压稿 · 暂未刊登</span> ${a('correction','看游客版 ↗')}`:b('holdDraft','先不刊登','','tool');
+ const hold=()=>S.story.heldDraft?`<span class="proof-held">已压稿 · 暂未刊登</span> ${a('correction','看游客版 ↗')}`:b('holdDraft','先压稿，稍后再核','','tool');
  const returned=()=>S.clues.path&&QCWorld.photoReturned();
  Q.publicProofReady=()=>!!(returned()&&hasRead('seek')&&S.clues.fold&&hasRead('source')&&hasRead('reprint'));
  const annotation=()=>{
@@ -671,17 +686,18 @@
  function preview(){
   const draft=S.story.caption;
   return `<aside class="proof-preview"><strong>游客版试样</strong>
+   ${draft?'':'<small id="captionScope">先预览图说。<br>报纸和信封，发稿时再定。</small>'}
    ${draft==='wait'?'<p>纪念图栏</p>今日图说暂缓刊登。':'<p>北栈停航当日，候船室外</p>暂不附图'}
    <small class="proof-editor">校对席旁注　${annotation()}</small>
    <div>${draft?a('correction','看游客版 ↗')+b('revoke','撤回，重新处理','','jump'):
-    b('caption','只留地点，暂不配图','edit')+b('caption','整栏暂缓','wait')}</div></aside>`
+    b('caption','只留地点，暂不配图','edit','tool','aria-describedby="copyReply captionScope"')+b('caption','整栏暂缓','wait','tool','aria-describedby="captionScope"')}</div></aside>`
  }
  Q.copySheet=()=>{
   const draft=S.story.caption,done=S.clues.inked||draft;
   const chip=id=>done?`<${strikeOut.includes(id)?'s':'span'}>${inkWords[id]}</${strikeOut.includes(id)?'s':'span'}>`:b('strike',inkWords[id],id,'red-word',flagText(pencil().includes(id)));
   const lines=`<div class="pencil-line"><div>${chip('place')}，${chip('time')}，</div>
     <div>一位${chip('coat')}${chip('chair')}。</div><div>${chip('lost')}${chip('last')}</div></div>
-    ${done?'<aside class="proof-quill">向晚　“入栏的时候，快门早就按过了。”</aside>':
+    ${done?'<aside id="copyReply" class="proof-quill">向晚　“收到。入栏的时候，快门早就按过了。”</aside>':
      b('checkCopy','把清样给向晚看','','primary')+'<p id="pencilNote" role="status">划去没有凭据的字句。再点可恢复。</p>'}`;
   const files=done?`<details class="proof-file" data-expand="topic/lines" ${here().open?.includes('topic/lines')?'open':''}>
    <summary>${draft?'查看清样和凭据':'校对凭据'}</summary>${draft?lines:''}${evidence()}</details>`:'';
@@ -703,7 +719,7 @@
      <div><p class="proof-risk">黄雨衣姑娘<mark>失踪</mark>前的最后一张照片</p>
      ${privateNote()||'<aside class="proof-quill">向晚　“早班照着网摘写的。原话有这两个字吗？”</aside>'}</div>
      <div class="proof-next">${nextPage()}</div></div>`}
-    ${S.story.caption?'':`<footer>${hold()}
+    ${S.story.caption||c.inked?'':`<footer>${hold()}
       ${!c.cite&&c.consent&&(!c.fold||!hasRead('seek')||hasRead('source'))?a('source','2011 原刊 ↗'):''}
       ${!c.cite&&!hasRead('seek')?a('copies','三块五的剪报桌 ↗'):''}</footer>`}
   </section>`
@@ -724,8 +740,9 @@
    S.tried.copy=(S.tried.copy||0)+1;S.loops+=2;persist();badge();return
   }
   flag('inked');refresh();
-  focusChoice(paper.querySelector('[data-act=caption]'));
-  notify('向晚在纸边写下「收到，只留能核实的」。')
+  const choice=paper.querySelector('[data-act=caption]');
+  focusChoice(choice);
+  choice?.parentElement.scrollIntoView({block:'nearest'})
  }
  const atDesk=()=>!S.guest&&!S.ending&&!Q.practicing?.();
  const priorPage=()=>tab().stack[tab().at-1]?.id;
@@ -786,8 +803,16 @@
    const {k,from}=linkedPair,s=state(k);s.cards=from;s.open=false;delete s.trace;
    draw(k,linkedPair.transfer?'':'已夹好。再点一次可取下。');return true
   }
-  const k=ins.querySelector('.inq')?.dataset.file;
+  const sheet=ins.querySelector('.inq'),k=sheet?.dataset.file;
   if(!can(k))return true;
+  if(sheet.dataset.step==='paired'){
+   if(action==='inqSkipTime')go('proof');
+   if(action==='inqReadTitle'&&Q.foldHead()){
+    S.story.sawFullTitle=true;QCWorld.flags()[readMarks[k]]=true;
+    refresh();paired(k)
+   }
+   return true
+  }
   const s=state(k),kind=type(k,s);
   if(action==='inqCircle'&&kind==='sort'&&!s.slid){
    const pair=btn.closest('.proof-pair');

@@ -78,7 +78,7 @@
   const heard=sec=>!!(S.river.flags.tapeHeard&heardBits.get(sec));
   const heardExcerpt=()=>(S.river.flags.tapeHeard&15)===15;
   function saveLabel(){
-    dom.keep.textContent=heardExcerpt()?'按此范围封存':'核对选段';
+    dom.keep.textContent=heardExcerpt()&&!rangeWarning()?'按此范围封存':'核对选段';
   }
   const atSeam=()=>synced()&&seconds('B')===seam;
   const endOf=lane=>lane==='A'?filmEnd:privateOpen()?reelEnd:seam;
@@ -353,6 +353,7 @@
       if(label)dom[key].setAttribute('aria-valuetext',label);else dom[key].removeAttribute('aria-valuetext');
     }
     dom.duration.textContent=ok?(t.end-t.start).toFixed(1)+' 秒':'';
+    saveLabel();
   }
   function captionTime(){return previewAt??Math.min(seconds(),endOf(t.channel))}
   function cursor(){

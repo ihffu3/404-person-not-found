@@ -90,7 +90,7 @@ button[aria-pressed=true].tool:before{content:'✓ '}
 #inside h3{font-size:1.04em}
 #inside small{font-size:.85em;color:#595175}
 #toast:empty,#insideToast:empty{display:none}
-#toast{max-width:min(86vw,650px);pointer-events:none}
+#toast{max-width:min(86vw,650px);pointer-events:none;bottom:var(--above-tools,60px)}
 #insideToast{position:sticky;bottom:0;background:#272350;color:white;padding:.65em 1em;font-size:var(--read)}
 #warning{position:fixed;z-index:9;top:4px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;background:#fff1b6;color:#722918;padding:.28em .6em;border:1px solid #854a37;font-size:15px}
 #warning button{text-decoration:underline;padding:0 .5em}
@@ -375,6 +375,6 @@ body.stationary *,body.asleep *,body.stationary *::after,body.asleep *::after{an
 /* 换页时让读屏先报页题。标题只在近侧留一道书签色，四边的焦点框留给可按控件。 */
 @media(forced-colors:none){
  #paper :is(h1,[role=heading])[tabindex="-1"]:focus-visible:not(button,a,[role=button]){
-  outline:none;box-shadow:-.31em 0 0 -.135em currentColor!important
+  outline:0!important;box-shadow:-.31em 0 0 -.135em currentColor!important
  }
 }

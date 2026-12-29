@@ -44,7 +44,7 @@
    <h2>${checked?'两个地方，都是这个号。':'两处署名，是同一个账号吗？'}</h2>
    ${signed('seek')}
    <div id="rvRolling">${signed(id)}</div>
-   ${checked?`<p class="rvReadHint">${confirmed}</p>`:`<p class="rvReadHint">凭哪一栏核实？${Q.inputHint('点选下栏，或拖号码叠卡。','点选或拖到下栏，也能拖号码叠卡。')}</p>${checkRail()}`}
+   ${checked?`<p class="rvReadHint">${confirmed}</p>`:`<p class="rvReadHint">凭哪一栏核实？点下方选项，或拖动穿孔号码叠卡。</p>${checkRail()}`}
    <div class="choices">${checked?resumeLetter():''}
    ${locked()?'':others(id)}${checked?a(id,'重读这处署名 ↗'):''}</div></section>`,'rvProofWindow');
   if(!checked)guidePlate();

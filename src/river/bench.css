@@ -59,6 +59,8 @@
   font:600 max(14px,.88em)/1.5 var(--w-sans);
 }
 #paper #web.qb-on .qb-rail button {
+  /* 顶栏始终贴边，普通按钮的滚动留白会让读原帖之前的工作位置偏移。 */
+  scroll-margin-block:0;
   display:flex;
   justify-content:center;
   align-items:center;
@@ -221,6 +223,7 @@
 }
 #paper #web.qb-on .pul {--qb-aspect:480/302}
 #paper #web.qb-on .jug {--qb-aspect:480/254}
+#paper #web.qb-on .jug-side {padding-block-start:.22em}
 #paper #web.qb-on .bkp {--qb-aspect:480/308}
 #paper #web.qb-on .kal {--qb-aspect:368/264}
 #paper #web.qb-on .egr {--qb-aspect:480/256}

@@ -36,7 +36,10 @@
 .ticketMsg b{color:#235699}
 #rvPanel .ticketMsg p,.ticketShot .ticketMsg p{margin:.28em 0 0;line-height:1.65}
 .ticketStub{padding:.45em .1em}
-.ticketStub summary{cursor:pointer;color:#0d655c;font-weight:bold}
+.ticketStub summary{cursor:pointer;color:#0d655c;font-weight:bold;list-style:none}
+.ticketStub summary::-webkit-details-marker{display:none}
+.ticketStub>summary::before{content:"▶ ";font-size:.82em}
+.ticketStub[open]>summary::before{content:"▼ "}
 #rvPanel .ticketStub p{margin:.5em 0 .1em}
 #rvPanel.ticketPrint.rvWide .rvBox{width:min(94vw,950px,112dvh)}
 #rvPanel.ticketPrint.rvWide .rvBody{padding:clamp(14px,2.4vh,26px)}
@@ -357,6 +360,10 @@
 #popup.ticketOverlay .lightCard[data-ink=saved] #lightAsk{color:#165e53;word-break:keep-all}
 #popup.ticketOverlay .lightCard[data-ink=retry] #lightRead{color:#8d3324}
 #popup.ticketOverlay #lightMarks{grid-column:1/-1;display:flex;align-items:stretch;justify-content:center;gap:.36em;flex-wrap:wrap}
+#popup.ticketOverlay .lightFilm:has([data-mark]) #lightNote small{display:none}
+#popup.ticketOverlay #lightNote small{display:block;color:#705443;letter-spacing:.08em;font-size:.84em}
+#popup.ticketOverlay #lightMarks .lightEmpty{box-sizing:border-box;min-width:0;flex:0 1 calc(25% - .35em);max-width:5.8em;
+ background:#262940;border:1px dashed #9390aa;font-size:max(14px,.93em)}
 #popup.ticketOverlay #lightMarks button{
  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.12em;padding:.16em;
  min-width:0;min-height:44px;flex:0 1 calc(25% - .35em);max-width:5.8em;text-wrap:balance;
@@ -380,7 +387,7 @@
 @container light (max-width:17em){
  #popup.ticketOverlay .rvCurtain{grid-row:3}
  #popup.ticketOverlay .lightCard{grid-row:2}
- #popup.ticketOverlay #lightMarks button{flex-basis:45%}
+ #popup.ticketOverlay #lightMarks :is(button,.lightEmpty){flex-basis:45%}
 }
 @container light (max-width:21em){
  #popup.ticketOverlay .rvCurtain button{flex-direction:column}
@@ -419,6 +426,7 @@
  #popup.ticketOverlay .lightCard{padding:.25em .44em}
  #popup.ticketOverlay .lightSample span{padding-block:.1em}
  #popup.ticketOverlay #lightMarks button span{display:none}
+ #popup.ticketOverlay #lightMarks :is(button,.lightEmpty){flex-basis:calc(25% - .36em)}
  #popup.ticketOverlay #lightMarks canvas{width:min(44px,100%)}
  #popup.ticketOverlay #ticketKeep{margin-top:.28em;gap:.22em;padding:.25em .4em}
 }

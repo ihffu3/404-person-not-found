@@ -43,6 +43,8 @@ body.rvAway > :is(.desk,#tray,#drawer,#pet,.skip,#twinkle,#toast){visibility:hid
 #rvSites .visited i{background:#c9e0da;border-color:#423653;box-shadow:0 0 0 1px #f3faf8}
 #rvSites .glowing i,#rvSites :is(:hover,:focus-visible,.near) i{background:#ffce61;width:15px;height:15px}
 #rvSites .glowing i{animation:rvGlimmer 1.9s ease-in-out infinite}
+#rvSites .rvSpot.approaching i{width:16px;height:16px;background:#fffce0;box-shadow:0 0 0 3px #ffc357,0 0 0 5px #3b2649;animation:none}
+#river.rvWalk #rvStops button.approaching{outline:2px solid #a45320;outline-offset:1px}
 @keyframes rvGlimmer{50%{transform:translateY(-3px) rotate(45deg);box-shadow:0 0 0 2px #ffe085,0 0 10px 5px #fff2ac80}}
 #rvSites span,#rvCaption,#rvNearby:not(:empty){background:#261f42f2;color:#fff9d9;
  border:1px solid #f5ce9a;box-shadow:0 2px 0 2px #1c1637ba;border-radius:4px}
@@ -178,10 +180,14 @@ body.stationary #river,body.stationary #river *{animation:none!important;transit
  .rvPhoto{max-width:min(100%,120dvh)}
  .rvShutter{padding-top:10px}
 }
-/* 手机上半屏调镜头，下半屏按原场景列出物件。长名单独滚动，菜单始终在底部。 */
-@media(max-aspect-ratio:6/5){
- #river.rvWalk{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(min(56.25vw,33dvh),56dvh - 6em,min(46dvh,110vw)) minmax(0,1fr) auto;
-  background:#262041;--rvGap:12px}
+/* 偏方桌面把画面上下的余白留给工具。竖屏的快捷区按内容定高，长名单独滚动。 */
+@media(min-width:681px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){
+ #river.rvWalk #rvField{inset:0;height:auto;transform:none}
+}
+@media(max-aspect-ratio:1/1),(max-width:680px) and (max-aspect-ratio:6/5){
+ #river.rvWalk{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+  grid-template-rows:auto min(56.25vw,58dvh) minmax(0,max-content) auto;
+  background:linear-gradient(#1d1838,#5c4976 36%,#4f406a 62%,#201936);--rvGap:12px}
  #river.rvWalk[hidden]{display:none}
  #river.rvWalk #rvHeader{display:contents}
  #river.rvWalk .rvPlace{grid-area:1/1;display:flex;flex-flow:column;align-items:stretch;gap:0;padding:0;
@@ -223,6 +229,18 @@ body.stationary #river,body.stationary #river *{animation:none!important;transit
  #river.rvWalk #rvSites .glowing:not(:focus-visible,:hover) span{display:none}
  #river.rvWalk #rvSites button.rvSpot{width:44px;height:44px;touch-action:pan-y pinch-zoom}
 }
+/* 平板余边沿用阁楼的夜景，和操作区隔开，不裁场景也不复制画布。 */
+@media(min-width:681px) and (max-aspect-ratio:1/1){
+ #river.rvWalk{background:linear-gradient(#1414316b,#2c1e45d9 25%,#23193edd 76%,#17132b80)}
+ #river.rvWalk .rvPlace{box-shadow:0 -3px #8c7197,0 -12px 60px #18103260}
+ #river.rvWalk .rvTools{box-shadow:0 3px #715a85,0 12px 60px #17132b99}
+}
+@media(max-width:680px) and (max-aspect-ratio:6/5){
+ #river.rvWalk{grid-template-rows:auto minmax(min(56.25vw,30dvh),clamp(min(60vw,33dvh),64dvh - 5.5em,min(54dvh,121vw))) minmax(92px,max-content) auto}
+}
+@media(min-width:521px) and (max-aspect-ratio:1/1),(min-width:521px) and (max-width:680px) and (max-aspect-ratio:6/5){
+ #river.rvWalk #rvStops:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-aspect-ratio:6/5) and (max-height:715px){
  #river.rvWalk .rvPlace time{padding:5px 12px}
  #river.rvWalk .rvTools{gap:5px;padding:6px 7px max(7px,env(safe-area-inset-bottom))}
@@ -230,6 +248,13 @@ body.stationary #river,body.stationary #river *{animation:none!important;transit
 }
 @media(max-width:520px){
  #river.rvWalk #rvStops button:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:520px) and (max-aspect-ratio:6/5){
+ /* 九个摊位排五行时，先留够按钮和焦点框，再把剩下的高度给镜头。 */
+ #river.rvWalk:has(#rvStops>:nth-child(9)){
+  grid-template-rows:auto minmax(min(65vw,33dvh),1fr) minmax(92px,max-content) auto}
+ #river.rvWalk #rvStops:has(>:nth-child(9)){row-gap:8px;padding-block:8px 10px}
+ #river.rvWalk #rvStops:has(>:nth-child(9)) button{padding-block:5px}
 }
 #river.rvWalk .rvDense #rvSites button.rvSpot{width:32px;height:32px;min-width:0;min-height:0}
 @media(min-aspect-ratio:6/5) and (max-height:555px){

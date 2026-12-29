@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 import shutil
+from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
@@ -59,6 +60,29 @@ def bundle(html, pattern, folder, suffix):
     return name
 
 
+def offline_package(folder):
+    # 只打包游戏入口和运行资源。保留原目录，file: 与在线版可互相导入个人备份。
+    target = 'downloads/404-summer-night.zip'
+    dest = folder / target
+    dest.parent.mkdir()
+    files = sorted(p for p in (ROOT / 'src').rglob('*') if p.suffix in {'.css', '.js', '.wav'})
+    with ZipFile(dest, 'x', compression=ZIP_DEFLATED, compresslevel=8) as archive:
+        for p in [ENTRY, *files]:
+            if not p.resolve().is_relative_to(ROOT) or p.is_symlink():
+                raise ValueError(f'离线资源路径异常 {p}')
+            archive.write(p, p.relative_to(ROOT).as_posix())
+    digest = hashlib.sha256(dest.read_bytes()).hexdigest()
+    (folder / (target + '.sha256')).write_bytes(f'{digest}  {dest.name}\n'.encode('ascii'))
+
+    index = (ROOT / 'index.html').read_text(encoding='utf-8')
+    url = 'https://ihffu3.github.io/404-person-not-found/' + target
+    if index.count(url) != 2:
+        raise ValueError('请同步检查封面与离线说明中的两个下载入口')
+    index = index.replace(url, target + '?v=' + digest[:12])
+    (folder / 'index.html').write_bytes(index.encode('utf-8'))
+    print(f'{len(files)+1} files -> {target} ({dest.stat().st_size:,} bytes)')
+
+
 def build(folder):
     folder.mkdir(parents=True, exist_ok=True)
     if any(folder.iterdir()):
@@ -87,8 +111,8 @@ def build(folder):
     for item in (ROOT / 'showcase').iterdir():
         if item.suffix in {'.svg', '.png', '.js', '.css'} and item.is_file():
             shutil.copyfile(item, folder / 'showcase' / item.name)
-    for name in ('.nojekyll', 'index.html'):
-        shutil.copyfile(ROOT / name, folder / name)
+    shutil.copyfile(ROOT / '.nojekyll', folder / '.nojekyll')
+    offline_package(folder)
     print(folder)
 
 

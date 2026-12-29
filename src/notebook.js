@@ -66,6 +66,7 @@
     }
     break;
    case 'spread':
+    if(c.proof&&['source','reprint'].includes(step.target))break;
     if(!hasRead('copies'))step.note='「失踪」这说法怎么传开的？去'+under('三块五的剪报桌')+'，查查有几份独立消息。';
     else if(hasRead('reprint')&&hasRead('source')){
      step.note='网摘和原刊都在了。选出能证明'+under('转载来路')+'的两条依据，再追一句话的变化。';
@@ -405,25 +406,26 @@
  function papers(dock=false){
   if(S.guest||practice||S.ending)return '';
   const c=S.clues,s=S.story,book=S.tasks.inquiry||{},links=[];
-  const key=['sub','print'].find(id=>c[id]&&book[id]?.open&&book[id].line?.length)||
-   ['sub','print'].find(id=>c[id]&&book[id]?.open);
+  const key=['sub','print'].find(id=>c[id]&&book[id]?.open&&book[id].line?.length);
   if(key&&!Q.titleTimelineDone()){
    const n=book[key].line.length;
-   links.push(b('titleTimeline','题签 '+n+'/4',key,'job-link','title="继续排四版题签"'))
+   links.push(b('titleTimeline','继续核四版 · 题签 '+n+'/4',key,'job-link','title="继续排四版题签"'))
   }
   const away=id=>!dock||here().id!==id||S.hidden;
   if(away('relay')&&s.parcel?.question&&!received('request')&&!received('return')&&!c.consent)
    links.push(a('relay','未寄的信','job-link'));
-  if(away('topic')&&c.cite&&!s.caption&&(c.inked||s.struck?.length))
-   links.push(a('topic',c.inked?'清样待批':'已划 '+s.struck.length+' 处','job-link'));
+  if(away('topic')&&c.cite&&!s.caption&&(c.inked||s.struck?.length)){
+   const label=c.inked?'回清样 · 三处已划':'已划 '+s.struck.length+' 处';
+   links.unshift(QCWorld.streetSeat?.()?.v.id==='topic'?b('last',label,'','job-link'):a('topic',label,'job-link'))
+  }
   return links.join('')
  }
- Q.journalSummary=(view)=>{
  Q.syncPapers=(readOnly=false)=>{
   const edge=document.querySelector('#memo .job-papers'),saved=readOnly?'':papers(true);
   edge.hidden=!saved;
   if(edge.innerHTML!==saved)edge.innerHTML=saved
  };
+ Q.journalSummary=(view)=>{
   // 路过一条支线允许打开街坊图，不把这次访问当成接下了任务。
   Q.weaveTab?.();
   const readOnly=!!view.act&&!view.key,book=$('jobList'),count=$('sideCount'),all=$('fullBook');
@@ -508,7 +510,7 @@
   const left=papers();
   const extra=left?'<nav class="job-papers" aria-label="未完稿"><b>还夹在桌边</b>'+left+'</nav>':'';
   return extra+`<section class="job-section" aria-label="已发现的支线">
-    <header><h3>支线 · 已发现 ${list.length}</h3>${a('atlas','逛街坊图 ↗')}</header>
+    <header><h3>支线 · 已发现 ${list.length}</h3>${QCWorld.doorNote?.()?QCWorld.button('stepOut','下楼逛逛 ↗','jump'):a('atlas','逛街坊图 ↗')}</header>
     ${add}${box}<div id="jobPages" aria-live="polite">${section(list,'')}</div>${rest}</section>`
  };
  ins.addEventListener('input',e=>{

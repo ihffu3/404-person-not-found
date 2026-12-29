@@ -628,7 +628,7 @@
     ${rows.slice(i*perPage,(i+1)*perPage).map(r=>card(r,words,photoMap)).join('')}</div>`).join('');
   return `<section class="at-page${photoMap?' at-window':''}${Q.compactReading?.()?'':' at-full'}">
    <header><div class="at-line">${a('start','栖川导航')} <h1>栖川街坊图</h1>${toggle}</div>
-   <div class="at-by">${byline}</div></header>
+   <div class="at-by">${v.id==='atlas'&&window.QCWorld?.showIceShop?.()?a('smmAsk','江堤冰室 · 两碗冰，当年是谁坐这桌？ ↗'):byline}</div></header>
    ${strip}
    <div class="at-sketch${folded?' is-folded':''}"><div class="at-view" id="at-drawing"${folded?' hidden':''}>${town()}<div class="at-numbers" aria-hidden="true">${banks.map(i=>`<i class="ap${i} ${area===i?'on':''}">${i}</i>`).join('')}</div></div>
     <nav aria-label="手绘街坊图的八处地点">${banks.map(i=>idPlate(i,area===i)).join('')}</nav>

@@ -2,6 +2,7 @@
 from play import Player,game
 from river import tap,spot,scene
 from desk import PROBE,backup,put
+from play import wait_read
 
 
 def exposure(p):
@@ -57,8 +58,7 @@ def site(p):
     c('egrPlay');start=frame();p.wait_for_timeout(180);assert start==frame()
     c('egrFind',0);c('egrTake');assert read()['roll'][0][-1]==1
     assert original!=stamp() and front()==printout()
-    p.wait_for_timeout(150)
-    assert e("usedAudio.some(o=>o.tag==='shutter'&&o.currentTime>0)")
+    wait_read(p, "usedAudio.some(o=>o.tag==='shutter'&&o.currentTime>0)")
     tap(p,'resume');p.reload();scene(p,'marsh')
     spot(p,'egr');tap(p,'egrGo')
     c('egrFind',2);c('egrStep',-1);c('egrTake')

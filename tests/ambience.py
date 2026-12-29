@@ -130,7 +130,7 @@ def water():
             p.on('pageerror', lambda err: errors.append(str(err)))
             p.on('console', lambda msg: errors.append(msg.text) if msg.type=='error' else None)
             p.add_init_script(WATER)
-            p.goto(url)
+            p.goto(url, timeout=20000)
             if p.is_visible('#river[data-scene=opening]'):
                 p.evaluate("""()=>{
                     Object.assign(S.river.flags,{pc:true,fullWeb:true,free:true});

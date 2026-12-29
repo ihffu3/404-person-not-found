@@ -131,6 +131,7 @@ def investigation(t):
     a('original','sub');a('inqCard','photo');a('inqCard','sub');a('inqCheck')
     assert '2180' in p.inner_text('#inqFeedback') and not t.active('sub')
     a('inqCard','photo');a('inqCard','seek');a('inqCheck')
+    a('titleTimeline')
     for id in ['seek','sub','source','reprint']:a('inqOrder',id)
     a('inqCheck');assert '迁' in p.inner_text('#inqFeedback') and t.active('sub') and not p.evaluate('Q.titleTimelineDone()')
     a('inqReset')

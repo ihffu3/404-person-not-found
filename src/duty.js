@@ -9,6 +9,7 @@ function publicLead(){
  }
  if(!QCWorld.photoReturned())return 'deliverPhoto';
  if(!hasRead('seek'))return 'find';
+ if(oldTitle()&&!c.proof&&['sub','print','proof'].includes(here().id))return 'proof';
  if(!c.fold)return 'spread';
  if(!c.cite)return 'assess';
  if(!S.story.caption)return 'caption';
@@ -83,7 +84,11 @@ function taskNote(key){
  const c=S.clues;
  if(key==='photo'&&here().id!=='photo'&&!hasRead('quote'))
   adapt({label:'回摄影版看原帖',target:'photo'});
- if(key==='spread'&&hasRead('copies')){
+ if(key==='spread'&&c.proof&&Q.missingEdition()&&['proof','source','reprint'].includes(here().id)){
+  const next=Q.missingEdition(),fromPaper=next==='reprint';
+  adapt({note:fromPaper?'报上的话，快讯是怎么写的？':'七格题目底下，原刊还写了什么？',
+   label:fromPaper?'对照港口快讯':'看晚报 B4 原刊',target:next,place:next})
+ }else if(key==='spread'&&hasRead('copies')){
   if(!hasRead('reprint'))adapt({note:'这几份剪报从哪儿抄来？先找<span class="underline">快讯的稿源</span>。',label:'查港口快讯',target:'reprint',place:'reprint'});
   else if(!hasRead('source'))adapt({note:'快讯附了稿源。去核对<span class="underline">纸本引文号</span>。',label:'去看晚报原刊',target:'source',place:'source'});
   else adapt({note:'网摘链接和纸本引文号都找到了。哪些剪报<span class="underline">出自一稿</span>？',label:'回剪报桌',hints:['每一张都算一次采访吗？','先对照稿源链接和纸本引文号。','回到剪报桌，选出足以证明它们同源的依据。']})

@@ -190,6 +190,8 @@
   .qc-deck .tape-screen span:not(.tape-source) {display:grid;gap:.08em}
   .qc-deck .tape-keys {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .qc-deck .tape-keys [data-tape=seam] {grid-column:1/-1;width:100%}
+  .qc-deck .tape-screen {row-gap:.12em;padding-bottom:.26em}
+  .qc-deck .tape-points {row-gap:.28em}
   .qc-deck .tape-actions {justify-content:space-between}
   .qc-deck [data-act=reelSave] {margin:0}
   .qc-deck .tape-tune input[type=range]{flex-basis:50%}

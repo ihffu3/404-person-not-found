@@ -141,6 +141,11 @@
  function torn(){
   if(!proofDesk()){
    const lead=S.ending?'':continueWork();
+   const earlier=here().knewSlip&&hasRead('seek')&&!S.clues.only&&!S.clues.fold&&!oldTitle()&&!S.ending;
+   if(earlier)return `<div class="ticketFiled"><b>旧照已核回</b>
+    <span>失物版 ${Q.cutNumber}　北栈，十六号傍晚……</span>
+    <span>向晚　“这半张剪报，和你读过的 3716 说的是同一件事吗？”</span>
+    ${a('seek','比对 3716 原话 ↗','primary')}</div>`;
    return lead?`<div class="ticketFiled"><b>编辑校样 · 旧照已核回</b>${lead}</div>`:''
   }
   const {gate,seenTorn}=f();
@@ -312,7 +317,10 @@
    S.tried.path=(S.tried.path||0)+1;S.loops+=2;badge();persist();
    return
   }
-  flag('path');refresh();focus('[data-w=returnPhoto]')
+  flag('path');refresh();
+  // 从页底的值班原簿交班时，把选片要求和两张图一起带回视野。
+  paper.querySelector('.ticketPick')?.scrollIntoView({block:'start'});
+  focus('[data-w=returnPhoto]')
  };
  W.handlers.quoteSource=()=>{
   if(S.guest||here().id!=='ledger'||!record()||S.clues.path)return;
@@ -345,6 +353,7 @@
  W.handlers.returnPhoto=()=>{
   if(S.guest||!pending()||!['ledger','topic'].includes(here().id))return;
   if(here().id==='topic')here().returnPair=true;
+  if(here().id==='ledger'&&hasRead('seek')&&f().ticketDesk==='seek')here().knewSlip=true;
   f().returnedPhoto=true;deliver('image');refresh();
   const mounted=paper.querySelector('.ticketLayout');
   if(mounted){

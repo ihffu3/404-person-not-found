@@ -11,6 +11,8 @@ def titles(t,small=False):
     visit(p,'sub')
     t.cmd('original','sub')
     t.evidence('sub','seek')
+    assert not p.locator('.job-papers [data-act=titleTimeline]').count()
+    t.cmd('titleTimeline')
     t.cmd('inqOrder','sub')
     t.cmd('inqOrder','source')
     assert '题签 2/4' in p.inner_text('#memo .job-papers')

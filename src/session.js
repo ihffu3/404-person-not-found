@@ -62,6 +62,8 @@ function checkState(x){
   &&(o.open==null||Array.isArray(o.open)&&o.open.every(word))
   &&(o.folds==null||Array.isArray(o.folds)&&o.folds.every(word))
   &&(o.deskFocus==null||word(o.deskFocus))
+  &&(o.knewSlip===undefined||o.id==='ledger'&&o.knewSlip===true)
+  &&(o.streetSeat===undefined||o.streetSeat===true)
   &&(o.fromParcel===undefined||o.id==='seek'&&o.fromParcel===true)
   &&(o.titleSource===undefined||o.titleSource==='sub'||o.titleSource==='print')
   &&(o.hits==null||Array.isArray(o.hits)&&o.hits.every(word))
@@ -97,7 +99,7 @@ function checkState(x){
  if(x.river){
   const flags=x.river.flags;
   if(flags.preferences!==1)return false;
-  for(const key of ['confirmPreferences','fullWeb','free','returnedPhoto']){
+  for(const key of ['confirmPreferences','fullWeb','free','returnedPhoto','onWalk','doorShown','leftStreet']){
    if(owns(flags,key)&&typeof flags[key]!=='boolean')return false
   }
  }
@@ -253,6 +255,7 @@ function boot(){
 }
 function rememberScroll(){
  if(!S.hidden && $('paper') && $('paper').dataset.page===here().id){
+  Q.rememberFolds?.();
   here().top=$('paper').scrollTop;Q.atlasScroll?.(here())
  }
 }
@@ -517,6 +520,7 @@ function go(id,options={},other=false){
  if(!id)return;
  if(other&&S.tabs.length>=10){notify('标签栏放满了，请先关掉一张。');return}
  rememberScroll();
+ if(id==='atlas')window.QCWorld?.keepSeat?.();
  const v=splitPlace(id,options);
  shut();
  if(other){S.tabs.push({stack:[v],at:0});S.active=S.tabs.length-1}

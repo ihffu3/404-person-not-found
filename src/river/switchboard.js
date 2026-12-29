@@ -34,14 +34,14 @@
  }
  const readKey=()=> 'readCall_'+S.ending;
  const logLabel=()=>S.river.flags[readKey()]?'翻值班来电簿':'未读 · 翻值班来电簿';
- Q.callStub=()=>current()?b('edCall',logLabel(),'','jump'):'';
+ Q.callStub=()=>current()?b('edCall',logLabel(),'','jump',S.river.flags[readKey()]?'':'data-unread="true"'):'';
  function openLog(back=false){
   const record=current();
   if(!record)return;
   const [date,caller,question,answer,target,label]=record;
   if(back&&!S.river.flags[readKey()]){
    S.river.flags[readKey()]=true;
-   paper.querySelectorAll('[data-act=edCall]').forEach(link=>link.textContent=logLabel());
+   paper.querySelectorAll('[data-act=edCall]').forEach(link=>{link.textContent=logLabel();delete link.dataset.unread});
    persist()
   }
   modal('栖川晚报　/　编辑室来电簿',`<article class="ed-line-card" data-ed-line="${S.ending}">

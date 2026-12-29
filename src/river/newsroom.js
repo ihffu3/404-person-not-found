@@ -460,7 +460,7 @@
    S.story.caption==='edit'?'窗里只剩一行小字，「北栈停航当日，候船室外」。没附图。':S.story.caption==='wait'||cut()?'纪念图栏还空着。旁边的报纸往这格挪了半寸。':S.clues.fold?'报纸上印了一行「读者来信」。配图的说明却署着值班编辑的名字。':'玻璃里是今天的晚报。窗下还压着一张旧的，标题里有个「找」。';
   W.pop('报亭的公示窗',slip(sayWhat)+actions,'rvLow')
  }
- W.addPlace('kiosk',{title:'西门晚报亭',date:()=>issued()+(S.ending==='ch'?'　傍晚换报夹':'　早班'),area:7,phase:'morning',env:()=>({phase:S.ending==='ch'?'dusk':'morning'}),keys:['bkf','wed','ped'],overlay:pane,
+ W.addPlace('kiosk',{title:'西门晚报亭',date:()=>issued()+(S.ending==='ch'?'　傍晚换报夹':S.ending?'　早班':'　回看早班'),area:7,phase:'morning',env:()=>({phase:S.ending==='ch'?'dusk':'morning'}),keys:['bkf','wed','ped'],overlay:pane,
   focus:r=>r.flags.visit?'':S.ending?'paper':W.has('newsCut')?'exit':!S.clues.fold?'vendor':'',
   spots:[
    board('ped','车圈儿的绿铃车','「三份报，能帮忙跑一趟吗？认准屋檐底下的招牌，停好车按铃。」','最后一份留给了窗沿上的小碗。车把上的礼物，雨里也没掉。','骑车送报'),

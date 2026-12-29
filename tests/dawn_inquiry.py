@@ -1,6 +1,6 @@
 """第二轮盲玩回归。原件、剪报及附签在各自独立的离线 Edge 页签里核对。"""
 import sys
-from play import browser_pool, game, Player
+from play import wait_read, browser_pool, game, Player
 
 
 def visit(t, target):
@@ -20,7 +20,7 @@ def open_title(t,k):
     visit(t,k)
     assert '找拍黄雨衣的姑娘' not in p.inner_text('#paper')
     t.key(f'details[data-expand={k}]>summary','Enter')
-    p.wait_for_function('S.story.sawFullTitle===true')
+    wait_read(p,'S.story.sawFullTitle===true')
     assert '找拍黄雨衣的姑娘' in p.inner_text(f'details[data-expand={k}]')
     assert not t.active(k)
 
@@ -166,7 +166,7 @@ def archive(t):
     assert '原题已读' in p.inner_text('.rvTitleSlip') and not t.active('print')
     t.link('sub','.rvTitleSlip ')
     t.key('[data-expand=sub]>summary','Enter')
-    p.wait_for_function('QCWorld.flags().readSubTitle===true')
+    wait_read(p,'QCWorld.flags().readSubTitle===true')
     t.cmd('back')
     assert set(p.evaluate("Q.titleCopies()"))=={'sub','print'},'读新版订阅信时，旧档的节目单来处丢了'
     assert not t.active('sub') and not t.active('print')

@@ -164,6 +164,7 @@
  }
  W.handlers.places=source=>{
   if(S.river.scene==='city'){W.dismiss();return}
+  W.keepSeat?.();
   const v=here(),n=source?.closest('.at-window')&&v.id==='atlas'?v.atlasArea:0;
   const from=Number.isInteger(n)&&n>0&&W.areas[n]?n:0;
   W.enter('city',{area:from});
@@ -203,12 +204,14 @@
  ];
  let photos=[];
  function townPage(){
-  const links='<div class="rvMission">选一块路牌。'+b('atlasOnline','上网查门牌')+'</div>';
+  const first=W.showIceShop?.();
+  const ice=first&&!compact.matches?b('walk:coolbox','江堤冰室 · 两碗冰，当年是谁坐这桌？','rvAccept'):'';
+  const links='<div class="rvMission">'+(ice||'选一块路牌。')+b('atlasOnline','上网查门牌')+'</div>';
   if(!compact.matches)return links;
   const picks=suggestions.filter(([id])=>W.streets[id]).map(([id,what,k],i)=>{
    const nearby=W.streets[id].area===latest;
    const seen=W.flags()['been_'+id],mail=k&&routes.find(m=>m.key===k)?.echo;
-   return {id,what:mail?'街坊回了一封信。':what,index:i+(seen?20:0)+(mail?10:0)-(nearby?12:0)}
+   return {id,what:mail?'街坊回了一封信。':what,index:first&&id==='coolbox'?-20:i+(seen?20:0)+(mail?10:0)-(nearby?12:0)}
   }).sort((a,b)=>a.index-b.index).slice(0,3);
   photos=picks.map(({id})=>id);
   return links+`<div class="rvLocalStops" aria-label="随便走走">${picks.map(({id,what})=>`<button data-w="walk:${id}" type="button">
@@ -225,6 +228,7 @@
  W.maps.city={
   whole:true,paint,front:false,water:.27,back:'web',env:r=>({phase:W.cityHour(r)}),
   init(r,opt={}){
+   r.flags.leftStreet=true;
    routes=Q.atlasEntries();
    latest=opt.area||routes.find(m=>m.key===r.flags.met)?.area||W.streets[W.previous()]?.area||1;
    if(r.flags.mapDay===undefined)r.flags.mapDay=!!Q.morningSky?.()

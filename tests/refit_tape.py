@@ -167,6 +167,26 @@ def direct_range(t):
     assert all(line in receipt for line in ('只交本人','原带留馆','母亲　「毛豆，凳子分两摞。你又看不见路了。」','近处的姑娘　「哎。」')),receipt
 
 
+def incomplete_edges(t):
+    p = t.p
+    enter_page(t, clues=all_clear, track=seam, modern=True)
+    t.enter('reelPeak', 1)
+    t.number('start', 49)
+    for moment in (49, 51.8, 54.8, 55.5):
+        mark(t, 'B', moment)
+    assert p.evaluate('(S.river.flags.tapeHeard & 15) === 15 && !S.track.end')
+    assert '核对选段' in p.inner_text('[data-act=reelSave]'), '没落终点即提示封存'
+    t.enter('reelSave')
+    assert '还差终点' in p.inner_text('[data-tape=feedback]')
+    t.number('end', 56)
+    assert '按此范围封存' in p.inner_text('[data-act=reelSave]')
+    t.number('start', 57)
+    assert '核对选段' in p.inner_text('[data-act=reelSave]')
+    t.number('start', 49)
+    t.enter('reelSave')
+    assert p.evaluate('Q.mayRewind(S) && checkState(S)')
+
+
 def skip_middle(t):
     """点到末尾只算听到那一声。试听能补足前面的字幕，结束后等本人确认。"""
     p=t.p
@@ -673,7 +693,7 @@ def touch(t):
 
 if __name__=='__main__':
     with browser_pool():
-        for case in (missing_file,cut_and_visitor,direct_range,skip_middle,archives,filing,timeline,neutral_links,read_reply,clip_reply,note_in_place,hall_reel,
+        for case in (missing_file,cut_and_visitor,direct_range,incomplete_edges,skip_middle,archives,filing,timeline,neutral_links,read_reply,clip_reply,note_in_place,hall_reel,
                      cabinet,public_reel,deck_links,receipt_focus,concise_archive,seam_path,old_clip,replay,keyboard,layout,touch):
             if len(sys.argv)>1 and case.__name__ not in sys.argv:continue
             with game(1280,720,has_touch=case in (receipt_focus,touch)) as page:

@@ -81,6 +81,7 @@ def backward(p):
     a('original','sub')
     assert '找拍黄雨衣' not in p.inner_text('#inside')
     t.evidence('sub','seek')
+    t.cmd('titleTimeline')
     for key in ('sub','source','reprint','seek'):
         a('inqOrder',key)
         assert '找拍黄雨衣' not in p.inner_text('#inside')
