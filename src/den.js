@@ -485,9 +485,9 @@
     }).join('')}</div>
    </div>
    <div class="den-wrap">
-    <div class="den-info" role="status">${info(s)}</div>
     <div class="den-toolbar"><span class="den-links">${names.map((t,i)=>ctrl('denSky',t,i,i===d.sky)).join('')}</span>
      ${items.length>3?b('denFrame','换相框 · '+frames[d.frame],'','den-btn'):''}</div>
+    <div class="den-info" role="status">${info(s)}</div>
     ${printsView(s)}
     ${notes(s,v)}
    </div></section>`

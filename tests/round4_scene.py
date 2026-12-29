@@ -165,7 +165,7 @@ def click(browser):
         enter(p,'jetty')
         marker.click()
         p.locator('[data-spot=rail]').click()
-        opened(p,'对岸')
+        opened(p,'江边的救生圈')
         enter(p,'jetty')
         marker.click()
         x,y = point(p,330,221)
@@ -202,7 +202,7 @@ def feedback(browser):
         p.mouse.move(2,2)
         p.wait_for_function('()=>S.river.x>124')
         assert marker.evaluate(paint)==idle, '旧目标仍亮着'
-        opened(p,'对岸')
+        opened(p,'江边的救生圈')
 
 
 def touch(browser):
@@ -220,7 +220,7 @@ def touch(browser):
         opened(p)
         p.locator('[data-stop=rail]').tap()
         assert p.is_visible('#rvPanel'), '快捷按钮未直达'
-        opened(p,'对岸')
+        opened(p,'江边的救生圈')
     with jetty(browser,1024,1366,has_touch=True,reduced_motion='reduce') as p:
         count_titles(p)
         p.locator('#rvSites [data-spot=window]').tap()

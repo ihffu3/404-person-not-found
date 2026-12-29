@@ -279,8 +279,9 @@
     </div>
     <div class="choices">${s.seen===3?a('stlTag','对上两张底片了 · 看凳底第一片纸'):b('stlFlip','换一张看',key==='out'?'in':'out')}${a('stlBook',s.done?'重看候船室旧照':'拿去对回单')}</div>`;
   }
-  function slip(n){
-    return `<span class="stlSlip stlSlice${n}"><small>${['售　 票','乙　 ▼','芦　 花'][n]}</small><strong>${scraps[n].name}</strong></span>`;
+  function slip(n,map=false){
+    const name=map?scraps[n].name.replace(' · ',''):scraps[n].name;
+    return `<span class="stlSlip stlSlice${n}"><small>${['售　 票','乙　 ▼','芦　 花'][n]}</small><strong>${name}</strong></span>`;
   }
   function transfer(s,i){
     const found=!!(s.bits&(1<<i)),next=scraps[i+1];
@@ -323,9 +324,14 @@
     const position=(pos)=>{
       const value=s.order[pos];
       if(value===undefined)return '<span class="stlEmpty">'+['西头','中间','东头'][pos]+'</span>';
-      return `<button type="button" data-act="stlPeel" data-val="${pos}" aria-label="从${['西头','中间','东头'][pos]}揭下${scraps[+value].name}">${slip(+value)}</button>`;
+      return `<button type="button" data-act="stlPeel" data-val="${pos}" aria-label="从${['西头','中间','东头'][pos]}揭下${scraps[+value].name}">${slip(+value,true)}</button>`;
     };
-    const loose=scraps.map((v,i)=>s.order.includes(String(i))||!(s.bits&(1<<i))?'':b('stlPlace','＋ '+v.name,i)).join('');
+    // 贴过的纸片原位留印，连点也不会落到重排或收条上。
+    const loose=scraps.map((v,i)=>{
+      if(!(s.bits&(1<<i)))return '';
+      const placed=s.order.includes(String(i));
+      return b('stlPlace',v.name,i,'tool',placed?'disabled aria-label="'+esc(v.name)+'，已贴"':'')
+    }).join('');
     return `<section class="stlBook">
       <div class="stlTop"><b>北栈 · 领用归还联</b><span>2008.08.16　№ 031</span></div>
       <div class="stlHint">2023.08.17　芦花伯「${oilNote}」 ${a(foundSlip.id,'读寻物原帖')}</div>
@@ -337,7 +343,7 @@
       </div>
       <div class="stlHint">面朝江水，左西右东。点纸片依次贴到空格，点已贴的可以揭下。</div>
       <div class="stlMap">${position(0)}${position(1)}${position(2)}</div>
-      <div class="choices stlLoose">${loose}${s.order.length?b('stlAgain','重排纸片'):''}</div>
+      <div class="choices stlLoose">${loose}${loose?b('stlAgain','重排纸片','','jump',s.order.length?'':'disabled'):''}</div>
       <div class="stlLine"><b>收回几只</b>${[6,8].map(n=>b('stlCount',n+' 只',n,'tool',pressed(s.count===n))).join('')}</div>
       <div class="stlLine"><b>归还到</b>${scraps.map((v,i)=>b('stlOwner',v.name,i,'tool',pressed(s.owner===i))).join('')}</div>
       <div class="stlLine">${b('stlSign','补好收条，盖章','','primary')}${a('stlPair','再数一遍')}</div>
@@ -412,7 +418,7 @@
       }else if(key==='stlKeep'){
         paper.querySelector('.stlTrade [data-go]')?.focus({preventScroll:true});
       }else if(key==='stlPlace'||key==='stlPeel'||key==='stlAgain'){
-        const next=paper.querySelector('[data-act=stlPlace]')||paper.querySelector('[data-act=stlCount]');
+        const next=paper.querySelector('[data-act=stlPlace]:enabled')||paper.querySelector('[data-act=stlCount]');
         next?.focus({preventScroll:true});
       }
       return true;

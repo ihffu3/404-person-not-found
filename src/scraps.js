@@ -163,7 +163,9 @@ function savePhotoPair(){
  const missing=[makeClip('old','',{image:1}),makeClip('now','',{image:0})].filter(item=>!hasClip(item));
  const need=missing.length,firstPair=!S.clues.pair;
  if(S.clips.length+need>clipLimit)return notify('剪贴簿空位不足。请先取下几份摘录，留出 '+need+' 格再来。');
- S.clips.unshift(...missing);
+ // 单收过试印时，补齐的这一对也照叠图的顺序排。已有其他摘录或钉选时沿用原顺序。
+ if(firstPair&&S.clips.length===1&&!S.pins.length&&need===1&&missing[0].image===0)S.clips.push(missing[0]);
+ else S.clips.unshift(...missing);
  flag('past');flag('now');flag('pair');persist();badge();
  album(need?'两张图已收好。图址相同，保存时间相隔十五年。':'这两个出处都已经夹过了。');
  if(need)reward();

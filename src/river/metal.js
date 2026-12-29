@@ -128,7 +128,9 @@
  function afterPrint(){
   const c=S.clues;
   if(S.ending)return a('correction','回看付印结果 ↗');
-  const task=!S.story.caption?a(c.fold?'topic':'copies',c.fold?'回向晚的清样 ↗':'回到剪报桌 ↗','primary'):'';
+  const desk=c.fold?'topic':'copies';
+  const label=c.fold?(hasRead(desk)?'回向晚的清样':'去核向晚的清样'):(hasRead(desk)?'回到剪报桌':'去剪报桌查“失踪”');
+  const task=S.story.caption?'':a(desk,label+' ↗','primary');
   const next=c.consent?(canSend()?(S.story.caption?a('release','回发稿桌 ↗','primary'):''):a(c.catalog?'deck':'register',c.catalog?'回电台 ↗':'查原带目录 ↗')):
    received('request')?b('mail','看代转回执','request','jump'):a('relay','给原楼主写信 ↗');
   const question=c.consent?(S.story.caption?'':'她写来的话，只留在信箱里。'):received('request')?'重楼已经把信转出去了。':

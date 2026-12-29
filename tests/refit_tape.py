@@ -593,6 +593,57 @@ def replay(t):
         assert p.evaluate('checkState(S)')
 
 
+def bell_window(t):
+    """第一声的字幕还没过去时按标记，不能反说听到第二声。"""
+    p=t.p
+    p.set_viewport_size(dict(width=390,height=844))
+    enter_page(t,modern=True)
+    for lane,beat in [('A',5),('B',42)]:
+        mark(t,lane,beat+.5)
+        assert '第一下' in heard(t)[2]
+        p.locator('[data-tape=mark'+lane+']').tap()
+        assert p.evaluate('lane=>S.track["mark"+lane]',lane)==beat, (heard(t),p.inner_text('[data-tape=feedback]'))
+        assert not p.inner_text('[data-tape=feedback]')
+        # 逐格走到第二声前最后一格，鼠标吸附不应影响键盘微调。
+        for _ in range(7):
+            t.key('[data-tape=pos'+lane+']','ArrowRight')
+        assert '第一下' in heard(t)[2]
+        t.enter('reelMark',lane)
+        assert p.evaluate('S.track.head')==beat
+    t.number('offset',37)
+    t.enter('reelSync')
+    assert t.active('sync') and p.evaluate('S.track.offset===37 && checkState(S)')
+    assert_closed(t)
+
+
+def bell_miss(t):
+    p=t.p
+    for w,h,size in [(390,844,1),(320,675,2),(1280,720,1)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        enter_page(t,modern=True,size=size)
+        for lane,beat in [('A',5),('B',42)]:
+            marker='[data-tape=mark'+lane+']'
+            mark(t,lane,beat+.8)
+            assert '第二下' in heard(t)[2]
+            p.locator(marker).evaluate("el=>el.scrollIntoView({block:'center'})")
+            p.locator(marker).tap()
+            assert not p.evaluate('lane=>S.track["mark"+lane]',lane)
+            assert '第二下' in p.inner_text('[data-tape=feedback]')
+            visible_controls(t,marker,'[data-tape=feedback]')
+            no_overflow(t)
+            mark(t,lane,beat-1)
+            assert not p.inner_text('[data-tape=feedback]')
+            t.enter('reelMark',lane)
+            assert not p.evaluate('lane=>S.track["mark"+lane]',lane)
+            assert '第二下' not in p.inner_text('[data-tape=feedback]')
+            mark(t,lane,beat)
+            t.enter('reelMark',lane)
+        t.number('offset',36)
+        t.enter('reelSync')
+        assert '晚' in p.inner_text('.qc-deck > [data-tape=feedback]')
+        assert not t.active('sync')
+
+
 def keyboard(t):
     p=t.p
     enter_page(t,clues='l62 catalog consent',modern=True)
@@ -694,8 +745,8 @@ def touch(t):
 if __name__=='__main__':
     with browser_pool():
         for case in (missing_file,cut_and_visitor,direct_range,incomplete_edges,skip_middle,archives,filing,timeline,neutral_links,read_reply,clip_reply,note_in_place,hall_reel,
-                     cabinet,public_reel,deck_links,receipt_focus,concise_archive,seam_path,old_clip,replay,keyboard,layout,touch):
+                     cabinet,public_reel,deck_links,receipt_focus,concise_archive,seam_path,old_clip,replay,bell_window,bell_miss,keyboard,layout,touch):
             if len(sys.argv)>1 and case.__name__ not in sys.argv:continue
-            with game(1280,720,has_touch=case in (receipt_focus,touch)) as page:
+            with game(1280,720,has_touch=case in (receipt_focus,bell_window,bell_miss,touch)) as page:
                 case(Player(page))
             print(case.__name__,'ok',flush=True)

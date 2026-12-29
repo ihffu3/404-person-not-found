@@ -103,9 +103,13 @@
     if(next)setDutyNote();
   }
   function save(){if(!S.guest){updateNote();QCWorld.refreshFact?.();persist()}}
-  function say(message,error='',warning=!!error){
+  function say(message,error='',warning=!!error,trackRow=null){
+    // 标记时紧跟在该卷波形后。校钟与剪辑仍用表单下方的同一个状态栏。
+    if(trackRow)trackRow.after(dom.feedback);
+    else if(dom.feedback.parentElement!==root)dom.afterFilm.before(dom.feedback);
     dom.feedback.classList.toggle('tape-warning',warning);
     dom.feedback.textContent=message;
+    if(trackRow)dom.feedback.scrollIntoView({block:'nearest'});
     if(error&&!S.guest){
       S.tried[error]=(Number(S.tried[error])||0)+1;
       S.loops+=2;
@@ -453,9 +457,12 @@
   }
   function mark(lane){
     if(synced())return;
-    const pos=seconds(lane),bell=bells[lane][0];
-    if(Math.abs(Math.round(pos*10)-bell*10)>4){
-      say(Math.abs(pos-bell-.8)<.41?'这是第二下。往前听一点。':'这里没有第一声船钟。找两根挨得很近的高峰。','bell');
+    const pos=seconds(lane),[bell,second]=bells[lane],cue=lineAt(lane,pos)[0];
+    // 仍允许在峰前 0.4 秒按下。听见第一声后，以字幕切到第二声为界。
+    const early=pos<bell&&bell*10-Math.round(pos*10)<=4;
+    if(cue!==bell&&!early){
+      const msg=cue===second?'这是第二下。往前听一点。':'这里没有第一声船钟。找两根挨得很近的高峰。';
+      say(msg,'bell',true,dom['row'+lane]);
       return;
     }
     if(lane==='B'&&t.offset>bell)t.offset=bell;

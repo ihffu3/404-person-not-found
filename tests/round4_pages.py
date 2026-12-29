@@ -248,6 +248,13 @@ def early(p, full):
     assert '37□□' in paper and '3716' in paper, ('已知编号时保留纸孔，直接比对原话', paper)
     assert p.is_visible('#paper .rvClippingStaple')
     assert not p.is_visible('.gate-slip [data-w=openGate]')
+    visit(p,'mailbox')
+    t.cmd('mail','image')
+    assert '37□□' in p.inner_text('.mail-story')
+    assert '3716' in p.inner_text('#inside .choices') and p.is_visible('#inside [data-go=seek]')
+    assert not p.is_visible('#inside [data-go=show]')
+    t.link('seek','#inside ')
+    t.route('seek')
 
 
 def task(p):

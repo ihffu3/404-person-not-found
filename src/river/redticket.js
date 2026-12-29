@@ -82,8 +82,8 @@
   const choose=identify?action('matchPrint:'+id,'选这张','jump',`aria-label="选这张，${year} 年拍摄"`):'';
   const view=b('zoom','查看原尺寸',id,'jump',`id="ticketSize-${id}" aria-label="查看${year}年原尺寸"`);
   const image=filing?`<button type="button" data-issue="${id}" data-w="${old?'returnPhoto':'checkReprint'}"
-    ${old?'data-focus-next':''} aria-label="用这张，${year} 年 8 月 16 日，${label}">
-    ${pic(old)}<span><time datetime="${year}-08-16"><bdi>${year}</bdi><i>.</i>08.16</time> 用这张</span></button>`:
+    ${old?'data-focus-next':''} aria-label="夹进桌样，${year} 年 8 月 16 日，${label}">
+    ${pic(old)}<span><time datetime="${year}-08-16"><bdi>${year}</bdi><i>.</i>08.16</time> 夹进桌样</span></button>`:
    `<label for="ticketSize-${id}" data-val="${id}" class="ticketEnlarge">${pic(old)}</label>
    <figcaption><time datetime="${year}-08-16"><bdi>${year}</bdi><i>.</i>08.16 摄</time><span>${date}</span></figcaption>`;
   const drag=filing?' draggable="true" '+(old?'data-return-print':'data-reprint'):
@@ -128,8 +128,8 @@
   const ledger=here().id==='ledger';
   return `<section class="ticketPick" aria-label="给向晚的桌样选片">
    <div class="ticketReturn" data-print-desk><div>
-    <b>${ledger?'编辑室桌样　/　替向晚换回停航那天的照片':'哪张放进桌样？'}</b>
-    ${ledger?'<span>图栏换了图，旧帖还在引用原地址。</span>':''}</div></div>
+    <b>${ledger?'图栏换了图，旧帖仍用原地址。':''}哪张是停航那天拍的？</b>
+    <span>编辑室桌样只供核对，不会刊登。</span></div></div>
    <div class="ticketPickGrid${ledger?' ticketPhotos':''}">
     ${figure(true)}${figure(false)}
     <p id="ticketReply" role="status"></p>
@@ -205,7 +205,7 @@
   if(!compared())return `<div class="ticketTask ticketSlot" data-match-slot>
     <b>2008 年的摄影帖用的是哪张？</b>${b('compare','把两张图叠起来','','tool')}
     <p id="ticketReply" role="status">也可把照片拖到这里。</p></div>`;
-  if(!record())return `<div class="ticketTask">${action('replacement','翻 17 日的图栏登记','primary')}</div>`;
+  if(!record())return `<div class="ticketTask"><b>2008 年那张，后来去哪儿了？</b>${action('replacement','翻 17 日的图栏登记','primary')}</div>`;
   return askPath()
  };
  // 原簿和桌面共用同一组判断。折起原簿时将问题和刚才答错的回话一起带回两张照片下。

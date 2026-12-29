@@ -129,7 +129,7 @@
   if(beat===1){Q.audio?.camera?.();if(!manual())flash()}
  }
  function examine(title,quote,other=''){
-  W.pop(title,slip(quote)+row(other,b('resume','再看看')))
+  W.pop(title,slip(quote)+row(other,b('resume',R().scene==='room'?'回阁楼':'回渡口')))
  }
  function ticketWindow(){
   const where=flags().receiptPending||flags().aim?'长椅上':'你手里';
@@ -179,7 +179,7 @@
    {id:'bench',main:true,label:flags().receiptPending?'再看收件照':flags().aim?'取景框':'放下船票',face:'up',act:camera},
    {id:'window',label:'售票窗',face:'up',act:ticketWindow},
    {id:'gate',label:'停航告示',face:'up',act:()=>examine('停航十五周年','小港图床在征集重拍照片。「拍下北栈长椅，带件自己的东西入镜。」',b('seek:bench','去长椅边'))},
-   {id:'rail',label:'江边',face:'up',sound:'door',act:()=>examine('对岸','桥通车后，去对岸只用十分钟。过去等船的人都坐在那把长椅上。')}
+   {id:'rail',label:'救生圈',face:'up',sound:'door',act:()=>examine('江边的救生圈','绳子都晒白了。过桥到对岸只要十分钟，长椅上再没人等船了。')}
   ]
  };
  const roomStatus=()=>!flags().pc;

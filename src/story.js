@@ -93,7 +93,9 @@ function envelopeInfo(id){
 function loosePage(id){
  if(id==='image'){
   const w=window.QCWorld;
-  const corner=latePicture()?a('copies','三块五的剪报桌 ↗'):w.numberTorn()?w.button('torn','翻桌样下的剪报','primary'):a('show','逆光社 · 散场代读 ↗');
+  const corner=latePicture()?a('copies','三块五的剪报桌 ↗'):
+   Q.hasPostNumber()?a('seek','拿半张剪报对一对 3716 原话 ↗'):
+   w.numberTorn()?w.button('torn','翻桌样下的剪报','primary'):a('show','逆光社 · 散场代读 ↗');
   const meet=w.modern()?w.button('walk:editor','去编辑室问向晚 ↗','jump'):'';
   return `<div class="choices">${corner}${meet}</div>`
  }

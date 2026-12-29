@@ -259,6 +259,11 @@ def receipt(p):
 def invitation(p):
     scene(p,'opening');tap(p,'skip');scene(p,'jetty')
     snap(p,'invite')
+    spot(p,'rail')
+    assert '救生圈' in p.inner_text('#rvTitle'), '先回应栏杆上的救生圈，再往对岸看'
+    assert '对岸' in p.inner_text('#rvPanel') and '长椅' in p.inner_text('#rvPanel')
+    p.locator('#rvPanel [data-w=resume]').filter(has_text='回渡口').click()
+    assert not p.is_visible('#rvPanel') and not p.evaluate('S.shot')
     assert '征' in p.inner_text('.rvMission') and '停航十五年' in p.inner_text('.rvMission')
     spot(p,'window')
     assert '手里' in p.inner_text('#rvPanel')
@@ -277,6 +282,49 @@ def invitation(p):
     assert '手里' not in p.inner_text('#rvPanel') and '长椅' in p.inner_text('#rvPanel')
     tap(p,'seek:bench')
     assert p.is_visible('[data-w=nextDay]') and '红票在右' in p.inner_text('#rvPanel')
+
+
+def print_sample(p):
+    """从昨晚的图址借一套旧试样。看见年代不等于已拿到当晚的背印。"""
+    begin(p, 'L')
+    t=Player(p)
+    t.link('now','.ticketSources ')
+    link=p.locator('#paper [data-go=imprLight]:visible').first
+    label=link.inner_text()
+    assert '2008' in label and '六格' in label and '试印' in label, label
+    link.click()
+    t.route('imprLight')
+    assert '2008' in p.inner_text('.imprStamp') and '20:23' not in p.inner_text('.imprFrame')
+    assert not p.is_visible('.imprTag')
+    for k in (0,1,1,3,3,5,4,5):
+        t.enter('imprPick', k)
+    assert not t.active('past') and not t.active('path')
+    t.cmd('imprFlip')
+    assert '2008-08-16' in p.inner_text('.imprTag') and '20:23' in p.inner_text('.imprTag')
+    assert t.active('past') and not t.active('path')
+    assert '2008.08.16' in p.inner_text('.imprFrame .imprCard')
+    t.cmd('imprClip')
+    assert p.evaluate("S.clips.length===1 && S.clips[0].via==='imprLight'")
+    t.cmd('imprTurn')
+    assert '2023.08.16' in p.inner_text('.imprFrame .imprCard') and '左端' in p.inner_text('.imprFrame .imprCard')
+    t.link('ledger','.imprFrame ')
+    t.route('ledger')
+    assert not t.active('path') and p.evaluate('checkState(S)')
+    t.cmd('compare')
+    t.key('#wipe','End')
+    t.cmd('pair')
+    assert p.locator('.scrap canvas').evaluate_all('els=>els.map(e=>e.dataset.image)')==['1','0']
+    assert p.evaluate("S.clips.length===2 && S.clips[0].via==='imprLight' && checkState(S)")
+    t.link('ledger')
+    assert '2008' in p.inner_text('.ticketTask') and not t.active('path')
+    tap(p, 'replacement')
+    t.cmd('path',0)
+    assert '只供核对' in p.inner_text('.ticketPick') and '不会刊登' in p.inner_text('.ticketPick')
+    assert p.get_by_role('button',name='夹进桌样').count()==2
+    tap(p,'checkReprint')
+    assert '2023' in p.inner_text('.ticketPick #ticketReply') and not p.evaluate("received('image')")
+    tap(p,'returnPhoto')
+    assert p.evaluate("received('image') && checkState(S)")
 
 
 def register(p):
@@ -455,6 +503,7 @@ def baseline(p):
 def run():
     for name, fn, opts in [('baseline',baseline,{}),('receipt',receipt,{}),('quote',quote,{}),
                            ('invitation',invitation,{'w':390,'h':844,'reduced_motion':'reduce'}),
+                           ('print_sample',print_sample,{'w':390,'h':844,'reduced_motion':'reduce'}),
                            ('register',register,{'w':1280,'h':720,'reduced_motion':'reduce'}),
                            ('attachment',attachment,{'reduced_motion':'reduce'}),
                            ('review_quote',review_quote,{'reduced_motion':'reduce'}),

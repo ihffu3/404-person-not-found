@@ -380,6 +380,12 @@ def pure(t):
     for key in ['slug:1','gap:1','impress']:t.key(f'[data-w="{key}"]','Enter')
     assert t.active('proof')
     assert p.is_visible('.rvFollow [data-go=relay]')
+    assert not p.evaluate("hasRead('copies')")
+    assert '剪报桌' in p.inner_text('.rvFollow [data-go=copies]') and '回' not in p.inner_text('.rvFollow [data-go=copies]')
+    t.link('copies','.rvFollow ')
+    t.cmd('back')
+    t.route('proof')
+    assert '回' in p.inner_text('.rvFollow [data-go=copies]')
     p.reload()
     assert p.evaluate("Q.titleTimelineDone()&&QCWorld.has('leadType')&&QCWorld.classic()")
 
