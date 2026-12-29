@@ -9,7 +9,9 @@
   h:['凭号自取','等我敢听了，就带着票回北栈。','取件号在她票背。她能等到想听的那天，也可能一直不来。']
  };
  function choice(group,k){
-  const [name,reason]=choices[k];
+  const [name,excerpt]=choices[k];
+  // 纸条直接引用当班材料。没收到向晚来电记录的旧存档，仍看 2011 年删帖回话。
+  const reason=k==='x'&&received('checked')?'今年在哪儿能见着她？':excerpt;
   return `<button type="button" data-act="${group}" data-val="${k}" class="ed-choice rvStrip" aria-pressed="${S.story[group]===k}" aria-label="${name}" aria-describedby="strip-${k}"><strong>${name}</strong><span id="strip-${k}">「${reason}」</span></button>`
  }
  const choicesFor=(group,heading,prompt,keys,reference)=>{
@@ -53,7 +55,7 @@
     <article class="ed-private">
      <b>仅校对席能看见</b>
      <h2>${send?'站方转交 · 本人签收':'留在资料室 · 旧号有效'}</h2>
-     <p>${send?'只寄给二两冰本人。':'不寄录音。本人凭取件号和原会员号领取。'}只装七秒，原带留馆。</p>
+     <p>${send?'只寄给二两冰本人。':'不寄录音，通知发到原信箱。本人凭取件号和原会员号领取。'}只装七秒，原带留馆。</p>
      <small>乙卷　<span>00:49–00:56</span>　·　${p==='c'?'匿名更正':'专题退出检索'}，不登原图</small>
     </article>
     <p class="ed-cost">${weight(p)}</p><p class="ed-cost">${weight(m)}</p>

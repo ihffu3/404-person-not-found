@@ -16,16 +16,25 @@
     '有人举着一张报错图来认人。说专题撤了，叫我翻开簿子，他只看一眼姓什么。',
     '我把簿子合上了。等了会儿，他跟门外的人对起表来。','rumor','去茶馆看他们在对哪只表']
  };
+ // 看过附言，也已经查清摄影者，才给出代捎口信的入口。
+ Q.canPassNote=()=>!S.guest&&!practice&&!!S.clues.consent&&
+   !!(S.ending||S.read.includes('return')&&(S.clues.l62Operator||S.clues.terms));
+ document.addEventListener('toggle',event=>{
+  const fold=event.target;
+  if(!fold.isConnected||!fold.matches('details.ed-claim-fold[open]')||S.guest||practice||
+    !S.read.includes('return')||S.river.flags.sawThanks)return;
+  S.river.flags.sawThanks=true;persist(false)
+ },true);
  // 附言先夹在当年的回信里。次年能核对原话，不能据此断定她为何又续挂。
  Q.attachedThanks=(again=false)=>{
   if(S.guest||practice||!received('return')||!S.read.includes('return')||again&&S.ending!=='ch')return '';
   return `<details class="ed-claim-fold">
-    <summary>${again?'翻自取联背面 · 她当年的附言':'随信便条 · 请重楼留着'}</summary>
+    <summary>${again?'又写了“还找” · 翻去年那张附言':'随信便条 · 请重楼留着'}</summary>
     <blockquote>要是拍长椅的姑娘也来取东西，能帮我留个口信吗？我还想当面跟她说声谢谢。</blockquote>
     <small>二两冰　·　2023.08.17</small>
     ${S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}
     ${again?a('seek','去看她次年的那一楼 ↗'):''}
-    ${S.ending?a('huthalf','到小半卷家留句话 ↗'):''}
+    ${Q.canPassNote()?a('huthalf','到小半卷家留句话 ↗'):''}
    </details>`
  };
  function current(){

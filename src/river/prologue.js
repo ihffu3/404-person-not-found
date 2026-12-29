@@ -192,7 +192,8 @@
   layout:()=>W.roomLayout,paint:(c,e)=>W.roomPaint(c,e),dir:'up',
   env:r=>({phase:roomStatus()?'night':Q.morningSky?.()?'morning':'night'}),
   header:()=>place(roomStatus()?'2023 / 08 / 17　18:42':Q.playerStamp().slice(0,16).replaceAll('-',' / '),roomStatus()?'第二天 · 值班阁楼':'我的阁楼',roomStatus()?discover():actions()),
-  story:()=>roomStatus()?'<div class="rvMission"><b>向晚</b>　发来一条消息。</div>':'',
+  story:()=>roomStatus()?'<div class="rvMission"><b>向晚</b>　发来一条消息。</div>':
+    W.showIceShop()?'<div class="rvMission">江堤冰室收桌子前，想把两张明信片摆回老座位。</div>':'',
   spots:()=>[
    {id:'pc',label:roomStatus()?'读向晚的消息':'坐到电脑前',main:roomStatus(),face:'up',act:()=>roomStatus()?contact():W.web()},
    {id:'window',label:W.has('letterboat')?'窗外 · 窗台':'窗外',face:'up',
@@ -209,7 +210,7 @@
     (W.access().folder||W.access().location)&&{id:'board',label:'软木板',face:'up',act:()=>W.act('board')},
     (W.access().gift||W.has('letterboat'))&&{id:'drawer',label:W.atticLabel?.()||'抽屉',face:'up',act:()=>W.act('curios')},
     W.access().radio&&{id:'radio',label:'收音机',sound:'tapeSwitch',face:'up',act:()=>W.act('radio')},
-    W.access().street&&{id:'door',label:'出门',main:!!W.streetSeat(),face:'up',act:()=>W.act('places')},
+    W.access().street&&{id:'door',label:W.showIceShop()?'出门 · 去江堤':'出门',main:!!W.streetSeat(),face:'up',act:()=>W.act('places')},
     W.access().gift&&{id:'shelf',label:'书架',face:'up',act:()=>W.act('roomStyle')},
     ...(W.access().gift&&W.atticSpots?.()||[])
    ]:[])

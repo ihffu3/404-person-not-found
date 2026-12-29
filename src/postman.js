@@ -12,8 +12,12 @@
  const stampIndex=n=>Number.isInteger(n)&&n>=0&&(n<basics.length||n<postage().length)?n:0;
  const valid=id=>!!P[id]&&Q.people[P[id].author]?.id===id;
  const thanks=['那天我差一点就关机了。多录了几秒，想不到有人等了这么久。谢谢你捎话。','当时在等什么？','候船室的灯熄了，江面上还有一小截。我想等它走到对岸。','guest-blue','再看她留在后排的那句话'];
- const canThank=id=>id==='huthalf'&&S.ending&&S.clues.consent&&!S.guest&&!practice;
- const isThanks=(id,line)=>canThank(id)&&/谢谢|多谢|道谢|谢了|辛苦你/.test(line);
+ const canThank=id=>id==='huthalf'&&Q.canPassNote()&&(S.ending||S.river.flags.sawThanks);
+ // 主动写起后窗那晚的手信也能先到。只问好、尚未收到本人来信时仍走普通回踩。
+ const isThanks=(id,line)=>id==='huthalf'&&/谢谢|多谢|道谢|谢了|辛苦你|感谢/.test(line)&&
+  (canThank(id)||S.clues.consent&&!S.guest&&!practice&&S.read.includes('return')&&/关机|停机|机器|那几秒|后窗|摄像|重楼|船钟/.test(line));
+ const passed='话捎到了。下回去北栈，我去找重楼。';
+ const canAdd=(id,s)=>canThank(id)&&[2,4].includes(s.stage)&&!s.slip&&s.greeting!==thanks[0];
  // 回信写下时定下后续。改脚印不会重写已收到的对话。
  const script=id=>id==='huthalf'&&S.tasks.bell?.[id]?.greeting===thanks[0]?thanks:
   valid(id)&&Array.isArray(Q.doorbell?.[id])?Q.doorbell[id]:null;
@@ -32,11 +36,14 @@
   const [year,month,date]=day.split('-');
   return year+' 年 '+Number(month)+' 月 '+Number(date)+' 日'
  };
- // 只有主人的两次回音可推进。来访次数、打开窗口和反复编辑不会重复派信。
+ // 原对话按两次回音推进。后来补捎的便条单独夹在当时那句话后面。
  function read(id){
   const s=S.tasks.bell?.[id]||{};
   const stage=script(id)?([1,2,3,4].includes(s.stage)?s.stage:1):0;
-  return {
+  const note=s.slip;
+  const slip=id==='huthalf'&&[2,4].includes(note?.at)&&note.at<=stage&&note.day===Q.recordedDay(note.day)?
+   {at:note.at,day:note.day,reply:note.reply===Q.recordedDay(note.reply)?note.reply:undefined}:undefined;
+  return {slip,
    stage,stamp:stampIndex(s.stamp),seen:s.seen===true,
    day:Q.recordedDay(s.day),editDay:s.editDay===Q.recordedDay(s.editDay)?s.editDay:undefined,
    answerDay:stage>=2?Q.recordedDay(s.answerDay):undefined,
@@ -52,7 +59,8 @@
   if(!s.order)s.order=1+Math.max(0,...watchers().map(k=>read(k).order));
   d[id]=s;
  }
- const waiting=s=>s.stage===1||s.stage===3;
+ const passing=s=>s.slip&&!s.slip.reply;
+ const waiting=s=>s.stage===1||s.stage===3||passing(s);
  const fresh=s=>s.stage>0&&!waiting(s)&&!s.seen;
  const news=()=>S.guest?0:watchers().filter(id=>fresh(read(id))).length;
  Q.doorUnread=news;
@@ -94,18 +102,23 @@
   if(!talk||s.stage===1)return '';
   const [answer,ask,next,to,title]=talk;
   const dated=(name,day)=>day===s.day?name:name+' · '+dateLabel(day);
-  let body=message(who,dated('回踩',s.answerDay),s.greeting||answer);
+  const extra=at=>s.slip?.at===at?message('值班校对员',dated('补一张纸条',s.slip.day),'当年后窗那几秒，有人托我说声谢谢。','postMe')+
+    (s.slip.reply?message(who,dated('回条',s.slip.reply),passed):''):'';
+  let body=message(who,dated('回踩',s.answerDay),s.greeting||answer)+extra(2);
   if(s.stage>=3)body+=message('值班校对员',dated('留给屋主',s.askDay),ask,'postMe');
   if(s.stage===4){
    body+=message(who,dated('又回了一趟',s.followDay),next);
    if(pageAllowed(R[to])&&pageAllowed(P[R[to].page]))body+=a(to,title,'postGo');
+   if(talk===thanks&&pageAllowed(R['rhsMark-1']))body+=a('rhsMark-1','小半卷的放映室 · 桌下那把尺','postGo');
+   body+=extra(4);
   }
   return body
  }
  Q.doorNote=id=>{
   const s=read(id),talk=script(id);
   const actions=[
-   s.stage===2&&b('postAsk',talk[1],id,'primary'),
+   canAdd(id,s)&&b('postPass','替她补一句谢谢',id,'jump'),
+   s.stage===2&&!waiting(s)&&b('postAsk',talk[1],id,'primary'),
    waiting(s)&&b('postCheck','到信箱看看',id,'primary'),
    !waiting(s)&&b('postBox','翻我的留言本',1),
    b('greet','改脚印',id,'jump'),b('postErase','收回脚印',id,'jump')].filter(Boolean).join('');
@@ -223,11 +236,15 @@
   for(const id of watchers()){
    const s=read(id);
    if(id!==v.id&&waiting(s)){
-    if(s.stage===1){
-     s.greeting=isThanks(id,S.ink[id])?thanks[0]:Q.doorGreetings?.[id]?.(S.tasks)||undefined;
-     s.answerDay=Q.playerDay()
-    }else s.followDay=Q.playerDay();
-    s.stage++;s.seen=false;s.order=0;write(id,s);arrived=true
+    if(passing(s))s.slip.reply=Q.playerDay();
+    else{
+     if(s.stage===1){
+      s.greeting=isThanks(id,S.ink[id])?thanks[0]:Q.doorGreetings?.[id]?.(S.tasks)||undefined;
+      s.answerDay=Q.playerDay()
+     }else s.followDay=Q.playerDay();
+     s.stage++
+    }
+    s.seen=false;s.order=0;write(id,s);arrived=true
    }else if(id===v.id&&fresh(s)&&openNote){s.seen=true;write(id,s)}
   }
   if(arrived){S.night++;Q.audio?.door?.()}
@@ -235,9 +252,12 @@
  }
  const hub=(view=1)=>go('mailbox',{postView:view});
  Q.doorOpen=()=>{
-  if(S.guest||S.mail.some(k=>!S.read.includes(k)))return false;
+  if(S.guest)return false;
+  const next=nextUnread();
+  if(next&&(!S.ending||next===S.ending||next==='dawn'+S.ending))return false;
   if(watchers().some(id=>waiting(read(id))||fresh(read(id)))){hub(1);return true}
-  if(watchers().length||pulse().length){hub(0);return true}
+  // 已封版的旧催办保留未读和原件，不再抢在新回话前弹出。
+  if(next||watchers().length||pulse().length){hub(0);return true}
   return false
  };
  Q.doorLink=()=>S.guest?'':`<div class="postWays">${b('postBox','风铃留言'+(news()?' ('+news()+')':''),1)}${b('postBox','旧帖有动静',2)}</div>`;
@@ -352,7 +372,7 @@
   const rows=homes.map(id=>{
    const s=read(id),talk=script(id),person=P[id].author;
    const tag=fresh(s)?'● 新回话':!s.stage?'脚印':waiting(s)?'等回音':s.stage===2?'可追问':'有回信';
-   const text=!talk||s.stage<2?S.ink[id]:s.stage===4?talk[2]:s.greeting||talk[0];
+   const text=!talk||s.stage<2?S.ink[id]:s.slip?.at===s.stage&&s.slip.reply?passed:s.stage===4?talk[2]:s.greeting||talk[0];
    return `<button type="button" class="postRow" data-post-door data-go="${id}">${stamp(s.stamp)}<span><b>${esc(person)}<small class="${fresh(s)?'postNew':''}">${tag}</small></b><span>${esc(text)}</span></span></button>`
   });
   return `<div class="postHint">只在校对席可见。点开门牌读回话，也能在屋里接着问。</div>${sorter(homes.length,true)}<div class="postRows">${rows.join('')}</div><div class="choices">${a('home','再去串串门')}</div>`
@@ -383,7 +403,7 @@
    ${view===0?'<div class="shelf">'+mainList+'</div>':view===1?incoming():revisit(updates)}${view>0?Q.denMail?.(view)||'':''}</section>`
  };
  function action(k,val,btn){
-  if(!['postThanks','postPick','postRead','postCheck','postAsk','postErase','postConfirm','postBox'].includes(k))return false;
+  if(!['postPass','postThanks','postPick','postRead','postCheck','postAsk','postErase','postConfirm','postBox'].includes(k))return false;
   if(S.guest)return true;
   if(k==='postThanks'){
    const field=$('greetingText'),line='北栈那晚，多亏你没关机。有人托我说声谢谢。';
@@ -411,8 +431,10 @@
    if(fresh(s)){s.seen=true;write(val,s);badge()}
    locate();persist()
   }else if(k==='postCheck')hub(1);
-  else if(k==='postAsk'&&s.stage===2){
-   s.stage=3;s.askDay=Q.playerDay();s.seen=true;write(val,s);refresh();
+  else if((k==='postPass'&&canAdd(val,s))||(k==='postAsk'&&s.stage===2&&!waiting(s))){
+   if(k==='postPass')s.slip={at:s.stage,day:Q.playerDay()};
+   else{s.stage=3;s.askDay=Q.playerDay()}
+   s.seen=true;write(val,s);refresh();
    const next=paper.querySelector('[data-act=postCheck]');next?.focus({preventScroll:true});next?.scrollIntoView({block:'nearest'});
   }else if(k==='postErase'){
    modal('收回脚印',`<p>清掉你留在「${esc(P[val].author)}」小屋的脚印和这次回话？</p>

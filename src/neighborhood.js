@@ -606,6 +606,7 @@
  }
  Q.atlas=v=>{
   const {area,mode,kind,local,rows,query,words}=view(v);
+  const photoShop=mode==='all'&&kind==='all'&&window.QCWorld?.photoShop?.(query,'at-play',area)||'';
   const tip=area?'再按一次蓝牌，就能看全城。':'点一块蓝牌选地方，点店名看原帖。';
   const blank=!local.length?'这片地方没有这一类故事。':mode==='echo'?'还没有回信，替街坊搭把手，再回来看。':mode==='more'?'没留下玩到一半的网页。':mode==='star'?'点店名边的小星星，或在网页上按 ☆ 收藏。':'这片地方已经逛过一遍了。';
   const widen=b('atlasWiden','清除筛选','','at-whole');
@@ -640,8 +641,8 @@
     <button type="submit" class="at-whole">查找</button>${query?b('atlasClear','清除','','at-tab'):''}
    </form>
    <nav class="at-kinds" aria-label="按玩法找故事">${genres}</nav>
-   <nav class="at-tabs" aria-label="筛选街坊的网页">${filters}<span id="at-count" tabindex="-1" role="status">${areas[area]}${kind==='all'?'':' · '+kinds[kind]} · <span>${rows.length} 处</span></span>${photoMap?b('top','回图 ↑','','jump at-return'):''}</nav>
-   ${mode==='echo'?Q.denMail?.(2)||'':''}${pager}<div class="at-list">${list||none}</div>${pager}
+   <nav class="at-tabs" aria-label="筛选街坊的网页">${filters}<span id="at-count" tabindex="-1" role="status">${areas[area]}${kind==='all'?'':' · '+kinds[kind]} · <span>${rows.length+(photoShop?1:0)} 处</span></span>${photoMap?b('top','回图 ↑','','jump at-return'):''}</nav>
+   ${mode==='echo'?Q.denMail?.(2)||'':''}${pager}<div class="at-list">${page===0?photoShop:''}${list||(photoShop?'':none)}</div>${pager}
    <footer><span>北一号，南二号，三号留给机房。要问路，还是来${a('hutmap','我家')}。</span>${b('top','回到图上 ↑')}</footer>
   </section>`
  };

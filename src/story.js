@@ -83,7 +83,8 @@ function letterTime(id){
  return `<time class="sent" datetime="${at.replace(' ','T')}">${at}</time>`
 }
 function nextUnread(){
- // 收件箱仍将近信摆在最上方。连续拆信则从最早一封开始。
+ // 交班后优先拆本次回执和后续来信。值班时仍按来信的先后读。
+ if(S.ending)for(const id of [S.ending,'dawn'+S.ending])if(received(id)&&!S.read.includes(id))return id;
  for(let i=S.mail.length-1;i>=0;i--)if(!S.read.includes(S.mail[i]))return S.mail[i];
  return ''
 }
@@ -337,7 +338,7 @@ function matchNumbers(){QCWorld.checkSignature()}
 function storyAction(key,v,el){
  const c=S.clues,s=S.story;
  switch(key){
- case 'letter':openMail();break;
+ case 'letter':openMail(dlg.open?nextUnread():'');break;
  case 'mail':openMail(v);break;
  case 'nextMail':
   if(S.guest||practice||!received('request'))return;

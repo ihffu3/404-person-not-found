@@ -175,8 +175,22 @@
   const saved=W.under([...all(lead,':scope>.by'),detail?.querySelector('blockquote')],'照相丁的原帖和参数',doc,detail?.open);
   if(saved&&saved.querySelector('blockquote'))detail.remove()
  }
+ // 街坊图、全城搜索和屋主门牌共用同一条路。门牌不占支线名额。
+ W.photoShop=(query,style='jump',area=0)=>{
+  if(S.guest||practice||!query||!W.streets.darkroom||area&&area!==W.streets.darkroom.area)return '';
+  const word=query.replace(/\s+/gu,'');
+  if(!/^(?:(?:照相丁|丁叔|丁师傅|西堤照相馆|照相馆)(?:的?暗房)?|暗房|西堤暗房)$/u.test(word))return '';
+  if(!W.access().street&&!hasRead('l62')&&!S.clues.l62)return '';
+  return W.classic()?a('l62','照相丁的暗房 · 晾片架 L62 ↗',style):key('walk:darkroom','去照相丁的暗房 ↗',style)
+ };
  W.casePage=(box,v)=>{
-  if(S.guest||practice||S.ending||v.missing)return;
+  if(S.guest||practice||v.missing)return;
+  if(v.id==='hutding')box.querySelector('.home-strip')?.insertAdjacentHTML('beforeend',W.photoShop('照相丁'));
+  if(v.id==='l62'&&(S.ending||S.clues.l62)&&!W.classic()&&!box.querySelector('[data-w="walk:darkroom"]')){
+   const photo=box.querySelector('.opt-photo');
+   photo?.insertAdjacentHTML('afterend',W.photoShop('暗房'))
+  }
+  if(S.ending)return;
   const lead=box.querySelector('.sheet>.lead');if(!lead)return;
   index(lead,v);
   if(v.id==='ledger')focusLedger(lead);

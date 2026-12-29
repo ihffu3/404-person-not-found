@@ -23,7 +23,8 @@ def seat(t):
     assert "交接簿" in p.inner_text('#clip')
     t.click("#clip");t.route("ledger")
     t.world('replacement');t.cmd("path",0)
-    assert '向晚' in p.inner_text("#prompt") and '失踪' not in p.inner_text('#prompt')
+    assert '停航当天' in p.inner_text('#prompt') and '给向晚选照片' in p.inner_text('#clip')
+    assert '失踪' not in p.inner_text('#prompt')+p.inner_text('#clip')
     t.world('returnPhoto')
     assert '失踪' in p.inner_text('#prompt') and '37□□' in p.inner_text('#paper')
 

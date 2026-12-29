@@ -39,6 +39,8 @@
      received('request')&&!S.clues.consent||S.clues.sync&&!S.clues.cut)return false;
   return W.flags().renewed||S.clues.proof
  }
+ const iceOpen=()=>!W.flags().been_coolbox&&!hasRead('smmAsk')&&!S.tasks.smm?.done;
+ W.doorLabel=()=>iceOpen()?'下楼看冰室的旧明信片 · 回来接着查':'下楼走走 · 回来接着查';
  function syncDoor(){
   const home=$('rvHome'),f=W.ensure().flags;
   if(offered&&(offered.page!==here()||offered.mode!==S.river.mode||!offHours()||W.live()))offered=null;
@@ -48,18 +50,32 @@
   const invite=!!offered&&!S.hidden&&offHours()&&!W.live();
   const inBook=invite&&dlg.open&&!!ins.querySelector('[data-w=stepOut]');
   const button=invite&&!inBook&&!home.hidden&&home.offsetWidth>0;
-  home.textContent=button?'阁楼 · 可出门':'阁楼';
+  home.textContent=button?W.doorLabel():'阁楼';
   if(button)home.title='下楼走走，回来还在这一页。';
   else home.removeAttribute('title');
   home.classList.toggle('rvDoorLit',button);
   home.dataset.w=button?'stepOut':'room';
   let link=$('rvStreetNote');
   if(!link&&invite&&!button){
-   $('sideNotes').insertAdjacentHTML('beforebegin',W.button('stepOut','下楼逛逛 · 随时可回','jump','id="rvStreetNote"'));
+   $('sideNotes').insertAdjacentHTML('beforebegin',W.button('stepOut',W.doorLabel(),'jump','id="rvStreetNote"'));
    link=$('rvStreetNote')
   }
-  if(link)link.hidden=!invite||button;
-  $('logKey').classList.toggle('rvDoorLit',invite&&!button&&!inBook&&!link?.offsetWidth)
+  if(link){
+   link.hidden=!invite||button;
+   if(invite)link.textContent=W.doorLabel()
+  }
+  // 窄屏不把邀请藏到任务本里。贴在窗口下沿，不挡住原页，也不接管焦点。
+  const narrow=invite&&!button&&!inBook&&!link?.offsetWidth;
+  let pocket=$('rvPocketInvite');
+  if(narrow&&!pocket){
+   $('paper').insertAdjacentHTML('afterend',W.button('stepOut',W.doorLabel(),'rvDoorLit','id="rvPocketInvite"'));
+   pocket=$('rvPocketInvite')
+  }
+  if(pocket){
+   pocket.hidden=!narrow;
+   if(narrow)pocket.textContent=W.doorLabel()
+  }
+  $('logKey').classList.toggle('rvDoorLit',narrow&&!pocket?.offsetWidth)
  }
  W.doorNote=()=>offered&&offHours()&&!$('rvHome').offsetWidth;
  W.streetSeat=()=>{
@@ -70,7 +86,7 @@
   }
   return null
  };
- W.showIceShop=()=>!!W.streetSeat()&&!W.flags().been_coolbox&&!hasRead('smmAsk')&&!S.tasks.smm?.done;
+ W.showIceShop=()=>!!W.streetSeat()&&iceOpen();
  // 没点临时邀请，稍后自己从阁楼、任务本或菜单出发，同样能接上桌面的活。
  W.keepSeat=()=>{
   if(!offHours()||W.live()||W.flags().onWalk||!W.access().street||here().id==='atlas')return;
@@ -153,7 +169,7 @@
   tray.classList.toggle('mergedBar',join);
   if(focused!==document.body&&focused.isConnected&&focused.getClientRects().length&&document.activeElement===document.body)focused.focus({preventScroll:true})
  };
- lowDesk.addEventListener('change',joinBar);
+ lowDesk.addEventListener('change',()=>{joinBar();if(offered)syncDoor()});
  function toggles(){
   joinBar();
   const r=W.ensure(),modern=!W.classic(),allow=!S.guest&&!practice,a=W.access();

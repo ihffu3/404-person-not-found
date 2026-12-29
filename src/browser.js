@@ -439,7 +439,8 @@ function searchView(v){
  const pickOpt=(entries,chosen)=>entries.map(([key,val])=>`<option value="${esc(key)}" ${key==chosen?'selected':''}>${esc(val)}</option>`).join('');
  const changed=Q.searchNotices(q,v,res),extra=columnButtons(q,site);
  const direct=!site&&!author&&!year&&Q.deskQuery?.(q);
- const direction=direct==='duty'?dutyAnswer():'';
+ const place=!site&&!author&&!year&&!direct&&window.QCWorld?.photoShop?.(q,'jump');
+ const direction=direct==='duty'?dutyAnswer():place&&!res.length?'<div class="rack station-links">'+place+'</div>':'';
  const foldFilters=Q.compactReading?.()||innerWidth<=620||S.size>=1.5;
  const filtersOpen=v.open?.includes('find/filters')||site||year||author||!fold;
  const inner=`<header class="find-head"><h1>${site?esc(Q.sites[site])+'　/　站内检索':'栖川在线　/　搜全城'}</h1>${Q.searchTrail(v)}</header>
@@ -455,7 +456,7 @@ function searchView(v){
  ${changed}${direction}
  ${!direct?Q.searchExtras(v,res,n):''}
  ${extra}${!extra&&!direct?(Q.atlasSuggest?.(q,site,res.length)||'')+(Q.denFind?.(q,site,author,res.length)||''):''}
- ${has&&(!direction||res.length)?`<div class="rack" role="status"><span class="byline">${res.length?'找到 '+res.length+' 项 · 第 '+(n+1)+' 页':extra?'上面可以直接打开栏目。原帖和回帖里没找到同名内容。':'这组条件没有找到记录。'}</span>${site||year||author?b('search','清掉筛选',q):''}</div>`:''}
+ ${has&&(!direction||res.length)?`<div class="rack" role="status"><span class="byline">${res.length?'找到 '+res.length+' 项 · 第 '+(n+1)+' 页':extra?'上面可以直接打开栏目。原帖和回帖里没找到同名内容。':'这组条件没有找到记录。'}</span>${site||year||author?b('search','清掉筛选',q):place||''}</div>`:''}
  ${Q.searchRows(v,res,n)}
  ${!res.length&&!extra&&!direction?`<p>${has?'换个叫法，或只留一个词。':'也可以搜年份、楼主名字，或加空格同时查几个词。'}</p><div class="choices">${suggestions.map(x=>b('search',x,x)).join('')}</div>`:''}
  <div class="threadEnd">${n>0?b('page','← 上页',n-1):''}${(n+1)*10<res.length?b('page','下一页 →',n+1):''}</div>`;
