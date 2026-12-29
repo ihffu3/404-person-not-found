@@ -73,6 +73,9 @@ def archive(t):
     assert p.locator('.proof-edges [data-go]').count()==10
     for row,stamp in [('copies','12:54'),('copies-note','18:02'),('copies-slip','18:28')]:
         assert stamp in p.inner_text('#r-'+row+' .by')
+    index=p.locator('details.proof-edges:not([open]) > summary')
+    if index.count():index.press('Enter')
+    assert p.locator('.proof-edges [data-go]:visible').count()==10
     t.link('copies-2','.proof-edges ')
     assert p.is_visible('#r-copies-2')
     t.link('source','#r-copies-2 ')

@@ -151,6 +151,9 @@ def archive(t):
     t.enter('chainRead','bulletin')
     t.enter('chainPin')
     assert 'chainBulletin' not in marks(p)
+    index=p.locator('details.proof-edges:not([open]) > summary')
+    if index.count():index.press('Enter')
+    assert p.locator('.proof-edges [data-go]:visible').count()==10
     t.link('copies-5','.proof-edges ')
     assert p.is_visible('#r-copies-5')
     fit(p,'#paper')

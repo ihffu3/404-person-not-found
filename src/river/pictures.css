@@ -45,7 +45,9 @@
 #inside .rvRecord{display:block;width:100%;min-height:44px;font:inherit;line-height:1.44;font-weight:bold;
  margin-top:.32em;padding:.25em .38em;background:#f8fbff;color:#293c60;border:1px solid #7187a1;
  border-left:4px double #7187a1;box-shadow:1px 1px #94a7b6}
-#inside .rvRecord:is(:focus-visible,:hover,.rvLanding){background:#1c575c;border-color:#143547;color:#fff4d1}
+#inside .rvRecord:focus-visible{outline:2px solid #314e98;outline-offset:2px}
+@media(hover:hover){#inside .rvRecord:hover{background:#e3edff;border-color:#374c7a;color:#192e60}}
+#inside .rvRecord.rvLanding{background:#ffe7ac;border-color:#784a27;color:#512a1c}
 #inside .rvRecord.rvLanding{outline:2px dashed #83552d;outline-offset:2px}
 @container(max-width:17em){
  .rvRegisterPair>div{padding:.32em .4em}

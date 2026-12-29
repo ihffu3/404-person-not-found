@@ -61,7 +61,7 @@ def address(t):
     t.cmd('plumroad', 1)
     t.cmd('plumsave')
     assert p.evaluate('!S.tasks.plum.done&&!!S.tasks.plum.error')
-    t.cmd('plumstep', -1)
+    t.cmd('plumnumber', 3)
     t.cmd('plumsave')
     assert p.evaluate('S.tasks.plum.done&&!S.tasks.plum.next')
 

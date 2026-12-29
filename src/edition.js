@@ -4,8 +4,8 @@
  // 游客版只取公开决定。换信封、阅读私信或重看另一支片尾都不能改变报样。
  // 报亭和已存片尾使用交班时印出的原件，不随当前存档的公开选择改变。
  Q.correctionLines=Object.freeze(['原启事寻找的是拍摄者。','本报原图注所称','“疑似失踪”缺乏依据，','现撤回图注，向当事人致歉。']);
- Q.publicEdition=(stamped=false)=>{
-  const s=S.story,kind=stamped?s.public:S.ending[0];
+ Q.publicEdition=(stamped=false,trial='')=>{
+  const s=S.story,kind=stamped?(trial||s.public):S.ending[0];
   if(kind==='c')return ['勘误 · 北栈旧闻',Q.correctionLines.join(''),'栖川晚报　·　原刊 2011.08.16　B4-0816-07'];
   if(kind==='x')return ['这页已经撤下','专题停止收录。旧网摘仍由原站保管。','栖川晚报　·　8 月 18 日读者版改登《江上天气》'];
   if(s.caption==='edit')return ['北栈停航当日，候船室外','暂不附图。','栖川晚报　·　纪念图栏'];
@@ -34,12 +34,55 @@
   if(!ready()||!owns(endingNames,S.story.public+S.story.envelope))return '';
   return QCWorld.lastProof()
  };
- // 报纸的单独预览只画公开试样；既不切换游客身份，也不另存未核完的双联。
- function sample(){
-  if(!ready()||!S.story.public)return;
-  modal('栖川晚报　/　游客试读',`<article class="publicSample ed-alone">${visitorNotice(true)}</article>
-   ${S.story.public==='x'?Q.weatherColumn?.()||'':''}
-   <div class="splitfoot">${b('close','回到发稿台','','primary')}</div>`,'ed-visitor')
+ // 试读只翻眼前两张报样。版号能给夹着旧报的人一个准信，原刊也留着当年的引文。
+ function morningIndex(){
+  const {citation,detail}=R.source;
+  return `<details class="ed-lookup"><summary>拿 ${esc(citation)} 查原刊</summary>
+   <div><canvas width="268" height="86" aria-hidden="true"></canvas>
+    <span>图注撤回。原文引自<br><b>${esc(detail.split('来处　')[1])}</b></span>
+   </div></details>`
+ }
+ function drawIndex(c){
+  const {r,p,line,oval,grad,panel,label,rand}=QCWorld.ink(c.getContext('2d'),24);
+  const ink='#392739',wine='#aa302b',paper='#fff4cd',mat='#274552',light='#fffde5';
+  r(0,0,268,86,grad(0,86,mat,'#4f7977',mat));
+  for(let n=0;n<480;n++)p(rand(268),rand(86),n%2?'#13254130':'#dcffe51f');
+  // 报摊压着的剪报与调出来的索引卡。红线只牵版号，不牵人名。
+  r(13,9,109,73,'#1e2c35');r(9,5,109,73,'#e7c792');r(9,5,105,71,paper);
+  r(14,9,93,2,ink);r(14,12,93,1,ink);label('B4',28,23,14,ink);
+  label('2011.08.16',74,24,11,ink);r(14,31,93,1,ink);
+  for(let y=35;y<69;y+=4)for(let x=16;x<=80;x+=32)r(x,y,21+rand(9),1,'#9b8261');
+  const g=c.getContext('2d');g.save();g.translate(58,51);g.rotate(-.105);
+  panel(-38,-12,76,25,'#ffe6af',wine,wine);r(-36,-10,72,1,wine);r(-36,10,72,1,wine);
+  label('图注撤回',0,0,15,wine);g.restore();
+  r(158,22,98,54,'#122e36');r(153,9,53,12,'#c57845');r(155,7,49,11,'#fdca79');
+  r(152,17,101,55,'#d9a060');r(152,17,101,52,light);
+  for(let y=26;y<66;y+=9)r(155,y,95,1,'#b5cac4');
+  r(165,17,1,52,'#de9080');label('失物与寻人',208,32,13,ink);
+  label('3716',208,53,20,'#17516a');
+  const pins=[[107,25],[126,28],[136,39],[147,44],[159,43]];
+  for(let i=1;i<pins.length;i++){
+   const [x,y]=pins[i-1],[u,v]=pins[i];
+   line(x,y+2,u,v+2,'#482a3299',2);line(x,y,u,v,'#ff6556',2)
+  }
+  for(const [x,y] of [pins[0],pins[4]]){
+   oval(x+1,y+2,4,4,ink);oval(x,y,4,4,wine);oval(x,y-1,3,3,'#ed4f46');p(x-1,y-2,light)
+  }
+ }
+ function sample(kind=S.story.public,turned=false){
+  if(!ready()||!S.story.public||!['c','x'].includes(kind))return;
+  const tab=(k,title)=>b('edTrial',title,k,'tool',`aria-pressed="${kind===k}"`);
+  modal('游客试读　/　翻页不改稿',`<div class="ed-turn" role="group" aria-label="对看两份报样">
+    ${tab('c','刊登勘误')}${tab('x','换登天气')}</div>
+   <article class="publicSample ed-alone">${visitorNotice(true,false,kind)}</article>
+   ${kind==='x'?Q.weatherColumn(kind):morningIndex()}
+   <div class="splitfoot">${b('close','回到发稿台','','primary')}</div>`,'ed-visitor');
+  const page=ins.querySelector('.ed-lookup');
+  if(page){
+   drawIndex(page.querySelector('canvas'));
+   page.addEventListener('toggle',()=>{if(page.open&&page.isConnected)page.scrollIntoView({block:'nearest'})})
+  }
+  if(turned)focusChoice(ins.querySelector('.ed-turn [aria-pressed=true]'))
  }
  // 站方能证明通知送到了信箱。取件栏只有本人来时才填，通知不作签收用。
  Q.claimNotice=()=>!S.guest&&!practice&&['ch','xh'].includes(S.ending)?
@@ -205,6 +248,10 @@
   action(k,v,button){
    if(['edRouteOK','edResume','edDelete'].includes(k)){Q.routeAction(k,v);return true}
    if(k==='edSample'){sample();return true}
+   if(k==='edTrial'){
+    if(dlg.open&&dlg.classList.contains('ed-visitor')&&button?.closest('.ed-turn')&&button.getAttribute('aria-pressed')!=='true')sample(v,true);
+    return true
+   }
    if(k==='edFiles'){files();return true}
    if(k!=='edWork'&&k!=='edOpen')return false;
    const t=slip();

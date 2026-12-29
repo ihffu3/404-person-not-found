@@ -64,6 +64,14 @@
 #inside .ed-preview .primary:is(:hover,:focus-visible){background:#434577;color:#fff3a9}
 #inside .ed-alone{font-family:SimSun,"Songti SC",serif;color:#302131;padding:.5em .4em .8em;border-block:3px double #8d352e}
 #inside .ed-alone h2{color:#8e352b}
+#inside .ed-turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
+#inside .ed-turn button{white-space:normal;min-height:2.5em;color:#354775}
+#inside .ed-turn button[aria-pressed=true]{background:#253865;color:#fff8e3;border-color:#142445;box-shadow:inset 0 -.17em #e4b25f}
+#inside .ed-lookup summary{cursor:pointer;color:#27447b;text-decoration:underline;text-underline-offset:.18em;padding:.4em 0}
+#inside .ed-lookup>div{display:flex;align-items:center;flex-wrap:wrap;gap:.55em .82em;margin-block:.3em .6em;color:#392b30}
+#inside .ed-lookup canvas{width:min(100%,268px);height:auto;display:block;image-rendering:pixelated}
+#inside .ed-lookup span{flex:1 1 11em;line-height:1.55}
+#inside .ed-lookup b{color:#803225;font-weight:700}
 #inside .ed-alone .ed-issue{font-size:.92em;color:#5e4437}
 @container edition (max-width:36em){
  #inside .rvSamples{display:flex;flex-direction:column;padding:.6em .6em 0}
@@ -214,6 +222,17 @@
  font:inherit;line-height:1.6;overflow-wrap:anywhere
 }
 #inside .ed-claim-fold summary{cursor:pointer;color:#62382b;padding:.18em 0;text-decoration:underline;text-underline-offset:.18em}
+#inside .ed-claim-fold.ed-last-year{
+ position:relative;min-width:0;padding-inline-end:1.15em;
+ background:linear-gradient(225deg,#f9efcf .67em,#d7aa64 .71em,#f7ddb1 1.33em,transparent 1.38em),
+   repeating-linear-gradient(#fffbee 0 calc(1.75em - 1px),#dee1dd calc(1.75em - 1px) 1.75em);
+ border-left-color:#bd8050;box-shadow:0 2px 1px #78563438
+}
+#inside .ed-last-year summary{line-height:1.75}
+#inside .ed-last-year .ed-hand{
+ display:inline-block;max-width:100%;margin-right:.45em;color:#2d4270;font:1.16em/1.5 KaiTi,STKaiti,serif
+}
+#inside .ed-last-year[open] .ed-hand{display:none}
 #inside .ed-claim-fold blockquote{margin:.42em 0;font-family:KaiTi,STKaiti,serif;color:#332854;font-size:1.08em}
 #inside .ed-claim-fold small{display:block;color:#635140;margin-bottom:.35em}
 #inside .ed-claim-fold button{max-width:100%;text-align:left;white-space:normal}

@@ -193,6 +193,13 @@
 #paper .qr-read .qr-intro > summary {width:max-content;max-width:100%}
 #paper .qr-read .qr-intro > summary:hover,
 #paper .qr-read .qr-fold > summary:hover {text-decoration:underline}
+#paper .qr-read .qr-round{margin:.35em 0 .25em}
+#paper .qr-read .qr-round summary{display:block;width:fit-content;max-width:100%;cursor:pointer}
+#paper .qr-read .qr-round summary::-webkit-details-marker{display:none}
+#paper .qr-read .qr-round :is(.qr-front,.qr-back){display:flex;align-items:center;gap:.55em;flex-wrap:wrap;color:var(--w-link);text-decoration:underline;text-underline-offset:.22em}
+#paper .qr-read .qr-round:not([open]) .qr-back,#paper .qr-read .qr-round[open] .qr-front{display:none}
+#paper .qr-read .qr-round canvas{display:block;width:9.5em;max-width:100%;height:auto;image-rendering:pixelated}
+#paper .qr-read .qr-round summary:is(:hover,:focus-visible) canvas{outline:2px solid var(--w-link);outline-offset:2px}
 #paper .qr-read .guide.qr-brief .qr-excerpt,
 #paper .qr-read .sheet:not(.qr-uncut) .reply > .signature {display:none}
 #paper .qr-read .guide {margin-top:.72em}

@@ -488,7 +488,7 @@ def late_address(branch, mobile=False):
         t.cmd('plumshop', 2)
         t.link('plumcard')
         t.cmd('plumroad', 1)
-        t.cmd('plumstep', -1)
+        t.cmd('plumnumber', 3)
         assert '2023.08.17' in p.inner_text('.plumCard [data-act=plumsave]')
         t.cmd('plumsave')
         assert '2023.08.17' in p.inner_text('.plumChanged')

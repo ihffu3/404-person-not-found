@@ -260,6 +260,7 @@
     ['招工求职','桂花弄仓库找夜班，替人点货，按筐记数。来时带手电，电池领到月底。','这是夜班仓库，装的是菜筐。往旁边那栏再挪一点。']
   ];
   const labels=['桂花多一勺','双份乌梅','多放碎冰'];
+  Q.plumTaste=s=>s?.next&&Number.isInteger(s.taste)?labels[s.taste]||'':'';
   const responses=[
     '酸梅姐把最后几颗桂花拨到你杯口。她说第一口慢一点，别把花吹到隔壁去。',
     '小满杯问要不要留核。芦花伯抢着说要，正缺两颗给孙女下跳棋。',
@@ -350,10 +351,8 @@
         ${sign(s)}
         <div class="plumFields">
           <div class="plumRow"><b>街名</b>${roads.map((name,i)=>push('plumroad',name,i,s.road===i)).join('')}</div>
-          <div class="plumRow plumSpinner"><b>门牌</b>
-            <button type="button" class="tool" data-act="plumstep" data-val="-1" aria-label="上一块门牌">‹<span> 上一块</span></button>
-            <span class="plumNum">${nums[s.n]} 号</span>
-            <button type="button" class="tool" data-act="plumstep" data-val="1" aria-label="下一块门牌"><span>下一块 </span>›</button>
+          <div class="plumRow plumNumbers" role="group" aria-label="门牌号码"><b>门牌</b>
+            ${nums.map((id,i)=>push('plumnumber',id,i,s.n===i)).join('')}
           </div>
           <small>十八是旧摊证号。新牌从街口起，这一侧只挂双号，每间加二。</small>
         </div>
@@ -418,7 +417,7 @@
           }
           break;
         case 'plumroad':if(ok&&!s.done&&!S.guest)s.road=n;break;
-        case 'plumstep':if(!s.done&&!S.guest&&Math.abs(n)===1)s.n=(s.n+n+nums.length)%nums.length;break;
+        case 'plumnumber':if(!s.done&&!S.guest&&Number.isInteger(n)&&n>=0&&n<nums.length)s.n=n;break;
         case 'plumsave':
           if(s.done||S.guest)return true;
           s.error=verify(s);

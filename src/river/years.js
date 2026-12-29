@@ -62,7 +62,7 @@
  const proof=()=>`<div class="rvGround">
   ${f().yearB===2023?'':'<p><b>末次</b>　2023.08.16　18:09　还找。</p>'}
   ${hasRead('rules')?'<p><b>版规</b>　原账号点续挂，论坛才代贴。版主不能代续。</p>':''}
-  ${hasRead('migrate')?'<p><b>公告</b>　'+(Q.knowsDoor()?'旧页没搬、主人不愿收录、地址不存在，看到的都是 404。':'小屋搬家另办。')+'论坛信箱单独保留。</p>':''}
+  ${hasRead('migrate')?'<p><b>公告</b>　'+(Q.knowsDoor()?'旧页没搬、主人不愿收录、地址不存在，看到的都是 404。论坛信箱单独保留。':'论坛会员号和信箱照旧。')+'</p>':''}
  </div>`;
  function receipt(){
   const s=Q.relayStep(),writing=s.target==='relay'&&!s.action;
@@ -86,6 +86,7 @@
    const picks=tickets.map(y=>b('year:'+y,String(y),'rvStampKey',`aria-pressed="${seen.includes(y)}"`)).join('');
    const ready=crossed()&&step.target==='@years';
    const plan=hasRead('relay');
+   const knock=step.target==='migrate'&&W.modern()&&!plan&&!Q.knowsDoor();
    const choices=`<fieldset><legend>${plan?'这封信，投到哪里？':'想问楼主一句“还找吗”，哪条路还通？'}</legend>
     ${b('renew:auto',(plan?'整封退回。':'都不通了。')+'论坛每年自动顶帖，旧号早就失效了。','tool')}
     ${b('renew:active',(plan?'投原楼主信箱。':'论坛信箱。')+(Q.knowsDoor()?'原账号点过续挂，小屋打不开的原因不明。':'搬家以后，原账号还点过续挂。'),'tool')}
@@ -96,7 +97,7 @@
    content=`<div class="rvYearList" aria-label="可换的底单">${picks}</div>
     ${crossed()?strip()+note:note+strip()}
     ${crossed()?proof():''}
-    ${ready?choices:crossed()?`<div class="choices">${jump(step.target,step.label,true)}</div>`:''}`
+    ${ready?choices:crossed()?`<div class="choices">${knock?jump('missing','到二两冰家留言',true):''}${jump(step.target,step.label,!knock)}</div>`:''}`
   }
   modal('失物版 3716　/　续挂底单',`<div class="rvYears">${content}</div>`,'rvDates');
   if(keep){
@@ -181,7 +182,7 @@
  }
  function door(lead){
   const previous=tab().stack[tab().at-1];
-  const label={seek:previous?.only?'回到十五年的回执':'回 3716 原楼',relay:'回代转单',claim:'回取片留言',errata:'回勘误附签'}[previous?.id];
+  const label={seek:previous?.only?'回到十五年的回执':'回 3716 原楼',rules:'回续挂版规',relay:'回代转单',claim:'回取片留言',errata:'回勘误附签'}[previous?.id];
   const back=label?windowBack(label):a('seek',Q.hasPostNumber()?'回 3716 原楼':'翻北栈的失物启事');
   lead.classList.add('rvLostHome');
   lead.innerHTML=`<div class="rvHomePlate">风铃小屋 · 二两冰</div><div class="error404">404</div>
@@ -231,7 +232,9 @@
    if(checked&&door)door.remove();
    else if(door){
     door.classList.remove('jump');door.classList.add('primary');
-    row.prepend(door)
+    row.prepend(door);
+    const rules=roll.querySelector('[data-go=rules]');
+    if(rules&&W.modern())door.after(rules)
    }
    return
   }
@@ -239,7 +242,8 @@
   const anchor=lead.querySelector(':scope>.quote-text')||lead.querySelector('h1');
   if(!anchor)return;
   const step=W.renewQuestion();
-  const action=f().renewed?a('relay',hasRead('relay')?'回代转单 ↗':'请站方代转 ↗'):step.target==='@years'?b('years',step.label,'primary'):jump(step.target,step.label,true);
+  const knock=v.id==='rules'&&W.modern()&&!Q.knowsDoor()&&!hasRead('migrate')&&!hasRead('relay')&&!f().renewed&&step.target==='@years';
+  const action=knock?a('missing','去问二两冰 ↗','primary')+b('years',step.label,'jump'):f().renewed?a('relay',hasRead('relay')?'回代转单 ↗':'请站方代转 ↗'):step.target==='@years'?b('years',step.label,'primary'):jump(step.target,step.label,true);
   insert(anchor,action,'rvYearsLead')
  };
 })();

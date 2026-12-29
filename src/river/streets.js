@@ -256,7 +256,7 @@
   ticket:['红船票','2023 年的长椅。我把它放在了'],
   paper:['缺角拓样','门头蹭掉了一角，轮廓能和凳底的摊位图对上。'],
   lens:['后窗取景框','从候船室后窗望出去，下沿压着短挡雨板，右边露出两颗铜螺丝。'],
-  broth:['蓝边碗','一口热面。酸梅姐让我把碗顺手捎回去。']
+  broth:['蓝边碗','碗底刻着一枝薄荷。酸梅姐托我把它捎回南门蓝棚，交给送凉茶的桂姨。']
  };
  W.pack=items;
  W.pickup=(key,equip=false)=>{
@@ -269,7 +269,8 @@
  W.has=k=>k==='ticket'?S.shot:!!f()['got_'+k];
  // 甲板上学过的折法仍算数，船停在窗台时，挎包里不能再拿出一只。
  W.boatParked=()=>W.has('letterboat')&&['moored','lit'].includes(f().sillBoat);
- const inBag=k=>W.has(k)&&!(k==='letterboat'&&W.boatParked());
+ W.bowlDue=()=>W.has('broth')&&!f().bowlHome;
+ const inBag=k=>W.has(k)&&!(k==='letterboat'&&W.boatParked()||k==='broth'&&f().bowlHome);
  W.inventory=()=>Object.keys(items).filter(inBag);
  // 借出去的实物只留借条，旧档拿在手里的也按当前状态显示。
  const receipt=['向晚的借条','「借走一枚『拍』，搁在我的大样上。交班后还给印刷间。　向晚」'];
@@ -279,7 +280,8 @@
   W.pop('帆布挎包',`<div class="rvPoints rvPockets">${keys.map(k=>b('hold:'+k,heldItem(k)[0],'',`aria-pressed="${carry===k}"`)).join('')}</div>`+
    (carry&&keys.includes(carry)?slip(heldItem(carry)[1]+(carry==='ticket'?(S.side==='R'?'右端。':'左端。'):'')):slip(keys.length?'选一件拿在手上，再去看看能用在哪儿。':'挎包里只有几粒沙。'))+
    (W.boatParked()?slip('折纸渡轮停在阁楼窗台。'):'')+
-   row(main('resume',carry?'拿好了':'收好'),b('pins','调查便签')))
+   row(carry==='broth'&&W.bowlDue()?(S.river.scene==='market'?main('seek:ndl','去蓝棚面摊'):W.road('market','去南门蓝棚还碗',true)):'',
+    main('resume',carry?'拿好了':'收好'),b('pins','调查便签')))
  };
  W.moves.hold=k=>{
   if(!owns(items,k)||!inBag(k))return;

@@ -26,6 +26,7 @@
 #web .rvLeaf .rvStrip::before{content:"";border:2px solid #727995;border-radius:50%;display:grid;place-items:center;align-self:center;width:1em;height:1em;font-size:.96em;font-weight:bold;line-height:1}
 #web .rvLeaf .rvStrip span{font-size:.96em;color:#50597a;grid-column:2;text-wrap:pretty}
 #web .rvLeaf .rvStrip strong{font-size:1.09em;touch-action:none}
+#web .rvLeaf .rvStrip span b{color:#823927;font-size:.94em;margin-inline-end:.18em}
 #web .rvLeaf .rvStrip strong::after{content:"";float:right;width:.66em;height:.96em;background:radial-gradient(circle,#65708a 1px,transparent 1.6px) 0 0/.33em .32em;margin-top:.25em}
 #web .rvLeaf .rvStrip[aria-pressed=true]{background:#ffebc6;border-color:#9d382d;box-shadow:inset .2em 0 #a1472f}
 #web .rvLeaf .rvStrip[aria-pressed=true]::before{content:'✓';border-color:#963a2c;color:#fff;background:#963a2c}
@@ -47,6 +48,17 @@
  .rvLeaf header{grid-template-columns:minmax(0,1fr) clamp(112px,6.1em,142px)}
  .rvLeaf header [data-rv-print]{width:100%;height:auto}
  .rvLayoutActions{margin-top:.35em;padding-block:.34em}
+}
+/* 短屏保留整张发稿台。宽纸条把说话人移到题名行，给引语留足一行。 */
+@container decision (min-width:40em) {
+ #web .rvLeaf .rvStrip{position:relative}
+ #web .rvLeaf .rvStrip span b{position:absolute;top:.72em;right:2.3em;pointer-events:none}
+}
+@media (max-height:760px) {
+ @container decision (min-width:40em) {
+  .rvLeaf{padding-block:.4em;gap:.3em}
+  .rvLayoutActions{margin-top:.24em;padding-block:.24em}
+ }
 }
 @container decision (max-width:35em) {
  .rvLayoutChoices{grid-template-columns:minmax(0,1fr);gap:.72em}

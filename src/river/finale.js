@@ -12,7 +12,8 @@
   const [name,excerpt]=choices[k];
   // 纸条直接引用当班材料。没收到向晚来电记录的旧存档，仍看 2011 年删帖回话。
   const reason=k==='x'&&received('checked')?'今年在哪儿能见着她？':excerpt;
-  return `<button type="button" data-act="${group}" data-val="${k}" class="ed-choice rvStrip" aria-pressed="${S.story[group]===k}" aria-label="${name}" aria-describedby="strip-${k}"><strong>${name}</strong><span id="strip-${k}">「${reason}」</span></button>`
+  const who=k==='c'?'编辑部':k==='x'?(received('checked')?'来电':'老贺'):'';
+  return `<button type="button" data-act="${group}" data-val="${k}" class="ed-choice rvStrip" aria-pressed="${S.story[group]===k}" aria-label="${name}" aria-describedby="strip-${k}"><strong>${name}</strong><span id="strip-${k}">${who?`<b>${who}</b>`:''}「${reason}」</span></button>`
  }
  const choicesFor=(group,heading,prompt,keys,reference)=>{
   const isPublic=group==='public';
@@ -20,7 +21,7 @@
    <header><span><b>${heading}${W.clipButton(group)}</b><strong id="rvPrompt-${group}">${prompt}</strong></span>
    <canvas data-rv-print="${group}" width="142" height="155" role="img"></canvas></header>
    ${keys.map(id=>choice(group,id)).join('')}
-   <div class="rvRefs">${reference}${isPublic?b('edSample','游客试读','','jump',S.story.public?'':'disabled'):a('terms','委托书 ↗')}</div>
+   <div class="rvRefs">${reference}${isPublic?b('edSample','游客试读两版','','jump',S.story.public?'':'disabled'):a('terms','委托书 ↗')}</div>
   </section>`
  };
  const callText=()=>S.read.includes('checked')?'向晚记的来电':'来电 · 未读';

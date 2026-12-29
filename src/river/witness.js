@@ -44,7 +44,7 @@
    <h2>${checked?'两个地方，都是这个号。':'两处署名，是同一个账号吗？'}</h2>
    ${signed('seek')}
    <div id="rvRolling">${signed(id)}</div>
-   ${checked?`<p class="rvReadHint">${confirmed}</p>`:`<p class="rvReadHint">凭哪一栏核实？点下方选项，或拖动穿孔号码叠卡。</p>${checkRail()}`}
+   ${checked?`<p class="rvReadHint">${confirmed}</p>`:`<p class="rvReadHint">${c.number?'核准后将换用这张代转凭据。':'凭哪一栏核实？点下方选项，或拖动穿孔号码叠卡。'}</p>${checkRail()}`}
    <div class="choices">${checked?resumeLetter():''}
    ${locked()?'':others(id)}${checked?a(id,'重读这处署名 ↗'):''}</div></section>`,'rvProofWindow');
   if(!checked)guidePlate();
@@ -64,7 +64,9 @@
   readCard(id);
   const receipt=r.renew&&r.page==='seek';
   let next;
-  if(c.number)next=`<p>已核　${esc(Q.relaySource())}</p>${matchLink('对照两处署名原文')}${a('relay','看代转单 ↗')}`;
+  const alternate=c.number&&id!==current()&&available().includes(id);
+  if(c.number)next=`<p>已核　${esc(Q.relaySource())}</p>${alternate&&!locked()?
+   matchLink('拿这张和首帖对照',id):matchLink(alternate?'回看已核的两张卡':'对照两处署名原文')}${a('relay','看代转单 ↗')}`;
   else if(multiple())next=matchLink('看原文，核对署名')+a('relay','回代转单 ↗');
   else if(c.memberSeek)next=a('claim-1','去看取片留言原帖 ↗','primary')+a('errata','或看勘误第 42 条来函 ↗');
   else if(receipt&&!locked())next=Q.parcelButton({action:'member',value:'seek',label:'翻首帖会员卡'});
@@ -74,7 +76,7 @@
   modal('旧站会员卡',`<section class="rvReader">${card}${c.number||multiple()?'':'<p>版主重楼　“'+note+'”</p>'}<div class="choices">${next}</div></section>`);
   setDutyNote();persist()
  };
- const matchLink=text=>`<button type="button" class="primary" data-act="match">${text}</button>`;
+ const matchLink=(text,id='')=>`<button type="button" class="primary" data-act="match" data-val="${id}">${text}</button>`;
  // 剪贴簿只带来落款。续挂、冲印店的答复或两张副签不能替代首帖。
  W.canReadCards=ids=>{
   if(S.guest||practice||locked()||!ids?.length||ids.length>2||new Set(ids).size!==ids.length||
@@ -82,14 +84,17 @@
   if(ids.length===2)return ids.includes('seek');
   return ids[0]==='seek'?!!available().length:has('seek')
  };
- W.checkSignature=ids=>{
+ W.checkSignature=(ids,fromCard)=>{
   if(S.guest||practice)return;
   if(ids){
    if(!W.canReadCards(ids)||!ids.every(id=>S.clips.some(c=>c.id===id&&S.pins.includes(c.key))))return;
    ids.forEach(readCard);
    f().compareId=ids.find(id=>id!=='seek')||current()||chosen();
    setDutyNote();persist()
-  }else if(S.clues.number&&current())f().compareId=current();
+  }else if(S.clues.number&&current()){
+   // 从另一张会员卡打开就看手上的卡。回到代转单或信已寄出，只按正式凭据回看。
+   f().compareId=!locked()&&available().includes(fromCard)?fromCard:current()
+  }
   reader()
  };
  W.moves.idChoose=id=>{

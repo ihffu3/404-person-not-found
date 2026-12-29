@@ -526,10 +526,11 @@ function article(r,n,isFirst=false){
  }
  // 从一般的搬家公告来，只先读到通则。亲自敲过门或搜到对应原话，才把旧地址的解释摊开。
  if(r.id==='migrate'&&Q.compactReading()&&!Q.knowsDoor()){
-  const [rule,door]=r.text.split('\n'),body=Q.highlight(door,activeHit);
+  const split=r.text.indexOf('。')+1;
+  const rule=r.text.slice(0,split),body=Q.highlight(r.text.slice(split),activeHit);
   const open=body.includes('<mark>')||here().open?.includes('oldAddresses');
   quote=`<p class="quote-text">${Q.highlight(rule,activeHit)}</p>
-   <details data-expand="oldAddresses" ${open?'open':''}><summary>旧小屋的地址怎么办？</summary><p>${body}</p></details>`
+   <details data-expand="oldAddresses" ${open?'open':''}><summary>风铃小屋迁站说明</summary><p>${body}</p></details>`
  }
  const special=storyBlock(r,n);
  const more=plug('block',r,n);
@@ -551,7 +552,7 @@ function readPage(p){
  const floors=new Map(visible.map((r,i)=>[r,i+2]));
  let rows=visible.filter(r=>(!here().only||r.author===p.author)&&(!merged||r.root!=='source'));
  if(S.ending==='cs'&&seek)rows=rows.filter(r=>!r.renew||r.at.slice(0,4)<='2023');
- if(merged)html+=`<div class="found">收起同源剪报 10 张。${b('unfold','摊开原件')}</div>`;
+ if(merged&&!Q.compactReading())html+=`<div class="found">收起同源剪报 10 张。${b('unfold','摊开原件')}</div>`;
  if(seek&&here().only)html+=`<div class="rack"><b>只看楼主 · 续挂记录</b>${a('rules','每次都一样？')}</div>`;
  html+=rows.map(r=>article(r,floors.get(r))).join('');
  html+=afterThread(p)+plug('tail',p);

@@ -94,8 +94,8 @@
  say('cnrDesk','九号窗','2023-08-17 11:16','对了，三块五，人家要是还问鞋码，把那根筷子拨到一边。我给你们塞了块旧铜尺。');
  say('cnrDesk','旧铅字','2023-08-17 12:08','铅笔在旁边。别在报头上写，朝右下，那里有一大块净地方。');
  const firstFloor=['cnrAsk','从首楼看，孩子们当年为什么找这只鞋'];
- say('cnrDesk','九号窗','2023-08-17 13:04','章借我多用一天。我家窗上还贴过一张早市特价鸡蛋，那个日子也到了。',{id:'cnrThank',cnrNew:true,links:[['hutcoin-2','夹回报亭玻璃下'],firstFloor]});
- say('cnrAsk','鞋底朝天','2023-08-17 13:32','替九号窗取章的时候又去教室量了一回。还剩两块老垫子呢，今天放学接着补。',{id:'cnrTeacher',cnrNew:true,links:[['cnrThank','门卫室先给的这个'],firstFloor]});
+ say('cnrDesk','九号窗','2023-08-17 13:04','用完能借我一天吗？我家窗上还贴着一张早市特价鸡蛋，那个日子也到了。',{id:'cnrThank',cnrNew:true,links:[['hutcoin-2','夹回报亭玻璃下'],firstFloor]});
+ say('cnrAsk','鞋底朝天','2023-08-17 13:32','帮九号窗问完章的事，又去教室量了一回。还剩两块老垫子呢，今天放学接着补。',{id:'cnrTeacher',cnrNew:true,links:[['cnrThank','门卫室夹着的借章条'],firstFloor]});
 
  for(const [from,to,txt] of [
   ['hutcoin-2',...firstFloor],['raceBox-3','cnrDesk','给过期雨鞋广告盖个章'],
@@ -124,7 +124,7 @@
   const d=S.tasks.cnr||{};
   return {i:[0,1,2].includes(d.i)?d.i:-1,x:Number.isInteger(d.x)&&Math.abs(d.x)<=5?d.x:-3,
     mark:[0,1,2].includes(d.mark)?d.mark:-1,correct:d.correct===true,tip:Object.hasOwn(note,d.tip)?d.tip:'',
-    day:Q.recordedDay(d.day)}
+    day:Q.recordedDay(d.day),stampedAt:Q.goodReplyTime(d.stampedAt)?d.stampedAt:undefined}
  };
  const recorded=d=>d.mark>=0&&d.correct;
  for(const [id,t] of [['cnrEdge','proof'],['cnrSet','stack']])
@@ -206,18 +206,26 @@
   c.dataset.caption='黄胶鞋底样 · '+seals[d.mark];
   return c
  };
+ // 两张午后借章条有原始楼层和时刻。玩家盖好章，另收一张当天的便条。
+ const replies=['三块五把鞋价擦了，鞋尖没舍得擦。','留底那张我拿旧刊包好了，鞋尖朝外。','这枚章借我！窗上的特价鸡蛋也该盖一个。'];
+ function now(d){
+  const at=d.stampedAt||Q.echoReceived('hutcoin-2');
+  return `<div class="cnrNow"><b>九号窗</b> ${Q.replyTime(at)}<br>${replies[d.mark]}</div>`
+ }
  function corner(d){
-  const correct=recorded(d),hint=correct?'右下角盖好「'+seals[d.mark]+'」。九号窗来借章了，茶馆里也有人找你。':d.tip?note[d.tip]:'先找准报纸。三张都跟北门沾边，认一认是哪一张。';
+  const correct=recorded(d),hint=d.tip?note[d.tip]:'先找准报纸。三张都跟北门沾边，认一认是哪一张。';
   const plates=`<div class="cnrRig">${canvas('rig',plateLabel(d))}
    <div class="cnrDock">${btn('Shift','← 蓝联左移',-1,null)}<b aria-live="polite">${position(d)}</b>${btn('Shift','蓝联右移 →',1,null)}</div>
    <small>蓝联　00:12　题签 · 向晚<br>黑联　00:41　图说 · 值班编辑</small></div>`;
   return `<section class="cnrCard"><div class="cnrLabel"><strong>北门复印台</strong><span>十六日　读者来信</span></div>
    ${d.i!==1?`<div class="cnrPick">${slips.map((v,i)=>`<button type="button" data-act="cnrSlip" data-val="${i}" aria-pressed="${i===d.i}"><b>${['体育短讯','来信栏','网页留存'][i]}</b><span>${v}</span><small>${['比赛借靴','页脚广告','图片从略'][i]}</small></button>`).join('')}</div>`:d.correct?canvas('mark',correct?'鞋样已加盖「'+seals[d.mark]+'」':'小黄鞋，二〇一一年八月十六日，纸底留画押处'):plates}
-   <div class="cnrNote" role="status">${esc(hint)}</div>
+   <div class="cnrNote" role="status">${correct?now(d):esc(hint)}</div>
    ${!d.correct&&d.i===1?`<div class="cnrQuestion">${question(d.x)}</div>`:''}
    ${d.correct?`<div class="choices">${seals.map((t,i)=>btn('Seal',t,i,d.mark===i)).join('')}</div>`:''}
-   ${correct?`<div class="choices">${a('cnrThank','读回条','primary')}${a(...firstFloor)}${a('cnrTeacher','回茶馆看新留言')}${a('errata','夹回第 42 号')}${a('proof','查七格校样')}${a('sub','取版务原件')}</div>`:''}
-   <div class="cnrFoot">${d.i===1&&!d.correct?btn('Back','换张底纸'):''}${a('cnrSlip','翻报亭簿')}${a('cnrOrders','核两次签字')}</div></section>`
+   ${correct?`<div class="choices">${a('cnrThank','翻出午后的借章条','primary')}${a(...firstFloor)}${a('sub','取版务原件')}</div>`:''}
+   ${correct?'<details><summary>垫子和报纸的去处</summary>':''}
+   <div class="cnrFoot">${d.i===1&&!d.correct?btn('Back','换张底纸'):''}${correct?a('cnrTeacher','教室还剩两块垫子')+a('errata','夹回第 42 号')+a('proof','查七格校样'):''}${a('cnrSlip','翻报亭簿')}${a('cnrOrders','核两次签字')}</div>
+   ${correct?'</details>':''}</section>`
  }
  Q.modules.push({
   allowed(r){return !r.cnrNew||recorded(read())},
@@ -231,8 +239,8 @@
    if(r.id==='cnrDesk')return S.guest?links([['cnrAsk','是谁剪了那块广告']]):corner(d);
    if(r.id==='cnrOrders')return `<div class="choices">${a('print','按主题号翻社团剪贴')}${S.guest?'':a('sub','按主题号翻版务信封')}</div>`;
    if(!recorded(d)||S.guest)return '';
-   if(r.id==='cnrSlip')return `<div class="rack">垫纸盖了「${seals[d.mark]}」章。${a('cnrThank','读九号窗的回条')}</div>`;
-   return `<aside class="cnrReceipt"><div>${canvas('mark','黄胶鞋，章印为'+seals[d.mark])}</div><div><b>报亭夹页　${Q.postDate(d.day)}</b><p>${r.id==='raceBox-3'?'门口没再问价，倒有个老主顾要借印章。':r.id==='hutcoin-2'?'右下那个方角我配回去了。字印在复印件上，旧的没动。':'又有人来取那张旧鞋样。'}</p>${a('cnrTeacher','去看谁来过')}${a('cnrDesk','回到复印台')}</div></aside>`
+   if(r.id==='cnrSlip')return `<div class="rack">垫纸盖了「${seals[d.mark]}」章。${a('cnrThank','读午后的借章条')}</div>`;
+   return `<aside class="cnrReceipt"><div>${canvas('mark','黄胶鞋，章印为'+seals[d.mark])}</div><div><b>报亭夹页　${Q.postDate(d.day)}</b><p>${r.id==='raceBox-3'?'门口没再问价，倒有个老主顾要借印章。':r.id==='hutcoin-2'?'九号窗捎话　'+replies[d.mark]:'又有人来取那张旧鞋样。'}</p>${a('cnrTeacher','去看谁来过')}${a('cnrDesk','回到复印台')}</div></aside>`
   },
   hydrate(el){for(const c of el.querySelectorAll('[data-cnr]'))draw(c,read())},
   action(key,v,button){
@@ -261,7 +269,7 @@
      break;
     case 'cnrSeal':
      if(!d.correct||![0,1,2].includes(n))return true;
-     if(d.mark!==n)d.day=Q.playerDay();
+     if(d.mark!==n){d.day=Q.playerDay();d.stampedAt=Q.replyNow()}
      d.mark=n;break;
     case 'cnrBack':
      if(d.correct)return true;
@@ -270,7 +278,7 @@
    }
    S.tasks.cnr=d;refresh();
    paper.querySelector(`[data-act="${k}"][data-val="${value}"]`)?.focus();
-   if(key==='cnrSeal')notify('垫纸印好。九号窗的回条夹在下面。');
+   if(key==='cnrSeal')notify('垫纸盖好「'+seals[n]+'」。');
    return true
   }
  });

@@ -70,9 +70,9 @@
  W.photoSource=()=>sourceNames[oldPhotoVia('')]||'旧档未留出处';
  const available=()=>!!(evidencePath()||S.clues.path);
  const pending=()=>S.clues.path&&!W.photoReturned();
- // 拖入或点选过旧照才带到向晚桌上。看过透光板只代表比过图，仍须自己选片。
+ // 手选和透光板留样各有凭据，单纯拨过黄线不算选片。
  W.pickedPhoto=()=>!!(f().pickedPhoto&&S.clues.compared);
- W.photoAction=()=>W.pickedPhoto()?'夹进向晚的桌样':'给向晚选照片';
+ W.photoAction=()=>W.pickedPhoto()||W.deskSample()?'夹进向晚的桌样':'给向晚选照片';
  const openedBook=()=>f().ticketBookRead===true;
  const record=()=>!!f().replacement||openedBook()&&available()&&compared();
  function figure(old){
@@ -117,7 +117,7 @@
  function photoAddress(){
   const count=available()&&compared()&&W.lightMarks().length;
   return `<div class="ticketAddress"><kbd>/beizhan/<wbr>today.jpg</kbd>
-    ${count?b('compare','重看 '+count+' 处留样','','jump'):''}</div>`
+    ${count?b('compare','重看 '+count+' 处留样','','jump'):available()&&compared()&&!W.photoReturned()&&!S.guest?b('compare','叠图找不同','','jump'):''}</div>`
  }
  W.ticketPhotos=()=>{
   if(proofDesk()||pending())return '';
@@ -128,11 +128,12 @@
  // 同一份选片单既能从交接簿开，也能从送审图说开。点片、拖片与键盘共用判定。
  W.ticketPick=()=>{
   if(S.guest||!pending()||!['ledger','topic'].includes(here().id))return '';
-  const ledger=here().id==='ledger',picked=W.pickedPhoto();
+  const ledger=here().id==='ledger',mark=W.deskSample(),picked=W.pickedPhoto()||!!mark;
   const lead=ledger?'图栏换了图，旧帖仍用原地址。':'';
   return `<section class="ticketPick" aria-label="${W.photoAction()}">
-   <div class="ticketReturn" data-print-desk><div>
-    <b>${lead}${picked?'':'哪张是停航那天拍的？'}</b>
+   <div class="ticketReturn" data-print-desk><div${mark?' class="ticketSample"':''}>
+    ${mark?'<canvas width="64" height="48" aria-hidden="true"></canvas>':''}
+    <b>${mark?'你圈出的'+mark+'，在这张旧照上。':lead+(picked?'':'哪张是停航那天拍的？')}</b>
     <span>${picked?'向晚的':'编辑室'}桌样只供核对，不会刊登。</span></div></div>
    <div class="ticketPickGrid${picked?' ticketPicked':ledger?' ticketPhotos':''}">
     ${figure(true)}${picked?'':figure(false)}
@@ -274,6 +275,7 @@
   const slot=desk.querySelector('[data-match-slot]');
   if(slot){
    for(const item of desk.querySelectorAll('[data-match-print]')){
+    touchPrint(item,slot,()=>W.moves.matchPrint(item.dataset.matchPrint));
     item.ondragstart=e=>e.dataTransfer.setData('text/plain','qichuan:'+item.dataset.matchPrint)
    }
    slot.ondragover=e=>{e.preventDefault();slot.classList.add('taking')};
@@ -332,10 +334,59 @@
   paper.querySelector('[data-expand=quoteSource]')?.scrollIntoView({block:'nearest'});
   focus('[data-expand=quoteSource] summary')
  };
+ // 平板没有鼠标的原生拖放。只接管照片上的触摸，日期、原簿和页边仍可上下滚动。
+ let stopTouch=null;
+ function touchPrint(item,slot,place){
+  const face=item.querySelector('canvas');
+  if(!face||!slot)return;
+  Q.dragSurface(face);
+  let hold=null,moved=false;
+  const clean=()=>{
+   hold?.copy?.remove();slot.classList.remove('taking');
+   if(stopTouch===clean)stopTouch=null;
+   hold=null
+  };
+  const over=e=>slot.contains(document.elementFromPoint(e.clientX,e.clientY));
+  face.addEventListener('pointerdown',e=>{
+   moved=false;
+   if(e.pointerType==='mouse'||!e.isPrimary||e.button!==0||S.guest||dlg.open)return;
+   stopTouch?.();
+   hold={id:e.pointerId,x:e.clientX,y:e.clientY};stopTouch=clean;
+   face.setPointerCapture(e.pointerId)
+  });
+  face.addEventListener('pointermove',e=>{
+   if(e.pointerId!==hold?.id)return;
+   if(!moved&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<6)return;
+   if(!hold.copy){
+    moved=true;
+    const copy=document.createElement('canvas');
+    copy.width=face.width;copy.height=face.height;
+    copy.className='ticketLift';copy.setAttribute('aria-hidden','true');
+    copy.getContext('2d').drawImage(face,0,0);
+    document.body.append(copy);hold.copy=copy
+   }
+   hold.copy.style.left=e.clientX+'px';hold.copy.style.top=e.clientY+'px';
+   slot.classList.toggle('taking',over(e))
+  });
+  face.addEventListener('pointerup',e=>{
+   if(e.pointerId!==hold?.id)return;
+   const drop=moved&&over(e)&&slot.isConnected&&!S.guest&&!dlg.open;
+   clean();if(drop)place()
+  });
+  for(const key of ['pointercancel','lostpointercapture'])face.addEventListener(key,e=>{
+   if(e.pointerId===hold?.id)clean()
+  });
+  face.addEventListener('click',e=>{
+   if(moved&&e.detail){e.preventDefault();e.stopPropagation();moved=false}
+  },true)
+ }
  function pickEvents(pick){
+  const chip=pick.querySelector('.ticketSample canvas');
+  if(chip)W.deskSample(chip);
   const drop=pick.querySelector('[data-print-desk]');
   for(const photo of pick.querySelectorAll('figure')){
    const which=photo.querySelector('[data-issue]').dataset.issue;
+   touchPrint(photo,drop,which==='old'?W.handlers.returnPhoto:W.handlers.checkReprint);
    photo.ondragstart=e=>e.dataTransfer.setData('text/plain','qichuan-issue:'+which)
   }
   drop.ondragover=e=>{e.preventDefault();drop.classList.add('taking')};
@@ -415,6 +466,7 @@
  }
  Q.modules.push({
   wall:photoWall,
+  leave(){stopTouch?.()},
   hydrate(el){
    if(el===ins&&el.querySelector('.found')&&el.querySelector('.scrap-tools [data-go=ledger]'))onPairReceipt();
    if(el!==paper||here().id!=='now')return;

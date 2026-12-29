@@ -82,7 +82,12 @@ function taskNote(key){
  const step={key,note,label,target,hints:[first,second,third],place};
  const adapt=fields=>Object.assign(step,fields);
  const c=S.clues;
- if(key==='deliverPhoto'&&QCWorld.pickedPhoto())adapt({
+ const sample=key==='deliverPhoto'&&QCWorld.deskSample();
+ if(sample)adapt({
+  note:'把你圈出'+sample+'的那张旧照交给向晚。',label:'回到向晚的桌样',
+  hints:['旧照上有你留的那一格。','桌样只供核对，不会刊登。','到交接簿，把这张旧照夹进桌样。']
+ });
+ else if(key==='deliverPhoto'&&QCWorld.pickedPhoto())adapt({
   note:'向晚在等你选的那张旧照。',label:'回到向晚的桌样',
   hints:['你已选好停航那年的照片。','编辑室桌样只供核对。','到交接簿，把刚选的旧照夹进桌样。']
  });

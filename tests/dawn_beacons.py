@@ -108,10 +108,15 @@ def handwritten(t):
 def cuttings(t):
     p=t.p
     active(t,at='copies')
-    assert p.locator('.qr-fold .reply[id^="r-copies"]').count()>=6
-    for id0 in ('copies-1','copies-2','copies-4','copies-5','copies-note','copies-slip'):
+    assert p.locator('.qr-fold .reply[id^="r-copies"]').count()==9
+    for id0 in ('copies-3','copies-4','copies-note','copies-slip'):
         assert p.is_visible('#r-'+id0),id0
-    assert '上一手' not in p.inner_text('#r-copies-2')
+    for id0 in ('copies-1','copies-2','copies-5'):
+        assert not p.is_visible('#r-'+id0)
+        t.link(id0,'.paperStack ')
+        assert p.is_visible('#r-'+id0),id0
+        if id0=='copies-2':assert '上一手' not in p.inner_text('#r-copies-2')
+        t.cmd('back')
     visit(p,'copies-7')
     assert p.is_visible('#r-copies-7')
     t.cmd('back')

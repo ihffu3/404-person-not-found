@@ -148,6 +148,63 @@
       years.querySelector('summary').focus({preventScroll:true});
   }
 
+  // 碗口扣出的两面纸。反面那家修伞摊，正是九号窗和阿芳在楼里聊的那一家。
+  function roundCut(sheet,v) {
+    const line=sheet.querySelector('#r-copies-4 .quote-text');
+    if(!line)return;
+    function print(back){
+      const canvas=world.paperCanvas(132,84);
+      canvas.setAttribute('aria-hidden','true');
+      const {r,oval,line:l,poly,label,p,rand}=world.ink(canvas.getContext('2d'),78);
+      const plum='#483048',ink='#25344e',white='#ffefc6',red='#b63a3f';
+      r(0,0,132,84,'#8b4d40');
+      for(let j=1;j<84;j+=14){
+        r(0,j,132,2,'#613b39');
+        for(let i=0;i<18;i++)r(rand(132),j+2+rand(11),3+rand(20),1,i%3?'#9a5943':'#bd7952')
+      }
+      for(const j of [0,1]){
+        const y=19+j*35;
+        oval(11,y,7,6,plum);oval(11,y,5,4,red);oval(11,y,3,2,'#d38d5b');
+        l(15,y,32,38,plum,3);l(15,y,32,38,'#c8d7e0')
+      }
+      poly(ink,29,39,45,23,33,41,45,53);
+      l(31,39,43,27,'#c3d9dc');l(31,39,42,50,'#c3d9dc');
+      oval(30,39,2,2,'#e9a44d');
+      oval(79,44,38,39,'#614038');oval(77,41,38,38,'#dbc99e');oval(77,40,37,37,white);
+      if(back){
+        label('港口快讯',77,17,11,ink);
+        r(48,24,58,1,ink);r(49,26,56,1,ink);
+        oval(68,60,4,4,plum);oval(68,59,3,3,white);r(64,55,5,5,white);
+        l(72,60,72,30,ink,2);
+        oval(72,46,21,15,red);r(50,46,44,15,white);
+        poly('#f06e41',61,46,72,30,72,46);
+        poly('#982640',72,30,91,42,93,46,84,46);
+        l(52,46,92,46,ink);r(72,47,2,14,ink);
+        oval(94,56,5,5,'#b97b28');oval(94,56,2,2,white);
+        l(91,58,82,65,'#b97b28',3);r(86,63,3,4,'#b97b28')
+      }else{
+        // 原画只用长椅和江上的摆渡船，圆边以外不画人。
+        for(let i=0;i<5;i++)r(54,15+i*3,39+rand(7),1,'#a08c79');
+        r(46,30,62,27,'#ecaa84');r(46,42,62,15,'#626985');
+        oval(91,37,5,5,'#fff8be');
+        for(let i=0;i<24;i++)r(47+rand(52),43+rand(12),3+rand(5),1,i%2?'#eca67d':'#9584a3');
+        r(61,39,17,4,plum);r(58,43,23,2,'#373950');r(63,37,13,3,white);
+        for(let i=0;i<3;i++)r(64+i*4,38,2,2,ink);
+        for(let i=0;i<3;i++)r(69,48+i*3,31,2,'#ffcb7d');
+        for(const x of [71,95])r(x,48,2,12,plum);
+        r(65,63,24,2,red);r(68,67,18,1,plum)
+      }
+      for(let i=0;i<92;i++)p(52+rand(49),18+rand(44),'#875d352a');
+      return canvas
+    }
+    const clip=fold(v,'roundCut','qr-round','');
+    const turn=clip.querySelector('summary');
+    const front=node('span','qr-front','翻到背面'), back=node('span','qr-back','港口快讯 · 修伞配钥匙');
+    front.prepend(print(false));back.prepend(print(true));
+    turn.append(front,back);
+    line.after(clip)
+  }
+
   // 连续闲聊可折叠。直达原楼、搜索命中和收到新回信时仍在原位展开。
   function replies(sheet, v) {
     const rows = [...sheet.querySelectorAll(':scope > .reply[data-record]')];
@@ -163,7 +220,7 @@
         const end = run.at(-1).querySelector('.by > span').textContent;
         const subject = caption||(v.id==='migrate'?'两只黄猫的留言':run.length + ' 条回复');
         const label = start.replace(' 楼', '') + '–' + end + ' · ' + subject;
-        const hit = run.some(el => el.classList.contains('located') || el.querySelector('mark,[data-echo-target]') ||
+        const hit = run.some(el => v.open?.includes('reading/'+el.dataset.record) || el.classList.contains('located') || el.querySelector('mark,[data-echo-target]') ||
           (!S.guest && Q.hasEcho?.(el.dataset.record)));
         const group = fold(v, run[0].dataset.record, 'qr-fold', label, hit || v.qrFull === true);
         run[0].before(group);
@@ -177,14 +234,19 @@
       run = rows.filter(el=>['migrate-1','migrate-2'].includes(el.dataset.record));
       if (run.length===2 && run[0].nextElementSibling===run[1]) finish();
     } else if(v.id==='copies'){
-      // 摊开第一手的说法和互相矛盾的例子。中间连续抄同一处页脚的短帖按楼层归在一起。
+      // 桌上已有残纸、屏号和简报。按原楼层收起重复的摘抄，保留对话和版务回条。
+      roundCut(sheet,v);
+      const bundle=()=>{
+        const block=run[0]?.dataset.record;
+        finish(block==='copies-1'?'浮桥午讯和售票屏':'航运简报、墙报和街头剪存')
+      };
       for(const row of rows) {
-        const id=row.dataset.record,from=R[id]?.via;
-        if(run.length&&(R[run[0].dataset.record].via!==from||run.at(-1).nextElementSibling!==row))
-          finish(R[run[0].dataset.record].via==='reprint'?'墙报、车队与同学录等四份摘抄':'两张晚报剪存');
-        if(from&&from!=='unknown'&&row.querySelector('.by > span'))run.push(row)
+        const id=row.dataset.record;
+        if(run.length&&run.at(-1).nextElementSibling!==row)bundle();
+        if(R[id]?.root==='source'&&id!=='copies-3'&&row.querySelector('.by > span'))run.push(row);
+        else bundle()
       }
-      finish()
+      bundle()
     } else if (rows.length >= 5) {
       for (const row of rows) {
         if (run.length && run.at(-1).nextElementSibling !== row) finish();

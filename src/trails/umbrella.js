@@ -370,6 +370,193 @@
   dot(x,y,2,2,ink);pt(x-1,y,milk)
  }
  const iceBlue='#d0f6ff';
+ // 从同一卷里挑一格夹进伞牌。三处都拍下了前后几格，留下的一格跟着借伞人。
+ const instants=[
+  ['气筒提起来，铃盖上的水珠也跟着抬头。','车胎鼓了。车铃叮一声，报纸还是齐的。','报纸一角没湿。铃盖上的水珠飞出去了。'],
+  ['一把剪刀探出橱窗。','她剪下一个蓝圆片，隔着圆孔跟我眨眼。','补丁在光下透出半颗星。'],
+  ['桂花从叶尖滑下来。','再往左一点，就掉进冰碗里了。','碗里多了一朵，谁也没舍得先吃。']
+ ];
+ function tyre(g,x,y,r){
+  const {dot,line,pt}=g;
+  dot(x,y,r,r,ink);dot(x,y,r-3,r-3,board);dot(x,y,r-4,r-4,salt);dot(x,y,r-5,r-5,deep);
+  for(let n=0;n<12;n++){
+   const a=Math.PI*n/6;
+   line(x,y,x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5),lilac);
+   pt(x+Math.cos(a)*(r-2),y+Math.sin(a)*(r-2),denim)
+  }
+  dot(x,y,4,4,ink);dot(x,y,2,2,cream)
+ }
+ function delivery(g,k){
+  const {box,dot,line,star,poly,glow,wire}=g;
+  // 逆光的车篓，铁丝后面压着一捆折好的报。
+  box(0,8,100,71,ink);box(0,12,96,54,wood);
+  for(let j=0;j<4;j++){
+   box(3+j*23,17,20,39,'#feba75');
+   box(3+j*23,45,20,10,'#eb7957')
+  }
+  tyre(g,74,35,15);tyre(g,24,35,15);
+  for(let j=0;j<10;j++)box(j*11,-2,11,j%2?16:19,j%2?pine:mint);
+  // 裤脚与踏板。手心随活塞抬起，软管一直连到气门上。
+  poly(ink,[0,25,24,29,35,65,29,104,39,108,38,115,0,115]);
+  poly(denim,[0,29,20,32,31,65,24,101,9,102,13,64,0,49]);
+  line(18,59,13,94,board,3);line(20,33,30,62,lilac,2);
+  box(7,97,20,5,salt);box(9,102,18,3,deep);box(4,111,34,2,cream);
+  tyre(g,130,104,35);
+  for(const [x,y,X,Y] of [[227,72,151,58],[150,58,130,104],[150,58,193,105],[150,58,154,34],[154,34,139,27],[140,26,112,27]]){
+   line(x-1,y-1,X-1,Y-1,ink,6);line(x,y,X,Y,tide,4);line(x,y,X,Y,sky)
+  }
+  line(110,26,125,26,ink,7);line(111,27,123,27,wood,4);
+  box(166,33,50,8,ink);
+  for(let i=0;i<4;i++){
+   const x=166+i%2*2,y=25+i*5;
+   box(x,y,46,8,ink);box(x+1,y+1,43,5,cream);
+   box(x+4,y+2,18,1,i?wood:maroon);box(x+4,y+4,30,1,'#bf8663')
+  }
+  box(192,25,3,24,wood);box(192,25,1,24,peach);
+  poly(ink,[161,45,219,45,211,75,170,75]);
+  poly(wood,[164,48,215,48,209,72,172,72]);
+  for(let j=0;j<5;j++)line(167+j*10,49,174+j*8,72,peach);
+  for(let j=0;j<3;j++)box(167+2*j,50+7*j,47-j*4,2,ink);
+  box(160,44,59,3,lightGold);
+  wire(55,97,111,82,21,ink);wire(55,98,111,83,21,ink);
+  box(42,103,26,5,ink);box(44,103,22,2,gold);
+  box(49,57,12,47,ink);box(51,59,8,42,red);box(52,60,2,39,peach);
+  const z=[27,48,35][k];
+  box(53,z,4,58-z,ink);box(54,z,1,58-z,cream);
+  line(5,15,45,z-7,ink,12);line(5,16,43,z-6,tide,9);
+  box(36,z-3,37,7,ink);box(38,z-2,32,3,wood);
+  dot(50,z-4,10,6,ink);dot(50,z-4,8,5,peach);
+  for(let j=0;j<3;j++){box(48+4*j,z-5,3,7,lightGold);box(48+4*j,z-6,3,1,cream)}
+  const y=[19,21,18][k];
+  glow(139,y,21,'#ffdf7e99');badge(g,138,y,1);
+  if(k===1){line(148,11,151,8,gold,2);line(152,18,156,17,cream,2)}
+  star([136,139,157][k],[10,7,13][k],milk,2)
+ }
+ function tailor(g,k){
+  const {box,pt,line,dot,star,poly,wire,glow}=g;
+  // 暖灯、挂起的布样和压在窗边的针线盒。
+  box(13,0,206,123,ink);box(18,2,196,112,wood);box(24,4,184,99,maroon);
+  box(28,8,176,86,lightGold);
+  for(let i=0;i<6;i++){
+   const x=i<3?29+i*16:160+(i-3)*15;
+   box(x,9,13,85,ink);box(x+1,10,11,84,[red,pine,deep][i%3]);box(x+3,11,2,82,i%3===1?mint:peach);
+   for(let j=0;j<3;j++)box(x+1,61+j*4,11,1,cream)
+  }
+  box(77,5,80,50,'#e97d4c');glow(115,27,28,'#fff593ae');
+  for(let i=0;i<11;i++){
+   box(19+i*18,0,18,16,i%2?cream:red);
+   dot(27+i*18,15,9,5,wood);dot(27+i*18,13,9,5,i%2?cream:red)
+  }
+  box(15,0,5,101,ink);box(211,0,5,101,ink);
+  // 手举圆孔，蓝补丁从裁口旁边滑过，眼睛眨一下。
+  const y=[59,52,55][k];
+  dot(99,y-28,10,9,ink);dot(98,y-30,6,5,board);line(88,y-33,110,y-27,red,2);
+  dot(105,y,23,26,ink);dot(103,y+4,17,19,peach);
+  dot(101,y-12,17,9,ink);dot(92,y-5,8,9,ink);dot(117,y-10,9,13,ink);
+  dot(118,y+7,4,5,peach);dot(120,y+11,2,2,cream);
+  box(100,y+1,2,4,ink);pt(100,y+1,cream);
+  if(k===1)line(109,y+3,114,y+2,ink,2);
+  else{box(111,y+1,2,4,ink);pt(111,y+1,cream)}
+  line(104,y+10,109,y+10,maroon);box(109,y+9,2,1,maroon);
+  box(96,y+6,5,2,tomato);box(112,y+6,5,2,tomato);
+  poly(ink,[69,99,74,y+27,97,y+18,115,y+18,142,y+24,155,102]);
+  poly(pine,[72,100,78,y+28,98,y+20,107,y+29,114,y+20,139,y+26,151,102]);
+  poly(mint,[91,y+22,101,y+29,106,y+49,92,y+41]);line(125,y+25,118,y+44,mint,2);
+  box(15,98,201,21,ink);box(14,99,203,6,peach);box(14,106,203,7,wood);
+  for(let j=0;j<13;j++)box(19+14*j,101+j%3,8,1,'#b75048');
+  const bx=[151,111,153][k],by=[64,55,74][k];
+  // 框边四条布绕过眼睛，圆孔内留下视线。
+  for(let j=-19;j<=19;j++){
+   const gap=Math.abs(j)<=10?Math.round(Math.sqrt(110-j*j)):0;
+   for(let dir of [-1,1]){
+    const start=dir>0?gap:-20;
+    box(bx+start,by+j,20-gap,1,ink);
+    if(Math.abs(j)<18)box(bx+start+1,by+j,18-gap,1,denim);
+    if(Math.abs(j)<17)box(bx+start+2,by+j,16-gap,1,'#368cde')
+   }
+  }
+  for(let j=0;j<7;j++){box(bx-15+j*5,by-16,2,1,cream);box(bx+16,by-15+j*5,1,2,cream)}
+  if(k===2){
+   dot(bx,by,10,10,tide);star(bx+4,by-4,cream,4);
+   poly(denim,[bx-1,by-10,bx+10,by-10,bx+10,by+2])
+  }
+  const elbow=k===1?144:153;
+  for(const [tone,w] of [[ink,12],[pine,8]]){
+   line(135,87,elbow,92,tone,w);
+   line(elbow,92,bx+16,by+10,tone,w)
+  }
+  dot(bx+16,by+9,6,5,ink);dot(bx+16,by+9,5,4,peach);
+  line(bx+12,by+8,bx+17,by+8,lightGold);
+  const tx=[72,82,71][k],ty=[72,62,80][k];
+  line(80,93,tx-4,ty+7,ink,10);line(80,93,tx-4,ty+7,mint,7);
+  dot(tx-3,ty+8,8,5,peach);
+  for(const dir of [-1,1]){
+   dot(tx+7*dir,ty+7,6,6,ink);dot(tx+7*dir,ty+7,5,5,red);dot(tx+7*dir,ty+7,3,3,cream);
+   const x=tx-dir*[9,3,7][k];
+   line(tx+3*dir,ty+3,x,ty-18,ink,4);line(tx+3*dir+1,ty+3,x+1,ty-18,salt,2)
+  }
+  for(const dx of [-7,7])dot(tx+dx,ty+8,2,2,peach);
+  star(tx+1,ty,cream,2);glow(tx,ty,8,'#ffe7994c');
+  for(let j=0;j<2;j++)badge(g,40+15*j,91-j*4,9);
+  wire(166,100,202,97,9,red);badge(g,187,89,6)
+ }
+ function sweet(g,k){
+  const {box,dot,poly,line,pt,glow,star}=g;
+  // 透过树荫，雨丝落在江面上。花落下时，碗里的水纹只亮一圈。
+  box(0,67,232,20,tide);box(0,64,232,3,deep);
+  for(let i=0;i<46;i++)box(15+i*41%214,70+i*17%14,4+i%9,1,i%3?mint:salt);
+  for(let i=0;i<6;i++)box(8+i*42,59,3,28,deep);
+  box(0,59,232,3,board);box(0,59,232,1,peach);
+  poly(ink,[182,87,178,43,102,7,136,0,189,28,201,16,212,26,197,45,206,91]);
+  poly(wood,[187,87,183,39,119,7,143,0,189,33,203,21,207,27,192,45,201,88]);
+  for(const [x,y,r] of [[7,25,29],[47,8,24],[82,2,17],[101,12,12],[128,3,23],[167,11,26],[202,14,31],[231,39,28]]){
+   dot(x,y,r+4,r+2,deep);dot(x-2,y-1,r+2,r,pine);dot(x-3,y-5,r,r-1,'#388364');
+   for(let n=0;n<12;n++){
+    const u=x+Math.round(r*Math.cos(n*2.2)*.8),v=y+Math.round(r*Math.sin(n*2.2)*.73);
+    line(u-3,v-2,u+3,v+1,n%3?pine:mint,3);
+    if(n%4===1)star(u,v+3,gold,2)
+   }
+  }
+  line(153,21,115,29,ink,2);line(117,29,105,35,pine,2);badge(g,128,31,4);
+  box(0,86,232,40,ink);box(0,87,232,32,wood);box(0,87,232,3,peach);
+  for(let i=0;i<25;i++)box(i*43%220,90+i*7%27,4+i%23,1,i%2?'#c36850':'#853149');
+  dot(113,107,58,7,maroon);dot(113,105,43,6,cream);dot(113,104,36,5,gold);
+  dot(113,101,16,5,ink);dot(113,99,13,5,salt);
+  dot(113,81,38,21,ink);dot(113,81,36,19,milk);
+  dot(116,81,33,17,salt);dot(113,79,34,15,milk);
+  dot(113,79,39,12,ink);dot(113,78,37,11,milk);dot(113,78,34,8,wood);
+  for(const [x,y] of [[95,74],[125,71],[107,65],[116,76],[99,78]]){
+   poly(tide,[x-7,y-6,x+5,y-10,x+9,y+1,x-5,y+4]);
+   poly(sky,[x-6,y-6,x+4,y-9,x+7,y,x-5,y+3]);
+   poly(iceBlue,[x-6,y-6,x+4,y-9,x+6,y-4,x-4,y-1]);box(x-2,y-6,4,1,milk)
+  }
+  for(const x of [92,105,119,132]){line(x,92,x+4,96,denim);line(x+4,96,x+8,92,denim)}
+  line(137,78,167,52,ink,5);line(137,78,167,52,lightGold,3);line(137,78,167,52,cream);
+  const x=[111,120,130][k],y=[32,50,76][k];
+  if(k===2){dot(130,76,11,3,peach);dot(130,76,9,2,wood)}
+  glow(x,y,12,'#ffcf4dbb');
+  for(const d of [-1,1]){dot(x+d*3,y,2,2,gold);dot(x,y+d*3,2,2,'#ffda53')}
+  box(x-1,y-1,3,3,wood);pt(x,y-1,cream);
+  for(let i=0;i<4;i++)star(36+i*6,98+i*7%10,gold,1)
+ }
+ function still(g,n,k){
+  const {box,line,poly}=g;
+  street(g,232,126,n);
+  [delivery,tailor,sweet][n](g,k);
+  for(let j=1;j<28;j++){
+   const x=(j*137)%230,y=(j*73+k*9)%120;
+   if(x<41||x>193)line(x,y,x-2,y+5,'#c9efff92')
+  }
+  for(const x of [0,231])for(const y of [0,125]){
+   const dx=x?-1:1,dy=y?-1:1;
+   poly(ink,[x,y,x+dx*19,y,x,y+dy*19]);
+   line(x+15*dx,y+5*dy,x+5*dx,y+15*dy,x?sky:gold)
+  }
+  for(const y of [0,122]){
+   box(0,y,232,4,ink);
+   for(let x=4;x<231;x+=12)box(x,y+1,6,2,'#dbb99b')
+  }
+ }
  function frame(g,n){
   street(g,232,112,n);open(g,116,16,n,-1);
   for(let i=0;i<4;i++)g.line(60+i*29,55,58+i*29,60,sky)
@@ -395,11 +582,18 @@
   const p=ok(s.at,3)?s.at:0,gold=ok(s.gold,8)?s.gold:0;
   const blue=ok(s.blue,8)&&gold!==s.blue?s.blue:mod(gold+2);
   return {at:p,gold,blue,which:s.which===1?1:0,shots:saved,seen:[0,1,2,3,4,5,6,7].filter(n=>Array.isArray(s.seen)&&s.seen.includes(n)||n===gold||n===blue),
-   recipient:ok(s.recipient,3)?s.recipient:0,dye:ok(s.dye,3)?s.dye:0,
+   recipient:ok(s.recipient,3)?s.recipient:0,dye:ok(s.dye,3)?s.dye:0,adjust:s.adjust===true,
+   frames:[0,1,2].map(n=>ok(s.frames?.[n],3)?s.frames[n]:2),
+   prints:[0,1,2].map(n=>ok(s.prints?.[n],3)?s.prints[n]:2),
    gifts:[0,1,2].map(n=>ok(s.gifts?.[n],3)?s.gifts[n]:null),miss:ok(s.miss,20)?s.miss:0,tip:!!s.tip}
  }
  const sign=(n,cls='')=>`<canvas class="umbBadge ${cls}" data-umb-sign="${n}" width="28" height="28" aria-hidden="true"></canvas>`;
  const paperCard=(n,c)=>`<canvas width="128" height="80" class="umbCard" data-umb-card="${n}:${c}" role="img" aria-label="${dyes[c]}的伞，牌上是${keepers[n][3]}"></canvas>`;
+ function photo(n,k,pick=false){
+  const label=scenes[n].name+' · '+symbols[2*n]+'与'+symbols[2*n+1]+'。'+instants[n][k];
+  const image=`<canvas width="232" height="126" data-umb-still="${n}:${k}" role="img" aria-label="${label}"></canvas>`;
+  return pick?`<button type="button" class="umbStill" data-act="umbFlip" aria-label="${label} 点一下换一格">${image}<span>${k+1} / 3　换一格 ›</span></button>`:image
+ }
  function controls(key,opts,on){
   return `<div class="umbTabs">${opts.map((title,i)=>b(key,title,i,'umbBtn','aria-pressed="'+(i===on)+'"')).join('')}</div>`
  }
@@ -410,12 +604,19 @@
   const st=scenes[s.at],a1=st.map[s.gold],a2=st.map[s.blue],taken=s.shots.includes(s.at);
   const status=s.shots.length===3?'三截都拍到了。资料室门口挂着一排新伞牌。':s.shots.length+' / 3　·　沿街样片';
   const capture=taken&&a1===2*s.at&&a2===2*s.at+1;
+  const head=`<div class="umbBar"><b>逆光社　/　雨天外拍</b><small>${status}</small></div>
+    <div class="umbTabs">${[0,1,2].map(n=>tabShot(s,n)).join('')}</div>`;
+  const more=s.shots.length===3?a('umbLoan','去挂借伞牌 →','primary'):taken?b('umbTrip','去下一处 →',[0,1,2].find(n=>!s.shots.includes(n)),'primary'):'';
+  if(capture&&!s.adjust){
+   const k=s.frames[s.at];
+   return `<section class="umbFilm umbProof">${head}${photo(s.at,k,true)}
+    <div class="umbWords" role="status">${instants[s.at][k]}</div>
+    <div class="umbPoint">${b('umbRetake','重新取景','','umbBtn')}${more}</div></section>`
+  }
   const view=`<div class="umbDisc"><canvas width="274" height="156" data-umb-pic="reel" role="img" aria-label="${st.name}的八角伞。金边看到${symbols[a1]}，蓝边看到${symbols[a2]}。"></canvas>
    ${spots.map(([x,y],i)=>`<button type="button" data-act="umbLook" data-val="${i}" style="left:${x*100/274}%;top:${y*100/156}%" aria-label="${directions[i]}方${s.seen.includes(i)?'的'+symbols[st.map[i]]:'的剪影'}，把${s.which?'蓝':'金'}边移到这里" aria-pressed="${(s.which?s.blue:s.gold)===i}"></button>`).join('')}
   </div>`;
-  return `<section class="umbFilm">
-    <div class="umbBar"><b>逆光社　/　雨天外拍</b><small>${status}</small></div>
-    <div class="umbTabs">${[0,1,2].map(n=>tabShot(s,n)).join('')}</div>
+  return `<section class="umbFilm">${head}
     <div class="umbAim"><b>找这两样</b>
     ${['● 金边','◆ 蓝边'].map((w,n)=>`<span>${w} ${sign(s.at*2+n)}${symbols[s.at*2+n]}</span>`).join('')}</div>
     ${view}
@@ -429,7 +630,7 @@
     ${s.tip?`<div class="umbHint">${st.hint}</div>`:''}
     <div class="umbPoint">${b('umbShoot',capture?'重拍这截':'按快门','','primary')}
     ${s.miss>=2||s.tip?b('umbHint',s.tip?'收起场记':'看看场记','','umbBtn'):a('umbDry','片场记号')}
-    ${s.shots.length===3?a('umbLoan','去挂借伞牌 →','primary'):taken?b('umbTrip','去下一处 →',[0,1,2].find(n=>!s.shots.includes(n)),'primary'):''}</div>
+    ${more}</div>
    </section>`
  }
  function loans(s){
@@ -437,9 +638,10 @@
   if(s.shots.length!==3)return `<div class="umbMail">${paperCard(2,0)}<div>样片拿到 ${s.shots.length} 截，集齐三截才好做牌子。<br>${a('umbWalk','带伞去拍胶片')}</div></div>`;
   return `<div class="umbRack">
    <b>借伞牌　/　换把伞给街坊</b>
-   <div class="umbRow">${paperCard(i,c)}<div><b>${keepers[i][2]}　·　${keepers[i][0]}</b><br>牌上是${keepers[i][3]}。想换颜色，随时来挑。</div></div>
+   <div class="umbRow umbPair">${paperCard(i,c)}${photo(i,s.frames[i],true)}</div>
+   <div class="umbPickShot" role="status">给${keepers[i][0]}的${keepers[i][3]}伞牌，夹上${scenes[i].name}这一格。</div>
    ${controls('umbColor',dyes,c)}${controls('umbWho',keepers.map((x,j)=>(s.gifts[j]!=null?'✓ ':'')+x[2]),i)}
-   <div class="umbPoint">${b('umbGive','挂到'+keepers[i][2],'','primary',s.gifts[i]===c?'disabled':'')}${s.gifts[i]==null?'':a(keepers[i][1],'看看借伞人的留言')}</div>
+   <div class="umbPoint">${b('umbGive','挂到'+keepers[i][2],'','primary',s.gifts[i]===c&&s.prints[i]===s.frames[i]?'disabled':'')}${s.gifts[i]==null?'':a(keepers[i][1],'看看借伞人的留言')}</div>
    <div class="umbTags">${keepers.map(([name,id,where],n)=>s.gifts[n]===null?'':a(id,where+' · '+dyes[s.gifts[n]])).join('')}</div>
   </div>`
  }
@@ -451,13 +653,15 @@
   if(id==='umbLoan')return loans(s);
   const i=keepers.findIndex(k=>k[1]===id);
   if(i<0||s.gifts[i]===null)return '';
-  return `<aside class="umbMail">${paperCard(i,s.gifts[i])}<div><b>${keepers[i][0]}　·　今日借伞</b><br>${keepers[i][4]}<br>${a('umbLoan','回资料室换把伞')}</div></aside>`
+  return `<aside class="umbMail"><div class="umbPair">${paperCard(i,s.gifts[i])}${photo(i,s.prints[i])}</div>
+    <div><b>${keepers[i][0]}　·　今日借伞</b><br>${keepers[i][4]}<br>${a('umbLoan','回资料室换把伞')}</div></aside>`
  }
  function hydrate(root){
-  for(const item of root.querySelectorAll('[data-umb-sign],[data-umb-card],[data-umb-pic]')){
+  for(const item of root.querySelectorAll('[data-umb-sign],[data-umb-card],[data-umb-pic],[data-umb-still]')){
    const g=art(item,item.width,item.height);
    if(item.hasAttribute('data-umb-sign'))badge(g,14,14,+item.dataset.umbSign);
    else if(item.hasAttribute('data-umb-card'))ticket(g,...item.dataset.umbCard.split(':').map(Number));
+   else if(item.hasAttribute('data-umb-still'))still(g,...item.dataset.umbStill.split(':').map(Number));
    else if(item.dataset.umbPic==='cut')frame(g,0);
    else if(item.dataset.umbPic==='sketch')wheel(g,0,1,3);
    else{const s=load();wheel(g,s.at,s.gold,s.blue,s.at,s.seen)}
@@ -465,7 +669,7 @@
  }
 
  function action(key,val,btn){
-  if(!['umbLook','umbTrip','umbShoot','umbTurn','umbHint','umbWhich','umbColor','umbWho','umbGive'].includes(key))return false;
+  if(!['umbLook','umbTrip','umbShoot','umbTurn','umbHint','umbWhich','umbColor','umbWho','umbGive','umbFlip','umbRetake'].includes(key))return false;
   if(S.guest)return true;
   const root=btn.closest('[data-umb-slot]');if(!root)return false;
   const s=load(),st=scenes[s.at],n=+val,id=root.dataset.umbSlot,keyboard=btn.matches(':focus-visible');
@@ -490,8 +694,15 @@
    }
    case 'umbWhich':s.which=n;say='下一次点图移'+(n?'蓝':'金')+'边。';break;
    case 'umbHint':s.tip=!s.tip;break;
+   case 'umbRetake':s.adjust=true;target='[data-act=umbShoot]';break;
+   case 'umbFlip':{
+    const place=id==='umbWalk'?s.at:s.recipient;
+    if(!s.shots.includes(place))return true;
+    s.frames[place]=(s.frames[place]+1)%3;
+    target='[data-act=umbFlip]';break
+   }
    case 'umbTrip':{
-    s.at=n;s.tip=false;s.miss=0;s.which=0;s.seen=[];
+    s.adjust=false;s.at=n;s.tip=false;s.miss=0;s.which=0;s.seen=[];
     const pair=s.shots.includes(n)?scenes[n].aim:[0,2];s.gold=pair[0];s.blue=pair[1];break
    }
    case 'umbShoot':
@@ -501,18 +712,19 @@
      s.miss=Math.min(19,s.miss+1)
     }else{
      if(!s.shots.includes(s.at))s.shots.push(s.at);
-     Q.audio?.camera?.();s.tip=false;s.miss=0;say=st.desc
+     Q.audio?.camera?.();s.adjust=false;s.tip=false;s.miss=0;target='[data-act=umbFlip]'
     }
     break;
    case 'umbWho':s.recipient=n;break;
    case 'umbColor':s.dye=n;break;
    case 'umbGive':
     if(s.shots.length!==3)return true;
-    s.gifts[s.recipient]=s.dye;S.tasks.umb=s;persist();
+    s.gifts[s.recipient]=s.dye;s.prints[s.recipient]=s.frames[s.recipient];S.tasks.umb=s;persist();
     go(keepers[s.recipient][1]);return true
   }
   S.tasks.umb=s;persist();root.innerHTML=content(id,s);hydrate(root);
   if(say)root.querySelector('.umbWords').textContent=say;
+  if(key==='umbShoot'&&root.querySelector('.umbProof'))root.querySelector('.umbProof').scrollIntoView({block:'nearest'});
   if(keyboard){
    const next=root.querySelector(target)||root.querySelector('button:enabled');
    next?.focus({preventScroll:true});next?.scrollIntoView({block:'nearest'})

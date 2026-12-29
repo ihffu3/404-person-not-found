@@ -41,13 +41,19 @@
   }
   return key('trail:relay',hasRead('relay')?'把印样带回代转单':'带小样去代转',primary)
  }
+ // 已经拿机位图、旧照或后窗现场作过证，最后一笔只核谁掌机。
+ const checkName=()=>Q.lensCheck().frame||['map','photo','frame'].includes(Q.lensEvidence());
  function pressDesk(signed){
+  const person=!signed&&checkName();
+  const tip=person?'这两个名字，谁在后窗掌机？':'拖背签，或点对应记录。';
+  const drag=person?'把背签拖到摄制人名下，或点选一个名字':'把背签拖到对应的摄制记录上，或点选一条记录';
   const rows=signed?'<b>北栈收班　乙机　<span>小半卷</span></b>长椅方向，留五寸试印':
+   person?key('pressRail','照相丁','rvRecord')+key('pressPrint','小半卷','rvRecord'):
    key('pressRail','甲机 · 江面　十秒成片','rvRecord')+key('pressPrint','乙机 · 长椅　五寸试印','rvRecord');
-  return `<div class="rvRegisterPair${signed?' rvPressed':''}"${signed?'':' role="group" tabindex="-1" aria-label="把背签拖到对应的摄制记录上，或点选一条记录"'}>
+  return `<div class="rvRegisterPair${signed?' rvPressed':''}"${signed?'':' role="group" tabindex="-1" aria-label="'+drag+'"'}>
     <div${signed?'':' class="rvBackSlip"'}><small>L62 背签 · 08.17</small><b>乙，候船室后窗　<span>小半卷</span></b>北栈冲印 <span>照相丁</span>
-     ${signed?'':'<div class="rvSlipTip" role="status">拖背签，或点对应记录。</div>'}</div>
-    <div><small>逆光社摄制记录 · 08.16</small>${rows}</div>
+     ${signed?'':'<div class="rvSlipTip" role="status">'+tip+'</div>'}</div>
+    <div><small>${person?'08.16　乙机 · 摄制人':'逆光社摄制记录 · 08.16'}</small>${rows}</div>
    </div>${signed?`<div class="rvPressResult"><b>我找到了守后窗的人。</b> L62 由小半卷拍摄，照相丁冲印。${afterPrint()}</div>`:''}`
  }
  // 松手时才压签。拖动时保留原件和两条可用键盘选择的记录。
@@ -95,7 +101,7 @@
   if(!atTable())return;
   const tip=ins.querySelector('.rvSlipTip');
   if(!tip)return;
-  tip.textContent='甲机在临江栏杆，拍不到窗扣。';
+  tip.textContent=checkName()?'这是冲印店的章。背签上还有谁的名字？':'甲机在临江栏杆，拍不到窗扣。';
   tip.classList.add('rvMismatch');
   tip.scrollIntoView({block:'nearest'})
  };
@@ -122,7 +128,7 @@
    btn.classList.toggle('rvPinned',held.includes(i));
    btn.setAttribute('aria-label',Q.printDetails[i][0]+(held.includes(i)?'，已有凭据，查看局部':''))
   });
-  root.querySelector('.rvPrintQuestion').textContent=signed?'五寸试印　·　北栈收班':ready?'机位已核。还需核对背签与摄制记录。':
+  root.querySelector('.rvPrintQuestion').textContent=signed?'五寸试印　·　北栈收班':ready?(checkName()?'乙机在后窗。对照背签与摄制记录，补上署名。':'机位已核。还需核对背签与摄制记录。'):
    '临江栏杆边，拍得到这张照片吗？';
   root.querySelector('.rvPickLabel').textContent=ready?'已核的两处固定物':held?'已有黑边作证，再选一处固定物':'选两处固定物，排除临江机位';
   const why=[];

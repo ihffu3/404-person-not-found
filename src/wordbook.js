@@ -799,13 +799,22 @@
     const left=Math.min(Math.max(0,at-12),sentence.length-34);
     return (left?'…':'')+sentence.slice(left,left+34)+(left+34<sentence.length?'…':'')
   }
+  function searchExtract(r,hits){
+    if(!Q.archivedPress(r.id))return briefLine(r,hits);
+    const note='原启事寻找的是拍摄者。旧图注已撤回';
+    if(!Q.lookingUpOldCopy(hits))return note+'，原件留存备查。';
+    if(!S.guest)return '更正前原文　'+briefLine(r,hits);
+    // 用原词查错字，命中的段落仍留在原件里。游客摘要先交代更正，不再拼出失实的整句话。
+    const word=hits.map(term=>term.match(/北浅|失踪|疑似|身穿|知情者/)?.[0]).find(Boolean);
+    return note+'。旧文含「'+word+'」。'
+  }
   function hitRow({r,hits,origin},i,child){
     const kind=origin?'当前页':r.label||{seek:'原楼',quote:'引用',source:'B4 原刊',reprint:'网摘',print:'剪贴',sub:'订阅信',photo:'摄影帖',show:'节目单',ledger:'图栏记录',proof:'排字单',correction:'读者版'}[r.id]||'';
     const title=r.id==='correction'?r.title:pageTitle(r.page)+(r.id===r.page?'':'　· '+(r.floor||floorNumber(r))+' 楼');
     const action=child==null?`data-act="hit" data-val="${i}"`:`data-find-child="${i}/${child}"`;
     const compact=Q.compactReading?.(),at=String(r.at||'');
     const date=compact&&!kind&&!hits.some(t=>t&&at.slice(10).includes(t))?at.slice(0,10):at;
-    const snippet=Q.archivedPress(r.id)&&!Q.lookingUpOldCopy(hits)?'原启事寻找的是拍摄者。旧图注已撤回，原件留存备查。':briefLine(r,hits);
+    const snippet=searchExtract(r,hits);
     return `<button type="button" class="hit-link" data-find-id="${esc(r.id)}" ${action}>
       <b>${Q.highlight(title,hits)}</b>
       <small>${kind?Q.highlight(kind,hits)+' · ':''}${esc(Q.sites[r.site])}　${Q.highlight(r.author,hits)}　<time datetime="${esc(at.replace(' ','T'))}" title="${esc(at)}">${Q.highlight(date,hits)}</time></small>

@@ -140,7 +140,7 @@ def street(t):
     l('plumhire');c('plumcolumn',0);c('plumcolumn',1)
     c('hide');p.reload();assert e('S.hidden&&S.tasks.plum.menu')
     c('hide',area='#tray ');r('plumhire');l('plumwalk');c('plumshop',0);c('plumshop',2)
-    l('plumcard');c('plumroad',1);c('plumstep',-1);c('plumsave');assert e('S.tasks.plum.done')
+    l('plumcard');c('plumroad',1);c('plumnumber',3);c('plumsave');assert e('S.tasks.plum.done')
     c('plumnext');r('plumask');assert '给补胎师傅' in p.inner_text('#paper')
     for i in range(3):c('plumtaste',i)
     p.reload();assert e('S.tasks.plum.taste')==2

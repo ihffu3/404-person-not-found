@@ -279,10 +279,10 @@ function registerDesk(){
    <div class="rvTapeShelf" role="status">${target}${c.catalog?a('deck',c.sync?'回到校时台 ↗':'去电台校钟 ↗'):''}</div>
    ${QCWorld.tapeHistory()}</section>`;
 }
-function visitorNotice(stamped=false,heading=false){
- const [title,text,issue]=Q.publicEdition(stamped);
+function visitorNotice(stamped=false,heading=false,trial=''){
+ const [title,text,issue]=Q.publicEdition(stamped,trial);
  const tag=heading?'h1':'h2';
- const correction=(stamped?S.story.public:S.ending[0])==='c';
+ const correction=(stamped?(trial||S.story.public):S.ending[0])==='c';
  const show=!stamped&&correction&&here().hits?.length?s=>Q.highlight(s,activeHit):esc;
  const date=correction?`<br>${show('勘误刊出')}　<time datetime="${Q.issueDay}">${show(Q.issueDay.replaceAll('-','.'))}</time>`:'';
  return `<${tag}>${show(title)}</${tag}><p>${show(text)}</p><small class="ed-issue">${show(issue)}${date}</small>`
@@ -339,7 +339,7 @@ Q.page('rumor','forum','有人记得北栈旧闻那一页吗','桃核','2023-08-
 Q.reply('rumor','折耳朵','2023-08-18 07:55','上回我那儿也跳出过这行字。后来换个地址进去，连旧相册都在。别靠它认人。');
 
 function member(id){QCWorld.showMember(id)}
-function matchNumbers(){QCWorld.checkSignature()}
+function matchNumbers(id){QCWorld.checkSignature(undefined,id)}
 function storyAction(key,v,el){
  const c=S.clues,s=S.story;
  switch(key){
@@ -359,10 +359,10 @@ function storyAction(key,v,el){
   }
   break;
  case 'only':here().only=!here().only;if(!S.guest&&here().only)flag('only');refresh();break;
- case 'unfold':here().all=true;refresh();break;
+ case 'unfold':here().all=true;if(Q.compactReading())here().qrFull=true;refresh();break;
  case 'typo':case 'ringSource':case 'fold':
   if(S.guest||Q.practicing?.()||here().id!=='copies')return;
-  if(c.fold){here().all=false;here().anchor='';refresh();break}
+  if(c.fold){here().all=false;here().qrFull=false;here().anchor='';refresh();break}
   Q.sortClippings(key,v);break;
  case 'holdDraft':
   if(S.guest||Q.practicing?.()||S.ending||s.caption||here().id!=='topic')return;
@@ -387,7 +387,7 @@ function storyAction(key,v,el){
   if(oldTitle())go('proof');else Q.openInquiry(v);break;
  case 'erase':QCWorld.liftLetter(v);break;
  case 'member':member(v);break;
- case 'match':case 'viewMatch':matchNumbers();break;
+ case 'match':case 'viewMatch':matchNumbers(v);break;
  case 'wrongAvatar':QCWorld.handlers.idCats();break;
  case 'relay':Q.sendParcel();break;
  case 'category':{

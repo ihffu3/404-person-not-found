@@ -485,8 +485,17 @@ def linked(p,mode='story',full=False):
     shot(p,'empty_'+mode)
     w(p,'ask:lens')
     w(p,'attach:title')
+    def in_paper(selector):
+        return p.locator(selector).evaluate("""e=>{
+          const view=paper.getBoundingClientRect(),box=e.getBoundingClientRect();
+          return box.top>=view.top-1&&box.bottom<=view.bottom+1
+        }""")
     for name in ['errata','phone']:
-        p.locator(f'[data-w="attach:{name}"]').drag_to(p.locator('.parcel-preview'))
+        tag=f'[data-w="attach:{name}"]'
+        assert in_paper(tag) and in_paper('.parcel-preview'),(mode,name)
+        p.locator(tag).drag_to(p.locator('.parcel-preview'))
+        assert p.evaluate("S.story.parcel.paper==='errata'") and '附签' in p.inner_text('.parcel-preview')
+        assert in_paper('.parcel-bottom [data-act=relay]'),(mode,name)
     assert p.evaluate("canRelay()") and '旁人的电话' in p.inner_text('.parcel-status')
     w(p,'ask:prints')
     assert '那两张五寸' in p.inner_text('.parcel-preview')
@@ -518,7 +527,14 @@ def change(p):
     t.cmd('member','errata')
     t.cmd('match')
     assert t.active('memberSlip')=='claim-1'
+    assert p.evaluate("ins.querySelector('#rvRolling').textContent.includes(R.errata.text)")
+    w(p,'idChoose:claim-1')
+    assert p.evaluate("ins.querySelector('#rvRolling').textContent.includes(R['claim-1'].text)")
     w(p,'idChoose:errata')
+    t.cmd('close')
+    p.reload()
+    assert t.active('memberSlip')=='claim-1' and '取片留言' in p.evaluate('Q.relaySource()')
+    t.enter('member','errata');t.enter('match')
     assert t.active('memberSlip')=='claim-1'
     w(p,'idPress')
     assert t.active('memberSlip')=='errata'

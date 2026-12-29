@@ -45,7 +45,8 @@
  #paper .parcel-enclosure>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 #paper .parcel-asks{flex-direction:column}
-#paper #parcelOrder{padding-left:.55em;border-left:2px solid #a48a60;font-size:.9em;line-height:1.45;color:#62543b}
+#paper #parcelOrder{display:flex;align-items:center;flex-wrap:wrap;gap:.1em .6em;padding:.24em .55em;margin-top:.18em;border-left:.2em solid #b39052;background:#fff4d8;font-size:.94em;line-height:1.45;color:#544326}
+#paper #parcelOrder .jump{padding:.1em 0;white-space:normal;text-align:left;font-weight:700}
 #paper .parcel-desk .parcel-option{padding:.32em .48em;border:1px solid #9cafa7;border-radius:0;background:#fffefa;color:#1c453a;box-shadow:none;position:relative;font-weight:500}
 #paper .parcel-desk .parcel-enclosure button{font-size:.93em;min-height:2.2em;cursor:grab}
 #paper .parcel-desk .parcel-option[aria-pressed=true]{background:#d8eee4;border-color:#226452;box-shadow:inset 0 -3px #226452}

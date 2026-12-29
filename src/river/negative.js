@@ -38,6 +38,20 @@
   const x=at%width,y=Math.floor(at/width);
   return x>=halfW&&x<=width-halfW&&y>=halfH&&y<=height-halfH&&subject(x,y,state.side,true)===key
  });
+ // 不从屏幕或合成后的分界图取色，移框、改字号和横竖屏都不重采样原片。
+ function expose(canvas,old,cx,cy){
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(imgSets[old?'old':S.side],cx-halfW,cy-halfH,halfW*2,halfH*2,0,0,canvas.width,canvas.height)
+ }
+ // 只带回亲手在旧照上留的那格。看过重拍的红票，仍需自己选片。
+ W.deskSample=canvas=>{
+  if(S.guest||!S.clues.compared)return '';
+  const marks=W.lightMarks().filter(key=>details[key].old);
+  const flags=S.river.flags,key=marks.includes(flags.lightLast)?flags.lightLast:marks.at(-1);
+  if(!key)return '';
+  if(canvas)expose(canvas,true,flags[key]%width,Math.floor(flags[key]/width));
+  return details[key].name
+ };
  const title=key=>key==='lightTicket'?(S.side==='L'?'左端':'右端')+'红票':details[key].name;
  const skyline=['旧照里的江岸','吊机不见了，高楼多了。','重拍时的天际线'];
  // pier() 中吊臂与楼顶占据的范围，按左沿、右沿、最高点排。
@@ -91,11 +105,6 @@
   for(const control of [slider,glass]){
    control.onfocus=()=>hint(control);
    control.onblur=()=>hint()
-  }
-  // 不从屏幕或合成后的分界图取色，移框、改字号和横竖屏都不重采样原片。
-  function expose(canvas,old,cx,cy){
-   const ctx=canvas.getContext('2d');
-   ctx.drawImage(imgSets[old?'old':S.side],cx-halfW,cy-halfH,halfW*2,halfH*2,0,0,canvas.width,canvas.height)
   }
   function feedback(key='',wrong='',far=false){
    const full=marks.querySelectorAll('[data-mark]').length===4;

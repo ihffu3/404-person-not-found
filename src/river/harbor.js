@@ -134,10 +134,11 @@
   if(S.river.scene!=='noodle')return;
   const found=!!S.tasks.plum?.done,next=found&&!!S.tasks.plum?.next;
   const replay=Q.playerDay()>'2023-08-17'&&!next;
+  const taste=Q.plumTaste(S.tasks.plum)||'双份冰';
   const old=view==='old',photo=view==='new'&&found;
   const name=old?'北门梅汤摊 · 2008':photo?'铁锚巷 · 新铺留影':'酸梅姐 · 搬迁启事';
   const line=old?'「自带杯少收一角。」折角菜单旁，挂着一块旧铜摊证。':
-   photo?(next?'酸梅姐说「新来的邮差认得梅花碗了。你的汤，双份冰。」':'蓝瓷牌钉好了。芦花伯说，明早趁凉推车来。'):
+   photo?(next?'酸梅姐说「新来的邮差认得梅花碗了。你的汤，'+taste+'。」':'蓝瓷牌钉好了。芦花伯说，明早趁凉推车来。'):
    '「跑了三次，邮差都说找不到我的铺子。你记得桂花树下收钱那张桌子吗？」';
   const date=old?'2008.08.16　北栈北门':next?'2023.08.18　次晨来信附照':(replay?'回看 ':'')+'2023.08.17　店铺目录附照';
   const label=old?'折角菜单和十八号铜摊证':'铁锚巷三十八号蓝瓷门牌，'+(next?'柜台上有两只暖瓶':'隔壁挂着红伞');
@@ -145,6 +146,7 @@
   W.pop(name,picture+slip(line)+row(
    old&&found?main('plumView:new','翻看铁锚巷新铺照'):'',
    next?main('reply:plum','读回信'):W.challenge('plum',found?'看补过的目录':replay?'回看 2023.08.17 · 补门牌':old?'去电脑补店铺目录':'补门牌'),
+   !old&&W.bowlDue()?road('market','帮酸梅姐把碗捎回南门蓝棚'):'',
    next?b('game:plum','再玩一次'):'',
    !old?b('plumView:old','看北门旧摊'):!found&&S.tasks.stl?.done?b('plumView:notice','看搬迁启事'):'',
    W.original('plum','读芦花伯的来信')));
@@ -156,10 +158,13 @@
   plumView(!S.tasks.stl?.done?'old':S.tasks.plum?.done?'new':'notice')
  }
  W.handlers.eat=()=>{
-  f().ate=true;W.pickup('broth',true);Q.audio?.spoon?.();
+  f().ate=true;
+  const home=f().bowlHome;
+  if(!home)W.pickup('broth',true);
+  Q.audio?.spoon?.();
   W.hud();W.pop('芦花伯　·　靠窗这碗',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="蓝边瓷碗，青葱、荷包蛋和一小碟笋干"></canvas>`+
    slip('「阿芳来吃面，总是多摆一只碗。后来我才知道，那是等收摊最晚的那个人。」')+
-   row(main('resume','端起蓝边碗'),W.road('market','去蓝棚吃夜宵'),b('page:stlLost','听听街坊怎么说')));
+   row(main('resume',home?'这碗在店里吃':'端起蓝边碗'),W.road('market',home?'去蓝棚吃夜宵':'吃完捎给南门蓝棚的桂姨'),b('page:stlLost','听听街坊怎么说')));
   const {r,line,poly,oval,panel,rand,pick,glow}=W.ink(W.panel.querySelector('canvas').getContext('2d'));
   r(0,0,272,103,'#a34f48');
   for(let y=0;y<103;y+=23){r(0,y,272,2,'#5f344c');r(0,y+2,272,1,'#ee9d65')}

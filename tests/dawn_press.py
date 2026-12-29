@@ -67,6 +67,9 @@ def cuttings(t):
     assert p.is_visible('#r-copies > .quote-text')
     assert p.locator('.proof-sorted [data-go=topic]').bounding_box()['y'] < p.locator('.proof-edges').bounding_box()['y']
     fit(p, '#paper')
+    index=p.locator('details.proof-edges:not([open]) > summary')
+    if index.count():index.press('Enter')
+    assert p.locator('.proof-edges [data-go]:visible').count()==10
     t.link('copies-2','.proof-edges ')
     assert p.is_visible('#r-copies-2')
 

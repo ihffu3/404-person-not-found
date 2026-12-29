@@ -93,7 +93,12 @@
  const archiveRows=()=>P.copies.rows.filter(r=>r.root==='source');
  function edges(){
   const names=['浮桥午讯','售票屏幕','码头茶座','航运简报','工会墙报','本地十行','车队转帖','同学录','菜市黑板','剪报窗'];
-  return `<nav class="proof-edges" aria-label="十份摘抄对应的楼层">${archiveRows().map((r,i)=>a(r.id,floorNumber(r)+' 楼 '+names[i]+' ↓')).join('')}</nav>`
+  const links=archiveRows().map((r,i)=>a(r.id,floorNumber(r)+' 楼 '+names[i]+' ↓')).join('');
+  if(!Q.compactReading())return `<nav class="proof-edges" aria-label="十份摘抄对应的楼层">${links}</nav>`;
+  const open=here().open?.includes('copyIndex')?' open':'';
+  return `<details class="proof-edges" data-expand="copyIndex"${open}><summary>十张摘抄都收在这里</summary>
+   <nav aria-label="十份摘抄对应的楼层">${links}</nav>
+   ${here().all?'':b('unfold','读整帖','','jump')}</details>`
  }
  // 点抄本上的字只翻凭据。谁是上一手，由玩家另贴纸签。
  const chainMark={wire:'chainWire',original:'chainOriginal',screen:'chainScreen'};

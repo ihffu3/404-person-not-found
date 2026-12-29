@@ -177,9 +177,9 @@
   for(const a of [-9,1]){r(x+a,68,3,1,dark);r(x+a,70,3,1,dark)}
   for(const a of [-4,3])r(x+a,76,3,2,cream)
  }
- function weatherColumn(){
+ function weatherColumn(trial=''){
   const published=S.ending[0]==='x';
-  const sample=!S.ending&&!S.guest&&!practice&&here().id==='release'&&S.story.public==='x';
+  const sample=!S.ending&&!S.guest&&!practice&&here().id==='release'&&(trial||S.story.public)==='x';
   if(!published&&!sample)return '';
   return `<details class="weather-column" data-weather-column>
    <summary aria-label="江上天气，2023年8月18日预报，气象纸带"><b>江上天气</b><time datetime="2023-08-18"><span>2023年</span>8月18日预报</time><span class="wc-pull">拨纸带</span><span class="wc-fold">收起</span></summary>

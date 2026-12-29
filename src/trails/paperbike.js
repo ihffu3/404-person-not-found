@@ -123,6 +123,29 @@
   for(const [u,v] of [[21,-1],[25,-5],[24,-10]])oval(u,v,1,1,mist);
   c.restore()
  }
+ // 骑手在窗台左下角停下。碗和匙留在帽檐右边，送到后把菜根浸进去。
+ function bookBowl(g,x,served=false){
+  const {r,oval,line}=g;
+  const blue='#2153ac',rim='#416fcb',china='#fffce6';
+  r(x-17,108,35,5,pen);r(x-16,108,33,3,'#ce6a4f');r(x-14,109,31,1,cream);
+  // 矮圈足、瓷身和青花边。
+  r(x-7,105,15,4,pen);r(x-6,106,13,2,rim);
+  oval(x,98,15,9,pen);oval(x,98,14,8,china);
+  r(x-11,102,23,2,'#9dbedd');r(x-7,104,15,1,blue);
+  oval(x,97,16,5,pen);oval(x,97,15,4,blue);
+  oval(x,96,14,3,china);oval(x,96,12,2,'#64baba');r(x-9,95,7,1,'#b1ffdb');
+  line(x+5,96,x+17,85,pen,4);line(x+6,96,x+18,85,'#ffbd43',2);
+  oval(x+18,85,2,2,pen);oval(x+18,85,1,1,gold);
+  if(served){
+   for(const [a,b] of [[0,84],[-8,87],[5,88]]){
+    line(x-2,96,x+a,b,cream,3);
+    oval(x+a,b,4,5,'#184d4c');oval(x+a,b-1,3,3,'#64b746');
+    line(x+a-1,b+1,x+a+1,b-2,'#c4e963')
+   }
+  }
+  r(x-12,98,24,1,china);r(x-10,99,19,2,rim);
+  for(const a of [-6,0,6])r(x+a,99,2,2,china)
+ }
  function shop(g,i,x){
   const {p,r,oval,path,glow,line,label,poly,rand,pick,panel}=g;
   const [trim,light,shade,wall]=fronts[i],top=[36,24,29,21,31,24][i];
@@ -168,10 +191,11 @@
   if(i===2||i===5){
    line(x-57,85,x-15,87,pen);
    for(const u of [-54,-41,-28]){
-    r(x+u,87,11,13,'#b59093');r(x+u,87,10,12,'#fff6d8');r(x+u+4,85,2,4,'#3e6966')
+    const w=i===5?9:11,h=i===5?10:13;
+    r(x+u,87,w,h,'#b59093');r(x+u,87,w-1,h-1,'#fff6d8');r(x+u+4,85,2,4,'#3e6966')
    }
    if(i===2){panel(x-49,103,29,6,'#bdc4c0',cream,'#6c5a7f');r(x-47,104,25,1,'#5f5f7b')}
-   else{oval(x-34,104,11,6,cream);r(x-45,97,24,6,shade);r(x-45,102,22,2,cream);r(x-41,107,14,1,'#76a8c6')}
+   else bookBowl(g,x-17)
   }
   if(i===4)for(const u of [-41,-28,-35]){
    oval(x+u,103-(u===-35?7:0),6,5,'#db8241');r(x+u-3,101-(u===-35?7:0),6,2,'#ffe89d')
@@ -319,7 +343,7 @@
    }else{
     r(u+30,95,14,9,pen);r(u+31,95,12,8,cream);r(u+32,96,9,1,'#cd694c');r(u+35,99,7,1,'#685361');
     line(u+50,99,u+53,102,cream,2);line(u+53,102,u+60,93,cream,2);
-    if(i===2)veg(g,u-34,105,true)
+    if(i===2)bookBowl(g,u-17,true)
    }
   }
   bike(g,s,x,from>to&&phase<1?-1:1,ring&&phase<.7);
@@ -361,7 +385,7 @@
   '两条鱼夹着晒相纸的窗子，窗台放着方盘。右边的鱼头向左。',
   '鱼头向左。左边晾着白纸，右边是半个烧饼。',
   '半个烧饼。左边是鱼，右边晾着白纸。',
-  '晾着白书衣的窗台上摆了个圆碗，左边是半个烧饼。'
+  '晾着白书衣的窗台上有只蓝边圆碗，勺柄朝右，左邻是半个烧饼。'
  ];
  const jobs=['找向左游的鱼。','找晾白纸的窗，右邻是条鱼。','最后一份有棵菜，找摆圆碗的窗。'];
  const mistakes=['「我的留在亭里了。往右骑！」','「我家鱼嘴向右，你再瞧瞧。」','「这个是洗相片的方盘。另一户在烧饼铺旁。」','「看见了，我那条鱼嘴巴朝左。」','「刚出炉的烧饼。左边卖鱼，右边晾书。」','「我家晾的是书衣。冲印店在两条鱼中间。」'];

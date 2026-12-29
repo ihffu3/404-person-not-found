@@ -128,7 +128,9 @@
 #paper .proof-folder small{font-size:.93em;display:block;color:#354873}
 #paper .proof-folder>aside{background:#faf8ef;color:#304a41;border:1px solid #c0bbac;padding:.6em .82em;align-self:start}
 #paper .proof-folder>aside p{margin:.3em 0}
-#paper .proof-edges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:.28em .46em;padding-top:.55em;border-top:1px dashed #c2ac91;margin-top:.54em}
+#paper .proof-edges>summary{cursor:pointer;padding:.44em 0;color:#304979;text-decoration:underline;text-underline-offset:.2em}
+#paper .proof-edges>[data-act=unfold]{margin-top:.45em}
+#paper nav.proof-edges,#paper .proof-edges>nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:.28em .46em;padding-top:.55em;border-top:1px dashed #c2ac91;margin-top:.54em}
 #paper .proof-edges .jump{font-size:.9em;text-decoration:none;text-align:start;color:#304979;background:#fffcf1;border:1px solid #bead96;border-bottom-width:2px;padding:.24em .42em}
 #paper .proof-edges .jump:hover{background:#f8df9b;color:#302943}
 #popup.inquiry:has([data-file=press]){width:min(63rem,96vw)}
@@ -187,6 +189,24 @@
  border:0;border-bottom:1px dashed currentColor;box-shadow:none;vertical-align:baseline;
 }
 :is(#inside,#paper) .chain-word:is(:hover,:focus-visible){background:#ffeca6}
+/* 抄来的三段话各留一个物证。文中的凭据仍可点开核对。 */
+:is(#inside .inq,#paper) .chain-cutting .chain-quote{padding:.4em .56em}
+:is(#inside .inq,#paper) [data-leaf=noon] .chain-quote{
+ color:#4c361f;background:#fff2ce;border-left:.22em solid #ad7344;
+ border-bottom:2px dashed #b79768;box-shadow:1px 2px 0 #7952221a
+}
+:is(#inside .inq,#paper) [data-leaf=screen] .chain-quote{
+ background:#182538 radial-gradient(#3e4559 .7px,transparent 1px) 0 0/4px 4px;
+ color:#ffe4a1;border:.21em ridge #6d7c86;font-family:var(--w-mono,monospace)
+}
+:is(#inside .inq,#paper) [data-leaf=screen] .chain-quote .chain-word{
+ color:#ffda55;font-weight:700;letter-spacing:.035em;text-decoration:underline;text-underline-offset:.2em;border:0
+}
+:is(#inside .inq,#paper) [data-leaf=screen] .chain-quote .chain-word:is(:hover,:focus-visible){color:#3c2a06;background:#ffec96}
+:is(#inside .inq,#paper) [data-leaf=ledger] .chain-quote{
+ color:#253e62;background:#f8fffa repeating-linear-gradient(transparent 0 calc(1.65em - 1px),#a5cdc4 calc(1.65em - 1px) 1.65em) 0 .4em;
+ border-left:4px double #bc6b60
+}
 .chain-receipt{
  background:#fff8e5;border-inline-start:3px solid #a5804c;margin:.35em 0 .18em;padding:.18em .58em .35em;
  font-size:.95em;line-height:1.63;color:#473625;box-shadow:1px 2px #6e482726;

@@ -59,6 +59,7 @@
    step('sub','查 3716 首发当天的订阅信','信封里留着楼主起的题目。');
   if(!c.l62){
    if(Q.lensCheck?.().ready)return step('l62','核对印样背签','机位对上了。背签和摄制记录，署名也对吗？');
+   if(Q.printPicks?.().held==='1')return step('l62','看五寸样的右边','挡雨板对上了。窗扇是用什么固定的？');
    return knowsPrint()?step('l62','核对 L62 印样',Q.relaySource()+'已对上。印样从哪儿拍的？'):
     step('l62','看照相丁的五寸样','署名对上了。哪张照片能让她认出当年的事？')
   }
@@ -172,9 +173,11 @@
  function pending(){
   const s=Q.relayStep();
   if(addressed()){
-   const waiting=Q.lensCheck?.().ready?'机位对上了。再看一眼照相丁留的背签。':'照相丁寄来的五寸样，得先对上拍摄位置才能作凭据。';
+   const paired=Q.lensCheck?.().ready,board=Q.printPicks?.().held==='1';
+   const needed=paired?'摄制人待核':board?'挡雨板已对上':'现场凭据待核';
+   const waiting=paired?'窗扣和挡雨板都对上了。翻过来，看看谁拍的。':board?s.note:'照相丁寄来的五寸样，得先对上拍摄位置才能作凭据。';
    return `<div class="parcel-letter parcel-open"><h2>给 3716 的楼主　·　${draft().question?'已留稿':'草稿'}</h2>
-    ${askLine()}<div class="parcel-wait"><b>随信　原题已核 · 现场凭据待核</b><p>${waiting}</p>
+    ${askLine()}<div class="parcel-wait"><b>随信　原题已核 · ${needed}</b><p>${waiting}</p>
     <div class="parcel-ways">${Q.parcelButton(s)}</div></div></div>`
   }
   const other=s.target==='claim-1'?cardLink('errata','也可查勘误第 42 条附签'):s.target==='sub'?a('print','或翻节目单背页 ↗'):s.target==='print'?a('sub','或拆 0817 订阅信 ↗'):'';
@@ -191,8 +194,10 @@
   const d=draft();
   // 冲印条只摘规格。店里的留边要求不替人签收，也不另记作看过摄影版认领。
   const [shop,order]=W.pack.printSlip;
-  return `<div class="parcel-asks" role="group" aria-label="只问一件事">${Object.entries(questions).map(([id,q])=>pick('ask',id,q,id===d.question)).join('')}
-    <small id="parcelOrder">照相丁 · ${esc(shop)}　${esc(order.split('。')[0])}。</small>
+  return `<div class="parcel-asks" role="group" aria-label="只问一件事">
+    ${pick('ask','lens',questions.lens,d.question==='lens')}
+    <div id="parcelOrder">${a('claim-1','读二两冰的留言 ↗')}<span>照相丁 · ${esc(shop)}　${esc(order.split('。')[0])}。</span></div>
+    ${pick('ask','prints',questions.prints,d.question==='prints')}
    </div>`
  }
  function compose(){
@@ -227,6 +232,14 @@
   }
   return `<section class="relay-slip parcel-desk">${registry()}${Q.relayReady()?compose():pending()}</section>`
  };
+ function keepEnvelope(focus){
+  // 保持选中的附件和落点同时可见，避免拖到一半卷走下一排。大字放不下时优先留在手边。
+  const target=paper.querySelector('.parcel-bottom [data-act=relay]')||paper.querySelector('.parcel-preview');
+  if(target&&focus){
+   const port=paper.getBoundingClientRect(),delta=target.getBoundingClientRect().bottom-port.bottom+10;
+   if(delta>0&&focus.getBoundingClientRect().top-delta>=port.top+4)paper.scrollTop+=delta
+  }
+ }
  function choose(kind,id){
   if(!desk()||filed()||!addressed()||here().id!=='relay'||(kind==='attach'&&!Q.relayReady()))return;
   const letter=paper.querySelector('.parcel-letter');
@@ -234,7 +247,8 @@
   if(kind==='attach'&&owns(rejects,id)){
    const status=letter.querySelector('.parcel-status');
    status.textContent='重楼退回「'+rejects[id][0]+'」　'+rejects[id][1];
-   status.scrollIntoView({block:'nearest'});return
+   status.scrollIntoView({block:'nearest'});
+   keepEnvelope(letter.querySelector('[data-w="attach:'+id+'"]'));return
   }
   const d=S.story.parcel??={},prior=d.paper;
   if(kind==='ask'&&owns(questions,id)){
@@ -252,12 +266,7 @@
   const focus=paper.querySelector(`[data-w="${kind}:${id}"]`);
   paper.scrollTop=top;
   focus?.focus({preventScroll:true});
-  // 只把寄件钮卷入视野。大字装不下两者时，让玩家停在刚选的附件上。
-  const send=paper.querySelector('.parcel-bottom [data-act=relay]');
-  if(send&&focus){
-   const port=paper.getBoundingClientRect(),delta=send.getBoundingClientRect().bottom-port.bottom+10;
-   if(delta>0&&focus.getBoundingClientRect().top-delta>=port.top+4)paper.scrollTop+=delta
-  }
+  keepEnvelope(focus);
   setDutyNote();persist()
  }
  W.moves.ask=id=>choose('ask',id);

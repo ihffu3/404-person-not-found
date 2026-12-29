@@ -2,6 +2,17 @@
 [data-umb-slot]{container:umb / inline-size;max-width:100%;min-width:0;margin:.6em 0;text-align:left;line-height:1.52}
 [data-umb-slot] canvas{max-width:100%;height:auto;image-rendering:pixelated;display:block}
 [data-umb-slot] button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.umbFilm.umbProof{display:block;max-width:570px}
+[data-umb-slot] .umbStill{display:block;width:100%;padding:0;margin:0 auto;background:#17182f;color:#ffedaa;border:2px solid #7a7eba;border-radius:0;font:inherit;line-height:1.6;cursor:pointer}
+[data-umb-slot] .umbStill:hover,[data-umb-slot] .umbStill:focus-visible{outline:3px solid #ffcf74;outline-offset:-4px;color:#fff9d1;background:#403476}
+.umbStill span{font-size:.91em;font-weight:bold}
+.umbStill canvas{width:100%}
+.umbProof .umbWords{margin-block:.34em}
+.umbProof .umbPoint .umbBtn{flex:none}
+.umbMail>.umbPair,.umbRack>.umbPair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:.45em;max-width:545px;margin-inline:auto}
+.umbMail>.umbPair{flex:1 1 18em}
+.umbPair>canvas,.umbPair>.umbCard{width:100%}
+.umbPickShot{text-align:center;margin:.5em 0}
 .umbPrint{max-width:550px;margin:.2em auto;background:#222143;color:#fcf7df;border:2px solid #5a4472;padding:6px;text-align:center}
 .umbPrint canvas{width:100%;margin:auto}
 .umbPrint figcaption{padding:.3em;font-size:.94em}

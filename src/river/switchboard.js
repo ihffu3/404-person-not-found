@@ -28,8 +28,9 @@
  // 附言先夹在当年的回信里。次年能核对原话，不能据此断定她为何又续挂。
  Q.attachedThanks=(again=false)=>{
   if(S.guest||practice||!received('return')||!S.read.includes('return')||again&&S.ending!=='ch')return '';
-  return `<details class="ed-claim-fold">
-    <summary>${again?'又写了“还找” · 翻去年那张附言':'随信便条 · 请重楼留着'}</summary>
+  const corner=again?'<i class="ed-hand">“我还想当面……”</i>翻去年那张附言':'随信便条 · 请重楼留着';
+  return `<details class="ed-claim-fold${again?' ed-last-year':''}">
+    <summary>${corner}</summary>
     <blockquote>要是拍长椅的姑娘也来取东西，能帮我留个口信吗？我还想当面跟她说声谢谢。</blockquote>
     <small>二两冰　·　2023.08.17</small>
     ${S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}

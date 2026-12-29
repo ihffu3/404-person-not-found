@@ -24,11 +24,12 @@
   };
   Q.lensSource=()=>sources[Q.lensEvidence()]||'';
   // 旧档 fixedLatch / fixedBoard 只证明放大镜看过。机位依据可抵一处，
-  // 真正在后窗叠过两处，或旧档已经压过背签，则不用再选。
+  // 新档主动放大过窗扣，可配合机位图或现场照片。默认镜头、扫过相片都不算。
   Q.printPicks=()=>{
     const f=lensFlags();
     const frame=known('camera')&&f.got_lens===true&&f.lensCompared===true;
-    const held=known('l62')||frame?'01':Q.lensEvidence()?'1':'';
+    const via=Q.lensEvidence(),matched=f.markedLatch===true&&['map','photo'].includes(via);
+    const held=known('l62')||frame||matched?'01':via?'1':'';
     let chosen=typeof f.printPicks==='string'&&/^[0-3]{1,2}$/.test(f.printPicks)?f.printPicks:'';
     if(held)chosen=held==='01'?'':chosen.includes('0')?'0':chosen.replace('1','').slice(-1);
     return {frame,held,chosen}
@@ -56,7 +57,8 @@
       const x=(i*83+i*i*29)%384,y=(3+i*17)%45;
       box(x,y,4+(i*11%21),1,i%3===1?'#d6f8d6a0':i%2?'#b0d8dc64':'#363d795a');
     }
-    // 浮桥、靠岸的小渡轮与系缆柱。
+    // 船身在两机都看得见的江面上，正对栈桥中央的长椅。
+    ctx.save();ctx.translate(-120,0);
     line(268,27,247,44,steel);line(351,29,368,43,steel);
     poly('#3e566c',[249,23,262,11,341,11,365,21,365,28,346,38,263,38,249,29]);
     poly(ink,[249,20,262,8,341,8,365,18,365,25,346,35,263,35,249,26]);
@@ -65,6 +67,7 @@
     for(let i=0;i<8;i++)box(270+9*i,26,5,2,'#53517d');
     box(287,16,37,7,'#fbe6bb');box(303,15,6,9,ink);box(304,17,4,5,'#dd785e');
     for(let i=0;i<3;i++){box(242-i*9,20+i*3,5,1,'#d5f9ef');box(237-i*10,17+i*2,5,1,'#a5ded4')}
+    ctx.restore();
     // 旧青石砖与斜向的灯影。
     grad(47,141,'#aa8e88','#7c7091','#4c4d73');
     for(let y=48;y<188;y+=9){
@@ -108,19 +111,15 @@
       for(let i=1;i<4;i++)box(x+13*i,90,2,8,steel);
     }
     box(237,87,56,3,'#6f3b38');
-    // 后窗的取景范围在乙机就位后点亮。甲机对应江面。
-    if(positionOK()||preview==='window'){
-      // 从后窗向左拍，左右两张排椅和红凳都在镜头内，外侧栏杆止于江边。
-      const light=preview==='window'?'#ffe6a3':'#b7ffbb';
-      const field=[265,99,87,73,99,59,129,49,203,46,327,47];
+    // 只有当前试景的范围亮起。临江只收船，后窗还收进排椅和凳子。
+    if(preview==='rail'||preview==='window'){
+      const rail=preview==='rail',light=rail?'#ffe6a3':'#b7ffbb';
+      const field=rail?[70,49,133,3,236,3,251,17,254,39]:[265,99,86,73,95,30,113,3,312,3,354,11];
       poly(light+'43',field);
       for(let i=0;i<field.length;i+=2){
         const next=(i+2)%field.length;
         line(field[i],field[i+1],field[next],field[next+1],light)
       }
-    }
-    if(S.tasks.optA||preview==='rail'){
-      poly('#ffde7b42',[70,49,31,0,109,0]);line(70,49,31,0,'#ffe6a3');line(70,49,109,0,'#ffe6a3')
     }
     box(134,96,6,67,ink);box(135,97,2,65,'#b8765d');
     box(267,126,6,38,ink);box(268,127,2,35,'#b8765d');
@@ -145,8 +144,8 @@
       dot(x,y,8,7,'#456e6b');dot(x-2,y-4,6,3,'#71927a')
     }
     ctx.font='bold 10px "Microsoft YaHei",sans-serif';
-    ctx.fillStyle=ink;ctx.fillRect(121,9,71,17);
-    ctx.fillStyle='#c8fcf7';ctx.fillText('↑　栖 川 江',129,21);
+    ctx.fillStyle=ink;ctx.fillRect(13,9,71,17);
+    ctx.fillStyle='#c8fcf7';ctx.fillText('↑　栖 川 江',20,21);
     ctx.fillStyle='#ffebbe';ctx.fillText('候 船 室',173,184)
   }
 
@@ -474,8 +473,8 @@
       paper.scrollTop+=top-view.top-Math.max(0,(paper.clientHeight-rect.bottom+top)/2)
   }
   function drawMap(el,text,preview='',reel=''){
-    const aim=preview||(positionOK()?'window':'');
-    station(el.querySelector('.opt-floor canvas'),preview);
+    const aim=preview||(positionOK()?'window':S.tasks.optA?'rail':'');
+    station(el.querySelector('.opt-floor canvas'),aim);
     // 从背签或现场回看，已核的角度仍能翻样片。单看过试印也能拿原件比，不能据此认定机位。
     const seenPrint=aim==='window'&&positionOK()||preview&&hasRead('l62');
     const prior=aim==='rail'&&S.tasks.optA?'A':seenPrint?'B':'';
@@ -646,7 +645,10 @@
   function centerOn(el,n,observed=true){
     const d=documents[face()].details[n];
     if(!d)return;
-    if(observed&&face()==='front')Q.notePrint(n);
+    if(observed&&face()==='front'){
+      Q.notePrint(n);
+      if(n===0&&!practice&&!S.guest&&here().id==='l62')lensFlags().markedLatch=true
+    }
     here().optLens={face:face(),x:d[1],y:d[2],detail:n};paintLens(el);persist()
   }
   function evidence(el){
