@@ -145,6 +145,17 @@ function jewel(type){
 function icons(){document.querySelectorAll('[data-ico]').forEach(s=>s.replaceWith(jewel(s.dataset.ico)))}
 
 
+function pierTicket({ctx,box,poly,line},x,y){
+ ctx.save();ctx.translate(Math.round(x)-145,Math.round(y)-140);
+ // 保留票心的原片坐标。深色纸影、浅边和翘角让缩小后的红票也能和木纹分开。
+ poly('#4d2042',[126,136,156,131,164,142,133,148]);
+ poly('#fff1c3',[127,136,156,132,162,141,133,146]);
+ poly('#e51238',[129,137,155,133,161,140,134,145]);
+ line(134,138,145,136,'#fffacc',2);line(137,142,144,141,'#ffca89');
+ for(let i=0;i<3;i++)box(148+i*2,135+i*3,2,1,'#ffd69d');
+ poly('#9e1336',[155,132,161,139,155,139]);poly('#fff7c5',[156,132,162,139,156,137]);
+ ctx.restore()
+}
 function pier(old,side='L'){
  seed=716;
  const {c,ctx,box,line,dot,pt,grad,glow,wire,cloud,bush,star,poly}=art(null,432,182);
@@ -201,15 +212,7 @@ function pier(old,side='L'){
  poly(D,[95,133,277,133,289,145,289,149,83,149,83,145]);poly('#ee9873',[96,133,276,133,287,145,85,145]);box(91,137,191,1,'#9a5264');box(86,142,200,1,'#915262');box(85,145,202,2,'#9a5063');
  line(86,141,86,127,D,3);line(86,127,104,124,D,3);line(281,142,281,126,D,3);line(267,124,281,126,D,3);
  if(!old){
-  ctx.save();if(side==='R')ctx.translate(89,0);
-  // 保留票心的原片坐标。深色纸影、浅边和翘角让缩小后的红票也能和木纹分开。
-  poly('#4d2042',[126,136,156,131,164,142,133,148]);
-  poly('#fff1c3',[127,136,156,132,162,141,133,146]);
-  poly('#e51238',[129,137,155,133,161,140,134,145]);
-  line(134,138,145,136,'#fffacc',2);line(137,142,144,141,'#ffca89');
-  for(let i=0;i<3;i++)box(148+i*2,135+i*3,2,1,'#ffd69d');
-  poly('#9e1336',[155,132,161,139,155,139]);poly('#fff7c5',[156,132,162,139,156,137]);
-  ctx.restore()
+  pierTicket({ctx,box,poly,line},side==='R'?234:145,140)
  }else{
   // A yellow raincoat turned towards a stack of nested stools
   poly(D,[295,163,359,159,385,171,284,171]);poly(D,[332,127,345,130,336,162,325,162,319,137]);poly(D,[344,132,356,131,360,159,348,159]);
@@ -218,9 +221,27 @@ function pier(old,side='L'){
   poly('#ec8d28',[323,81,329,70,338,65,350,68,356,86,350,94,354,100,363,137,349,143,315,141,318,113,305,120,302,106,325,94]);
   poly('#ffe157',[327,75,333,68,340,66,350,69,353,85,338,91,324,82]);poly('#442944',[324,79,333,84,331,93,323,89]);poly('#ffc225',[323,94,341,99,352,94,355,115,348,111,355,131,362,138,337,140,317,138]);
   poly('#ffe660',[323,94,335,98,325,103,321,116,306,120,304,106]);line(315,131,358,134,'#fff6be',2);line(327,97,343,99,'#d78037');box(300,107,8,6,'#ffb683');
-  for(let x of [287,311])line(x,80,x+(x>300?4:-4),166,D,2);
-  for(let y=78;y<141;y+=8){box(284,y,31,6,D);box(284,y,30,4,'#b64649');box(284,y,30,1,'#ffb07f');box(287,y+1,2,2,'#ff7651')}
-  line(284,153,315,153,M,2);poly('#ffdf4f',[316,100,327,99,320,112,310,111]);box(306,105,6,5,'#ffb484')
+  // 面铺的八只套凳。叠高后稍向左倾，最下面的凳脚与长椅之间透出栈道。
+  const red='#db2742',rim='#ff7150',dark='#8c2449';
+  for(const dir of [-1,1]){
+   const x=306+dir*8,foot=x+dir*3;
+   line(x,125,foot,161,D,5);line(x+1,128,foot+1,159,red,3);
+   line(x+1,132,foot+1,158,rim);box(foot+1,153,3,3,'#fff3be');
+   box(foot-1,161,7,3,D);box(foot,160,5,2,dark)
+  }
+  box(296,148,24,4,D);box(298,148,19,2,rim);
+  for(let i=0;i<8;i++){
+   const x=286+i,y=79+i*7;
+   box(x+1,y+2,28,6,D);box(x+3,y+4,24,3,dark);
+   box(x,y,30,6,D);box(x+1,y+1,28,4,red);box(x+2,y+1,25,1,rim);box(x+8,y+6,14,1,D);
+   box(x+3,y+2,4,2,'#ff915f');box(x+22,y+2,5,3,dark)
+  }
+  poly(D,[286,79,290,75,311,75,315,80]);
+  poly('#f54a42',[288,79,291,76,310,76,314,79]);box(292,76,12,1,'#ffb07a');
+  box(298,77,6,2,dark);
+  poly(D,[310,104,319,100,322,109,312,114,307,111]);
+  poly('#ffdf4f',[316,100,327,99,320,112,310,111]);box(313,105,2,6,'#fffa94');
+  box(307,105,6,6,'#d56344');box(306,105,6,4,'#ffb484');box(309,103,4,2,'#ffc188');pt(306,107,'#cd6359')
  }
  for(let x of [-6,8,28,63,405,422])bush(x,int(161,183),int(17,35),['#966680','#544071','#292455','#211d47']);
  for(let i=0;i<20;i++){let x=int(8,69),y=int(144,182);box(x,y,2,2,pick([L,'#e76e76','#ad91db']))}
@@ -3086,6 +3107,7 @@ const latePicture=()=>{
  const position=S.mail.indexOf('image');
  return position>=0&&['request','return','checked','slice'].some(id=>S.mail.indexOf(id)>position)
 };
+const proofCall='刚有人打电话来，说从专题翻到了旧楼，问我今年在哪儿能见着她。我没答。';
 const letters={
  hello:['老贺','今晚交接 · 北栈旧图栏','今晚替向晚核对停航那天的照片。我的帖子在摄影版，原图挂在小港。',[['photo','摄影版 · 北栈，最后一班']]],
  get image(){
@@ -3097,7 +3119,7 @@ const letters={
    [['topic','看送审图说'],['ledger','回看桌样']]]
  },
  draft:['向晚','给你看一张七格校样','那一栏我先照你的批注收好了。\n\n图注是隔壁桌添的。可标题，是我挤掉了一个字。那晚只剩七格，今天我把铅笔稿从印厂取回来了。你看看，跟当年的原件差在哪儿？',[['proof','附件 · 七格校样'],['copies','读者的剪报桌']]],
- checked:['向晚','你贴回来的那个字','版样收到了。老排字工只看了一眼，就从铅字架最下面摸出一枚「拍」。\n\n我把它借来压在今天的版样上。刚有人打电话来，说从专题翻到了旧楼，问我今年在哪儿能见着她。我没答。',[['correction','看游客版试样']]],
+ checked:['向晚','你贴回来的那个字','版样收到了。老排字工只看了一眼，就从铅字架最下面摸出一枚「拍」。\n\n我把它借来压在今天的版样上。'+proofCall,[['correction','看游客版试样']]],
  get request(){return ['重楼','已经转到原楼主信箱',Q.parcelReceipt(),[['topic','回报社 ↗']]]},
  get return(){return ['二两冰','是我，抱凳子的那个',Q.replyBody(),[]]},
  slice:['值班员小汪','剪辑单已装进信封','七秒整。信封上只贴版务编号。原带已经放回三号柜了。',[['deck','回听七秒']]],
@@ -3118,6 +3140,8 @@ function gameTime(){
  return String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0')
 }
 function stampMail(id){
+ // 按投递时的经历写信。信送到以后才收到的借条，不改动旧信。
+ if(id==='checked'&&S.river?.flags?.lentType)S.river.flags.lentBeforeCall=true;
  if(!owns(fixedTimes,id))(S.tasks.incoming??={})[id]='2023-08-17 '+gameTime()
 }
 function letterTime(id){
@@ -3171,7 +3195,9 @@ function openMail(id){
  if(!id&&Q.doorOpen?.())return;
  if(!id)id=nextUnread()||S.mail[0];
  if(S.guest||!owns(letters,id)||!received(id))return;
- const [from,title,text,items]=letters[id];
+ const [from,title,original,items]=letters[id];
+ const text=id==='checked'&&S.river?.flags?.lentBeforeCall?
+  '版样收到了。你借我的那枚「拍」，还压在大样右下角。借条先替我收着，交班我自己去还。\n\n'+proofCall:original;
  let paths=id==='hello'&&!S.shot&&here().id!=='camera'?[...items,['camera','回到长椅 · 昨天的投稿']]:items;
  if(id==='return'){paths=[];S.story.lastDesk='private'}
  if(id==='checked'&&!S.ending){
@@ -3552,6 +3578,10 @@ function taskNote(key){
  const step={key,note,label,target,hints:[first,second,third],place};
  const adapt=fields=>Object.assign(step,fields);
  const c=S.clues;
+ if(key==='deliverPhoto'&&QCWorld.pickedPhoto())adapt({
+  note:'向晚在等你选的那张旧照。',label:'回到向晚的桌样',
+  hints:['你已选好停航那年的照片。','编辑室桌样只供核对。','到交接簿，把刚选的旧照夹进桌样。']
+ });
  if(key==='photo'&&here().id!=='photo'&&!hasRead('quote'))
   adapt({label:'回摄影版看原帖',target:'photo'});
  if(key==='spread'&&c.proof&&Q.missingEdition()&&['proof','source','reprint'].includes(here().id)){
@@ -3823,7 +3853,7 @@ function hint(){
     }
     break;
    case 'deliverPhoto':
-    if(['ledger','topic'].includes(id)&&hereNow)point('给向晚选照片','[data-w=returnPhoto]');
+    if(['ledger','topic'].includes(id)&&hereNow)point(QCWorld.photoAction(),'[data-w=returnPhoto]');
     break;
    case 'find':
     if(c.postNo||oldTitle()||c.proof){
@@ -78418,10 +78448,50 @@ function paintArea(p){
    photo(false,s)+`<div class="rvShutter"><strong>「带件自己的东西入镜。」红票放哪边？</strong>${row(
    ...['L','R'].map(k=>b('side'+k,k==='L'?'左端':'右端','',`aria-pressed="${k===s}"`)),main('shutter','按快门'))}</div>`,'rvWide');
   hydrate(W.panel);
-  const image=W.panel.querySelector('.rvPhoto');
-  image.onclick=e=>{
-   const r=image.getBoundingClientRect();
-   W.act(e.clientX<r.left+r.width/2?'sideL':'sideR')
+  placeTicket(W.panel.querySelector('.rvPhoto'))
+ }
+ // 取景器里先移票，松手才改落点。拖出照片、竖向滚动和来电中断都还原原片。
+ function placeTicket(frame){
+  let held,preview;
+  frame.classList.add('ticketFinder');
+  Q.dragSurface(frame);
+  function at(e){
+   const box=frame.firstElementChild.getBoundingClientRect();
+   return [(e.clientX-box.left)*432/box.width,(e.clientY-box.top)*182/box.height]
+  }
+  frame.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||held)return;
+   const [x,y]=at(e),side=frame.firstElementChild.dataset.side;
+   const center=side==='L'?145:234;
+   held={id:e.pointerId,x,y,side,center,onTicket:Math.abs(x-center)<=29&&Math.abs(y-140)<=22};
+   frame.setPointerCapture(e.pointerId)
+  };
+  frame.onpointermove=e=>{
+   if(e.pointerId!==held?.id||!held.onTicket)return;
+   const [x,y]=at(e);
+   if(!held.moved&&Math.hypot(x-held.x,y-held.y)<4)return;
+   held.moved=true;
+   // 合上两张重拍照的空半边，票底仍是这把椅子的木纹。
+   preview??=art(null,432,182);
+   preview.ctx.drawImage(imgSets.L,0,0);
+   preview.ctx.drawImage(imgSets.R,0,0,190,182,0,0,190,182);
+   pierTicket(preview,x-held.x+held.center,y-held.y+140);
+   frame.firstElementChild.getContext('2d').drawImage(preview.c,0,0)
+  };
+  frame.onlostpointercapture=frame.onpointercancel=frame.onpointerup=e=>{
+   if(e.pointerId!==held?.id)return;
+   const start=held;
+   held=null;
+   if(!frame.isConnected)return;
+   if(start.moved)hydrate(frame);
+   if(e.type!=='pointerup'||start.side!==frame.firstElementChild.dataset.side)return;
+   const [x,y]=at(e);
+   if(x<0||x>432||y<0||y>182)return;
+   if(start.moved){
+    const cx=x-start.x+start.center,cy=y-start.y+140;
+    if(cx<78||cx>294||cy<100||cy>168)return;
+    W.act(cx<190?'sideL':'sideR')
+   }else if(Math.hypot(x-start.x,y-start.y)<8)W.act(x<216?'sideL':'sideR')
   }
  }
  const receiptLine=()=>`<div class="ticketSlip"><time>2023.08.16　18:52</time><b>红票在${S.side==='L'?'左':'右'}</b></div>`;
@@ -92993,6 +93063,7 @@ function paintArea(p){
  // 没查完的材料可以照常点击。查过的原件移入同一只信封。
  function focusRelay(lead){
   const desk=lead.querySelector('.parcel-desk,.parcel-sent');if(!desk)return;
+  W.guideParcel(desk);
   const notes=W.under(all(lead,':scope>.by,:scope>.quote-text,:scope>.choices,:scope>.added-links,:scope>.rvWalkCard'),'代转说明与原帖',desk,!Q.compactReading());
   if(notes?.querySelector('mark'))notes.open=true
  }
@@ -97782,14 +97853,18 @@ function paintArea(p){
   f().compareId=id;persist(false);reader('idPress')
  };
  W.handlers.idPress=()=>{
-  const c=S.clues,id=chosen();
-  if(S.guest||practice||locked()||!multiple()||!dlg.open||!ins.querySelector('#rvRolling')||!id||R[id].member!==R.seek.member)return;
+  if(dlg.open&&ins.querySelector('#rvRolling'))verifyCard(chosen())
+ };
+ function verifyCard(id){
+  const c=S.clues;
+  if(S.guest||practice||locked()||!multiple()||!available().includes(id)||R[id].member!==R.seek.member)return;
+  f().compareId=id;
   if(id==='claim-1'||(c.number&&current()==='claim-1'))f().checkedPrintClaim=true;
   if(id!==current()&&S.story.parcel?.paper!=='mask'&&S.story.parcel)delete S.story.parcel.paper;
   c.memberSlip=id;flag('number');Q.audio?.snip?.();shut();
   if(here().id==='relay')refresh();else go('relay');
   notify(id==='errata'?'勘误第 42 条附签与原楼同号。':'取片留言与原楼同号。照片里是谁，等她自己说。')
- };
+ }
  // 这两叠反例与失物启事无关。上、下联来自同一本公开改名簿。
  const samples={
   cats:{field:'idCatHole',ids:['04502','04836'],names:['折耳朵','半片晴'],from:'migrate-1',label:'看两姐妹的留言 ↗'},
@@ -97809,7 +97884,17 @@ function paintArea(p){
  }
  function guidePlate(){
   const tray=ins.querySelector('.rvChecks'),cards=[...ins.querySelectorAll('.rvReader .rvRegistry')];
-  if(!tray||cards.length!==2)return;
+  if(tray)dragNumbers(ins,cards,'.rvPunch',tray)
+ }
+ // 代转单上已经有两处署名。只叠本次摊开的两张号卡，不能替玩家续挂或寄信。
+ W.guideParcel=desk=>{
+  if(!desk||S.guest||practice||locked()||S.clues.number||Q.relayStep().action!=='match')return;
+  const cards=[...desk.querySelectorAll('.parcel-card')],id=Q.relaySourceId();
+  if(!id||!multiple()||cards.length!==2||cards.some(c=>!c.querySelector('.parcel-digits[role=img]')))return;
+  dragNumbers(desk,cards,'.parcel-digits',null,id)
+ };
+ function dragNumbers(root,cards,handle,tray,id){
+  if(cards.length!==2)return;
   let drag=null;
   const clear=e=>{
    if(e.pointerId!==drag?.id)return;
@@ -97823,10 +97908,12 @@ function paintArea(p){
    const hit=document.elementFromPoint(e.clientX,e.clientY);
    if(drag.other.contains(hit))return drag.other;
    const key=hit?.closest('button');
-   return tray.contains(key)?key:null
+   return tray?.contains(key)?key:null
   };
   cards.forEach((card,index)=>{
-   const grip=card.querySelector('.rvPunch');
+   const grip=card.querySelector(handle);
+   grip.dataset.cardGrip='';
+   Q.dragSurface(grip);
    grip.addEventListener('pointerdown',e=>{
     if(drag||!e.isPrimary||e.button!==0||locked())return;
     e.preventDefault();
@@ -97842,15 +97929,21 @@ function paintArea(p){
      key?.classList.add('is-under');
      drag.target=key
     }
-    const box=ins.getBoundingClientRect();
+    const box=root.getBoundingClientRect();
     const dx=Math.min(box.right-20,Math.max(box.left+20,e.clientX))-drag.x;
     grip.style.transform='translate('+dx+'px,'+(e.clientY-drag.y)+'px) rotate(-2deg)'
    });
    grip.addEventListener('pointerup',e=>{
     if(e.pointerId!==drag?.id)return;
-    const target=under(e),key=target===drag.other?tray.querySelector('[data-w=idPress]'):target;
+    const target=under(e),matched=target===drag.other;
     clear(e);
-    if(key&&dlg.open&&ins.contains(key))key.click()
+    if(!root.isConnected)return;
+    if(tray){
+     const key=matched?tray.querySelector('[data-w=idPress]'):target;
+     if(key&&dlg.open&&ins.contains(key))key.click()
+    }else if(matched&&!dlg.open&&here().id==='relay'&&!S.clues.number&&id===Q.relaySourceId()&&Q.relayStep().action==='match'){
+     verifyCard(id)
+    }
    });
    for(const event of ['lostpointercapture','pointercancel'])grip.addEventListener(event,clear)
   })
@@ -107965,7 +108058,7 @@ function paintArea(p){
   c.className='smm-window-print';c.setAttribute('role','img');c.setAttribute('aria-label',c.dataset.caption);
   inset('小木夹',c,slip(c.dataset.caption),row(main('game:smm','翻回旧片'),b('smmVisit','去桌边坐坐')))
  }
- function reunion(n,flavour){
+ function reunion(n,flavour,waiting=false){
   const c=W.paperCanvas(276,136),g=W.ink(c.getContext('2d'),49);
   const {r,line,panel,oval,rand,grad,pick}=g;
   r(0,0,276,136,grad(0,118,ink,'#614671','#ef8b60'));
@@ -107996,7 +108089,7 @@ function paintArea(p){
   }
   if(n===1){
    line(131,65,127,54,red,2);line(137,66,138,47,red,2);line(143,65,150,54,red,2)
-  }else if(n===2)for(let i=0;i<26;i++){
+  }else if(n===2&&!waiting)for(let i=0;i<26;i++){
    const x=36+rand(208),y=20+rand(63);
    if(x>98&&x<177||y<32)line(x,y,x-3,y+8,sky,2)
   }
@@ -108004,10 +108097,48 @@ function paintArea(p){
   c.setAttribute('aria-label',['两位朋友让出桌子正中，给你摆好两把勺。','两把勺子在头顶碰了一下。','窗外下起豆子大的雨，两人笑着吃冰。'][n]);
   return c
  }
+ // 两人碰过勺子，留在原座听雨。雨点在窗外落下，桌上的勺子不再举起来。
+ function sitInRain(flavour){
+  const c=reunion(2,flavour,true),ctx=c.getContext('2d');
+  const base=W.paperCanvas(c.width,c.height);
+  base.getContext('2d').drawImage(c,0,0);
+  const {line,r}=W.ink(ctx,17);
+  let frame,at=-1;
+  function rain(t){
+   const beat=Math.floor(t/90);
+   if(beat===at)return;
+   at=beat;ctx.drawImage(base,0,0);
+   for(let i=0;i<37;i++){
+    const y=18+(i*27+beat*(4+i%3))%69;
+    const x=29+i*31%217-Math.floor((y-18)/4);
+    if(y>29&&(x<102||x>173))continue;
+    if(y<76)line(x,y,x-1,y+4+i%3,i%3?'#fff8df94':'#aeeffaac',1);
+    else if(y>=81){
+     const size=Math.floor((y-79)/2);
+     r(x-size,84+i%4,2*size,1,sky)
+    }
+   }
+   for(const x of [102,174]){
+    const a=(x+beat)%29;
+    if(a<8)r(x,16,2,1+Math.floor(a/3),sky);
+    else if(a<14)r(x,18+Math.floor((a-8)**2*2.25),2,4,sky)
+   }
+  }
+  function animate(t){
+   if(!c.isConnected||W.still())return;
+   rain(t);frame=requestAnimationFrame(animate)
+  }
+  rain(0);
+  inset('靠窗和靠柜',c,slip('雨点敲着铁皮棚。两把勺子，一左一右，搁在你的'+M.names[flavour]+'冰旁边。'),
+   row(b('resume','把座让给别人'),b('smmVisit','重看相遇','','data-smm-beat="0"')),
+   {close:()=>cancelAnimationFrame(frame)});
+  if(!W.still())frame=requestAnimationFrame(animate)
+ }
  W.handlers.smmVisit=el=>{
   if(!validButton(el,'smmVisit')||!M.read().done)return;
-  const n=['1','2'].includes(el.dataset.smmBeat)?Number(el.dataset.smmBeat):0,id=M.read().kept;
-  const flavour=Math.floor(id/3);
+  const beat=el.dataset.smmBeat,flavour=Math.floor(M.read().kept/3);
+  if(W.flags().smmRain&&(beat===undefined||beat==='3'))return sitInRain(flavour);
+  const n=beat==='1'||beat==='2'?Number(beat):0;
   const talk=[
    ['帽檐，今天真放假了嘛？','嗯。车钥匙压在你碗底下呢。','碰一碰勺子'],
    ['这声音好。再碰一下，树上就能掉雨点了。','来。你左手，我右手。','再碰一下'],
@@ -108015,7 +108146,7 @@ function paintArea(p){
   ][n];
   if(n===2&&!W.flags().smmRain)W.remember('smmRain');
   inset('靠窗和靠柜',reunion(n,flavour),slip('七粒豆　'+talk[0])+slip('绿帽檐　'+talk[1]),
-   row(b('smmVisit',talk[2],'rvAccept','data-smm-beat="'+(n+1)%3+'"'),b('resume','把座让给别人')))
+   row(b('smmVisit',talk[2],'rvAccept','data-smm-beat="'+(n+1)+'"'),b('resume','把座让给别人')))
  };
  function counter(){
   if(M.read().done)return W.pop('冰柜勺',slip('他俩一人多带了把勺。都说是给你的。')+
@@ -109068,6 +109199,9 @@ function paintArea(p){
  W.photoSource=()=>sourceNames[oldPhotoVia('')]||'旧档未留出处';
  const available=()=>!!(evidencePath()||S.clues.path);
  const pending=()=>S.clues.path&&!W.photoReturned();
+ // 拖入或点选过旧照才带到向晚桌上。看过透光板只代表比过图，仍须自己选片。
+ W.pickedPhoto=()=>!!(f().pickedPhoto&&S.clues.compared);
+ W.photoAction=()=>W.pickedPhoto()?'夹进向晚的桌样':'给向晚选照片';
  const openedBook=()=>f().ticketBookRead===true;
  const record=()=>!!f().replacement||openedBook()&&available()&&compared();
  function figure(old){
@@ -109123,13 +109257,14 @@ function paintArea(p){
  // 同一份选片单既能从交接簿开，也能从送审图说开。点片、拖片与键盘共用判定。
  W.ticketPick=()=>{
   if(S.guest||!pending()||!['ledger','topic'].includes(here().id))return '';
-  const ledger=here().id==='ledger';
-  return `<section class="ticketPick" aria-label="给向晚的桌样选片">
+  const ledger=here().id==='ledger',picked=W.pickedPhoto();
+  const lead=ledger?'图栏换了图，旧帖仍用原地址。':'';
+  return `<section class="ticketPick" aria-label="${W.photoAction()}">
    <div class="ticketReturn" data-print-desk><div>
-    <b>${ledger?'图栏换了图，旧帖仍用原地址。':''}哪张是停航那天拍的？</b>
-    <span>编辑室桌样只供核对，不会刊登。</span></div></div>
-   <div class="ticketPickGrid${ledger?' ticketPhotos':''}">
-    ${figure(true)}${figure(false)}
+    <b>${lead}${picked?'':'哪张是停航那天拍的？'}</b>
+    <span>${picked?'向晚的':'编辑室'}桌样只供核对，不会刊登。</span></div></div>
+   <div class="ticketPickGrid${picked?' ticketPicked':ledger?' ticketPhotos':''}">
+    ${figure(true)}${picked?'':figure(false)}
     <p id="ticketReply" role="status"></p>
     ${ledger?photoAddress():''}
    </div></section>`
@@ -109286,7 +109421,7 @@ function paintArea(p){
    return
   }
   if(which!=='old')return;
-  f().photoVia=oldPhotoVia('');
+  f().photoVia=oldPhotoVia('');f().pickedPhoto=true;
   flag('compared');Q.audio?.snip?.();refresh();focus('[data-w=replacement]')
  };
  W.handlers.replacement=()=>{
@@ -109807,6 +109942,7 @@ function paintArea(p){
     seek:S.clues.memberSeek?'[data-act=member][data-val=seek]':'.rvYearsLead,.lead h1',
     ledger:W.photoReturned()?'.ticketFragment,.ticketFiled button':S.clues.path?'[data-w=returnPhoto]':'.ticketTask [data-act=path],[data-w=replacement]',
     sub:'[data-act=original]',print:'[data-act=original]',source:'.proof-source',reprint:'.proof-source',
+    relay:'.parcel-ways button,.parcel-letter button',rules:'.lead h1',migrate:'.lead h1',
     copies:'.inq h2,.rvChain,.lead h1',proof:'.rvStamped,.rvType',
     deck:'[data-tape=start],[data-tape=offset]'
    };
@@ -109873,7 +110009,7 @@ function paintArea(p){
   const current=stage(),work=W.pausedWork(current);
   if(work)return work;
   if(current==='paired'&&f.replacement)return ['ledger','继续判断换图原因'];
-  if(current==='deliverPhoto')return ['ledger','给向晚选照片'];
+  if(current==='deliverPhoto')return ['ledger',W.photoAction()];
   if(current==='find'&&W.photoReturned()){
    if(c.postNo){
     const id=['source','print','sub','show'].includes(S.story.postSource)?S.story.postSource:'';
@@ -109883,7 +110019,14 @@ function paintArea(p){
   }
   if(current==='renew')return ['seek',c.only?'楼主的回执':'失物版 · 3716'];
   if(current==='relay'){
-   if(c.number)return [Q.relaySourceId()||'relay',Q.relaySource()];
+   if(c.number){
+    const s=Q.relayStep();
+    if(s.action==='years')return ['relay',f.crossYears?'代转单 · 收件栏':'续挂底单'];
+    const papers={migrate:'迁站公告',rules:'续挂版规',sub:'0817 订阅原信',print:'节目单背页',
+     seek:'楼主的旧帖',l62:'五寸印样与背签',relay:'代转单'};
+    if(owns(papers,s.target))return [s.target,papers[s.target]];
+    return [Q.relaySourceId()||'relay',Q.relaySource()]
+   }
    if(c.memberSeek)return ['seek','原楼会员卡'];
    if(c.memberSlip)return [c.memberSlip,Q.relaySource()];
    return Q.hasPostNumber()?['seek','失物版 · 3716']:['seek','版主查到的北栈启事']
