@@ -239,7 +239,7 @@
     if(passing(s))s.slip.reply=Q.playerDay();
     else{
      if(s.stage===1){
-      s.greeting=isThanks(id,S.ink[id])?thanks[0]:Q.doorGreetings?.[id]?.(S.tasks)||undefined;
+      s.greeting=isThanks(id,S.ink[id])?thanks[0]:Q.doorGreetings?.[id]?.(S.tasks,s.stamp)||undefined;
       s.answerDay=Q.playerDay()
      }else s.followDay=Q.playerDay();
      s.stage++

@@ -228,15 +228,14 @@
       for(let j=0;j<3;j++)dot(x+dx-8-j*2,y+7-((frame+j*5)%15),1,1,'#a9f1e5');
     }
   }
-  function matArt(c,measured){
+  function matArt(c,measured,pos){
     const {ctx,box,line,poly,pt}=art(c,296,94);
     box(0,0,296,94,'#4b4d86');box(0,0,296,4,'#777aaf');
     for(let i=0;i<550;i++)pt(i*19%296,(i*i+23*i)%94,'#676898');
     for(let i=0;i<50;i++)box(i*6,86,3,2,'#aaa3cb');
     box(68,72,130,2,'#151638');box(68,64,2,14,'#161738');box(197,62,2,16,'#181738');
     for(let i=0;i<13;i++)box(68+i*10,67,1,6,'#292949');
-    const x=measured?68:137;
-    const y=measured?44:25;
+    const [x,y]=pos||(measured?[68,44]:[137,25]);
     box(x+3,y+2,130,27,'#2f3259');poly('#f0b69e',[x,y+5,x+6,y,x+118,y,x+130,y+4,x+130,y+24,x,y+24]);
     box(x+1,y+7,128,5,'#ffdfc0');box(x+20,y,80,26,'#fef5d5');box(x+24,y,50,26,'#3e79a3');
     box(x+77,y,3,26,'#6ca7c0');line(x+99,y+4,x+99,y+19,'#ce9878');
@@ -371,8 +370,15 @@
       </div>
     </section>`;
   }
-  function shelf(s){
-    return `<div class="rod-cards">${s.cards.map(k=>`<span>${stamp(k)} <b>${fish[k].name}</b></span>`).join('')}</div>`;
+  function shelf(s,chosen){
+    const item=k=>stamp(k)+' <b>'+fish[k].name+'</b>';
+    if(chosen===undefined)return '<div class="rod-cards">'+s.cards.map(k=>'<span>'+item(k)+'</span>').join('')+'</div>';
+    return `<div class="rod-cards" role="group" aria-label="翻看识字卡">${s.cards.map(k=>
+      `<button type="button" data-act="rodTurn" data-val="${k}" aria-pressed="${k===chosen}" aria-label="翻到第 ${fish[k].no} 页，${fish[k].name}">${item(k)}</button>`).join('')}</div>`
+  }
+  function cardText(k){
+    const f=fish[k];
+    return '<b>第 '+f.no+' 页　'+f.name+'</b>　'+f.after
   }
   function switches(s){
     const on=S.wall==='rod';
@@ -381,22 +387,24 @@
   }
   function book(){
     const s=state(),k=s.loose.at(-1),f=fish[k];
-    const last=fish[s.cards.at(-1)];
+    const chosen=s.cards.includes(s.page)?s.page:s.cards.at(-1),last=fish[chosen];
     const pending=f?`<div class="rod-note">
       ${stamp(k)}<div><small>识字卡　${f.no} 号　·　${f.name}</small><br><b>${f.word}</b></div></div>
-      <div class="rod-quiz"><span class="rod-grid">鱼</span> ＋ <span class="rod-grid">？</span> ＝ ${f.name[0]}</div>
+      <div class="rod-quiz"><span class="rod-grid">鱼</span> ＋ <span class="rod-grid rod-gap">？</span> ＝ ${f.name[0]}</div>
       <div class="rod-switches">${[2,0,1].map(i=>command('Join',fish[i].right,i,'rod-paper')).join('')}</div>
-      <p id="rodHint" role="status">挑一张，贴在鱼字旁的右边。</p>`:'';
-    const done=last?`<p><b>第 ${last.no} 张　${last.name}</b>　${last.after}</p>
+      <p id="rodHint" role="status">拖进空格，或点一张。</p>`:'';
+    const done=last?`${shelf(s,chosen)}
+      <p class="rod-front" role="status">${cardText(chosen)}</p>
       <div class="rod-reply"><b>小鱼干爸　·　刚刚</b><br>三十三是「鲤」那张的页码！那年每放回一条鱼，她就在本子上添一个字。难怪两年，桶都是空的。</div>
-      ${shelf(s)}${switches(s)}
+      ${switches(s)}
       <small>${s.cards.length===3?'三张并在一处，橘猫也跟着上了屏保。':'换个钓点，还能替这张屏保添条鱼。'}</small>`:'';
     return `<section class="rod-book" aria-label="纸背识字卡">${pending||(!last?'<p>米粒下面有一行小字。「不装进桶里的，才算我的。」</p>':'')}
       ${done}<div class="rod-links">${a('rodPond',last?'回芦桥钓一竿':'去桥下放回一条鱼')}${last?a('rodPost-10','看爸爸的后记'):''}</div></section>`;
   }
   function mat(){
     const s=state();
-    return `<div class="rod-mat"><canvas data-rod-mat width="296" height="94" role="img" aria-label="蓝色鼠标垫上的橡皮和一条黑线"></canvas>
+    return `<div class="rod-mat"><div class="rod-board"><canvas data-rod-mat width="296" height="94" role="img" aria-label="蓝色鼠标垫上的橡皮和一条黑线"></canvas>
+        <span class="rod-eraser${s.measured?' rod-aligned':''}" aria-hidden="true"></span></div>
       <div class="choices">${command('Measure',s.measured?'挪回原处':'拿橡皮比一比')}
       <span>${s.measured?'两头刚刚好。尾巴短过这条线的，小鱼干要送它回河里。':'黑线有多长？'}</span></div></div>`;
   }
@@ -502,10 +510,78 @@
     if($('rodPause'))$('rodPause').textContent=s.pause?'继续游':'暂停游动';
     arm();persist();
   }
+  // 拖远了才算拿起。松在格子外、切出窗口都放回原位，轻点仍走原按钮。
+  function carry(el,begin){
+    Q.dragSurface(el);
+    let moved=false;
+    el.addEventListener('click',e=>{
+      if(moved&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+    },true);
+    el.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      const {clientX:x,clientY:y,pointerId:id}=e,step=begin();
+      moved=false;
+      el.setPointerCapture(id);
+      const move=ev=>{
+        if(ev.pointerId!==id)return;
+        const dx=ev.clientX-x,dy=ev.clientY-y;
+        if(!moved&&Math.max(Math.abs(dx),Math.abs(dy))<5)return;
+        moved=true;
+        return step.drag(dx,dy,ev)
+      };
+      const finish=ev=>{
+        if(ev.pointerId!==id)return;
+        el.onpointermove=el.onpointerup=el.onpointercancel=el.onlostpointercapture=null;
+        const drop=ev.type==='pointerup'&&move(ev);
+        step.putBack();
+        if(drop&&el.isConnected)el.click()
+      };
+      el.onpointermove=move;
+      el.onpointerup=el.onpointercancel=el.onlostpointercapture=finish
+    }
+  }
+  function eraser(c){
+    const handle=c.nextElementSibling,measured=!!state().measured;
+    matArt(c,measured);
+    if(!handle?.classList.contains('rod-eraser'))return;
+    handle.onclick=()=>c.closest('.rod-mat').querySelector('[data-act=rodMeasure]').click();
+    carry(handle,()=>{
+      const {width,height}=c.getBoundingClientRect(),goal=measured?[137,25]:[68,44];
+      return {
+        drag(dx,dy){
+          const x=Math.round((measured?68:137)+dx*296/width);
+          const y=Math.round((measured?44:25)+dy*94/height);
+          const near=Math.abs(x-goal[0])<29&&Math.abs(y-goal[1])<22;
+          matArt(c,false,near?goal:[Math.max(0,Math.min(166,x)),Math.max(0,Math.min(67,y))]);
+          return near
+        },
+        putBack(){matArt(c,measured)}
+      }
+    })
+  }
+  function letters(book){
+    const gap=book.querySelector('.rod-gap');
+    if(!gap)return;
+    for(const piece of book.querySelectorAll('.rod-paper'))carry(piece,()=>({
+      drag(dx,dy,e){
+        const r=gap.getBoundingClientRect();
+        const over=e.clientX>=r.left-5&&e.clientX<=r.right+5&&e.clientY>=r.top-5&&e.clientY<=r.bottom+5;
+        piece.style.translate=dx+'px '+dy+'px';
+        piece.classList.add('rod-held');gap.classList.toggle('rod-over',over);
+        return over
+      },
+      putBack(){
+        piece.style.removeProperty('translate');piece.classList.remove('rod-held');
+        gap.classList.remove('rod-over')
+      }
+    }))
+  }
   function hydrate(el){
     paintFish(el);
     const mat=el.querySelector('canvas[data-rod-mat]');
-    if(mat)matArt(mat,!!state().measured);
+    if(mat)eraser(mat);
+    const page=el.querySelector('.rod-book');
+    if(page)letters(page);
     const box=el.querySelector('.rod-game');
     if(!box)return;
     pond=box;frame=0;phase=state().landed||'idle';
@@ -559,11 +635,20 @@
           $('rodHint').textContent='这一张拼出'+fish[chosen].name+'。把它留给'+fish[chosen].spot+'那条，换一张试试。';
           break;
         }
-        s.cards.push(k);s.loose.pop();
+        s.cards.push(k);s.loose.pop();s.page=k;
         if(S.wall==='rod')wall();
         refresh();
         notify('「'+fish[k].name+'」贴好了。'+['','小鱼干刚刚回了帖。','屏保里可以养两条鱼了。','三张认全，橘猫上船了！'][s.cards.length]);
         return true;
+      }
+      case 'rodTurn':{
+        const k=+val,front=paper.querySelector('.rod-book .rod-front');
+        if(!front||S.guest||!s.cards.includes(k))return true;
+        s.page=k;
+        for(const tab of paper.querySelectorAll('.rod-cards [data-act=rodTurn]'))tab.setAttribute('aria-pressed',+tab.dataset.val===k);
+        front.innerHTML=cardText(k);
+        front.scrollIntoView({block:'nearest'});
+        break
       }
       case 'rodShow':showSaver();break;
       case 'rodWall':{

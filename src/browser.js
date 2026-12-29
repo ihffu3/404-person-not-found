@@ -301,6 +301,11 @@ function render(target=false,locateAnchor=true){
  window.QCWorld?.readPage?.(paper,v);
  window.QCWorld?.yearsPage?.(paper,v);
  window.QCWorld?.casePage?.(paper,v);
+ // 游客看到的楼层较短。先去掉校对席控件，避免刷新时按另一种高度定位。
+ if(S.guest){
+  for(const item of paper.querySelectorAll('[data-go=release],[data-go=mailbox],[data-go=sub],[data-go=relay],[data-go=camera],[data-act=clip],[data-act=member],[data-act=original],[data-act=relay],[data-act=match],[data-act=wrongAvatar]'))item.remove();
+ }
+ if(S.guest&&S.ending.startsWith('x'))for(const link of paper.querySelectorAll('[data-go=topic]'))link.remove();
  paper.scrollTop=v.top||0;
  if(target&&v.anchor&&locateAnchor){
   const el=document.getElementById('r-'+v.anchor);
@@ -325,10 +330,6 @@ function render(target=false,locateAnchor=true){
   }
  }
  if(target&&!S.hidden&&document.activeElement!==$('query'))paper.focus({preventScroll:true});
- if(S.guest){
-  for(const item of paper.querySelectorAll('[data-go=release],[data-go=mailbox],[data-go=sub],[data-go=relay],[data-go=camera],[data-act=clip],[data-act=member],[data-act=original],[data-act=relay],[data-act=match],[data-act=wrongAvatar]'))item.remove();
- }
- if(S.guest&&S.ending.startsWith('x'))for(const link of paper.querySelectorAll('[data-go=topic]'))link.remove();
  if(!cacheResults.length&&v.id==='search'&&v.q&&!v.emptySeen&&!paper.querySelector('.station-links,.den-way [data-go]')){v.emptySeen=true;S.loops+=2;badge()}
  plug('after',v);
  if(target&&locateAnchor)Q.revealPlay?.(v);

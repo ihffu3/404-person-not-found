@@ -160,7 +160,7 @@ class Player:
     def group_press(self):
         self.cmd('fold')
         assert not self.active('fold')
-        self.evidence('reprint','source')
+        assert self.p.is_visible('.proof-words') and not self.p.is_visible('.inq-deck')
         self.cmd('inqSlide')
         for item in ['0:reprint','1:unknown','2:other']:self.cmd('inqSort',item)
         self.cmd('inqCheck')

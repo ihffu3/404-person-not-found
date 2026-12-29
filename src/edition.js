@@ -2,9 +2,11 @@
 (() => {
  'use strict';
  // 游客版只取公开决定。换信封、阅读私信或重看另一支片尾都不能改变报样。
+ // 报亭和已存片尾使用交班时印出的原件，不随当前存档的公开选择改变。
+ Q.correctionLines=Object.freeze(['原启事寻找的是拍摄者。','本报原图注所称','“疑似失踪”缺乏依据，','现撤回图注，向当事人致歉。']);
  Q.publicEdition=(stamped=false)=>{
   const s=S.story,kind=stamped?s.public:S.ending[0];
-  if(kind==='c')return ['勘误 · 北栈旧闻','原启事寻找的是拍摄者。本报原图注所称“疑似失踪”缺乏依据，现撤回图注，向当事人致歉。','栖川晚报　·　原刊 2011.08.16　B4-0816-07'];
+  if(kind==='c')return ['勘误 · 北栈旧闻',Q.correctionLines.join(''),'栖川晚报　·　原刊 2011.08.16　B4-0816-07'];
   if(kind==='x')return ['这页已经撤下','专题停止收录。旧网摘仍由原站保管。','栖川晚报　·　8 月 18 日读者版改登《江上天气》'];
   if(s.caption==='edit')return ['北栈停航当日，候船室外','暂不附图。','栖川晚报　·　纪念图栏'];
   if(s.caption==='wait'||s.heldDraft)return ['纪念图栏',s.caption==='wait'?'今日图说暂缓刊登。':'本栏暂未刊登。','栖川晚报　·　读者版'];

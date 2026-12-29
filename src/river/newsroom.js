@@ -84,13 +84,12 @@
    r(x+1,116,160,2,'#ba733d36');r(x+1,118,160,1,'#fff3b390')
   }
   const head=old?'#933d2c':carmine,body=old?'#624337':ink;
-  label('栖 川 晚 报',x+81,40,17,head);
-  r(x+9,52,144,2,head);r(x+9,55,144,1,head);
-  label(reprint?'2024.08.16 · 重印':Q.issueDay.replaceAll('-','.')+' · 刊',x+81,66,12,body);
-  label('勘 误',x+81,86,17,head);
-  r(x+13,85,36,1,head);r(x+113,85,36,1,head);
-  const rows=Q.publicEdition()[1].replace(/所称(?=“)/u,'所称\n').match(/[^，。\n]+[，。]?/gu);
-  rows.forEach((s,i)=>label(s,x+81,101+12*i,12,body));
+  label('栖 川 晚 报',x+81,36,17,head);
+  r(x+9,47,144,2,head);r(x+9,50,144,1,head);
+  label(reprint?'2024.08.16 · 重印':Q.issueDay.replaceAll('-','.')+' · 刊',x+81,60,12,body);
+  label('勘 误',x+81,78,17,head);
+  r(x+13,78,36,1,head);r(x+113,78,36,1,head);
+  Q.correctionLines.forEach((s,i)=>label(s,x+81,97+17*i,11,body));
   r(x+16,159,130,1,old?'#98674c':'#aa6753');
   label('B4-0816-07',x+81,168,10,body);
   for(const u of [x+4,x+147])for(const y of [25,171]){
@@ -105,7 +104,7 @@
    }
   }
  }
- function paintGlass(ctx,early,card,pos){
+ function paintGlass(ctx,early,card,pos,film=false){
   const g=W.ink(ctx,77),{r,p,line,panel,poly,rand,grad,windowBox}=g;
   r(0,0,432,218,ink);
   panel(3,3,426,197,teal,'#8cc391','#112e44');
@@ -121,8 +120,9 @@
    p(x+5,y+4,ink)
   }
   if(early){
-   glassNotice(g,135,false,false);
-   morningGlass(g,card)
+   // 近景留出右边的小画。片尾还没有钉画，两张报纸可在取景框内并排摊开。
+   glassNotice(g,film?196:135,false,false);
+   if(!film)morningGlass(g,card)
   }else{
    glassNotice(g,237,true,false);
    windowBox(12,12,408,178,()=>eveningGlass(g,pos))
@@ -141,7 +141,7 @@
   for(const x of [5,423])for(const y of [15,184]){
    r(x,y,4,4,ink);r(x+1,y,3,3,'#b7baa0');r(x+1,y+1,2,1,ink)
   }
-  if(early)morningFront(g,card,pos);
+  if(early)morningFront(g,card,pos,film);
   else if(pos>.58)pointAt(g,393,104,Math.min(1,(pos-.58)/.42),false)
  }
  // 梧桐叶在外层玻璃上；推开后仍能透过两片玻璃看清后层胶带的裂口。
@@ -273,9 +273,10 @@
   line(14,91,29,177,'#392a4759',4);
   c.restore()
  }
- function foldedNews(g,u){
+ function foldedNews(g,u,film){
   const {c,r,p,line,poly,panel,label}=g;
-  const x=18+Math.round(5*u),y=148-Math.round(43*u),w=99+Math.round(145*u),h=47+Math.round(49*u);
+  const x=18+Math.round((film?2:-5)*u),y=148-Math.round(43*u);
+  const w=99+Math.round((film?67:17)*u),h=47+Math.round(49*u);
   // 半张纸先压在盒里，折线两旁露出磨白的纸纤维。红字和校对符号都在原题之外。
   panel(x+3,y+6,w,h,'#a46748','#9c5e3a',ink);panel(x,y,w,h,'#f6d799',cream,'#805343');
   r(x+2,y+2,w-4,h-4,'#eac184');
@@ -289,18 +290,18 @@
   const center=x+w/2;
   g.windowBox(x+2,y+2,w-4,h-4,()=>{
    r(x+7,y+6,w-14,h-13,'#f4d9a1');
-   label('2011.08.16',x+48,y+18,13,ink);
-   label('B4',x+w-29,y+18,15,ink);
+   label('2011.08.16',x+42,y+18,film?13:11,ink);
+   label('B4',x+w-21,y+18,film?15:13,ink);
    r(x+9,y+28,w-18,1,carmine);
-   const k=Math.round(center-78);
-   for(const [i,word] of [...P.source.title].entries())label(word,k+i*26,y+47,22,ink);
-   for(const fold of [k+35,k+113]){
+   const step=film?21:15,k=Math.round(center-3*step);
+   for(const [i,word] of [...P.source.title].entries())label(word,k+i*step,y+46,film?20:15,ink);
+   for(const fold of [k+Math.round(step*1.5),k+Math.round(step*4.5)]){
     r(fold,y+1,2,h-2,'#ad865d65');r(fold+2,y+1,2,h-2,'#fffadc91');
     for(let i=0;i<13;i++)p(fold+1+i%3,y+i*7,'#fffdde')
    }
-   for(let i=0;i<3;i++)r(x+75,y+65+i*7,w-88-i%2*22,2,'#9a674c');
+   for(let i=0;i<3;i++)r(x+52,y+65+i*7,w-66-i%2*17,2,'#9a674c');
    if(u<.72)return;
-   c.save();c.translate(k+12,y+59);c.rotate(-.12);
+   c.save();c.translate(k+10,y+59);c.rotate(-.12);
    const s=(a,b,m,n)=>line(a,b,m,n,'#b42c27',2);
    s(-6,3,0,-4);s(-1,-4,5,3);
    s(-15,11,-4,10);s(-9,5,-9,27);s(-9,27,-13,24);s(-14,21,-3,15);
@@ -310,7 +311,7 @@
   poly('#c78954',x+w-17,y+h,x+w-1,y+h-15,x+w-2,y+h);
   poly('#fff3c2',x+w-17,y+h,x+w-2,y+h-14,x+w-17,y+h-14)
  }
- function morningFront(g,card,pos){
+ function morningFront(g,card,pos,film){
   const {r,c,oval,line,panel,poly}=g,child=Math.max(0,pos-1);
   const open=pos>1?Math.max(0,1-child*2.2):pos;
   // 磨掉漆的铰链、镜圈和弯脚；压住旧剪报的那根镜腿随纸抬起。
@@ -331,7 +332,7 @@
    })
   }
   line(64,106,73,106,ink,4);line(65,106,73,106,peach);
-  foldedNews(g,open);
+  foldedNews(g,open,film);
   if(open<.32){
    const y=185-open*185;
    line(117,109,125,151,ink,4);line(124,151,73,y,ink,5);line(124,151,73,y,'#d39960',2);
@@ -352,7 +353,7 @@
   ctx.fillStyle=ink;ctx.fillRect(0,0,480,270);
   // 片尾让出下方字幕。存档册的字在画框外，可以看见完整的报头。
   ctx.translate(-1,W.current()===W.maps.finale?-63:-13);ctx.scale(1.3,1.3);
-  paintGlass(ctx,true,null,open*open*(3-2*open));
+  paintGlass(ctx,true,null,open*open*(3-2*open),true);
   ctx.restore()
  };
  function closePaper(actions){

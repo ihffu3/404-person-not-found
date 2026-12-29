@@ -139,6 +139,11 @@ function saveLastFloor(el){
 }
 function follow(btn,other){
  const target=btn.dataset.go;
+ if(btn.dataset.latest){
+  const latest=Q.endingReply(target);
+  if(latest?.id===btn.dataset.latest&&pageAllowed(P[target])&&pageAllowed(latest))
+   return go(target,{anchor:latest.id,all:true},other);
+ }
  if(Q.followMemberCard?.(btn,other))return;
  if(target==='ponyBoard'&&btn.hasAttribute('data-pony-invite')&&Q.ponyInvite?.(other))return;
  if((target==='labSheet'||target==='labPress')&&Q.labRoute?.follow?.(btn,other))return;

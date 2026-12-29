@@ -42,7 +42,16 @@
 .web .rod-game[data-phase="bite"] .rod-go {background:#ff987d}
 .web .rod-game[data-phase="sent"] .rod-say {color:#006258}
 .web .rod-mat {max-width:592px; margin:.7em auto}
-.web .rod-mat canvas {width:100%; height:auto; image-rendering:pixelated; border:3px solid #312d54}
+.web .rod-board {position:relative; border:3px solid #312d54}
+.web .rod-mat canvas {display:block; width:100%; height:auto; image-rendering:pixelated}
+.web .rod-board .rod-eraser {
+  position:absolute; left:46.28%; top:26.6%; width:43.92%; height:28.73%;
+}
+.web .rod-board .rod-eraser.rod-aligned {left:22.97%;top:46.81%}
+.web .rod-board .rod-eraser,.web .rod-book .rod-paper {touch-action:none;user-select:none;cursor:grab}
+.web .rod-book .rod-paper.rod-held {position:relative; z-index:2; box-shadow:3px 4px #39253955; cursor:grabbing}
+.web .rod-board .rod-eraser:active {cursor:grabbing}
+.rod-grid.rod-over {outline:3px solid #2f775e; background-color:#ffeb94; color:#947546}
 .web .rod-book,.web .rod-follow {
   position:relative; border:1px solid #cfb693; padding:.9em 1em; margin:.85em 0;
   background:repeating-linear-gradient(0deg,#faf4d6 0 calc(1.85em - 1px),#d4dac2 0 1.85em);
@@ -51,9 +60,10 @@
 .web .rod-book .rod-note {display:flex; gap:.85em; flex-wrap:wrap; align-items:center}
 .web .rod-book .rod-note canvas {width:5.25em; height:auto; image-rendering:pixelated}
 .web .rod-book small {color:#536252}
+.web .rod-book {container-type:inline-size}
 .web .rod-book .rod-quiz {
   display:flex; gap:.36em; flex-wrap:wrap; align-items:center; margin:.38em 0;
-  font:600 1.45em/1.3 KaiTi,STKaiti,serif
+  font:600 1.45em/1.3 KaiTi,STKaiti,serif; font-size:min(1.45em,max(18px,10cqi))
 }
 .rod-grid {
   display:inline-grid; place-items:center; width:1.7em; height:1.7em; font-size:1.4em;
@@ -65,14 +75,29 @@
   background:#fffdf6; border-color:#917551; box-shadow:inset 0 -2px #e0cfaa,1px 2px #5c3c1f55;
   font:700 1.3em/1.25 KaiTi,STKaiti,serif; padding:.35em .65em
 }
+.web .rod-book .rod-switches:has(.rod-paper) {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:min(.5em,3cqi); max-width:14em
+}
+.web .rod-book .rod-paper {font-size:min(1.3em,16cqi); min-width:0; min-height:44px; padding-inline:.1em}
 .web .rod-book .rod-reply {border-left:3px solid #318565; background:#fffdf7d9; padding:.6em .8em}
 .web .rod-book .rod-reply b,.web .rod-follow b {color:#1b644e}
 .web .rod-book .rod-links,.web .rod-follow .jump {color:#21604f}
 .web .rod-book .rod-links .jump {color:inherit}
 .rod-cards>span {display:inline-flex; align-items:center; gap:.38em; color:#302651; background:#fffefa; border:1px dashed #887265; padding:.28em .55em}
+.web .rod-cards button {
+  display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.36em;
+  background:#fffefa; color:#302651; border:1px dashed #887265; min-height:44px; padding:.32em .55em
+}
+.web .rod-cards button[aria-pressed=true] {border:2px solid #8c5020; background:#ffe498; color:#38261e}
+.web .rod-cards button:focus-visible {outline:3px solid #314594}
 .rod-cards canvas {width:2.6em; height:auto; image-rendering:pixelated}
 .rod-options {margin-block:.8em; border-block:1px dashed #9c90b5; padding:.6em 0}
 .rod-options small {color:#50506c}
+@container (max-width:19em) {
+  .rod-book .rod-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3cqi}
+  .web .rod-book .rod-cards button {min-width:0; font-size:min(1em,10cqi); padding:.27em .08em; flex-direction:column}
+  .rod-book .rod-cards canvas {max-width:100%}
+}
 @container (max-width:26em) {
   .web .rod-game .rod-key {padding:.42em .5em}
   .web .rod-game .rod-places {gap:.22em; padding:.35em}

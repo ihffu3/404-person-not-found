@@ -70,7 +70,8 @@ def answers(t):
     a,l=t.cmd,t.link
     t.find("转载","剪报排了一桌")
     neutral(t,'ringSource/source','ringSource/reprint')
-    l('reprint');l('source');l('copies');a('fold');t.evidence('source','reprint')
+    l('reprint');l('source');l('copies');a('fold')
+    assert t.p.is_visible('.proof-words') and not t.active('fold')
     a('inqSlide');neutral(t,'inqSort/0:other','inqSort/0:reprint')
     a('close');t.url('bbs.qc/lost/3716');t.url('bbs.qc/sub')
     a('original','sub');neutral(t,'inqCard/photo','inqCard/seek')

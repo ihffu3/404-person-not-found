@@ -23,6 +23,8 @@
    if(m.site!==p.id||m===p||m.hideList||!pageAllowed(m))continue;
    const person=Q.people[m.author];
    const home=person?.id===m.id?person:null, rows=m.rows.filter(pageAllowed);
+   const receipt=p.id==='forum'&&Q.endingReply(m.id);
+   if(receipt&&pageAllowed(receipt))rows.push(receipt);
    const last=rows[rows.length-1]||m, date=m.at.slice(0,10);
    list.push({p:m,home,rows,last,date,top:sticky.has(m.id)});
   }
@@ -57,7 +59,8 @@
  function row(id,x,mode,i){
   const {p:m,home,rows,last,date,top}=x;
   const title=esc(m.title),author=esc(m.author),by=esc(last.author),ico=icon(home?.ico||Q.people[m.author]?.ico||iconsBySite[id]);
-  const lastLink=last===m?'':entry(last.id,`<time>${last.at.slice(0,10)}</time><span>${by} ›</span>`,'g-recent','aria-label="直达最后一楼，'+by+'，'+last.at+'"');
+  const anchor=last.endReply?' data-latest="'+last.id+'"':'';
+  const lastLink=last===m?'':entry(last.endReply?m.id:last.id,`<time>${last.at.slice(0,10)}</time><span>${by} ›</span>`,'g-recent','aria-label="直达最后一楼，'+by+'，'+last.at+'"'+anchor);
   const newMark=!S.guest&&hasRead(m.id)?'<span class="g-eye">看过</span>':'';
   switch(id){
    case 'forum': return `<div class="g-row">

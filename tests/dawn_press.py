@@ -31,7 +31,7 @@ def cuttings(t):
     assert p.locator('.proof-spread [data-act=ringSource]').all_text_contents() == ['B4-0816-07']*2
     assert p.locator('.proof-scrap').count() == 3
     t.enter('fold')
-    t.evidence('source', 'reprint')
+    assert p.is_visible('.proof-words') and not p.is_visible('.inq-deck')
     fit(p, '#inside')
     pair = p.locator('.proof-pair')
     assert pair.locator('header time').all_inner_texts() == ['06:30','08:25']

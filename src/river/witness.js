@@ -10,7 +10,7 @@
  const available=()=>['claim-1','errata'].filter(has);
  const chosen=()=>available().includes(f().compareId)?f().compareId:available().includes(current())?current():available()[0];
  function signed(id){
-  const r=R[id],title=views[id];
+  const r=R[id],title=r.renew?'3716 · 续挂回执':views[id];
   const holes=[...r.member].map(x=>`<i style="--hole:${+x}">${x}</i>`).join('');
   return `<div class="rvRegistry"><div><small>${title}　<time>${esc(r.at.replaceAll('-','.'))}</time></small>
     <b class="rvCardName">${esc(r.author)}${id==='seek'&&!Q.knowsDoor()?'　'+a('missing','她的旧小屋 ↗'):''}</b><div>${esc(r.text)}</div></div>
@@ -62,13 +62,16 @@
   if(S.guest||practice||!R[id]?.member)return;
   const r=R[id],c=S.clues;
   readCard(id);
+  const receipt=r.renew&&r.page==='seek';
   let next;
   if(c.number)next=`<p>已核　${esc(Q.relaySource())}</p>${matchLink('对照两处署名原文')}${a('relay','看代转单 ↗')}`;
   else if(multiple())next=matchLink('看原文，核对署名')+a('relay','回代转单 ↗');
   else if(c.memberSeek)next=a('claim-1','去看取片留言原帖 ↗','primary')+a('errata','或看勘误第 42 条来函 ↗');
+  else if(receipt&&!locked())next=Q.parcelButton({action:'member',value:'seek',label:'翻首帖会员卡'});
   else next=a('seek',Q.hasPostNumber()?'去看 3716 原楼 ↗':'去看北栈失物帖 ↗','primary');
-  const card=owns(views,id)?signed(id):`<div class="idcard"><b>${esc(r.author)}</b>　<kbd>№ ${esc(r.member)}</kbd><p>${esc(r.at)}</p></div>`;
-  modal('旧站会员卡',`<section class="rvReader">${card}${c.number||multiple()?'':'<p>版主重楼　“我翻了署名索引，另一处也有这个名字。”</p>'}<div class="choices">${next}</div></section>`);
+  const note=receipt?(c.memberSeek?'首帖的署名已经夹好了。再翻翻这座楼以外的。':'这张记的是续挂。她发启事时的落款，在首帖上。'):'我翻了署名索引，另一处也有这个名字。';
+  const card=receipt||owns(views,id)?signed(id):`<div class="idcard"><b>${esc(r.author)}</b>　<kbd>№ ${esc(r.member)}</kbd><p>${esc(r.at)}</p></div>`;
+  modal('旧站会员卡',`<section class="rvReader">${card}${c.number||multiple()?'':'<p>版主重楼　“'+note+'”</p>'}<div class="choices">${next}</div></section>`);
   setDutyNote();persist()
  };
  const matchLink=text=>`<button type="button" class="primary" data-act="match">${text}</button>`;

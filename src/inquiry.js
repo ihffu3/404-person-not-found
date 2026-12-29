@@ -74,13 +74,12 @@
   }
  }
  const flagText=(v)=>'aria-pressed="'+!!v+'"';
- const held=id=>S.clips.some(c=>c.id===id);
  function card(id,k,s){
   const [name,body,footer]=cardData(id,k);
   const when={sub:'寄出',print:'剪存',seek:'首发'}[id];
   const title=original(id)?(Q.foldHead()?'八字题签折在背面':'「'+titles[id]+'」'):'';
   return `<button type="button" class="inq-card" data-act="inqCard" data-val="${id}" ${flagText(s.cards.includes(id))}>
-    <strong>${esc(name)}</strong><time>${when?when+'　':''}${R[id].at}${held(id)?' · 已摘录':''}</time>
+    <strong>${esc(name)}</strong><time>${when?when+'　':''}${R[id].at}</time>
     <span>${esc(body)}</span>${title?'<small>'+title+'</small>':''}<small>${esc(footer)}</small></button>`
  }
  function cards(k,s){
@@ -162,7 +161,8 @@
   const status=ready?saved?.cards?.length===2?'已夹两张。':compact?'':'可比对两份原文':
    next.length===2?compact?'':'点报头查原页':compact?'还差一份原页。':'另一张报头还没翻过';
   const label=next[0]==='source'?'查 06:30 晚报 B4 原刊 ↗':'查 08:25 港口快讯 ↗';
-  const open=ready?b('fold',saved?.open?'接着分剪报':'摊开两张纸','','primary'):
+  const labelPair=saved?.open&&saved.slid?'接着分剪报':saved&&!saved.open&&!saved.mark?'接着选纸':'并排看图注';
+  const open=ready?b('fold',labelPair,'','primary'):
     !next.length||!atDesk()?'':compact?b('readCutting',label,next[0],'primary'):a(next[0],label,'primary');
   return `<section class="proof-desk">${deskDate}
     <div class="paperStack proof-spread${saved?.mark?' match-'+esc(saved.mark):''}">
@@ -175,8 +175,15 @@
  };
  Q.sortClippings=(key,v)=>{
   if(S.guest||Q.practicing?.()||S.ending||S.clues.fold)return;
+  // 已经找齐原页，摊开的是刚才那两份。主动返回选纸时，沿用手里的摆法。
+  if(key==='fold'&&!can('press'))return;
+  const previous=S.tasks.inquiry?.press;
   const s=state('press');
-  if(key!=='fold'){
+  if(key==='fold'){
+   if(!previous||(s.mark&&!s.open&&picked(s.cards,['source','reprint']))){
+    s.cards=['source','reprint'];s.open=true
+   }
+  }else{
    if(!['source','reprint'].includes(v))return;
    s.cards=['source','reprint'];
    s.mark=key==='typo'?'typo':'number';
@@ -527,7 +534,7 @@
   const content=kind==='sort'?sort(s):kind==='time'?timeline(k,s):(kind==='original'?excerpts(k):'')+cards(k,s);
   const note=kind==='time'?'3716 原件已核。可以先带走副本。':'';
   const exits=kind==='time'?b('inqSkipTime',S.clues.proof?'回七格校样':'先核七格印样','','jump')+
-    (!received('request')&&!S.clues.consent?a('relay','先给楼主写信 ↗'):''):s.open?b('inqPrevious','‹ 重看凭据','','jump'):'';
+    (!received('request')&&!S.clues.consent?a('relay','先给楼主写信 ↗'):''):s.open?b('inqPrevious','‹ 另选两张纸','','jump'):'';
   modal(kind==='time'?'题名沿革　/　3716':headers[k],`<section class="inq" data-file="${k}" data-step="${kind}">${content}
    <div class="inq-response">
     ${note?'<p class="inq-note">'+note+'</p>':''}
@@ -831,7 +838,7 @@
    s.help=Math.min(s.help+1,3);tell(s.help+' / 3　'+hints[kind][s.help-1]);persist();return true
   }
   if(action==='inqCheck'){finish(k,s);return true}
-  if(action==='inqPrevious'&&kind==='sort'){s.open=false;s.help=0;delete s.trace;draw(k);return true}
+  if(action==='inqPrevious'&&kind==='sort'){s.open=false;s.help=0;delete s.mark;delete s.trace;draw(k);return true}
   if(action==='inqReset'){
    if(kind==='sort'){s.paths=['','',''];s.strip=0;delete s.trace}else if(kind==='time')s.line=[];
    else{s.cards=[];delete s.mark}

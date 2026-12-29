@@ -191,10 +191,13 @@ def clippings(t):
     t.key('.proof-source [data-go=copies]','Enter')
     t.route('copies')
     assert p.is_visible('.proof-spread.match-number')
-    assert '摊开两张纸' in tray.inner_text() and '08:25' not in tray.inner_text()
+    assert '并排看图注' in tray.inner_text() and '08:25' not in tray.inner_text()
     assert not t.active('fold')
     t.enter('fold')
+    assert p.is_visible('.proof-words') and not t.active('fold')
+    t.enter('inqPrevious')
     assert p.is_visible('.inq[data-step=press]') and not t.active('fold')
+    assert p.locator('.inq-card[aria-pressed=true]').count()==2
     t.cmd('inqCheck')
     assert p.is_visible('.proof-pair') and not t.active('fold')
     fits(p,'#inside','.proof-pair')
@@ -230,9 +233,9 @@ def narrow(t):
     t.route('reprint')
     p.locator('.proof-source [data-go=copies]').tap()
     t.route('copies')
-    assert button.evaluate(visible) and '摊开两张纸' in button.inner_text()
+    assert button.evaluate(visible) and '并排看图注' in button.inner_text()
     button.tap()
-    assert p.is_visible('.inq[data-step=press]') and not t.active('fold')
+    assert p.is_visible('.proof-words') and not t.active('fold')
 
 
 def signature(t):

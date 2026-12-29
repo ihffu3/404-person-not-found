@@ -425,7 +425,7 @@
   edge.hidden=!saved;
   if(edge.innerHTML!==saved)edge.innerHTML=saved
  };
- Q.journalSummary=(view)=>{
+ Q.journalSummary=(view,early)=>{
   // 路过一条支线允许打开街坊图，不把这次访问当成接下了任务。
   Q.weaveTab?.();
   const readOnly=!!view.act&&!view.key,book=$('jobList'),count=$('sideCount'),all=$('fullBook');
@@ -459,7 +459,8 @@
   if(book.innerHTML!==html)book.innerHTML=html;
   count.textContent=list.length?(pending?pending+' 未完':'有回赠')+' · 共 '+list.length:'尚未发现';
   const key=$('logKey'),short=$('taskShort');
-  key.title=title+'　'+view.label+(pending?'　支线未完 '+pending:'');
+  key.toggleAttribute('data-both',early);
+  key.title=title+'　'+view.label+(early?'　向晚的委托和站方代转':'')+(pending?'　支线未完 '+pending:'');
   key.setAttribute('aria-label','任务本，'+key.title);
   const asking=view.act==='jobRoute';
   short.textContent=readOnly?'':asking?view.note.replace(/<[^>]+>/g,''):view.label;

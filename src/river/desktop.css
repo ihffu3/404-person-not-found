@@ -53,7 +53,7 @@ body.rvModern .rvPast{padding:6px 13px;font-size:1em}
 .rvPrefs button{justify-self:start}
 #drawer :is(#rvMode,#rvNew)[hidden]{display:none}
 #drawer #rvNew{border-bottom:1px solid #b3abca}
-body.rvBeforeSlip:not(.rvFullDesk) #status #logKey{display:none}
+body.rvBeforeSlip:not(.rvFullDesk) #status #logKey:not([data-both]){display:none}
 body.rvBeginning:not(.rvFullDesk) #tray #mailKey{display:none}
 body.rvStillPage #memo,body.rvStillPage #taskDock,body.rvStillPage #status :is(#light,#jobBadge,#where),body:has(.parcel-response) #memo,body:has(.parcel-response) #taskDock{display:none!important}
 body.rvStillPage .desk{justify-content:center}

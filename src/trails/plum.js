@@ -151,7 +151,11 @@
     for(const d of [[28,96,43,80],[43,80,65,80],[65,80,48,96],[65,80,77,96],[28,96,48,96],[43,80,48,96]])line(...d,'#52d5db',2);
     box(38,77,10,3,dark);line(63,72,66,80,dark,2);box(61,72,9,2,white);
     box(89,91,3,16,'#e99952');box(90,83,1,9,white);box(86,82,9,2,white);
-    box(82,43,23,17,dark);box(83,44,21,15,white);box(84,45,19,13,'#195b98');text('34',93,56,11,white);
+    box(82,43,23,17,dark);box(83,44,21,15,white);box(84,45,19,13,'#195b98');
+    // 蓝瓷牌上的 34 用整格笔画，三的左边要留得出两道缺口。
+    for(const y of [47,54])box(86,y,6,2,white);
+    box(90,48,2,7,white);box(87,51,4,1,white);
+    box(95,47,2,6,white);box(96,51,6,2,white);box(99,47,2,9,white);
     // 二，修伞铺和倒挂的伞骨。
     box(119,31,93,18,'#803650');text('换 骨  配 柄',165,45,12,white);
     box(123,54,84,52,'#e09667');box(123,96,84,10,'#995456');
@@ -185,6 +189,16 @@
         if(n%2)box(tx-1,ty+2,2,2,'#ffe16f');
       }
     }
+    // 桂花树下晾着小满杯的围裙。下摆拂过门头，杯章仍露在柜台上。
+    wire(239,22,302,18,9,dark);
+    line(274,36,278,27,white,2);line(285,35,282,27,white,2);
+    box(277,25,7,3,'#904340');box(278,24,3,4,peach);
+    poly(dark,[272,33,287,33,287,41,296,58,269,61,272,41]);
+    poly(white,[273,34,286,34,286,42,294,57,271,59,273,42]);
+    box(273,36,13,2,'#4b8594');box(273,41,14,2,'#cf794d');
+    line(287,42,295,39,white,2);line(272,42,264,45,white,2);
+    box(277,47,9,7,'#30638d');box(277,47,9,2,'#72aeb5');
+    line(272,56,292,55,'#4b8594',2);box(289,52,2,3,'#eec186');
     for(let i=0;i<14;i++)box(252+(i*31)%72,111+(i*23)%20,2,1,white);
     for(let x of [22,151,284]){box(x,126,16,2,'#512f47');pt(x+13,129,peach)}
     if(mark>=0){
@@ -238,7 +252,7 @@
   const shops=[
     '路口第一间。牌子已经挂好，蓝底白字 34。打气筒底下垫着一块旧内胎。',
     '中间这家有一把红伞。师傅拿小锤子敲的是伞柄，木框上还空着两颗钉眼。',
-    '桂花树旁的一间，围裙遮住了半幅招牌。柜台上有只印出来的杯子，右沿缺一口。'
+    '桂花树下，蓝口袋的围裙挡着招牌。柜台上印了一只杯子，右沿缺一口。'
   ];
   const ads=[
     ['修补改装','铜伞骨按根换。街口红伞铺，早七时开门。断了两截的伞柄请一并拿来。','这是敲伞骨的活儿，收的是伞，柜上没有杯子。'],
@@ -282,12 +296,12 @@
       <div class="choices">${s.read?'<span class="plumOK">✓ 记下街名</span>':''}${a('plummenu','对照菜单')}${a('plumwalk','沿街看照片')}${a('plumcard','去补门牌')}</div>
     </div>`;
   }
-  function panorama(s){
-    return `<section class="plumPhoto">
-      <div class="plumStrip"><canvas width="330" height="136" data-plum-art="street" role="img" aria-label="三间铺面从路口向江边排开，左边挂着蓝门牌。点每一间可读正面细节。"></canvas>
+  function panorama(s,zoom=false){
+    return `<section class="${zoom?'plumZoom':'plumPhoto'}">
+      <div class="plumStrip"><canvas width="330" height="136" data-plum-art="street" role="img" aria-label="三间铺面从路口向江边排开，左边挂着蓝门牌${zoom?'三十四，右边两家尚未挂牌':''}。点每一间可读正面细节。"></canvas>
         <div class="plumStores">${['路口','红伞','树下'].map((name,i)=>push('plumshop',name,i,s.shop===i)).join('')}</div></div>
       <div class="plumCaption" role="status">${s.shop<0?'点照片里的铺子，圈住印有菜单上那枚杯章的一间。':shops[s.shop]}</div>
-      <div class="choices">${b('plumzoom','放大街景')}${a('plumcard','去资料室补门牌')}</div>
+      ${zoom?'':'<div class="choices">'+b('plumzoom','放大街景')+a('plumcard','去资料室补门牌')+'</div>'}
     </section>`;
   }
   function sign(s){
@@ -319,7 +333,7 @@
   function nextLetter(s){
     const date=replay()?'2023.08.18':'8 月 18 日';
     if(s.next)return a('plumreply',date+' · 重读次晨回信');
-    return s.done&&!S.guest?b('plumnext','翻到 '+date+' · 次晨回信','','primary'):'';
+    return s.done&&!S.guest?b('plumnext',replay()?date+' · 次晨回信':'18 日次晨回信夹页（不会交班）','','primary'):'';
   }
   function report(s){
     const notes=[s.menu?'菜单背面':'翻菜单',s.read?'小广告':'找招工',s.shop>=0?['路口','红伞','树下'][s.shop]:'圈店面'];
@@ -383,14 +397,26 @@
       if(!key.startsWith('plum'))return false;
       const s=state(),n=+val,ok=Number.isInteger(n)&&n>=0&&n<=2;
       if(key==='plumzoom'){
-        modal('铁皮卷尺旁的底片　／　挂牌前一天','<div class="plumZoom"><canvas data-plum-art="street" width="330" height="136" role="img" aria-label="靠路口的门牌是三十四，右边两家尚未挂牌。"></canvas><p>'+(shops[s.shop]||'从左往右，补胎、修伞、桂花树下一间小铺。')+'</p></div>','big');
+        modal('铁皮卷尺旁的底片　／　挂牌前一天',panorama(s,true),'big');
         return true;
       }
       s.error='';
       switch(key){
         case 'plumturn':s.back=!s.back;if(s.back)s.menu=true;break;
         case 'plumcolumn':if(ok){s.ad=n;if(n===1)s.read=true}break;
-        case 'plumshop':if(ok)s.shop=n;break;
+        case 'plumshop':
+          if(!ok)return true;
+          s.shop=n;
+          if(dlg.open&&ins.querySelector('.plumZoom')){
+            for(const strip of document.querySelectorAll('.plumStrip')){
+              paintStreet(strip.querySelector('canvas'),n);
+              for(const button of strip.querySelectorAll('[data-act=plumshop]'))
+                button.setAttribute('aria-pressed',+button.dataset.val===n);
+              strip.nextElementSibling.textContent=shops[n]
+            }
+            persist();return true
+          }
+          break;
         case 'plumroad':if(ok&&!s.done&&!S.guest)s.road=n;break;
         case 'plumstep':if(!s.done&&!S.guest&&Math.abs(n)===1)s.n=(s.n+n+nums.length)%nums.length;break;
         case 'plumsave':

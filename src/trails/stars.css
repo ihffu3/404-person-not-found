@@ -33,3 +33,11 @@
 .web .sht-past .jump,.web .sht-tail .jump{color:#a1fff0}
 @container (max-width:34em){.sht-numbers{grid-template-columns:repeat(6,minmax(0,1fr))}.sht-key{padding:.24em .38em}.sht-stars button span{left:70%;top:50%}}
 @container (max-width:19em){.sht-numbers{grid-template-columns:repeat(4,minmax(0,1fr))}.sht-stars button span{display:none}}
+
+#sky[data-sht-wall]{height:calc(100% - 42px);object-fit:fill;image-rendering:pixelated}
+@media(max-width:670px){
+ #sky[data-sht-wall]~.desk #main[hidden]+#memo{margin-top:calc(27dvh + 7vw - 20px)}
+}
+@media(min-width:876px){
+ #sky[data-sht-wall]~.desk #main[hidden]+#memo{right:1.2%}
+}

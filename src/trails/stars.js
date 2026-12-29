@@ -269,9 +269,24 @@
  patterns.forEach((p,i)=>Q.echoPlace(p.author,t=>done(t.sht,i),p.from,'天台分票 · '+p.title));
  Q.echoPlace(D,t=>[0,1,2].every(i=>done(t.sht,i)),'shtAsk','一场雨，屋顶三张票');
  const W=340,Hh=172;
- function rooftops(g){
+ function rooftops(g,extra=0){
   const {box,dot,line,star,wire,poly,grad,glow}=g;
-  grad(0,172,'#111837','#212956','#454882','#98609c','#eb9296');
+  grad(-extra,Hh+extra,'#111837','#212956','#454882','#98609c','#eb9296');
+  // 竖屏只向上接一段夜空。天台、票根和玩家连出的每一颗星都保持原来的像素间距。
+  if(extra){
+   for(let n=0;n<extra;n+=4){
+    const x=151+Math.round(118*Math.sin(n*.016));
+    glow(x,-n,65,'#6abde611');glow(x+41,-n,23,'#b5a3ff0c')
+   }
+   let seed=173;
+   const pick=limit=>{seed=seed*16807%2147483647;return seed%limit};
+   for(let n=1;n<=extra*3;n++){
+    const x=pick(W),y=-1-pick(extra);
+    if(n%113===0)star(x,y,ice,2);
+    else if(n%29===0)star(x,y,violet,1);
+    else g.pt(x,y,n%7?azure:n%3?violet:white)
+   }
+  }
   glow(81,58,117,'#2388be55');glow(233,14,117,'#5547ae55');
   for(let n=0;n<68;n++){
    const x=(n*71)%346,y=89-.24*x+Math.sin(x*.089)*3+Math.cos(n*6.3)*11;
@@ -283,7 +298,8 @@
    const color=n%8===0?violet:n%5?azure:ice;
    if(n%57===0)star(x,y,white,2);else if(n%13===0)star(x,y,foam,1);else g.pt(x,y,color)
   }
-  glow(307,37,29,'#faf9c356');dot(307,37,11,11,lemon);dot(311,33,11,11,'#242e59');star(321,48,white,2);
+  const moon=37-Math.round(extra*.83);
+  glow(307,moon,29,'#faf9c356');dot(307,moon,11,11,lemon);dot(311,moon-4,11,11,'#242e59');star(321,moon+11,white,2);
   for(let n=0;n<29;n++){
    const x=n*31%340,y=81+n*41%36;
    box(x,y,6+n*9%41,1,n%2?'#ffbbda40':'#e5a4f239')
@@ -413,11 +429,25 @@
  }
  function cometStill(g){fall(g,78,32,39);fall(g,243,43,37);fall(g,20,80,52)}
  function wall(){
+  const sky=$('sky');
+  delete sky.dataset.shtWall;
   if(S.wall!=='sht'||!S.tasks.sht)return;
   const state=S.guest?S.tasks.sht:read(),i=limit(state.pinned);
   if(!done(state,i))return;
-  const g=art($('sky'),W,Hh);board(g,i,i===3?clean(state.saved):patterns[i].way,false,false);cometStill(g);$('twinkle').replaceChildren()
+  sky.dataset.shtWall='1';
+  const h=Math.max(Hh,Math.min(1120,Math.round(W*sky.clientHeight/Math.max(1,sky.clientWidth))));
+  const g=art(sky,W,h),extra=h-Hh,level=Math.round(extra*(sky.clientWidth<=670 ? .24 : .46));
+  g.ctx.translate(0,extra);
+  rooftops(g,extra);
+  g.ctx.translate(0,level-extra);
+  connect(g,i===3?clean(state.saved):patterns[i].way,patterns[i].color);
+  cometStill(g);
+  g.ctx.resetTransform();
+  $('twinkle').replaceChildren()
  }
+ window.addEventListener('resize',()=>{
+  if($('sky')?.dataset.shtWall)wall()
+ });
  let frameId=0;
  function leave(){if(frameId)cancelAnimationFrame(frameId);frameId=0}
  function play(c,d){

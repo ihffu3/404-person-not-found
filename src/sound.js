@@ -269,8 +269,11 @@
   if(S.sound.all){stopAll();preview='';return}
   // 已按时间排入的船钟也跟随环境声滑杆，包括下一次还未敲响的那一声。
   for(const {gain} of chimes){
-   gain.gain.cancelScheduledValues(ctx.currentTime);
-   gain.gain.setTargetAtTime(maxLevel('bell'),ctx.currentTime,.008)
+   const at=ctx.currentTime,level=maxLevel('bell');
+   gain.gain.cancelScheduledValues(at);
+   // 音频时钟停住时淡变不会前进。先记住滑杆值，恢复时从这个音量起播。
+   if(ctx.state!=='running'||!at)gain.gain.value=level;
+   else gain.gain.setTargetAtTime(level,at,.008)
   }
   if(borrowed)fade(borrowed.node,maxLevel(borrowed.key),85);
   for(const x of active)if(!x.loop&&x!==borrowed?.node&&(!music(x.tag)||preview===x.tag))fade(x,maxLevel(x.tag),100);

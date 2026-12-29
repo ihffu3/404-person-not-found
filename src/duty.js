@@ -199,10 +199,12 @@ function setDutyNote(){
  }else fold?.remove();
  branchButton(cmd,view);
  $('logKey').hidden=$('light').hidden=S.guest||practice;
- Q.journalSummary(view);
  const second=$('also');
  const news=publicLead(),mail=personalLead(),free=S.ending&&S.tasks.dawn===S.ending;
- const show=!practice&&!S.guest&&(free||!S.ending&&(hasRead('seek')||S.clues.consent));
+ // 从取片簿提前问到版主，另一份委托仍在。摄影帖首屏照旧只留照片。
+ const early=!!(!practice&&!S.guest&&!S.ending&&mail&&news&&!QCWorld.photoReturned());
+ Q.journalSummary(view,early);
+ const show=early||!practice&&!S.guest&&(free||!S.ending&&(hasRead('seek')||S.clues.consent));
  second.hidden=!show;
  if(!show)return;
  if(free){branchButton(second,{act:'notebook'});second.textContent='交班后去哪儿 ›';return}
@@ -212,7 +214,7 @@ function setDutyNote(){
  }
  const privateFirst=stage()===mail;
  const key=privateFirst?news:mail;
- const label=privateFirst?'报社':S.clues.consent?'她的委托':'代转';
+ const label=privateFirst?(early?'向晚':'报社'):S.clues.consent?'她的委托':'代转';
  const other=key?taskNote(key):null;
  branchButton(second,other||{act:'notebook'});
  const line=other?other.label:'✓ 已备好';
@@ -277,7 +279,7 @@ function showNotebook(){
  if(S.ending)add('回访','end');
  else if(current==='finish')add('交班','finish');
  else{
-  const press=()=>add(hasRead('seek')?'报社':'向晚的委托',news,'图说和原题都核好了。');
+  const press=()=>add(hasRead('seek')&&QCWorld.photoReturned()?'报社':'向晚的委托',news,'图说和原题都核好了。');
   const letter=()=>{if(mail||S.clues.consent)add(S.clues.consent?'她的委托':'代转',mail,'七秒已封存。')};
   if(mail&&current===mail){letter();press()}else{press();letter()}
  }

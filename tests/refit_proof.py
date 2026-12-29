@@ -87,6 +87,8 @@ def circle(t):
     t.link('reprint','.proof-source ')
     t.link('copies','.proof-source ')
     t.cmd('fold')
+    assert p.is_visible('.proof-words') and not t.active('fold')
+    t.enter('inqPrevious')
     assert '各自版本的整句图注' in p.inner_text('.inq-ask')
     t.evidence('reprint','source')
     line=p.locator('.proof-pair .proof-words')
@@ -119,7 +121,8 @@ def swipe(t):
     """沿 390×844 盲玩的手指轨迹试删。新版题干挪过位置，按当下字心起推。"""
     p=t.p
     for name in ['source','reprint','copies']:visit(t,name)
-    t.cmd('fold');t.evidence('source','reprint')
+    t.cmd('fold')
+    assert p.is_visible('.proof-words') and not t.active('fold')
     session=p.context.new_cdp_session(p)
 
     def push(word,dx,dy,cancel=False):
@@ -163,7 +166,7 @@ def press(t):
     for page in ['source','reprint','copies']:
         visit(t,page)
     t.cmd('fold')
-    t.evidence('source','reprint')
+    assert p.is_visible('.proof-words') and not t.active('fold')
     assert p.is_visible('[data-act=inqSlide]') and not p.is_visible('[data-act=inqSort]')
     t.enter('inqSlide')
     for item in ['0:reprint','1:source','2:other']:
