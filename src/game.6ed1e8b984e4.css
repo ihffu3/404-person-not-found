@@ -1689,6 +1689,11 @@ i.inputHint{font-style:normal;white-space:pre-line}
 .stlTop span{font-size:.88em;font-family:Consolas,monospace}
 .stlList{padding:.55em 0;border-bottom:1px dashed #9a8967;font-size:.94em;column-gap:1em}
 .stlGot{color:#155f4f;font-weight:600}
+.web .stlBook .stlList .stlGot{padding:.2em;color:#155f4f;text-decoration-style:dotted}
+.web .stlBook .stlList .stlGot[aria-expanded=true]{color:#fff;background:#155f4f;text-decoration:none}
+.stlReview .stlTrade{margin:.6em 0;padding:.7em}
+.stlProofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14em,100%),1fr));gap:.6em;margin:.6em auto;text-align:center;max-width:43em}
+@media(pointer:coarse){.web .stlList button.stlGot{min-height:44px}}
 .stlMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25em;background:#e4d8ac;padding:.35em;min-width:0}
 .stlEmpty{display:grid;place-content:center;text-align:center;min-height:5em;border:1px dashed #78613f;color:#5c4d3b}
 .web .stlMap button{display:block;min-width:0;text-align:center;container-type:inline-size}
@@ -3047,6 +3052,7 @@ i.inputHint{font-style:normal;white-space:pre-line}
 .imprFrame .imprCard,.imprCard{background:#fff4ce;color:#543349;border:1px dashed #ad6558;box-shadow:2px 3px 0 #45355240}
 .imprFrame .imprCard{margin:.75em auto 0;max-width:31em}
 .imprFrame .jump{color:#a1deff}.imprFrame p{color:inherit}
+.imprFrame .imprToday{color:#b8e4ff;line-height:1.4;margin-bottom:.3em;font-size:.94em}
 .imprStamp{display:flex;flex-wrap:wrap;gap:3px 1em;align-items:center;justify-content:space-between}
 .imprTag{padding:1em;background:repeating-linear-gradient(169deg,#ffefcf 0 20px,#fae9cb 21px 24px);color:#44283e;border:5px double #b88765;font-family:Consolas,"Microsoft YaHei",monospace;letter-spacing:.03em}
 .imprTag b{color:#a33930}
@@ -6885,7 +6891,7 @@ body>#denPractice{position:fixed;top:3.6em;left:50%;transform:translateX(-50%);w
 #popup.den-zoom #inside{padding:.55em;background:#403453;color:#fff2ce;max-height:calc(94dvh - 54px);overflow:auto;overscroll-behavior:contain}
 .den-album{line-height:1.45;overflow-wrap:anywhere;min-width:0}
 .den-strip,.den-album figcaption{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;justify-content:space-between}
-.den-strip strong{text-align:center;font-size:1.1em;flex:auto;min-width:0}
+.den-strip strong{text-align:center;font-size:1.1em;flex:auto;min-width:0;overflow-wrap:anywhere}
 .den-strip .den-btn{min-height:36px}
 .den-album figure{margin:.56em .12em;padding:.55em;background:#fff7de;color:#442e45;box-shadow:2px 3px #241931}
 .den-large{display:grid;place-items:center;min-height:min(36vh,14em);background:#211e3a;box-shadow:inset 0 0 0 1px #160f2a}
@@ -7236,6 +7242,10 @@ body>#denPractice{position:fixed;top:3.6em;left:50%;transform:translateX(-50%);w
 .pxd-desk .pxd-case small {display:block; color:#454969; font-size:.89em}
 .pxd-case {padding:.62em .73em; background:#fff8dc; border:1px solid #b3a788; font-size:.92em}
 .pxd-row {justify-content:space-between}
+.pxd-desk .pxd-title:not([hidden]){display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin-top:.5em;font-weight:bold}
+.pxd-desk #pxdName{background:#fffef4;color:#29234c;border:1px solid #877a68;min-width:0;width:min(100%,21em);flex:0 1 21em;padding:.32em .5em;font:inherit;font-weight:normal}
+.pxd-desk .pxd-hung>span,.pxd-print figcaption,.pxd-desk .pxd-preview figcaption,.pxd-return b{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(pointer:coarse){.pxd-desk #pxdName{min-height:44px;font-size:max(16px,1em)}}
 .pxd-desk .pxd-clips button {display:flex; align-items:center; gap:.32em; flex-direction:column; text-align:center; font-size:.92em}
 .pxd-desk canvas[data-pxd-mini],.pxd-return canvas {
  width:3.05em; height:auto; aspect-ratio:1; border:1px solid #656287;
@@ -12319,6 +12329,9 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
  position:relative;display:inline-block;vertical-align:baseline;font:inherit;color:inherit;padding:0;
  border:0;background:none;box-shadow:none;touch-action:pan-y;cursor:grab;transform:translateX(var(--proof-drag,0));
 }
+#inside .proof-words.free-push .proof-word{
+ touch-action:none;transform:translate(var(--proof-drag,0),var(--proof-drag-y,0))
+}
 #inside .proof-pair .proof-word:is(:hover,:focus-visible,:active){z-index:1;background:#ffeab1}
 #inside .proof-pair .proof-word:active{cursor:grabbing}
 #inside .proof-words .proof-word:active::after,#inside .proof-pair.compared .proof-qualifier::after{
@@ -14388,6 +14401,9 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 
 /* 续挂底单和更新后的调查记录 */
 #paper .rvTopic{margin-top:.55em}
+#paper .rvLastStamp{padding:.28em .85em;text-align:right;background:#f5faff;border-bottom:1px solid #bad2ef}
+#paper .rvLastStamp button{font-size:1em;min-height:32px}
+#paper .rvFirstPost:not(.qr-uncut) .rvLastStamp{display:none}
 #paper .rvTopic button,#paper .rvLead button,#paper .rvOther button{font-size:1em;min-height:34px;padding:.25em .75em}
 #paper .web .sheet :is(.rvTopic,.rvLead) button.primary:is(:hover,:focus-visible),
 #paper .web .sheet :is(.rvTopic,.rvLead) button.primary{color:#fff9e6;background:#393461;border:1px solid #241e47;text-decoration:none}
@@ -15344,12 +15360,17 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
  .rvLayoutActions{margin-top:.35em;padding-block:.34em}
 }
 /* 短屏保留整张发稿台。宽纸条把说话人移到题名行，给引语留足一行。 */
-@container decision (min-width:40em) {
+@container decision (width>35em) {
  #web .rvLeaf .rvStrip{position:relative}
  #web .rvLeaf .rvStrip span b{position:absolute;top:.72em;right:2.3em;pointer-events:none}
 }
+@container decision (35em < width < 40em) {
+ .rvLeaf{padding-inline:.32em}
+ #web .rvLeaf .rvStrip{padding-inline:.32em}
+ #web .rvLeaf .rvStrip span{grid-column:1/-1;text-align:center}
+}
 @media (max-height:760px) {
- @container decision (min-width:40em) {
+ @container decision (width>35em) {
   .rvLeaf{padding-block:.4em;gap:.3em}
   .rvLayoutActions{margin-top:.24em;padding-block:.24em}
  }
