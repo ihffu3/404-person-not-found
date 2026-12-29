@@ -1691,8 +1691,12 @@ i.inputHint{font-style:normal;white-space:pre-line}
 .stlGot{color:#155f4f;font-weight:600}
 .stlMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25em;background:#e4d8ac;padding:.35em;min-width:0}
 .stlEmpty{display:grid;place-content:center;text-align:center;min-height:5em;border:1px dashed #78613f;color:#5c4d3b}
-.web .stlMap button{display:block;min-width:0;text-align:center}
+.web .stlMap button{display:block;min-width:0;text-align:center;container-type:inline-size}
+.stlMap .stlSlip strong{font-size:min(.93em,42cqi);line-height:1.2;text-wrap:balance}
 .web .stlMap button:hover{box-shadow:0 0 0 2px #bf5523}
+.stlLoose [data-act=stlPlace]::before{content:"＋";display:inline-block;width:1.25em}
+.web .stlLoose [data-act=stlPlace]:disabled{color:#4a5d58;background:#e3e6dd;border-color:#9aa49e;opacity:1;box-shadow:none}
+.stlLoose [data-act=stlPlace]:disabled::before{content:"✓"}
 .stlLine{margin-top:.7em}
 .stlLine>b{min-width:4.5em}
 .web .stlLine .tool[aria-pressed="true"]{background:#155c50;color:white;box-shadow:inset 0 0 0 1px #fff9df}
@@ -1718,7 +1722,7 @@ i.inputHint{font-style:normal;white-space:pre-line}
  .stlTrade>.stlSlip{transform:none;flex:1 1 12em}
  .stlMap{gap:.15em;padding:.2em;font-size:.9em}
  .stlMap .stlSlip{padding:.4em .12em}
- .stlMap .stlSlip small{font-size:.77em;min-width:0;padding:.15em .18em}
+ .stlMap .stlSlip small{font-size:min(.77em,23cqi);min-width:0;white-space:nowrap;padding:.15em .18em}
  .web.pic .stlFilm .stlTools small{margin-inline-start:0}
  .stlFilm{padding:.4em}
  .stlTop{gap:.2em}
