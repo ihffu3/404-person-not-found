@@ -741,7 +741,7 @@ button[aria-pressed=true].tool:before{content:'✓ '}
 #inside h3{font-size:1.04em}
 #inside small{font-size:.85em;color:#595175}
 #toast:empty,#insideToast:empty{display:none}
-#toast{max-width:min(86vw,650px);pointer-events:none}
+#toast{max-width:min(86vw,650px);pointer-events:none;bottom:var(--above-tools,60px)}
 #insideToast{position:sticky;bottom:0;background:#272350;color:white;padding:.65em 1em;font-size:var(--read)}
 #warning{position:fixed;z-index:9;top:4px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;background:#fff1b6;color:#722918;padding:.28em .6em;border:1px solid #854a37;font-size:15px}
 #warning button{text-decoration:underline;padding:0 .5em}
@@ -1026,7 +1026,7 @@ body.stationary *,body.asleep *,body.stationary *::after,body.asleep *::after{an
 /* 换页时让读屏先报页题。标题只在近侧留一道书签色，四边的焦点框留给可按控件。 */
 @media(forced-colors:none){
  #paper :is(h1,[role=heading])[tabindex="-1"]:focus-visible:not(button,a,[role=button]){
-  outline:none;box-shadow:-.31em 0 0 -.135em currentColor!important
+  outline:0!important;box-shadow:-.31em 0 0 -.135em currentColor!important
  }
 }
 
@@ -1421,6 +1421,8 @@ i.inputHint{font-style:normal;white-space:pre-line}
   .qc-deck .tape-screen span:not(.tape-source) {display:grid;gap:.08em}
   .qc-deck .tape-keys {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .qc-deck .tape-keys [data-tape=seam] {grid-column:1/-1;width:100%}
+  .qc-deck .tape-screen {row-gap:.12em;padding-bottom:.26em}
+  .qc-deck .tape-points {row-gap:.28em}
   .qc-deck .tape-actions {justify-content:space-between}
   .qc-deck [data-act=reelSave] {margin:0}
   .qc-deck .tape-tune input[type=range]{flex-basis:50%}
@@ -11815,6 +11817,11 @@ canvas[data-rbl]{display:block;image-rendering:pixelated;max-width:100%;width:10
 #inside .ed-claim-fold small{display:block;color:#635140;margin-bottom:.35em}
 #inside .ed-claim-fold button{max-width:100%;text-align:left;white-space:normal}
 #web .ed-receipt button{color:#702927;min-height:1.8em}
+#web .ed-receipt [data-act=edCall][data-unread]{
+ background:#ffe6aa;border:1px solid #ae6a37;box-shadow:0 2px #cd9557;
+ padding:.22em .62em;font-weight:700;text-decoration:none;min-height:2.35em
+}
+#web .ed-receipt [data-act=edCall][data-unread]:hover{background:#ffd888;text-decoration:underline}
 .ed-line-card{max-width:29em;margin:auto;overflow-wrap:anywhere}
 .ed-line-card header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15em .6em}
 .ed-line-card header time{font-size:.9em;color:#633f44;font-variant-numeric:tabular-nums}
@@ -12085,6 +12092,16 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
 #inside .inq p{margin:.2em 0 .55em}
 #inside .inq .inq-ask{font-weight:700;font-size:1.06em;color:#45325c}
 .inq-guide,.inq small{color:#655063;font-size:.9em}
+.inq-paired .inq-stub{position:relative;padding:.72em .94em;margin:.25em 0 .95em;background:#fffdf3;border-block:1px dashed #a78e65;box-shadow:0 2px #e7d8b9}
+.inq-paired .inq-stub small{display:block;padding-right:5em}
+.inq-paired .inq-stub strong{display:block;margin-top:.45em;color:#352d44;font-size:1.22em;letter-spacing:.08em}
+.inq-paired .inq-stub .jump{font-weight:normal;letter-spacing:0;font-size:.85em}
+.inq-paired .inq-seal{position:absolute;right:.68em;top:.7em;border:3px double;padding:.08em .32em;color:#97362a;font-size:.86em;transform:rotate(-4deg)}
+.inq-paired footer{display:flex;flex-wrap:wrap;gap:.4em 1.2em;border-top:1px solid #d7c8ad;margin-top:1em;padding-top:.5em;font-size:.9em}
+@container(max-width:16em){
+ .inq-paired .inq-stub small{padding:0}
+ .inq-paired .inq-seal{position:static;display:inline-block}
+}
 .inq-excerpts{margin-bottom:.72em;padding:.54em .8em .42em;background:#fffdf4;border-left:4px solid #8e6645;box-shadow:1px 2px #dfcfb7;color:#3c344a;font-size:.93em;line-height:1.55}
 .inq-excerpts b{display:inline-block;color:#63415a;margin-right:.36em}
 .inq-excerpts>div{white-space:pre-line}
@@ -12376,8 +12393,11 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
 }
 #paper .proof-copy .pencil-line{font:normal 1.29em/2.15 var(--w-song)}
 #paper .proof-copy :is(.red-word,.pencil-line s,.pencil-line span){display:inline;color:var(--proof-ink);font:inherit;line-height:1.75;min-height:0}
-#paper .proof-copy .red-word{padding:0;border-bottom:1px dotted #9f866e;overflow-wrap:anywhere;text-align:start;text-wrap:balance}
-#paper .proof-copy .red-word:hover{background:#ffe496}
+#paper .proof-copy .red-word{padding:0 .07em;margin-inline:.06em;background:#f9e8bc;border-bottom:2px solid #9d6e44;
+ overflow-wrap:anywhere;text-align:start;text-wrap:balance;box-decoration-break:clone}
+#paper .proof-copy .red-word:hover{background:#ffdb7a;outline:2px solid #845629;outline-offset:1px}
+#paper .proof-copy .red-word:focus-visible{outline:3px solid #374990;outline-offset:1px}
+#paper .proof-copy .red-word[aria-pressed=true]{border-color:transparent;background:#f6e0cd}
 #paper .proof-copy .red-word[aria-pressed=true],#paper .proof-copy .pencil-line s{
  text-decoration:line-through .095em #ac3127;text-decoration-skip-ink:none;
 }
@@ -12404,7 +12424,9 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
 }
 #paper .proof-preview p{color:#222944;margin:1.05em 0 .22em;font-size:1.1em;font-weight:700}
 #paper .proof-editor{display:block;color:#525d77;font-size:.92em;margin:.8em 0;padding-top:.48em;border-top:1px dashed #bfad91}
-#paper .proof-preview>div{display:grid;gap:.5em}
+#paper #captionScope{display:block;color:#633648;font-size:.93em;line-height:1.55;margin-top:.18em;text-wrap:balance}
+#paper #captionScope+p{margin-top:.48em}
+#paper .proof-preview>div{display:grid;gap:.5em;scroll-margin-bottom:.7em}
 #paper .proof-preview .tool{background:#fffdfa;border:1px solid #97a1b9;border-radius:0;color:#202947;box-shadow:none;min-height:2.6em;font-size:1em}
 #paper .proof-preview .tool:hover{background:#fff2c9;border-color:#765346}
 #paper .proof-source{
@@ -13112,6 +13134,12 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
   display:inline-block;font:500 var(--qr-small)/1.45 var(--w-sans);
   color:var(--w-on);background:var(--w-key);padding-inline:.25em;margin-inline-end:.4em;
 }
+/* 小桌面仍给两幅报图留整行，缩短题头旁的栏目胶片。 */
+@container (min-width:40em) and (max-width:55em) {
+  #paper .qr-focus.press .sheet > .lead.qr-portal {padding-inline:.32em;column-gap:.63em}
+  #paper .qr-focus.press .qr-sections {column-gap:.63em}
+  #paper .qr-focus.press .qr-film canvas {width:min(5.4cqi,62px)}
+}
 #paper .qr-focus.press .guide .g-paper > b {font-size:var(--qr-quote);line-height:1.45;text-wrap:balance}
 #paper .qr-focus.press .guide .g-paper > time {font-size:var(--qr-body)}
 #paper .qr-focus .guide [data-impression] {
@@ -13392,6 +13420,8 @@ body.rvAway > :is(.desk,#tray,#drawer,#pet,.skip,#twinkle,#toast){visibility:hid
 #rvSites .visited i{background:#c9e0da;border-color:#423653;box-shadow:0 0 0 1px #f3faf8}
 #rvSites .glowing i,#rvSites :is(:hover,:focus-visible,.near) i{background:#ffce61;width:15px;height:15px}
 #rvSites .glowing i{animation:rvGlimmer 1.9s ease-in-out infinite}
+#rvSites .rvSpot.approaching i{width:16px;height:16px;background:#fffce0;box-shadow:0 0 0 3px #ffc357,0 0 0 5px #3b2649;animation:none}
+#river.rvWalk #rvStops button.approaching{outline:2px solid #a45320;outline-offset:1px}
 @keyframes rvGlimmer{50%{transform:translateY(-3px) rotate(45deg);box-shadow:0 0 0 2px #ffe085,0 0 10px 5px #fff2ac80}}
 #rvSites span,#rvCaption,#rvNearby:not(:empty){background:#261f42f2;color:#fff9d9;
  border:1px solid #f5ce9a;box-shadow:0 2px 0 2px #1c1637ba;border-radius:4px}
@@ -13527,10 +13557,14 @@ body.stationary #river,body.stationary #river *{animation:none!important;transit
  .rvPhoto{max-width:min(100%,120dvh)}
  .rvShutter{padding-top:10px}
 }
-/* 手机上半屏调镜头，下半屏按原场景列出物件。长名单独滚动，菜单始终在底部。 */
-@media(max-aspect-ratio:6/5){
- #river.rvWalk{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(min(56.25vw,33dvh),56dvh - 6em,min(46dvh,110vw)) minmax(0,1fr) auto;
-  background:#262041;--rvGap:12px}
+/* 偏方桌面把画面上下的余白留给工具。竖屏的快捷区按内容定高，长名单独滚动。 */
+@media(min-width:681px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){
+ #river.rvWalk #rvField{inset:0;height:auto;transform:none}
+}
+@media(max-aspect-ratio:1/1),(max-width:680px) and (max-aspect-ratio:6/5){
+ #river.rvWalk{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+  grid-template-rows:auto min(56.25vw,58dvh) minmax(0,max-content) auto;
+  background:linear-gradient(#1d1838,#5c4976 36%,#4f406a 62%,#201936);--rvGap:12px}
  #river.rvWalk[hidden]{display:none}
  #river.rvWalk #rvHeader{display:contents}
  #river.rvWalk .rvPlace{grid-area:1/1;display:flex;flex-flow:column;align-items:stretch;gap:0;padding:0;
@@ -13572,6 +13606,18 @@ body.stationary #river,body.stationary #river *{animation:none!important;transit
  #river.rvWalk #rvSites .glowing:not(:focus-visible,:hover) span{display:none}
  #river.rvWalk #rvSites button.rvSpot{width:44px;height:44px;touch-action:pan-y pinch-zoom}
 }
+/* 平板余边沿用阁楼的夜景，和操作区隔开，不裁场景也不复制画布。 */
+@media(min-width:681px) and (max-aspect-ratio:1/1){
+ #river.rvWalk{background:linear-gradient(#1414316b,#2c1e45d9 25%,#23193edd 76%,#17132b80)}
+ #river.rvWalk .rvPlace{box-shadow:0 -3px #8c7197,0 -12px 60px #18103260}
+ #river.rvWalk .rvTools{box-shadow:0 3px #715a85,0 12px 60px #17132b99}
+}
+@media(max-width:680px) and (max-aspect-ratio:6/5){
+ #river.rvWalk{grid-template-rows:auto minmax(min(56.25vw,30dvh),clamp(min(60vw,33dvh),64dvh - 5.5em,min(54dvh,121vw))) minmax(92px,max-content) auto}
+}
+@media(min-width:521px) and (max-aspect-ratio:1/1),(min-width:521px) and (max-width:680px) and (max-aspect-ratio:6/5){
+ #river.rvWalk #rvStops:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-aspect-ratio:6/5) and (max-height:715px){
  #river.rvWalk .rvPlace time{padding:5px 12px}
  #river.rvWalk .rvTools{gap:5px;padding:6px 7px max(7px,env(safe-area-inset-bottom))}
@@ -13579,6 +13625,13 @@ body.stationary #river,body.stationary #river *{animation:none!important;transit
 }
 @media(max-width:520px){
  #river.rvWalk #rvStops button:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:520px) and (max-aspect-ratio:6/5){
+ /* 九个摊位排五行时，先留够按钮和焦点框，再把剩下的高度给镜头。 */
+ #river.rvWalk:has(#rvStops>:nth-child(9)){
+  grid-template-rows:auto minmax(min(65vw,33dvh),1fr) minmax(92px,max-content) auto}
+ #river.rvWalk #rvStops:has(>:nth-child(9)){row-gap:8px;padding-block:8px 10px}
+ #river.rvWalk #rvStops:has(>:nth-child(9)) button{padding-block:5px}
 }
 #river.rvWalk .rvDense #rvSites button.rvSpot{width:32px;height:32px;min-width:0;min-height:0}
 @media(min-aspect-ratio:6/5) and (max-height:555px){
@@ -13725,6 +13778,13 @@ body.note-folded:not(.rvBeginning):not(:has(#river:not([hidden]))) #noteTab{disp
 @media(max-width:900px){#noteTab{display:none!important}}
 #drawer [data-w=room]{font-weight:bold;color:#643a55}
 body #drawer [data-w=room]:is(:hover,:focus-visible){color:white}
+#tray #rvHome.rvDoorLit{color:#422434;background:linear-gradient(#fff9cb,#ffc65d);box-shadow:inset 0 0 0 2px #ffeaa3,1px 1px #50395c}
+#tray .rvDoorLit::before{content:"";display:inline-block;width:9px;height:12px;box-sizing:border-box;
+ background:linear-gradient(#643147 0 0) 4px 5px/2px 2px no-repeat,linear-gradient(90deg,#974456 2px,#fffad0 2px,#ffd05b);
+ border:1px solid #704025;box-shadow:0 1px #704025,0 0 5px #ffb333}
+#memo #rvStreetNote{display:block;margin:.55em 0 0;color:#6b4024;font-size:.93em;text-decoration:underline;text-underline-offset:.18em}
+#memo #rvStreetNote[hidden],body:has(#popup[open] [data-w=stepOut]) #memo #rvStreetNote,
+body:has(.rvDoorLit,#rvStreetNote:not([hidden])) #memo .job-nearby{display:none}
 #tray #rvHome{color:#342349;background:linear-gradient(#fff2cf,#f3c598)}
 @media(max-width:720px){body #tray #rvHome{padding:1px 6px}body.rvModern #tray #clock span{display:none}}
 @media(max-width:540px){body.rvModern #tray #clock{padding-inline:.25em}body.rvModern #tray #task{flex:1 1 50px;min-width:32px}body.rvModern #tray #taskLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -13782,6 +13842,10 @@ body.rvBeginning #tray.mergedBar #status,body.rvStillPage #tray.mergedBar #statu
  #tray.mergedBar #status [data-act=last]{width:28px;font-size:0;padding:0}
  #tray.mergedBar #status [data-act=last]:before{content:'↩';font-size:19px}
 }
+@media(min-width:360px) and (max-width:736px){
+ #tray.mergedBar #status [data-act=last].rvSeat{width:auto;font-size:13px;padding:0 .24em}
+ #tray.mergedBar #status [data-act=last].rvSeat:before{display:none}
+}
 @media(max-width:620px){
  #tray.mergedBar{gap:2px;padding:5px 3px}
  #tray.mergedBar #status{gap:2px}
@@ -13798,7 +13862,7 @@ body.rvBeginning #tray.mergedBar #status,body.rvStillPage #tray.mergedBar #statu
 }
 @media(max-width:400px){
  #tray.mergedBar #status>button,#tray.mergedBar>button{font-size:12px;padding:0 .21em}
- #tray.mergedBar #status:has(#giftKey:not([hidden])) [data-act=last]{display:none}
+ #tray.mergedBar #status:has(#giftKey:not([hidden])) [data-act=last]:not(.rvSeat){display:none}
  #tray.mergedBar #status #taskDock{padding:0 .2em}
 }
 body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
@@ -13819,6 +13883,14 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 }
 
 /* 夜里看底片，留出灯下的桌面和身后的街景。 */
+#river .rvBag::before{content:"";display:inline-block;width:13px;height:9px;box-sizing:border-box;vertical-align:middle;margin:0 .42em 2px 1px;
+ background:linear-gradient(#ebb278 42%,#71433f 42% 60%,#d89157 60%);border:1px solid #ffdf9d;
+ box-shadow:0 -4px 0 -2px #302645,0 -5px 0 -2px #ffdf9d}
+#river .rvBag span[aria-hidden]{display:none}
+@media(max-width:900px),(max-height:555px){
+ #river .rvBag span:first-child{display:none}
+ #river .rvBag span[aria-hidden]{display:inline}
+}
 .rvGoOut{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.35em 0}
 #paper .rvGoOut .rvPortal{font-size:1em;padding:.35em .9em;border:1px solid #7b5366;background:#ffdfa1;color:#4b2d44;box-shadow:0 2px #a06d65}
 #paper .rvGoOut .rvPortal:hover{background:#fff2b4;color:#4a2442}
@@ -13963,6 +14035,8 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
   font:600 max(14px,.88em)/1.5 var(--w-sans);
 }
 #paper #web.qb-on .qb-rail button {
+  /* 顶栏始终贴边，普通按钮的滚动留白会让读原帖之前的工作位置偏移。 */
+  scroll-margin-block:0;
   display:flex;
   justify-content:center;
   align-items:center;
@@ -14125,6 +14199,7 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 }
 #paper #web.qb-on .pul {--qb-aspect:480/302}
 #paper #web.qb-on .jug {--qb-aspect:480/254}
+#paper #web.qb-on .jug-side {padding-block-start:.22em}
 #paper #web.qb-on .bkp {--qb-aspect:480/308}
 #paper #web.qb-on .kal {--qb-aspect:368/264}
 #paper #web.qb-on .egr {--qb-aspect:480/256}
@@ -15043,7 +15118,11 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 .rvInkStamp{display:block;padding:.3em .45em;color:#236451;border:3px double #427e68;background:#ebf7df;text-align:center;font-size:.9em;line-height:1.35}
 @media(forced-colors:active){.rvInkCells .is-lit{outline:2px solid Highlight}}
 .rvReader .rvRegistry.is-under{outline:3px solid #a15322;outline-offset:-2px}
-#inside .rvCardName .jump{font-weight:400;font-size:.94em;padding:0 .12em}
+#inside .rvCardName .jump{font-weight:400;font-size:.94em;padding:0 .24em;background:#fff1cc;color:#603752}
+#inside .rvCardName [data-go=missing]::before{
+ content:"";display:inline-block;width:.86em;height:.8em;margin-right:.2em;background:currentColor;
+ clip-path:polygon(0 42%,15% 42%,15% 29%,30% 29%,30% 15%,42% 15%,42% 0,58% 0,58% 15%,70% 15%,70% 29%,85% 29%,85% 42%,100% 42%,100% 55%,86% 55%,86% 100%,58% 100%,58% 68%,42% 68%,42% 100%,14% 100%,14% 55%,0 55%)
+}
 
 .rvBusTable{display:grid;width:min(100%,440px);margin:0 auto .7em;color:#193953;box-shadow:0 3px 0 #184966}
 .rvBusTable div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;background:#eaf3ef;border-bottom:1px dashed #87a6b1}
@@ -15745,7 +15824,10 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 .ticketMsg b{color:#235699}
 #rvPanel .ticketMsg p,.ticketShot .ticketMsg p{margin:.28em 0 0;line-height:1.65}
 .ticketStub{padding:.45em .1em}
-.ticketStub summary{cursor:pointer;color:#0d655c;font-weight:bold}
+.ticketStub summary{cursor:pointer;color:#0d655c;font-weight:bold;list-style:none}
+.ticketStub summary::-webkit-details-marker{display:none}
+.ticketStub>summary::before{content:"▶ ";font-size:.82em}
+.ticketStub[open]>summary::before{content:"▼ "}
 #rvPanel .ticketStub p{margin:.5em 0 .1em}
 #rvPanel.ticketPrint.rvWide .rvBox{width:min(94vw,950px,112dvh)}
 #rvPanel.ticketPrint.rvWide .rvBody{padding:clamp(14px,2.4vh,26px)}
@@ -16066,6 +16148,10 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 #popup.ticketOverlay .lightCard[data-ink=saved] #lightAsk{color:#165e53;word-break:keep-all}
 #popup.ticketOverlay .lightCard[data-ink=retry] #lightRead{color:#8d3324}
 #popup.ticketOverlay #lightMarks{grid-column:1/-1;display:flex;align-items:stretch;justify-content:center;gap:.36em;flex-wrap:wrap}
+#popup.ticketOverlay .lightFilm:has([data-mark]) #lightNote small{display:none}
+#popup.ticketOverlay #lightNote small{display:block;color:#705443;letter-spacing:.08em;font-size:.84em}
+#popup.ticketOverlay #lightMarks .lightEmpty{box-sizing:border-box;min-width:0;flex:0 1 calc(25% - .35em);max-width:5.8em;
+ background:#262940;border:1px dashed #9390aa;font-size:max(14px,.93em)}
 #popup.ticketOverlay #lightMarks button{
  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.12em;padding:.16em;
  min-width:0;min-height:44px;flex:0 1 calc(25% - .35em);max-width:5.8em;text-wrap:balance;
@@ -16089,7 +16175,7 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 @container light (max-width:17em){
  #popup.ticketOverlay .rvCurtain{grid-row:3}
  #popup.ticketOverlay .lightCard{grid-row:2}
- #popup.ticketOverlay #lightMarks button{flex-basis:45%}
+ #popup.ticketOverlay #lightMarks :is(button,.lightEmpty){flex-basis:45%}
 }
 @container light (max-width:21em){
  #popup.ticketOverlay .rvCurtain button{flex-direction:column}
@@ -16128,6 +16214,7 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
  #popup.ticketOverlay .lightCard{padding:.25em .44em}
  #popup.ticketOverlay .lightSample span{padding-block:.1em}
  #popup.ticketOverlay #lightMarks button span{display:none}
+ #popup.ticketOverlay #lightMarks :is(button,.lightEmpty){flex-basis:calc(25% - .36em)}
  #popup.ticketOverlay #lightMarks canvas{width:min(44px,100%)}
  #popup.ticketOverlay #ticketKeep{margin-top:.28em;gap:.22em;padding:.25em .4em}
 }
