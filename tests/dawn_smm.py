@@ -289,12 +289,37 @@ def visits(p):
         shot(p,'reunion'+str(i),'#rvPanel .rvBox')
     assert len(set(moments))==3 and '青梅' in p.inner_text('#rvPanel')
     assert '七粒豆' in p.inner_text('#rvPanel') and '绿帽檐' in p.inner_text('#rvPanel')
+    assert '再坐一会儿' in p.inner_text('#rvPanel')
+    before_sitting=p.evaluate("JSON.stringify([S.tasks.smm,S.mail])")
+    tap(p,'smmVisit')
+    assert '放假了嘛' not in p.inner_text('#rvPanel')
+    assert '雨' in p.locator('.smm-tableau').get_attribute('aria-label')
+    assert '重看相遇' in p.inner_text('#rvPanel')
+    still=p.evaluate("document.querySelector('.smm-tableau').toDataURL()")
+    p.wait_for_timeout(220)
+    assert still==p.evaluate("document.querySelector('.smm-tableau').toDataURL()")
     assert p.evaluate('checkState(S) && S.tasks.smm.done')
     tap(p,'resume')
     p.reload()
     scene(p,'coolbox')
     assert p.evaluate("Q.smmPrint().toDataURL()")==saved
     assert p.evaluate("QCWorld.flags().smmRain") and before_rain!=p.evaluate(frame)
+    spot(p,'smmKeeper')
+    p.evaluate('S.quiet=false')
+    tap(p,'smmVisit')
+    assert '放假了嘛' not in p.inner_text('#rvPanel') and '重看相遇' in p.inner_text('#rvPanel')
+    rain=p.locator('.smm-tableau').element_handle()
+    if not p.evaluate('QCWorld.still()'):
+        p.wait_for_function("image=>document.querySelector('.smm-tableau').toDataURL()!==image",
+                            arg=rain.evaluate('c=>c.toDataURL()'))
+    p.locator('#rvPanel button:has-text("重看相遇")').press('Enter')
+    ended=rain.evaluate('c=>c.toDataURL()')
+    p.wait_for_timeout(220)
+    assert ended==rain.evaluate('c=>c.toDataURL()')
+    assert '放假了嘛' in p.inner_text('#rvPanel')
+    assert first==p.evaluate("document.querySelector('.smm-tableau').toDataURL()")
+    assert p.evaluate("QCWorld.flags().smmRain && checkState(S)")
+    assert p.evaluate("JSON.stringify([S.tasks.smm,S.mail])")==before_sitting
 
 
 def finish(t):

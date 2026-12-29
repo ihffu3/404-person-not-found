@@ -43,6 +43,7 @@ const latePicture=()=>{
  const position=S.mail.indexOf('image');
  return position>=0&&['request','return','checked','slice'].some(id=>S.mail.indexOf(id)>position)
 };
+const proofCall='刚有人打电话来，说从专题翻到了旧楼，问我今年在哪儿能见着她。我没答。';
 const letters={
  hello:['老贺','今晚交接 · 北栈旧图栏','今晚替向晚核对停航那天的照片。我的帖子在摄影版，原图挂在小港。',[['photo','摄影版 · 北栈，最后一班']]],
  get image(){
@@ -54,7 +55,7 @@ const letters={
    [['topic','看送审图说'],['ledger','回看桌样']]]
  },
  draft:['向晚','给你看一张七格校样','那一栏我先照你的批注收好了。\n\n图注是隔壁桌添的。可标题，是我挤掉了一个字。那晚只剩七格，今天我把铅笔稿从印厂取回来了。你看看，跟当年的原件差在哪儿？',[['proof','附件 · 七格校样'],['copies','读者的剪报桌']]],
- checked:['向晚','你贴回来的那个字','版样收到了。老排字工只看了一眼，就从铅字架最下面摸出一枚「拍」。\n\n我把它借来压在今天的版样上。刚有人打电话来，说从专题翻到了旧楼，问我今年在哪儿能见着她。我没答。',[['correction','看游客版试样']]],
+ checked:['向晚','你贴回来的那个字','版样收到了。老排字工只看了一眼，就从铅字架最下面摸出一枚「拍」。\n\n我把它借来压在今天的版样上。'+proofCall,[['correction','看游客版试样']]],
  get request(){return ['重楼','已经转到原楼主信箱',Q.parcelReceipt(),[['topic','回报社 ↗']]]},
  get return(){return ['二两冰','是我，抱凳子的那个',Q.replyBody(),[]]},
  slice:['值班员小汪','剪辑单已装进信封','七秒整。信封上只贴版务编号。原带已经放回三号柜了。',[['deck','回听七秒']]],
@@ -75,6 +76,8 @@ function gameTime(){
  return String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0')
 }
 function stampMail(id){
+ // 按投递时的经历写信。信送到以后才收到的借条，不改动旧信。
+ if(id==='checked'&&S.river?.flags?.lentType)S.river.flags.lentBeforeCall=true;
  if(!owns(fixedTimes,id))(S.tasks.incoming??={})[id]='2023-08-17 '+gameTime()
 }
 function letterTime(id){
@@ -128,7 +131,9 @@ function openMail(id){
  if(!id&&Q.doorOpen?.())return;
  if(!id)id=nextUnread()||S.mail[0];
  if(S.guest||!owns(letters,id)||!received(id))return;
- const [from,title,text,items]=letters[id];
+ const [from,title,original,items]=letters[id];
+ const text=id==='checked'&&S.river?.flags?.lentBeforeCall?
+  '版样收到了。你借我的那枚「拍」，还压在大样右下角。借条先替我收着，交班我自己去还。\n\n'+proofCall:original;
  let paths=id==='hello'&&!S.shot&&here().id!=='camera'?[...items,['camera','回到长椅 · 昨天的投稿']]:items;
  if(id==='return'){paths=[];S.story.lastDesk='private'}
  if(id==='checked'&&!S.ending){

@@ -82,6 +82,10 @@ function taskNote(key){
  const step={key,note,label,target,hints:[first,second,third],place};
  const adapt=fields=>Object.assign(step,fields);
  const c=S.clues;
+ if(key==='deliverPhoto'&&QCWorld.pickedPhoto())adapt({
+  note:'向晚在等你选的那张旧照。',label:'回到向晚的桌样',
+  hints:['你已选好停航那年的照片。','编辑室桌样只供核对。','到交接簿，把刚选的旧照夹进桌样。']
+ });
  if(key==='photo'&&here().id!=='photo'&&!hasRead('quote'))
   adapt({label:'回摄影版看原帖',target:'photo'});
  if(key==='spread'&&c.proof&&Q.missingEdition()&&['proof','source','reprint'].includes(here().id)){

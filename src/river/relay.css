@@ -16,6 +16,15 @@
 #paper .parcel-card strong{font-size:.92em;color:#206455}
 #paper .parcel-registry>[data-act=viewMatch]{justify-self:start;text-align:left}
 #paper .parcel-digits{width:min(12em,100%);display:flex;gap:.24em;color:#195949}
+#paper .parcel-digits[data-card-grip]{
+ cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+ outline:1px dashed #54857d;outline-offset:2px
+}
+#paper .parcel-digits.is-held{
+ position:relative;pointer-events:none;z-index:3;
+ background:#fffdf6;box-shadow:3px 4px #26244435
+}
+#paper .parcel-card.is-under{background:#fff1bc;outline:2px solid #906b39}
 #paper .parcel-digits[aria-hidden]{color:#7f7565}
 #paper .parcel-digits i{flex:1;text-align:center;font:700 1.32em/1.55 Consolas,monospace;background:#e0efe7}
 #paper .parcel-digits[aria-hidden] i{background:#f4efe3}

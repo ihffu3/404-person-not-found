@@ -148,10 +148,50 @@
    photo(false,s)+`<div class="rvShutter"><strong>「带件自己的东西入镜。」红票放哪边？</strong>${row(
    ...['L','R'].map(k=>b('side'+k,k==='L'?'左端':'右端','',`aria-pressed="${k===s}"`)),main('shutter','按快门'))}</div>`,'rvWide');
   hydrate(W.panel);
-  const image=W.panel.querySelector('.rvPhoto');
-  image.onclick=e=>{
-   const r=image.getBoundingClientRect();
-   W.act(e.clientX<r.left+r.width/2?'sideL':'sideR')
+  placeTicket(W.panel.querySelector('.rvPhoto'))
+ }
+ // 取景器里先移票，松手才改落点。拖出照片、竖向滚动和来电中断都还原原片。
+ function placeTicket(frame){
+  let held,preview;
+  frame.classList.add('ticketFinder');
+  Q.dragSurface(frame);
+  function at(e){
+   const box=frame.firstElementChild.getBoundingClientRect();
+   return [(e.clientX-box.left)*432/box.width,(e.clientY-box.top)*182/box.height]
+  }
+  frame.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||held)return;
+   const [x,y]=at(e),side=frame.firstElementChild.dataset.side;
+   const center=side==='L'?145:234;
+   held={id:e.pointerId,x,y,side,center,onTicket:Math.abs(x-center)<=29&&Math.abs(y-140)<=22};
+   frame.setPointerCapture(e.pointerId)
+  };
+  frame.onpointermove=e=>{
+   if(e.pointerId!==held?.id||!held.onTicket)return;
+   const [x,y]=at(e);
+   if(!held.moved&&Math.hypot(x-held.x,y-held.y)<4)return;
+   held.moved=true;
+   // 合上两张重拍照的空半边，票底仍是这把椅子的木纹。
+   preview??=art(null,432,182);
+   preview.ctx.drawImage(imgSets.L,0,0);
+   preview.ctx.drawImage(imgSets.R,0,0,190,182,0,0,190,182);
+   pierTicket(preview,x-held.x+held.center,y-held.y+140);
+   frame.firstElementChild.getContext('2d').drawImage(preview.c,0,0)
+  };
+  frame.onlostpointercapture=frame.onpointercancel=frame.onpointerup=e=>{
+   if(e.pointerId!==held?.id)return;
+   const start=held;
+   held=null;
+   if(!frame.isConnected)return;
+   if(start.moved)hydrate(frame);
+   if(e.type!=='pointerup'||start.side!==frame.firstElementChild.dataset.side)return;
+   const [x,y]=at(e);
+   if(x<0||x>432||y<0||y>182)return;
+   if(start.moved){
+    const cx=x-start.x+start.center,cy=y-start.y+140;
+    if(cx<78||cx>294||cy<100||cy>168)return;
+    W.act(cx<190?'sideL':'sideR')
+   }else if(Math.hypot(x-start.x,y-start.y)<8)W.act(x<216?'sideL':'sideR')
   }
  }
  const receiptLine=()=>`<div class="ticketSlip"><time>2023.08.16　18:52</time><b>红票在${S.side==='L'?'左':'右'}</b></div>`;

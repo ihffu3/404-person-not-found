@@ -43,7 +43,7 @@
     }
     break;
    case 'deliverPhoto':
-    if(['ledger','topic'].includes(id)&&hereNow)point('给向晚选照片','[data-w=returnPhoto]');
+    if(['ledger','topic'].includes(id)&&hereNow)point(QCWorld.photoAction(),'[data-w=returnPhoto]');
     break;
    case 'find':
     if(c.postNo||oldTitle()||c.proof){

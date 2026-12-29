@@ -70,6 +70,9 @@
  W.photoSource=()=>sourceNames[oldPhotoVia('')]||'旧档未留出处';
  const available=()=>!!(evidencePath()||S.clues.path);
  const pending=()=>S.clues.path&&!W.photoReturned();
+ // 拖入或点选过旧照才带到向晚桌上。看过透光板只代表比过图，仍须自己选片。
+ W.pickedPhoto=()=>!!(f().pickedPhoto&&S.clues.compared);
+ W.photoAction=()=>W.pickedPhoto()?'夹进向晚的桌样':'给向晚选照片';
  const openedBook=()=>f().ticketBookRead===true;
  const record=()=>!!f().replacement||openedBook()&&available()&&compared();
  function figure(old){
@@ -125,13 +128,14 @@
  // 同一份选片单既能从交接簿开，也能从送审图说开。点片、拖片与键盘共用判定。
  W.ticketPick=()=>{
   if(S.guest||!pending()||!['ledger','topic'].includes(here().id))return '';
-  const ledger=here().id==='ledger';
-  return `<section class="ticketPick" aria-label="给向晚的桌样选片">
+  const ledger=here().id==='ledger',picked=W.pickedPhoto();
+  const lead=ledger?'图栏换了图，旧帖仍用原地址。':'';
+  return `<section class="ticketPick" aria-label="${W.photoAction()}">
    <div class="ticketReturn" data-print-desk><div>
-    <b>${ledger?'图栏换了图，旧帖仍用原地址。':''}哪张是停航那天拍的？</b>
-    <span>编辑室桌样只供核对，不会刊登。</span></div></div>
-   <div class="ticketPickGrid${ledger?' ticketPhotos':''}">
-    ${figure(true)}${figure(false)}
+    <b>${lead}${picked?'':'哪张是停航那天拍的？'}</b>
+    <span>${picked?'向晚的':'编辑室'}桌样只供核对，不会刊登。</span></div></div>
+   <div class="ticketPickGrid${picked?' ticketPicked':ledger?' ticketPhotos':''}">
+    ${figure(true)}${picked?'':figure(false)}
     <p id="ticketReply" role="status"></p>
     ${ledger?photoAddress():''}
    </div></section>`
@@ -288,7 +292,7 @@
    return
   }
   if(which!=='old')return;
-  f().photoVia=oldPhotoVia('');
+  f().photoVia=oldPhotoVia('');f().pickedPhoto=true;
   flag('compared');Q.audio?.snip?.();refresh();focus('[data-w=replacement]')
  };
  W.handlers.replacement=()=>{

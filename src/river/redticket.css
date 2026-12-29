@@ -25,6 +25,8 @@
 #river[data-scene=opening] #rvField{cursor:default}
 #river[data-scene=jetty] .rvMission>span{white-space:nowrap}
 #river #rvStory .ticketInHand{display:inline-block;min-height:0;min-width:0;border:1px dashed #ffd39f;border-radius:2px;box-shadow:none;background:#a02b33;color:#fff4c9;line-height:1.35;margin:0 .28em;padding:.09em .36em}
+#rvPanel .ticketFinder{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+#rvPanel .ticketFinder:active{cursor:grabbing}
 #rvPanel.ticketPrint .rvPhoto{cursor:default;max-width:min(100%,104dvh)}
 #rvPanel.ticketPrint .rvButtons{justify-content:flex-end;padding-top:.5em}
 .ticketSlip,.ticketMsg,.ticketStub{color:#1e355c;background:#fff9ec}
@@ -187,6 +189,12 @@
 #paper .ticketPickGrid{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));
  gap:.32em .85em;min-width:0
+}
+#paper .ticketPickGrid.ticketPicked{grid-template-columns:minmax(0,28em);justify-content:center}
+#paper .ticketPicked figure{position:relative}
+#paper .ticketPicked figure:before{
+ content:"已选";position:absolute;inset:.35em auto auto .35em;
+ padding:.06em .5em;color:#fff;background:#075846;border:1px solid #d4f9ee;pointer-events:none
 }
 #paper .ticketPickGrid figure{display:grid;margin:0;min-width:0;align-content:start;gap:.25em}
 #paper .ticketPickGrid [data-issue]{
@@ -394,6 +402,11 @@
 }
 @media(min-width:480px) and (orientation:portrait){
  #popup.ticketOverlay .lightCard{grid-row:2}
+}
+/* 竖着拿平板时，脚边要留出交接簿的空位。原片不裁，留样按比例缩放。 */
+@media(min-width:480px) and (max-width:979px) and (orientation:portrait){
+ #popup.ticketOverlay{--top:clamp(1.5dvh,50dvh - 546px,18dvh)}
+ #popup.ticketOverlay .lightSample canvas{max-height:max(96px,42dvh - 222px);object-fit:contain}
 }
 @media(min-width:980px),(min-width:760px) and (orientation:landscape),(min-width:568px) and (max-height:520px){
  #popup.ticketOverlay{width:min(96vw,1220px);--top:clamp(2dvh,50dvh - 197px - 5 * var(--read),18dvh)}

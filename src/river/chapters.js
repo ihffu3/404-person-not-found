@@ -58,6 +58,7 @@
  // 没查完的材料可以照常点击。查过的原件移入同一只信封。
  function focusRelay(lead){
   const desk=lead.querySelector('.parcel-desk,.parcel-sent');if(!desk)return;
+  W.guideParcel(desk);
   const notes=W.under(all(lead,':scope>.by,:scope>.quote-text,:scope>.choices,:scope>.added-links,:scope>.rvWalkCard'),'代转说明与原帖',desk,!Q.compactReading());
   if(notes?.querySelector('mark'))notes.open=true
  }

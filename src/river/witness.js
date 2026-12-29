@@ -94,14 +94,18 @@
   f().compareId=id;persist(false);reader('idPress')
  };
  W.handlers.idPress=()=>{
-  const c=S.clues,id=chosen();
-  if(S.guest||practice||locked()||!multiple()||!dlg.open||!ins.querySelector('#rvRolling')||!id||R[id].member!==R.seek.member)return;
+  if(dlg.open&&ins.querySelector('#rvRolling'))verifyCard(chosen())
+ };
+ function verifyCard(id){
+  const c=S.clues;
+  if(S.guest||practice||locked()||!multiple()||!available().includes(id)||R[id].member!==R.seek.member)return;
+  f().compareId=id;
   if(id==='claim-1'||(c.number&&current()==='claim-1'))f().checkedPrintClaim=true;
   if(id!==current()&&S.story.parcel?.paper!=='mask'&&S.story.parcel)delete S.story.parcel.paper;
   c.memberSlip=id;flag('number');Q.audio?.snip?.();shut();
   if(here().id==='relay')refresh();else go('relay');
   notify(id==='errata'?'勘误第 42 条附签与原楼同号。':'取片留言与原楼同号。照片里是谁，等她自己说。')
- };
+ }
  // 这两叠反例与失物启事无关。上、下联来自同一本公开改名簿。
  const samples={
   cats:{field:'idCatHole',ids:['04502','04836'],names:['折耳朵','半片晴'],from:'migrate-1',label:'看两姐妹的留言 ↗'},
@@ -121,7 +125,17 @@
  }
  function guidePlate(){
   const tray=ins.querySelector('.rvChecks'),cards=[...ins.querySelectorAll('.rvReader .rvRegistry')];
-  if(!tray||cards.length!==2)return;
+  if(tray)dragNumbers(ins,cards,'.rvPunch',tray)
+ }
+ // 代转单上已经有两处署名。只叠本次摊开的两张号卡，不能替玩家续挂或寄信。
+ W.guideParcel=desk=>{
+  if(!desk||S.guest||practice||locked()||S.clues.number||Q.relayStep().action!=='match')return;
+  const cards=[...desk.querySelectorAll('.parcel-card')],id=Q.relaySourceId();
+  if(!id||!multiple()||cards.length!==2||cards.some(c=>!c.querySelector('.parcel-digits[role=img]')))return;
+  dragNumbers(desk,cards,'.parcel-digits',null,id)
+ };
+ function dragNumbers(root,cards,handle,tray,id){
+  if(cards.length!==2)return;
   let drag=null;
   const clear=e=>{
    if(e.pointerId!==drag?.id)return;
@@ -135,10 +149,12 @@
    const hit=document.elementFromPoint(e.clientX,e.clientY);
    if(drag.other.contains(hit))return drag.other;
    const key=hit?.closest('button');
-   return tray.contains(key)?key:null
+   return tray?.contains(key)?key:null
   };
   cards.forEach((card,index)=>{
-   const grip=card.querySelector('.rvPunch');
+   const grip=card.querySelector(handle);
+   grip.dataset.cardGrip='';
+   Q.dragSurface(grip);
    grip.addEventListener('pointerdown',e=>{
     if(drag||!e.isPrimary||e.button!==0||locked())return;
     e.preventDefault();
@@ -154,15 +170,21 @@
      key?.classList.add('is-under');
      drag.target=key
     }
-    const box=ins.getBoundingClientRect();
+    const box=root.getBoundingClientRect();
     const dx=Math.min(box.right-20,Math.max(box.left+20,e.clientX))-drag.x;
     grip.style.transform='translate('+dx+'px,'+(e.clientY-drag.y)+'px) rotate(-2deg)'
    });
    grip.addEventListener('pointerup',e=>{
     if(e.pointerId!==drag?.id)return;
-    const target=under(e),key=target===drag.other?tray.querySelector('[data-w=idPress]'):target;
+    const target=under(e),matched=target===drag.other;
     clear(e);
-    if(key&&dlg.open&&ins.contains(key))key.click()
+    if(!root.isConnected)return;
+    if(tray){
+     const key=matched?tray.querySelector('[data-w=idPress]'):target;
+     if(key&&dlg.open&&ins.contains(key))key.click()
+    }else if(matched&&!dlg.open&&here().id==='relay'&&!S.clues.number&&id===Q.relaySourceId()&&Q.relayStep().action==='match'){
+     verifyCard(id)
+    }
    });
    for(const event of ['lostpointercapture','pointercancel'])grip.addEventListener(event,clear)
   })

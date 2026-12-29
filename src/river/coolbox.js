@@ -327,7 +327,7 @@
   c.className='smm-window-print';c.setAttribute('role','img');c.setAttribute('aria-label',c.dataset.caption);
   inset('小木夹',c,slip(c.dataset.caption),row(main('game:smm','翻回旧片'),b('smmVisit','去桌边坐坐')))
  }
- function reunion(n,flavour){
+ function reunion(n,flavour,waiting=false){
   const c=W.paperCanvas(276,136),g=W.ink(c.getContext('2d'),49);
   const {r,line,panel,oval,rand,grad,pick}=g;
   r(0,0,276,136,grad(0,118,ink,'#614671','#ef8b60'));
@@ -358,7 +358,7 @@
   }
   if(n===1){
    line(131,65,127,54,red,2);line(137,66,138,47,red,2);line(143,65,150,54,red,2)
-  }else if(n===2)for(let i=0;i<26;i++){
+  }else if(n===2&&!waiting)for(let i=0;i<26;i++){
    const x=36+rand(208),y=20+rand(63);
    if(x>98&&x<177||y<32)line(x,y,x-3,y+8,sky,2)
   }
@@ -366,10 +366,48 @@
   c.setAttribute('aria-label',['两位朋友让出桌子正中，给你摆好两把勺。','两把勺子在头顶碰了一下。','窗外下起豆子大的雨，两人笑着吃冰。'][n]);
   return c
  }
+ // 两人碰过勺子，留在原座听雨。雨点在窗外落下，桌上的勺子不再举起来。
+ function sitInRain(flavour){
+  const c=reunion(2,flavour,true),ctx=c.getContext('2d');
+  const base=W.paperCanvas(c.width,c.height);
+  base.getContext('2d').drawImage(c,0,0);
+  const {line,r}=W.ink(ctx,17);
+  let frame,at=-1;
+  function rain(t){
+   const beat=Math.floor(t/90);
+   if(beat===at)return;
+   at=beat;ctx.drawImage(base,0,0);
+   for(let i=0;i<37;i++){
+    const y=18+(i*27+beat*(4+i%3))%69;
+    const x=29+i*31%217-Math.floor((y-18)/4);
+    if(y>29&&(x<102||x>173))continue;
+    if(y<76)line(x,y,x-1,y+4+i%3,i%3?'#fff8df94':'#aeeffaac',1);
+    else if(y>=81){
+     const size=Math.floor((y-79)/2);
+     r(x-size,84+i%4,2*size,1,sky)
+    }
+   }
+   for(const x of [102,174]){
+    const a=(x+beat)%29;
+    if(a<8)r(x,16,2,1+Math.floor(a/3),sky);
+    else if(a<14)r(x,18+Math.floor((a-8)**2*2.25),2,4,sky)
+   }
+  }
+  function animate(t){
+   if(!c.isConnected||W.still())return;
+   rain(t);frame=requestAnimationFrame(animate)
+  }
+  rain(0);
+  inset('靠窗和靠柜',c,slip('雨点敲着铁皮棚。两把勺子，一左一右，搁在你的'+M.names[flavour]+'冰旁边。'),
+   row(b('resume','把座让给别人'),b('smmVisit','重看相遇','','data-smm-beat="0"')),
+   {close:()=>cancelAnimationFrame(frame)});
+  if(!W.still())frame=requestAnimationFrame(animate)
+ }
  W.handlers.smmVisit=el=>{
   if(!validButton(el,'smmVisit')||!M.read().done)return;
-  const n=['1','2'].includes(el.dataset.smmBeat)?Number(el.dataset.smmBeat):0,id=M.read().kept;
-  const flavour=Math.floor(id/3);
+  const beat=el.dataset.smmBeat,flavour=Math.floor(M.read().kept/3);
+  if(W.flags().smmRain&&(beat===undefined||beat==='3'))return sitInRain(flavour);
+  const n=beat==='1'||beat==='2'?Number(beat):0;
   const talk=[
    ['帽檐，今天真放假了嘛？','嗯。车钥匙压在你碗底下呢。','碰一碰勺子'],
    ['这声音好。再碰一下，树上就能掉雨点了。','来。你左手，我右手。','再碰一下'],
@@ -377,7 +415,7 @@
   ][n];
   if(n===2&&!W.flags().smmRain)W.remember('smmRain');
   inset('靠窗和靠柜',reunion(n,flavour),slip('七粒豆　'+talk[0])+slip('绿帽檐　'+talk[1]),
-   row(b('smmVisit',talk[2],'rvAccept','data-smm-beat="'+(n+1)%3+'"'),b('resume','把座让给别人')))
+   row(b('smmVisit',talk[2],'rvAccept','data-smm-beat="'+(n+1)+'"'),b('resume','把座让给别人')))
  };
  function counter(){
   if(M.read().done)return W.pop('冰柜勺',slip('他俩一人多带了把勺。都说是给你的。')+

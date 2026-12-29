@@ -75,6 +75,7 @@
     seek:S.clues.memberSeek?'[data-act=member][data-val=seek]':'.rvYearsLead,.lead h1',
     ledger:W.photoReturned()?'.ticketFragment,.ticketFiled button':S.clues.path?'[data-w=returnPhoto]':'.ticketTask [data-act=path],[data-w=replacement]',
     sub:'[data-act=original]',print:'[data-act=original]',source:'.proof-source',reprint:'.proof-source',
+    relay:'.parcel-ways button,.parcel-letter button',rules:'.lead h1',migrate:'.lead h1',
     copies:'.inq h2,.rvChain,.lead h1',proof:'.rvStamped,.rvType',
     deck:'[data-tape=start],[data-tape=offset]'
    };
@@ -141,7 +142,7 @@
   const current=stage(),work=W.pausedWork(current);
   if(work)return work;
   if(current==='paired'&&f.replacement)return ['ledger','继续判断换图原因'];
-  if(current==='deliverPhoto')return ['ledger','给向晚选照片'];
+  if(current==='deliverPhoto')return ['ledger',W.photoAction()];
   if(current==='find'&&W.photoReturned()){
    if(c.postNo){
     const id=['source','print','sub','show'].includes(S.story.postSource)?S.story.postSource:'';
@@ -151,7 +152,14 @@
   }
   if(current==='renew')return ['seek',c.only?'楼主的回执':'失物版 · 3716'];
   if(current==='relay'){
-   if(c.number)return [Q.relaySourceId()||'relay',Q.relaySource()];
+   if(c.number){
+    const s=Q.relayStep();
+    if(s.action==='years')return ['relay',f.crossYears?'代转单 · 收件栏':'续挂底单'];
+    const papers={migrate:'迁站公告',rules:'续挂版规',sub:'0817 订阅原信',print:'节目单背页',
+     seek:'楼主的旧帖',l62:'五寸印样与背签',relay:'代转单'};
+    if(owns(papers,s.target))return [s.target,papers[s.target]];
+    return [Q.relaySourceId()||'relay',Q.relaySource()]
+   }
    if(c.memberSeek)return ['seek','原楼会员卡'];
    if(c.memberSlip)return [c.memberSlip,Q.relaySource()];
    return Q.hasPostNumber()?['seek','失物版 · 3716']:['seek','版主查到的北栈启事']
