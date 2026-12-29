@@ -55,6 +55,10 @@
 .pxd-desk .pxd-case small {display:block; color:#454969; font-size:.89em}
 .pxd-case {padding:.62em .73em; background:#fff8dc; border:1px solid #b3a788; font-size:.92em}
 .pxd-row {justify-content:space-between}
+.pxd-desk .pxd-title:not([hidden]){display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin-top:.5em;font-weight:bold}
+.pxd-desk #pxdName{background:#fffef4;color:#29234c;border:1px solid #877a68;min-width:0;width:min(100%,21em);flex:0 1 21em;padding:.32em .5em;font:inherit;font-weight:normal}
+.pxd-desk .pxd-hung>span,.pxd-print figcaption,.pxd-desk .pxd-preview figcaption,.pxd-return b{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(pointer:coarse){.pxd-desk #pxdName{min-height:44px;font-size:max(16px,1em)}}
 .pxd-desk .pxd-clips button {display:flex; align-items:center; gap:.32em; flex-direction:column; text-align:center; font-size:.92em}
 .pxd-desk canvas[data-pxd-mini],.pxd-return canvas {
  width:3.05em; height:auto; aspect-ratio:1; border:1px solid #656287;

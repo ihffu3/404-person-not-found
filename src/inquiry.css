@@ -158,6 +158,9 @@
  position:relative;display:inline-block;vertical-align:baseline;font:inherit;color:inherit;padding:0;
  border:0;background:none;box-shadow:none;touch-action:pan-y;cursor:grab;transform:translateX(var(--proof-drag,0));
 }
+#inside .proof-words.free-push .proof-word{
+ touch-action:none;transform:translate(var(--proof-drag,0),var(--proof-drag-y,0))
+}
 #inside .proof-pair .proof-word:is(:hover,:focus-visible,:active){z-index:1;background:#ffeab1}
 #inside .proof-pair .proof-word:active{cursor:grabbing}
 #inside .proof-words .proof-word:active::after,#inside .proof-pair.compared .proof-qualifier::after{

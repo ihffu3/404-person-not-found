@@ -72,7 +72,7 @@
  const pending=()=>S.clues.path&&!W.photoReturned();
  // 手选和透光板留样各有凭据，单纯拨过黄线不算选片。
  W.pickedPhoto=()=>!!(f().pickedPhoto&&S.clues.compared);
- W.photoAction=()=>W.pickedPhoto()||W.deskSample()?'夹进向晚的桌样':'给向晚选照片';
+ W.photoAction=()=>W.pickedPhoto()||W.deskSample()?'把旧照交给向晚':'给向晚选照片';
  const openedBook=()=>f().ticketBookRead===true;
  const record=()=>!!f().replacement||openedBook()&&available()&&compared();
  function figure(old){
@@ -85,8 +85,8 @@
   const choose=identify?action('matchPrint:'+id,'选这张','jump',`aria-label="选这张，${year} 年拍摄"`):'';
   const view=b('zoom','查看原尺寸',id,'jump',`id="ticketSize-${id}" aria-label="查看${year}年原尺寸"`);
   const image=filing?`<button type="button" data-issue="${id}" data-w="${old?'returnPhoto':'checkReprint'}"
-    ${old?'data-focus-next':''} aria-label="夹进桌样，${year} 年 8 月 16 日，${label}">
-    ${pic(old)}<span><time datetime="${year}-08-16"><bdi>${year}</bdi><i>.</i>08.16</time> 夹进桌样</span></button>`:
+    ${old?'data-focus-next':''} aria-label="交给向晚，${year} 年 8 月 16 日，${label}">
+    ${pic(old)}<span><time datetime="${year}-08-16"><bdi>${year}</bdi><i>.</i>08.16</time> 交给向晚</span></button>`:
    `<label for="ticketSize-${id}" data-val="${id}" class="ticketEnlarge">${pic(old)}</label>
    <figcaption><time datetime="${year}-08-16"><bdi>${year}</bdi><i>.</i>08.16 摄</time><span>${date}</span></figcaption>`;
   const drag=filing?' draggable="true" '+(old?'data-return-print':'data-reprint'):
@@ -105,7 +105,7 @@
  // 在送审页直接交差时，留一份小桌样在这次来稿上。重开清样后让出位置。
  W.ticketPair=()=>{
   if(!here().returnPair||!W.photoReturned()||S.clues.cite||S.story.caption||S.guest||S.ending)return '';
-  return `<div class="ticketBook" tabindex="-1" role="region" aria-label="换好旧照的编辑室桌样">
+  return `<div class="ticketBook" tabindex="-1" role="region" aria-label="换好旧照的编辑室校样">
     <b>编辑校样 · 尚未刊出</b>
     <div class="ticketPhotos">
      <figure><button type="button" class="ticketEnlarge" data-act="zoom" data-val="old">${pic(true)}</button>
@@ -134,7 +134,7 @@
    <div class="ticketReturn" data-print-desk><div${mark?' class="ticketSample"':''}>
     ${mark?'<canvas width="64" height="48" aria-hidden="true"></canvas>':''}
     <b>${mark?'你圈出的'+mark+'，在这张旧照上。':lead+(picked?'':'哪张是停航那天拍的？')}</b>
-    <span>${picked?'向晚的':'编辑室'}桌样只供核对，不会刊登。</span></div></div>
+    <span>照片只供核对，不会刊登。</span></div></div>
    <div class="ticketPickGrid${picked?' ticketPicked':ledger?' ticketPhotos':''}">
     ${figure(true)}${picked?'':figure(false)}
     <p id="ticketReply" role="status"></p>
@@ -160,7 +160,7 @@
   const turn=gate||seenTorn;
   const slip=`<button type="button" data-go="${turn?'show':'topic'}" class="primary ticketFragment">
     ${clipping}<span>${turn?'查逆光社节目单':'看送审图说'}　↗</span></button>`;
-  return `<div class="ticketReview" role="region" tabindex="-1" aria-label="已换回旧照的编辑室桌样">
+  return `<div class="ticketReview" role="region" tabindex="-1" aria-label="已换回旧照的编辑室校样">
     <div class="ticketLayout">
      <div><b>停航十五年</b><small>编辑校样 · 尚未刊出</small></div>
      <button data-act="zoom" data-val="old" class="ticketEnlarge" aria-label="查看 2008 年原尺寸">${pic(true)}</button>

@@ -37,6 +37,11 @@
 .stlTop span{font-size:.88em;font-family:Consolas,monospace}
 .stlList{padding:.55em 0;border-bottom:1px dashed #9a8967;font-size:.94em;column-gap:1em}
 .stlGot{color:#155f4f;font-weight:600}
+.web .stlBook .stlList .stlGot{padding:.2em;color:#155f4f;text-decoration-style:dotted}
+.web .stlBook .stlList .stlGot[aria-expanded=true]{color:#fff;background:#155f4f;text-decoration:none}
+.stlReview .stlTrade{margin:.6em 0;padding:.7em}
+.stlProofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14em,100%),1fr));gap:.6em;margin:.6em auto;text-align:center;max-width:43em}
+@media(pointer:coarse){.web .stlList button.stlGot{min-height:44px}}
 .stlMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25em;background:#e4d8ac;padding:.35em;min-width:0}
 .stlEmpty{display:grid;place-content:center;text-align:center;min-height:5em;border:1px dashed #78613f;color:#5c4d3b}
 .web .stlMap button{display:block;min-width:0;text-align:center;container-type:inline-size}

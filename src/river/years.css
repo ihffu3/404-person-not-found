@@ -1,5 +1,8 @@
 /* 续挂底单和更新后的调查记录 */
 #paper .rvTopic{margin-top:.55em}
+#paper .rvLastStamp{padding:.28em .85em;text-align:right;background:#f5faff;border-bottom:1px solid #bad2ef}
+#paper .rvLastStamp button{font-size:1em;min-height:32px}
+#paper .rvFirstPost:not(.qr-uncut) .rvLastStamp{display:none}
 #paper .rvTopic button,#paper .rvLead button,#paper .rvOther button{font-size:1em;min-height:34px;padding:.25em .75em}
 #paper .web .sheet :is(.rvTopic,.rvLead) button.primary:is(:hover,:focus-visible),
 #paper .web .sheet :is(.rvTopic,.rvLead) button.primary{color:#fff9e6;background:#393461;border:1px solid #241e47;text-decoration:none}

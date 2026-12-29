@@ -85,6 +85,7 @@ function checkState(x){
  if(owns(x.tasks,'incoming')&&(!dict(x.tasks.incoming)||!Object.entries(x.tasks.incoming).every(([k,v])=>x.mail.includes(k)&&word(v)&&/^2023-08-17 (?:1[89]|2[0-2]):[0-5][0-9]$/.test(v))))return false;
  if(owns(x,'river')&&window.QCWorld?.validate&&!window.QCWorld.validate(x.river,x))return false;
  if(owns(x.tasks,'inquiry')&&!Q.goodInquiry(x.tasks.inquiry))return false;
+ if(owns(x.tasks,'pxd')&&!Q.goodDrawingNames(x.tasks.pxd))return false;
  if(owns(x.tasks,'echoStamp')&&(!dict(x.tasks.echoStamp)||!Object.values(x.tasks.echoStamp).every(t=>Q.goodReplyTime?.(t))))return false;
  if(owns(x.story,'questionsOnly')&&typeof x.story.questionsOnly!=='boolean')return false;
  for(const key of ['sawTransfer','sawFullTitle','returnNote','heldDraft','noteFolded']){

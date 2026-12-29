@@ -32,6 +32,8 @@ def reading(t):
     }"""), '看整帖后要能直接看到留底入口'
     assert p.is_visible('#r-photo-4 [data-go=imprRun]')
     assert p.is_visible('#r-photo-6 [data-go=quote]')
+    assert p.is_visible('#r-photo-2') and p.locator('.qr-full').first.get_attribute('aria-pressed')=='true'
+    t.key('.qr-full','Enter')
     assert not p.is_visible('#r-photo-2')
     t.key('#paper .qr-fold summary', 'Enter')
     assert p.is_visible('#r-photo-2')

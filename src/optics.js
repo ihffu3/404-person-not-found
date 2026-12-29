@@ -25,10 +25,15 @@
   Q.lensSource=()=>sources[Q.lensEvidence()]||'';
   // 旧档 fixedLatch / fixedBoard 只证明放大镜看过。机位依据可抵一处，
   // 新档主动放大过窗扣，可配合机位图或现场照片。默认镜头、扫过相片都不算。
+  Q.envelopeLatch=()=>{
+    const f=lensFlags();
+    return !S.guest&&!practice&&f.turned===true&&known('catalog')&&f.got_spool===true&&f.take===1&&f.dateIndex===2&&
+      ['map','photo'].includes(Q.lensEvidence())
+  };
   Q.printPicks=()=>{
     const f=lensFlags();
     const frame=known('camera')&&f.got_lens===true&&f.lensCompared===true;
-    const via=Q.lensEvidence(),matched=f.markedLatch===true&&['map','photo'].includes(via);
+    const via=Q.lensEvidence(),matched=Q.envelopeLatch()||f.markedLatch===true&&['map','photo'].includes(via);
     const held=known('l62')||frame||matched?'01':via?'1':'';
     let chosen=typeof f.printPicks==='string'&&/^[0-3]{1,2}$/.test(f.printPicks)?f.printPicks:'';
     if(held)chosen=held==='01'?'':chosen.includes('0')?'0':chosen.replace('1','').slice(-1);
@@ -649,7 +654,13 @@
       Q.notePrint(n);
       if(n===0&&!practice&&!S.guest&&here().id==='l62')lensFlags().markedLatch=true
     }
-    here().optLens={face:face(),x:d[1],y:d[2],detail:n};paintLens(el);persist()
+    here().optLens={face:face(),x:d[1],y:d[2],detail:n};
+    paintLens(el);
+    if(observed&&!practice&&!S.guest&&here().id==='l62'){
+      if(face()==='back')lensFlags().turned=true;
+      QCWorld.detailCheck?.(el)
+    }
+    persist()
   }
   function evidence(el){
     const blue=face()==='blue';

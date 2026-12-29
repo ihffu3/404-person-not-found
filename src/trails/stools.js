@@ -320,7 +320,8 @@
   function book(s){
     if(s.done)return rewardPage();
     if(S.guest)return '<p>回到校对席，能在这册借物簿里补回单。</p>';
-    const missing=scraps.map((v,i)=>s.bits&(1<<i)?'<span class="stlGot">✓ '+v.year+' · '+v.who+'</span>':a(v.id,v.year+' · 找'+v.who));
+    const review=(id,name)=>b('stlReview','✓ '+name,id,'jump stlGot','aria-expanded="false"');
+    const missing=scraps.map((v,i)=>s.bits&(1<<i)?review(i,v.year+' · '+v.who):a(v.id,v.year+' · 找'+v.who));
     const position=(pos)=>{
       const value=s.order[pos];
       if(value===undefined)return '<span class="stlEmpty">'+['西头','中间','东头'][pos]+'</span>';
@@ -338,9 +339,10 @@
       ${marks()}
       <div class="stlHint">补录　·　三次转手的摊位图　${progress(s)}</div>
       <div class="stlList">
-        ${s.seen===3?'<span class="stlGot">✓ 两张底片</span>':a('stlPair','查收摊前后两张照')}
+        ${s.seen===3?review('film','两张底片'):a('stlPair','查收摊前后两张照')}
         ${missing.join('')}
       </div>
+      <div class="stlReview" role="region" aria-label="夹页留底" hidden></div>
       <div class="stlHint">面朝江水，左西右东。点纸片依次贴到空格，点已贴的可以揭下。</div>
       <div class="stlMap">${position(0)}${position(1)}${position(2)}</div>
       <div class="choices stlLoose">${loose}${loose?b('stlAgain','重排纸片','','jump',s.order.length?'':'disabled'):''}</div>
@@ -369,7 +371,7 @@
       }
     },
     hydrate(el){for(const c of el.querySelectorAll('canvas[data-stl]'))paint(c,c.dataset.stl)},
-    action(key,val){
+    action(key,val,btn){
       if(!key.startsWith('stl'))return false;
       const s=st(),i=+val;
       if(key==='stlZoom'&&['out','in','hall'].includes(val)){
@@ -388,8 +390,21 @@
         return true
       }
       if(S.guest||s.done)return true;
-      s.error='';
       const ok=Number.isInteger(i)&&i>=0&&i<3;
+      if(key==='stlReview'){
+        const book=btn.closest('.stlBook'),box=book?.querySelector('.stlReview'),film=val==='film';
+        if(!box||(film?s.seen!==3:!ok||!(s.bits&(1<<i))))return true;
+        const open=btn.getAttribute('aria-expanded')!=='true';
+        for(const tab of book.querySelectorAll('[data-act=stlReview]'))tab.setAttribute('aria-expanded',open&&tab===btn);
+        box.hidden=!open;
+        if(!open){box.replaceChildren();return true}
+        box.innerHTML=film?'<div class="stlProofs">'+['out','in'].map(k=>'<div>'+frame(k)+shots[k][0]+'</div>').join('')+'</div>':
+          '<div class="stlTrade">'+slip(i)+'<div><b>'+scraps[i].who+' · '+scraps[i].year+'</b><div class="stlTorn">'+scraps[i].hint+'</div></div></div>';
+        for(const c of box.querySelectorAll('canvas[data-stl]'))paint(c,c.dataset.stl);
+        box.scrollIntoView({block:'nearest'});
+        return true
+      }
+      s.error='';
       switch(key){
         case 'stlKeep':
           if(!ok)break;

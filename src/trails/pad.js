@@ -325,6 +325,13 @@
  const tools={pen:'铅笔',bucket:'油漆桶',pick:'吸管',rub:'橡皮'};
  const history=list=>Array.isArray(list)?list.filter(valid).slice(-18):[];
  const grounds=['格子布','靛蓝纸','白纸'];
+ const titleText=v=>typeof v==='string'?Array.from(v.replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069\ud800-\udfff]/gu,'').trim()).slice(0,20).join(''):'';
+ const validTitle=v=>typeof v==='string'&&v===titleText(v);
+ const framed=v=>v&&!/^《.+》$/u.test(v)?'《'+v+'》':v;
+ Q.goodDrawingNames=s=>(s.titles===undefined||Array.isArray(s.titles)&&s.titles.length===3&&s.titles.every(validTitle))&&
+   (s.sentTitle===undefined||validTitle(s.sentTitle))&&
+   (s.sentSlot===undefined||s.sentSlot===-1||range(s.sentSlot,3,-1)===s.sentSlot);
+ Q.pixelName=()=>S.guest||Q.practicing()?'':framed(state().sentTitle);
  function state(){
   const t=(!S.guest&&S.tasks.pxd)||{};
   const sent=valid(t.sent)&&t.sent!==blank?t.sent:'';
@@ -333,6 +340,9 @@
    desk:range(t.desk,3),paper:range(t.paper,3),index:range(t.index,3),
    undo:history(t.undo),redo:history(t.redo),
    slots:Array.from({length:3},(_,i)=>valid(t.slots?.[i])&&t.slots[i]!==blank?t.slots[i]:''),
+   titles:Array.from({length:3},(_,i)=>t.slots?.[i]?titleText(t.titles?.[i]):''),
+   sentTitle:sent?titleText(t.sentTitle):'',
+   sentSlot:sent?range(t.sentSlot,3,Array.isArray(t.slots)?t.slots.indexOf(sent):-1):-1,
    sent,done:!!sent}
  }
  const canEdit=()=>!S.guest&&!S.hidden&&!dlg.open;
@@ -416,6 +426,7 @@
      <div class="pxd-clips" role="group" aria-label="本机画夹">${[0,1,2].map(i=>`<button type="button" data-act="pxdSlot" data-val="${i}" aria-pressed="false">${sample(i,slotName(i))}<span>${slotName(i)}</span></button>`).join('')}</div>
      <div class="pxd-pack">${btn('Save','存进画夹')}${btn('Load','取出再画')}${btn('Hang','挂回旧帖')}</div>
     </div>
+    <label class="pxd-title" hidden><span></span><input type="text" id="pxdName" autocomplete="off" placeholder="不填也能挂画" maxlength="40"></label>
     <div class="pxd-ask" hidden><span></span>${btn('Yes','确定')}${btn('No','先不动')}</div>
     <div class="pxd-note" role="status" aria-live="polite"></div>
     <figure class="pxd-preview" hidden><canvas width="320" height="126" data-pxd-preview role="img" aria-label="画展末尾的小画垫着淡紫格子纸"></canvas><figcaption></figcaption></figure>
@@ -461,7 +472,7 @@
   const s=state();
   if(id==='hutears-4'||id==='finPeek-1'){
    if(!s.done)return '';
-   return `<aside class="pxd-return">${sample('sent','你夹在楼边的小画')}<div><b>校对席的小夹子 · 只存本机</b><br>${esc(noteFor(id,s.sent))}<div>${a('pxdTable','看看整条晾画绳')}　${a('pxdBoard','回去再画')}</div></div></aside>`
+   return `<aside class="pxd-return">${sample('sent','你夹在楼边的小画')}<div><b>${s.sentTitle?esc(framed(s.sentTitle)):'校对席的小夹子'} · 只存本机</b><br>${esc(noteFor(id,s.sent))}<div>${a('pxdTable','看看整条晾画绳')}　${a('pxdBoard','回去再画')}</div></div></aside>`
   }
   if(id==='pxdBoard')return `<figure class="pxd-print">${collage('pxdTable',labels.pxdTable)}<figcaption>访客可以看街坊的示范画。回校对席可以自己动笔。</figcaption></figure>`;
   let cap=labels[id];
@@ -469,7 +480,7 @@
    cap=S.guest?'三角凳的试纸记录　白衬底下线还是白的，换成蓝纸，右图那道宽口也蓝了。':
    `<div class="pxd-pack">${backNames.map((n,i)=>btn('Paper',n,i,'aria-pressed="'+(i===s.paper)+'"')).join('')}</div><span class="pxd-holes" role="status">${behind(s)}</span>`
   }else if(id==='pxdNeedles')cap+=' '+b('profile','看折耳朵的头像沿革',E,'jump');
-  else if(id==='pxdTable')cap=s.done?'末尾是你挂的小画，留在本机。 '+a('hutears-4','纸角也夹在老楼了')+'　'+a('pxdBoard','换一张'):'末尾的空位给翻到这页的人。 '+a('pxdBoard',S.guest?'看试笔纸':'去画图板');
+  else if(id==='pxdTable')cap=s.done?'末尾是'+(s.sentTitle?esc(framed(s.sentTitle)):'你挂的小画')+'，留在本机。 '+a('hutears-4','纸角也夹在老楼了')+'　'+a('pxdBoard','换一张'):'末尾的空位给翻到这页的人。 '+a('pxdBoard',S.guest?'看试笔纸':'去画图板');
   return `<figure class="pxd-print">${collage(id,labels[id])}<figcaption>${cap}</figcaption></figure>`
  }
  const behind=s=>['白纸一垫，右边那只的三针都像白线。','透出一截蓝的。左边是旧头像，右边的纸有一道口子。','第三针跟着红了！仔细看，挨着的两针也能透进一点光。'][s.paper];
@@ -527,20 +538,25 @@
   const cur=s.slots[s.index];
   for(const el of root.querySelectorAll('[data-act=pxdSlot]')){
    const i=+el.dataset.val;
-   el.setAttribute('aria-label',slotName(i)+(s.slots[i]?'，已存画':'，空'));
+   el.setAttribute('aria-label',slotName(i)+(s.slots[i]?'，'+(framed(s.titles[i])||'已存画'):'，空'));
    el.querySelector('span').textContent=slotName(i)+(s.slots[i]?'':' · 空')
   }
   find(ui,'Undo').disabled=!s.undo.length;
   find(ui,'Redo').disabled=!s.redo.length;
   find(ui,'Load').disabled=!cur;
   find(ui,'Hang').disabled=!cur;
+  const field=root.querySelector('#pxdName');
+  field.parentElement.hidden=!cur;
+  field.parentElement.querySelector('span').textContent=slotName(s.index)+'画名';
+  if(document.activeElement!==field)field.value=s.titles[s.index];
+  root.querySelector('.pxd-hung>span').textContent=s.sentTitle?'旧帖夹着'+framed(s.sentTitle):'旧帖夹着';
   // 挂到绳上的是选中画夹的副本。预览也用同一张展板，换衬纸和改草稿都不会动它。
   const preview=root.querySelector('.pxd-preview');
-  preview.hidden=!cur||cur===s.sent;
+  preview.hidden=!cur||cur===s.sent&&s.titles[s.index]===s.sentTitle;
   if(!preview.hidden){
    if(ui.previewPic!==cur)album(preview.querySelector('canvas'),'pxdTable',s.paper,cur);
    ui.previewPic=cur;
-   preview.querySelector('figcaption').textContent=slotName(s.index)+' · 画展预览'
+   preview.querySelector('figcaption').textContent=slotName(s.index)+framed(s.titles[s.index])+' · 画展预览'
   }
   const [title,jump]=clipStep(s);
   root.querySelector('.pxd-bar strong').textContent=title;
@@ -609,19 +625,21 @@
     }
     if(current&&current!==before){question(ui,'Overwrite','用草稿换掉'+name+'里原来那张？');return}
     if(current===before){say(ui,name+'里已经是这张了。');return}
-    s.slots[s.index]=before;message='已存进'+name+'，可以挂回旧帖。';break;
-   case 'Overwrite':s.slots[s.index]=before;message='已换掉'+name+'里的那张，旧帖的夹子没动。';break;
+    s.titles[s.index]='';s.slots[s.index]=before;message='已存进'+name+'，可以挂回旧帖。';break;
+   case 'Overwrite':
+    if(s.index===s.sentSlot)s.sentSlot=-1;
+    s.titles[s.index]='';s.slots[s.index]=before;message='已换掉'+name+'里的那张，旧帖的夹子没动。';break;
    case 'Load':
     if(!current)return;
     s.pic=current;remember(s,before);message='取出了'+name+'的画。撤销可回到上一张。';break;
    case 'Hang':
     if(!current)return;
     if(current!==before){question(ui,'Pin','草稿和'+name+'的画不同，挂'+name+'里存下来的那张？');return}
-    s.sent=current;s.done=true;message='挂好了。去看街坊画展，也可以回到旧楼看。';break;
+    s.sent=current;s.sentSlot=s.index;s.sentTitle=s.titles[s.index];s.done=true;message='挂好了。去看街坊画展，也可以回到旧楼看。';break;
    case 'Pin':
     if(!current)return;
-    s.sent=current;s.done=true;message='已经把'+name+'的画挂到这台电脑的旧帖边。';break;
-   case 'Unhang':s.sent='';s.done=false;message='已从晾画绳和两处老楼摘下。画夹保留。';break;
+    s.sent=current;s.sentSlot=s.index;s.sentTitle=s.titles[s.index];s.done=true;message='已经把'+name+'的画挂到这台电脑的旧帖边。';break;
+   case 'Unhang':s.sent='';s.sentTitle='';s.sentSlot=-1;s.done=false;message='已从晾画绳和两处老楼摘下。画夹保留。';break;
    case 'Reset':question(ui,'Forget','清空三只画夹、草稿和挂在旧帖的副本？这步不能撤销。');return;
    case 'Forget':delete S.tasks.pxd;ui.s=state();message='小画和草稿都清掉了。';break;
    case 'No':message='已取消，画没动。';find(ui,'Save').focus({preventScroll:true});break;
@@ -684,6 +702,23 @@
   const c=root.querySelector('canvas[data-pxd-board]');
   const ui=live={root,s,c,drag:null,ask:root.querySelector('.pxd-ask'),next:null};
   sync(ui);say(ui,s.done?'旧帖挂着一张画。':'选个画夹，存好再挂。');
+  const field=root.querySelector('#pxdName');
+  const rename=()=>{
+   const s=ui.s,n=s.index;
+   if(!canEdit()||!s.slots[n])return;
+   const text=titleText(field.value);
+   if(Array.from(field.value).length>20)field.value=text;
+   if(text===s.titles[n])return;
+   s.titles[n]=text;
+   if(s.sentSlot===n&&s.sent===s.slots[n])s.sentTitle=text;
+   sync(ui);save(s)
+  };
+  field.oninput=e=>{if(!e.isComposing)rename()};
+  field.oncompositionend=rename;
+  field.onblur=()=>{rename();field.value=ui.s.titles[ui.s.index]};
+  field.onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing){e.preventDefault();field.blur()}
+  };
   c.onkeydown=e=>keyboard(e,ui);
   Q.dragSurface(c);
   c.onpointerdown=e=>{
@@ -730,8 +765,11 @@
  }
  function leave(){if(live){finish(live);live=null}}
  Q.pixelPrint=()=>{
-  if(S.guest||!state().sent)return;
-  const g=art(null,24,24);thumb(g,state().sent,0,0,1);return g.c
+  const s=state();
+  if(!s.sent||Q.practicing())return;
+  const g=art(null,24,24);thumb(g,s.sent,0,0,1);
+  if(s.sentTitle)g.c.dataset.caption=framed(s.sentTitle);
+  return g.c
  };
  Q.modules.push({block,hydrate,action,leave});
 })();

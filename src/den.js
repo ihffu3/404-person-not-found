@@ -58,9 +58,9 @@
   {key:'mug',title:'缺口的蟹杯',desc:'杯底还贴着机房的座号。用来盛回形针，正好不用洗。'},
   {key:'fan',title:'纸风车',desc:'风有点小。把它搬到电扇边上试试。'}];
  // 老头像仍能按原题名检索。相册和物件标签写的是玩家手里的成品。
- const keepsakes={wed:'第八桌留影',cnr:'黄胶鞋盖章底样',lab:'小蟹和北栈红票',bth:'汽水摊四连张',
+ const keepsakes={ndl:'拼桌赠碗',wed:'第八桌留影',cnr:'黄胶鞋盖章底样',lab:'小蟹和北栈红票',bth:'汽水摊四连张',
   ocm:'西堤试机照',hct:'镜边的发样',mth:'银幕蛾影',cnd:'取糖口全景'};
- Q.giftName=k=>keepsakes[k]||prints[k];
+ Q.giftName=k=>(k==='ndl'&&Q.noodleGift())||keepsakes[k]||prints[k];
  const faces=new Map();
  function pictureList(){
   if(!faces.size)for(const [author,row] of Object.entries(Q.people)){
@@ -110,7 +110,7 @@
    if(kind!=='all'&&(!m.r||isWork(m,v)!==(kind==='work')))return false;
    if(scope!=='all'&&slots.includes(m.key)!==(scope==='shown'))return false;
    if(!words.length)return true;
-   const local=[m.title,prints[m.key],keepsakes[m.key],m.face?.author,m.face?.label,m.desc].filter(Boolean).map(Q.matchText);
+   const local=[m.title,prints[m.key],keepsakes[m.key],Q.giftName(m.key),m.key==='pxd'&&Q.pixelName(),m.face?.author,m.face?.label,m.desc].filter(Boolean).map(Q.matchText);
    return words.every(w=>local.some(t=>t.includes(w))||m.r&&Q.streetMatch(m.r,w))
   });
   const pages=Math.max(1,Math.ceil(found.length/8)),page=Math.min(integer(v.denPage,items.length),pages-1);
@@ -153,7 +153,7 @@
   drf:'driftPrint',ped:'pedalPrint',rfl:'mirrorPrint',glw:'glowPrint',pcd:'postcardPrint',pxd:'pixelPrint',
   tgm:'paperSignPrint',inkb:'schoolPrint',sbt:'captionPrint',rbl:'ribbonPrint',sht:'starsPrint',
   wed:'weddingPrint',cnr:'cornerPrint',lab:'crabPrint',bth:'boothPrint',ocm:'exposurePrint',hct:'hairPrint',
-  mth:'mothPrint',cnd:'sugarPrint'
+  mth:'mothPrint',cnd:'sugarPrint',ndl:'noodlePrint'
  };
  // 第一张留样就能进相册和阁楼。街坊图等这条街的回信都到了才换图。
  Q.albumWork=row=>row?.echo&&!S.guest&&!Q.practicing()&&Q[works[row.key]]?.();
@@ -228,14 +228,15 @@
   if(!pic)return;
   const next=(d,txt)=>b('denTurn',txt,d,'den-btn',`aria-label="${d<0?'上一张':'下一张'}纪念照"`);
   const from=m.r.replies[0];
-  const line=Q.echoInfo(from),caption=pic.caption||line?.title||Q.giftName(m.key)||m.title;
-  const stamp=pic.own?'本机留影':(m.face?.author||'街坊')+' 寄';
+  const named=m.key==='pxd'&&pic.own&&Q.pixelName();
+  const line=Q.echoInfo(from),caption=named?m.title:pic.caption||m.face?.label||line?.title||Q.giftName(m.key)||m.title;
+  const stamp=pic.own?'本机留影':m.key==='stl'?'芦花伯 寄':(m.face?.author||'街坊')+'的旧头像';
   const w=window.QCWorld,home=w&&!w.classic()&&S.river.flags.pc;
   const shelf=home?b('denHang',frameLabel(m.key),m.key,'den-btn','aria-pressed="'+S.river.picks.includes(m.key)+'"'):'';
   const work=home&&pic.own?w.button('hangOwn:'+m.key,'作品摆到窗前、书架或圆桌','den-btn'):'';
   modal('窗台相册　'+(pos+1)+' / '+n,
    `<section class="den-album" data-photo-key="${m.key}" data-source="${pic.own?'work':'stamp'}" aria-label="纪念照">
-    <div class="den-strip">${n>1?next(-1,'‹ 上一张'):''}<strong aria-live="polite">${esc(m.title)}</strong>${n>1?next(1,'下一张 ›'):''}</div>
+    <div class="den-strip">${n>1?next(-1,'‹ 上一张'):''}<strong aria-live="polite">${esc(named||m.title)}</strong>${n>1?next(1,'下一张 ›'):''}</div>
     <figure><div class="den-large"></div><figcaption><span>${esc(caption)}</span><small>${esc(stamp)}</small>${shelf}${work}</figcaption></figure>
     <div class="choices off-echo">${a(from,(line?.name||'街坊')+'的回信')+a(m.r.play,'回到「'+m.r.verb+'」')}
       ${b('denLocate','去抽屉找这张',m.key,'primary')}</div>
@@ -384,7 +385,7 @@
   const title=`<b>第 ${i+1} 格 · ${m?esc(m.title):'空着'}</b>`;
   if(!m)return title+'<span>点下面的一件小东西摆上来。</span>';
   const face=m.face,pic=picture(m);
-  const label=pic?.caption||(face?face.author+' · '+face.label:'街坊寄来的信');
+  const label=pic?.caption||(face?face.author+'的旧头像 · '+face.label:'街坊寄来的信');
   return title+(m.desc?`<span>${m.desc}</span>`:`<span>${esc(label)}</span>
     <span class="den-links">${b('denAlbum','看大图',m.key,'jump')+a(m.r.replies[0],'翻回信')+b('denReplay','再玩一次',m.key,'jump','title="从头重玩，原进度和收藏不变"')+(face?a(face.id,'去屋主家'):'')}</span>`)+
    b('denAway','收起来','','jump')

@@ -251,31 +251,46 @@
     <b>${name}</b><span>${sourceNote(s.paths[i])}</span></button>`).join('');
   const slips=s.slid?`<aside class="chain-spare">${leafButton('bulletin',bulletinLabel())}<div class="chain-pane"></div></aside>
    <nav class="proof-tabs" aria-label="归档的三张纸，点纸边可重分">${tabs}</nav>`:'';
-  const question=`<aside class="proof-push" tabindex="-1"><b>快讯漏掉了哪个词？</b>点选或推开原词。</aside>`;
+  const question=`<aside class="proof-push" tabindex="-1"><b>快讯漏掉了哪个词？</b><span>点词，或向左右推开。</span></aside>`;
   return `${deskDate}<div class="proof-compare">${s.slid?'':question}<div>${pair}${slips}</div>
    ${s.slid?'<div class="inq-sort">'+scraps.map((_,i)=>chainField(s,i)).join('')+'</div>':''}</div>`
  }
- // 横推可能没有 click，短推又可能补发一次。等到 touchend 再换纸，避免轻点穿到下面的纸边。
+ // 纸面放得下时，允许往任意方向推。放大或横屏后，把竖划留给翻页。
+ function fitWords(){
+  if(!dlg.open)return;
+  const words=ins.querySelector('.proof-words');
+  if(!words)return;
+  const free=dlg.scrollHeight<=dlg.clientHeight+1&&ins.scrollHeight<=ins.clientHeight+1;
+  words.classList.toggle('free-push',free);
+  ins.querySelector('.proof-push span').textContent=free?'点词，或把它推开。':'点词，或向左右推开。'
+ }
+ window.addEventListener('resize',fitWords);
+ // 推词可能没有 click，短推又可能补发一次。等到 touchend 再换纸，避免轻点穿到下面的纸边。
  document.addEventListener('pointerdown',event=>{
   const chip=event.target.closest?.('.proof-word');
   if(!chip||event.button!==0||!event.isPrimary)return;
   const {clientX:x,clientY:y,pointerId:id}=event;
   const ends=['pointerup','pointercancel','lostpointercapture'];
+  const free=!!chip.closest('.free-push');
   chip.setPointerCapture(id);
   function move(e){
-   if(e.pointerId===id)chip.style.setProperty('--proof-drag',Math.max(-46,Math.min(46,e.clientX-x))+'px')
+   if(e.pointerId!==id)return;
+   const offset=n=>Math.max(-46,Math.min(46,n))+'px';
+   chip.style.setProperty('--proof-drag',offset(e.clientX-x));
+   if(free)chip.style.setProperty('--proof-drag-y',offset(e.clientY-y))
   }
   function release(e){
    if(e.pointerId!==id)return;
    for(const type of ends)chip.removeEventListener(type,release);
    chip.removeEventListener('pointermove',move);chip.style.removeProperty('--proof-drag');
+   chip.style.removeProperty('--proof-drag-y');
    if(e.type!=='pointerup')chip.removeEventListener('touchend',push)
   }
   function push(e){
    if(e.touches.length||e.changedTouches.length!==1||!chip.isConnected||!dlg.open)return;
    const tip=e.changedTouches[0];
    const dx=Math.abs(tip.clientX-x),dy=Math.abs(tip.clientY-y);
-   if(dx>=4&&dx>dy){
+   if(free?Math.max(dx,dy)>=4:dx>=4&&dx>dy){
     e.preventDefault();
     chip.click()
    }
@@ -555,6 +570,7 @@
   const first=ins.querySelector('.inq-excerpts [data-go=seek]')||
     ins.querySelector('.inq-excerpts,.proof-push,[data-act=inqSlide],[data-act=inqOrder],[data-act=inqCard]');
   focusChoice(first);
+  if(kind==='sort'&&!s.slid)fitWords();
   if(kind==='sort'&&s.slid){
    ins.querySelectorAll('.chain-tag,.chain-head').forEach(prepareTag);
    const active=ins.querySelector('.proof-tabs [aria-current=true]');

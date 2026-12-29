@@ -61,7 +61,7 @@ const dutySteps={
  past:['交接簿上有两次记录。谁留着<span class="underline">当年的照片</span>？','翻晚报旧图','offline','交接日期有了。还要知道最早放在这个地址的是什么。','摄影版的七楼和晚报都有留底，挑一份就够。','打开晚报的旧图袋，叠图对照，再去看交接簿。','offline'],
  same:['两张图拍在同一个地方。<span class="underline">图片地址</span>也相同吗？','叠图对照','@compare','看看两张照片各是哪年拍的。','叠图窗口里有原图的地址，留意它写了几次。','从 7 楼打开叠图，记下图片出处，再找有日期的图栏记录。','quote'],
  paired:['两张照片共用<span class="underline">一个图址</span>。谁在什么时候动过它？','查图栏交接簿','ledger','楼上的发帖时间和图片入栏的时间是两回事。','小港图床的值班员记下了每次入栏的时间。','打开交接簿，对照旧条目和这次来稿，在图下作判断。','ledger'],
- deliverPhoto:['两张图都找到了。哪张是停航当天的？','回到编辑室桌样','ledger','对一对照片的年份。','桌样是向晚核稿用的。','把停航那年的照片夹进桌样。','ledger'],
+ deliverPhoto:['两张图都找到了。哪张是停航当天的？','选一张交给向晚','ledger','对一对照片的年份。','向晚只拿它和旧稿对照。','在交接簿选停航那年的照片，交给向晚。','ledger'],
  find:['剪报写“失踪”，原话怎么说？','看送审图说','topic','印刷纸上还看得出半个楼号。','逆光社在散场时念过一则启事。','打开节目单，顺着票根回到失物版原楼。','show'],
  renew:['其他人说了这么多，楼主呢？','回到 3716','seek','先把围观的人筛掉。','原帖可以只留一个人的发言。','在原楼点「只看楼主」，留意最后一次发言的日期。','seek'],
  spread:['几张剪报写的是同一件事。几家记者<span class="underline">亲自问过</span>？','翻剪报','copies','有一处错字跟着几张剪报走。','光凭错字还不够。找网摘的稿源链接和纸本的引文号。','从港口快讯查上游原文，回剪报桌核对出处。','copies'],
@@ -84,12 +84,12 @@ function taskNote(key){
  const c=S.clues;
  const sample=key==='deliverPhoto'&&QCWorld.deskSample();
  if(sample)adapt({
-  note:'把你圈出'+sample+'的那张旧照交给向晚。',label:'回到向晚的桌样',
-  hints:['旧照上有你留的那一格。','桌样只供核对，不会刊登。','到交接簿，把这张旧照夹进桌样。']
+  note:'把你圈出'+sample+'的那张旧照交给向晚。',label:'把旧照交给向晚',
+  hints:['旧照上有你留的那一格。','照片只供核对，不会刊登。','到交接簿，点旧照下的「交给向晚」。']
  });
  else if(key==='deliverPhoto'&&QCWorld.pickedPhoto())adapt({
-  note:'向晚在等你选的那张旧照。',label:'回到向晚的桌样',
-  hints:['你已选好停航那年的照片。','编辑室桌样只供核对。','到交接簿，把刚选的旧照夹进桌样。']
+  note:'向晚在等你选的那张旧照。',label:'把旧照交给向晚',
+  hints:['你已选好停航那年的照片。','向晚只拿它和旧稿对照。','到交接簿，点旧照下的「交给向晚」。']
  });
  if(key==='photo'&&here().id!=='photo'&&!hasRead('quote'))
   adapt({label:'回摄影版看原帖',target:'photo'});
@@ -104,7 +104,7 @@ function taskNote(key){
  }
  if(key==='relay'){
   const s=Q.relayStep();
-  const hints=s.action==='years'?QCWorld.renewQuestion().hints:
+  const hints=Q.canSignHere?.()?['窗扣和机位已经对过了。','照相丁盖的是冲印章。','在代转单旁打开背签，选出掌机的人。']:s.action==='years'?QCWorld.renewQuestion().hints:
    s.target==='l62'&&Q.lensCheck?.().ready?['机位对过了。','把背签上的字和摄制记录对在一起。','翻印样背面，并排看印样，再把背签压在摄制记录上。']:
    s.target==='l62'?['背面的标记指向哪扇窗？','比对印样与摄制记录里不会移动的物件。',c.camera?'机位已核，看看窗扣。':'翻到背面，把印样和摄制记录并排，查两处固定物。']:
    s.target==='sub'||s.target==='print'?['信封上有主题号。','另一份原件夹在节目单背面。','核对首发信息与楼号；先写信可暂缓排题名沿革。']:
@@ -222,7 +222,7 @@ function setDutyNote(){
  const label=privateFirst?(early?'向晚':'报社'):S.clues.consent?'她的委托':'代转';
  const other=key?taskNote(key):null;
  branchButton(second,other||{act:'notebook'});
- const line=other?other.label:'✓ 已备好';
+ const line=other?other.label:!privateFirst&&canSend()?'七秒封存 · 待交班':'✓ 已备好';
  second.textContent=label+' · '+line+(other?' ›':'');
  second.setAttribute('aria-label',label+'，'+line)
 }
@@ -240,7 +240,7 @@ function dutyFacts(){
  if(c.catalog)items.push(['register','卷号已确认']);
  if(c.terms)items.push(['terms','委托范围已核']);
  if(c.sync)items.push(['deck','两声船钟已对齐']);
- if(canSend())items.push(['deck','七秒已封存']);
+ if(canSend())items.push(['deck',S.ending?'七秒已封存':'七秒已封存 · 待交班']);
  return items
 }
 // 交班后顺着信件遇见第一家街坊。沿用街坊图的回话和去向，不额外计分。
@@ -285,7 +285,7 @@ function showNotebook(){
  else if(current==='finish')add('交班','finish');
  else{
   const press=()=>add(hasRead('seek')&&QCWorld.photoReturned()?'报社':'向晚的委托',news,'图说和原题都核好了。');
-  const letter=()=>{if(mail||S.clues.consent)add(S.clues.consent?'她的委托':'代转',mail,'七秒已封存。')};
+  const letter=()=>{if(mail||S.clues.consent)add(S.clues.consent?'她的委托':'代转',mail,'七秒已封存。交班时再定交付方式。')};
   if(mail&&current===mail){letter();press()}else{press();letter()}
  }
  const facts=dutyFacts();
@@ -294,7 +294,7 @@ function showNotebook(){
  const side=!off&&Q.sideStory?.();
  const aside=side==='收摊以后'?'这里记着那摞凳子的去向。想接着查照片里的人，随时回校对席。':'这段街坊故事可以慢慢玩，随时从这里回到校对席。';
  const detour=side?'<div class="duty-detour">正在逛「'+esc(side)+'」。'+aside+'</div>':'';
- const both=!!(S.clues.consent&&news);
+ const both=!!(S.clues.consent&&news&&!canSend());
  const intro=both?'她的回信留在信封里。公开稿还得从原刊里查。':first?'向晚想用一张停航当天的照片。':'';
  const help=off?'回访印记收在 '+b('storage','我的存档 ↗','','jump')+' 里。':'';
  const trail=facts.length?'<details class="duty-facts"><summary>沿途材料 · '+facts.length+'</summary><div class="choices">'+facts.map(([id,name])=>a(id,'✓ '+name)).join('')+'</div></details>':'';

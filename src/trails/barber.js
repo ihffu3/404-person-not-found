@@ -28,9 +28,9 @@
     '坐最后一排的那把扇子。一开一合，啪，啪。第三下我抢着报了一串名字，他没能插上嘴。','hctHost','那晚抢在前面的一句话'];
   Q.doorbell.hctFan=['轻点，脚边那袋子里都是剪下来的尾巴。挑一截看看？','能挑最长的吗？',
     '给。五秒半，椅子已经空了，围布还在摇。我拍空凳子有些年了，这一下最长。','hctMark','从空椅子开始看'];
-  Q.echoPlace(A,t=>t.hct?.done,'trnFare-3','还一块围布，带一张新发样');
+  Q.echoPlace(D,t=>t.hct?.done,'trnFare-3','还一块围布，带一张新发样');
   Q.echoPlace(B,t=>t.hct?.done,'hctAsk','镜前多了一位刚理完发的街坊');
-  Q.echoPlace(C,t=>t.hct?.done,'crnFair-7','把梳好的发样拿给卷毛看');
+  Q.echoPlace(E,t=>t.hct?.done,'crnFair-7','把梳好的发样拿给卷毛看');
 
   const clip=entry('hctClip','home',A,'2014-02-17 15:08','搬到拐角第一天，最难摆的是等人的凳子',
     '一把能升高的放当中。剩下的放哪里，都有人被我晾着的围布盖住脸。把它挪到门外试试，鞋带还没系好，过来一只手递给我两张车票，问这班什么时候走。',{

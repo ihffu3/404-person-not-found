@@ -172,9 +172,9 @@
   ['三块五',t=>t.cnr?.correct&&t.cnr.mark>=0,'hutcoin-2','报角盖了章，存根在这里'],
   ['白菜帮',t=>t.fin?.done,'cabbage-7','鱼缸里再数一遍'],
   ['末班车',t=>t.bus?.stamps,'busNight','站牌下新挂了一张票'],
-  ['燕尾夹',t=>t.rhs?.done,'capFoley-3','放映散场以后'],
+  ['水塔下',t=>t.rhs?.done,'capFoley-3','放映散场以后'],
   ['糖纸船',t=>t.spn?.done,'spnSail','小船折好，放到节目表旁了'],
-  ['七粒豆',t=>t.nct?.done,'nctClip','晚报给广播剧补了一行字'],
+  ['向晚',t=>t.nct?.done,'nctClip','晚报给广播剧补了一行字'],
   ['重楼',t=>t.pony?.invited,'sgnBook-5','棋友回了一手，旧楼也有信'],
   ['雨棚夜校',t=>t.arc?.wins,'hut3-4','把杯垫搁在值日表边上']
  ])Q.echoPlace(name,test,to,title);

@@ -496,7 +496,7 @@ def combined(t, path):
       Object.assign(S.river.flags,{pc:true,free:true});S.quiet=true;QCWorld.resume();refresh()
     }""")
     keys = p.evaluate('Q.albumItems().filter(m=>Q.completedWork(m.r)).map(m=>m.key)')
-    assert len(keys) == 42
+    assert len(keys) == 43 and "ndl" in keys
     tasks = p.evaluate("JSON.stringify(S.tasks)")
     arrive(t)
     open_drawer(p)
@@ -530,7 +530,7 @@ def combined(t, path):
     # 多页作品在窄屏下也能翻到首尾，没有横向溢出或遮住三个实景缩略图。
     p.set_viewport_size(dict(width=320, height=675))
     p.evaluate("document.body.style.setProperty('--sz',2)")
-    # 翻页停在这一页的第一张。旧的 37 件版本末页只有一张，42 件时有六张。
+    # 翻页停在这一页的第一张。六张一页，43 件时末页只剩一张。
     pages = [keys[i:i+6] for i in range(0,len(keys),6)]
     thumbs = p.locator('#atticRoll [data-work]')
     for batch in pages:
@@ -575,4 +575,4 @@ if __name__ == '__main__':
         if args.combined:
             with game() as p:
                 combined(Player(p), args.combined)
-            print('PASS 42 works', flush=True)
+            print('PASS 43 works', flush=True)

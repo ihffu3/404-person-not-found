@@ -189,7 +189,36 @@
     <h1>此人不存在。</h1><div class="choices">${back}${a('migrate','迁站说明 ↗')}</div>`
  }
  const windowBack=label=>`<button type="button" data-act="back" class="jump">${label}</button>`;
+ // 整帖里也读得到每年那两个字。只认亲眼看过的末次和另一年，不能替玩家比底单。
+ let leaveThread;
+ W.moves.renewStrip=()=>{
+  if(editable()&&here().id==='seek'&&!here().only)paper.querySelector('#r-seek [data-act=only]')?.click()
+ };
+ function readThrough(paper,lead,v){
+  const last=paper.querySelector('#r-renew-2023');
+  if(!last||!lead.querySelector('[data-act=only]')||received('request'))return;
+  insert(last,b('renewStrip','把楼主的回执连起来看','','jump'),'rvLastStamp');
+  if(S.clues.only||typeof IntersectionObserver==='undefined')return;
+  let earlier=false,latest=false,timer;
+  const view=new IntersectionObserver(batch=>{
+   for(const e of batch){
+    const shown=e.isIntersecting&&e.intersectionRatio>=.6;
+    if(e.target===last)latest=shown;
+    else if(shown)earlier=true
+   }
+   clearTimeout(timer);
+   if(earlier&&latest)timer=setTimeout(()=>{
+    if(!last.isConnected||here()!==v||!editable()||dlg.open||document.hidden||S.hidden||!last.offsetHeight)return;
+    if(!flag('only'))return;
+    view.disconnect();
+    setDutyNote();persist()
+   },420)
+  },{root:paper,threshold:.6});
+  paper.querySelectorAll('.reply[data-record^="renew-"]').forEach(el=>view.observe(el));
+  leaveThread=()=>{view.disconnect();clearTimeout(timer)}
+ }
  W.yearsPage=(paper,v)=>{
+  leaveThread?.();leaveThread=null;
   const lead=paper.querySelector('.sheet>.lead');if(!lead||v.missing)return;
   if(v.id==='show'){show(lead,v);return}
   if(v.id==='missing'){
@@ -201,6 +230,7 @@
    if(v.fromParcel&&!v.only)lead.insertAdjacentHTML('afterbegin',
     '<div class="rvSeekTag">重楼回查 · 北栈<span>失物版　37<b>16</b></span></div>');
    if(!v.only){
+    readThrough(paper,lead,v);
     const card=lead.querySelector(':scope>.by [data-act=member]');
     const link=lead.querySelector('.archive-voice [data-go=missing]');
     if(card&&link&&!Q.knowsDoor()){

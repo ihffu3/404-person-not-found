@@ -2,7 +2,7 @@
 import math
 from play import Player,game
 from river import tap,spot,scene
-from desk import PROBE,backup,put
+from desk import PROBE,backup,put,wait_effect
 
 def compare(p):
     rows=p.evaluate("""()=>{
@@ -68,7 +68,7 @@ def site(p):
         for n in range(1,10):p.mouse.move(*radial(start+(stop-start)*n/9))
         p.mouse.up()
     def sound(key):
-        p.wait_for_timeout(215)
+        wait_effect(p,key)
         assert e("key=>usedAudio.some(o=>o.tag===key&&o.volume>0&&o.currentTime>0)",key),key
     def stamp():
         return e("""()=>{

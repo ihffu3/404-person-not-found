@@ -87,7 +87,7 @@
   call(A,'2023-08-15 11:44','我自个儿有一根。上回没好意思说，拿回家一直转不出那朵蓝的。');
 
   const tube=post('kalTube','room',C,'2023-08-16 16:44','还欠你半朵',
-   '左边夹了旧相片。转动镜筒，给送报人接回右半朵。等他按两下车铃，我在楼上把花放下去。',
+   '楼梯口那个做万花筒的小姑娘，如今跟我画橱窗。转动镜筒，帮她给送报师傅接回右半朵花。',
    '掌心玩具','万花筒 转动万花筒 镜筒 转花镜 拼花 彩色玻璃 镜面 转动 花窗 还欠你半朵',[['kalCall','找车铃的启事'],['kalCut','筒里的蓝从哪来'],['kalDog','一颗变六颗'],['kalTint','那天见过的晚霞'],['pxdTable-4','柜台边的茶色镜片']]);
   tube(A,'2023-08-16 16:56','那朵蓝的边上一圈小孔。有一个特别大，是她拿我的圆珠笔戳的。');
   tube(C,'2023-08-16 17:10','这回我多做了一只卡扣，手松开，彩片就停住。');
@@ -96,10 +96,10 @@
  postPages();
  const ports=['umbDrop-6','pxdStool-4','umbPane-8','umbRound-9'];
  const slips=[
-  [B,1,'你的伞好好的','他先问我爸，那个小孩也抖落出一朵蓝的来了吗？她当年转了好几天，拿给人看，里头只剩一颗歪歪扭扭的蓝扣子。'],
-  [D,2,'茶色还你，晚霞借我','姐姐叫我把关门的牌子翻过去。街上那几个人看完，想明儿个也来。我们店的日落要加一场了。'],
+  [B,1,'你的伞好好的','送报师傅来修伞，先问楼梯口的小姑娘转出蓝花没有。她摊开手，掌心只剩一颗歪歪扭扭的蓝扣子。'],
+  [D,2,'茶色还你，晚霞借我','姐姐把眼镜店门口的「打烊」翻了过去。看晚霞的人说明儿还来。店里的日落要加一场了。'],
   [C,3,'我的小工不肯下梯子','举着最末一朵花跟她比，她一直摇头。快没力气了才听见她说，师傅，你站远点，挡住我看车铃了。'],
-  [A,3,'我按了两下铃','楼上伸下来一根晒衣竿，还是那一根。这回挑着一扇小圆窗，彩线穿过圆心，够我把它挂在车把上。明早我想再骑一趟。']
+  [A,3,'我按了两下铃','我按了两下车铃。楼上伸来一根晒衣竿，还是那一根。这回挑着一扇小圆窗，正好挂在车把上。明早我想再骑一趟。']
  ];
  slips.forEach(([who,n,title],i)=>Q.echoPlace(who,t=>t.kal?.got>=n,ports[i],title));
  const art=()=>window.QCWorld.prism;
@@ -149,9 +149,10 @@
  const hangButton=()=>window.QCWorld.modern?.()&&!Q.practicing?.()?
   b('kalHang',hung()?'取下挂饰':'挂到阁楼窗前','','','aria-pressed="'+!!hung()+'"'):'';
  function controls(s){
+  const [author,,,story]=slips[s.round===2?3:s.round];
   if(joined(s))return ribbon(s)+`<div class="kal-side kal-done">
    <b>${['雨停了，天还留在伞上。','眼镜店的灯又亮了。','窗上有花，楼下有人按铃。'][s.round]}</b>
-   <p class="kal-story">${slips[s.round===2?3:s.round][3]}</p>
+   <p class="kal-story" tabindex="-1"><strong>${author}</strong>　${story}</p>
    <div class="kal-keys">${goNext(s.round+1)+hangButton()}</div>${letters(s)}</div>`;
   const play=s.round===3;
   return ribbon(s)+`<div class="kal-side">
@@ -171,7 +172,7 @@
   const [who,,title,text]=slips[i];
   return `<aside class="kal-note" data-flower="${i}" data-echo-target>
    <canvas width="380" height="254" role="img" aria-label="${esc(title)}"></canvas>
-   <div>${Q.replyMark(r.id)}<b>${who} · ${title}</b><p>${text}</p>${a('kalTube','再转一转')}</div></aside>`
+   <div>${Q.replyMark(r.id)}<b>${who}${r.author&&r.author!==who?' 回 '+esc(r.author):''} · ${title}</b><p>${text}</p>${a('kalTube','再转一转')}</div></aside>`
  }
 
  let current;
@@ -219,7 +220,18 @@
   const root=v.root;
   stop(v);root.innerHTML=controls(s);
   mount(root);
-  focusChoice(root.querySelector('button:not(:disabled)'));
+  if(shine&&v.press){
+   // 新回信下的按钮可能落在刚刚连点的旋钮位置。只拦原地的尾击。
+   const {clientX:x,clientY:y}=v.press;
+   const repeat=e=>{
+    if(e.detail&&Math.hypot(e.clientX-x,e.clientY-y)<14){
+     e.preventDefault();e.stopPropagation();root.querySelector('.kal-story')?.focus({preventScroll:true})
+    }
+   };
+   root.addEventListener('click',repeat,true);
+   setTimeout(()=>root.removeEventListener('click',repeat,true),400)
+  }
+  focusChoice(root.querySelector(shine?'.kal-story':'button:not(:disabled)'));
   if(root.offsetHeight<paper.clientHeight-6)root.scrollIntoView({block:'nearest'});
   if(shine)play(current,s,'win')
  }
@@ -260,6 +272,7 @@
   const s=read(),canvas=root.querySelector('canvas');
   const v=current={root,canvas,raf:0,drag:null};
   root.onkeydown=null;
+  root.onpointerdown=joined(s)?null:e=>{v.press=e.target.closest('button')?e:null};
   root.setAttribute('aria-label',free(s)?'万花筒 · 自由拼花':'万花筒 · '+names[s.round]);
   show(v,s,line(s));
   if(joined(s))return;

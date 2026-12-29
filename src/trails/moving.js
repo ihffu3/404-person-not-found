@@ -802,7 +802,7 @@
     const next=e.currentTarget.querySelector('[data-val="'+index+'"]');
     active.tabIndex=-1;next.tabIndex=0;next.focus();
   }
-  Q.echoPlace('花纸绳',t=>t.mov?.done,'winCall-3','乙三还回来了，雨檐替妈妈来收箱签');
+  Q.echoPlace('雨檐',t=>t.mov?.done,'winCall-3','乙三还回来了，雨檐替妈妈来收箱签');
   Q.modules.push({
     block(r){
       switch(r.id){

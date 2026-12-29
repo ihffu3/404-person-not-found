@@ -48,11 +48,11 @@ const letters={
  hello:['老贺','今晚交接 · 北栈旧图栏','今晚替向晚核对停航那天的照片。我的帖子在摄影版，原图挂在小港。',[['photo','摄影版 · 北栈，最后一班']]],
  get image(){
   const late=latePicture();
-  const draft='早班同事照旧网摘起了这张桌样。那年送来的回条，没夹进剪报袋。';
-  return ['向晚',late?'旧照收到了，图说还得核':'桌样下的半张剪报',
+  const draft='照片下那行字，是早班照着旧网摘写的。那年的回条没夹进剪报袋。';
+  return ['向晚',late?'旧照收到了，图说还得核':'旧照下的半张剪报',
    late?'旧照我换回去了。'+draft+'\n\n你查过的材料都留着，咱们只把稿上没核准的地方过一遍。':
     draft+'这“失踪”两个字，原来的启事里有吗？\n\n订书钉打穿了楼号，只剩「失物版 37□□」「北栈，十六号傍晚……」。',
-   [['topic','看送审图说'],['ledger','回看桌样']]]
+   [['topic','看送审图说'],['ledger','回看交给向晚的旧照']]]
  },
  draft:['向晚','给你看一张七格校样','那一栏我先照你的批注收好了。\n\n图注是隔壁桌添的。可标题，是我挤掉了一个字。那晚只剩七格，今天我把铅笔稿从印厂取回来了。你看看，跟当年的原件差在哪儿？',[['proof','附件 · 七格校样'],['copies','读者的剪报桌']]],
  checked:['向晚','你贴回来的那个字','版样收到了。老排字工只看了一眼，就从铅字架最下面摸出一枚「拍」。\n\n我把它借来压在今天的版样上。'+proofCall,[['correction','看游客版试样']]],
@@ -99,7 +99,7 @@ function loosePage(id){
   const w=window.QCWorld;
   const corner=latePicture()?a('copies','三块五的剪报桌 ↗'):
    Q.hasPostNumber()?a('seek','拿半张剪报对一对 3716 原话 ↗'):
-   w.numberTorn()?w.button('torn','翻桌样下的剪报','primary'):a('show','逆光社 · 散场代读 ↗');
+   w.numberTorn()?w.button('torn','翻旧照下的剪报','primary'):a('show','逆光社 · 散场代读 ↗');
   const meet=w.modern()?w.button('walk:editor','去编辑室问向晚 ↗','jump'):'';
   return `<div class="choices">${corner}${meet}</div>`
  }

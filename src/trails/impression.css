@@ -7,6 +7,7 @@
 .imprFrame .imprCard,.imprCard{background:#fff4ce;color:#543349;border:1px dashed #ad6558;box-shadow:2px 3px 0 #45355240}
 .imprFrame .imprCard{margin:.75em auto 0;max-width:31em}
 .imprFrame .jump{color:#a1deff}.imprFrame p{color:inherit}
+.imprFrame .imprToday{color:#b8e4ff;line-height:1.4;margin-bottom:.3em;font-size:.94em}
 .imprStamp{display:flex;flex-wrap:wrap;gap:3px 1em;align-items:center;justify-content:space-between}
 .imprTag{padding:1em;background:repeating-linear-gradient(169deg,#ffefcf 0 20px,#fae9cb 21px 24px);color:#44283e;border:5px double #b88765;font-family:Consolas,"Microsoft YaHei",monospace;letter-spacing:.03em}
 .imprTag b{color:#a33930}

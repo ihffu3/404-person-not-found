@@ -44,7 +44,7 @@ def reverse(t):
     t=Player(p);c=t.cmd;l=t.link
     t.submit_photo();l('quote');c('compare');k('#wipe','ArrowLeft');c('pair');l('ledger')
     t.world('replacement');c('path',0);t.world('returnPhoto')
-    t.through_mail('桌样下的半张剪报');l('topic')
+    t.through_mail('旧照下的半张剪报');l('topic')
     # 还没读 3716 时清样不能摊开，读者剪报桌同样先给查稿源的入口。
     assert not t.active('cite') and not p.is_visible('[data-act=absence]')
     assert '37□□' in p.inner_text('.proof-next') and p.is_visible('.proof-next [data-go=show]')

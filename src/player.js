@@ -246,14 +246,18 @@
     const replay=window.QCWorld?.modern?.()?QCWorld.button('listenDesk','在后窗重听','primary',privacy):
       cmd('Replay','在后窗重听','','primary',privacy);
     const note=R['photo-6']?.text||'凳子摞那么高，还看得见路啊？';
+    const next=publicLead();
+    const onward=correctionReady()?a('release','去发稿台 ↗','tool'):
+      next==='camera'&&!S.shot?a('camera','回长椅看投稿 ↗','tool'):
+      next?taskButton(taskNote(next),'tool'):a('topic','回晚报核稿 ↗','tool');
     dom.done.innerHTML=`<div class="tape-strip tape-listen">
       ${replay}${QCWorld.button('frameDesk','逐格看','tool',privacy)}<span id="tape-privacy">仅限私人校对席</span>
-      ${correctionReady()?a('release','去发稿台 ↗','tool'):a('topic','回晚报核稿 ↗','tool')}
+      ${onward}
       ${a('mailbox','看回执 ↗')}</div>
       <div class="tape-slip"><div>
       <b>七秒剪辑单　·　乙卷 B-02</b>
       <small>原时 00:49.0 至 00:56.0　·　只交本人</small>
-      <small>已封存，原带留馆。</small>
+      <small>${S.ending?'已封存，原带留馆。':'原带留馆。信还没寄，交班时再定。'}</small>
       ${t.saved?'':'<small>此前已核，来源未留存。</small>'}
       <p>母亲　「毛豆，凳子分两摞。你又看不见路了。」</p>
       <p>近处的姑娘　「哎。」</p><div data-frame-result hidden></div></div>

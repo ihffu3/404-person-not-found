@@ -96,7 +96,9 @@ function returnPoint(){
    return {label:'回 7 楼留底',target:prev};
   if(v.id==='quote'&&row.id==='photo-6'&&!floor.full)return {label:'回摄影原帖',target:floor};
   const source={photo:'摄影帖',seek:'失物帖',source:'晚报',reprint:'快讯',show:'放映单',copies:'剪报桌',
-   claim:'取片簿',ledger:'交接簿',rules:'版规',guest:'后排',migrate:'迁站公告',stlLost:'面馆'}[floor.id];
+   claim:'取片簿',ledger:'交接簿',rules:'版规',guest:'后排',migrate:'迁站公告',stlLost:'面馆',
+   sgnBook:'搬家单',sgnThread:'签名帖',sgnDoor:'门牌',sgnAlbum:'换图底板',sgnKeeper:'值班抽屉',
+   l62:'试印',imprRun:'试色帖',imprLight:'灯箱',rodPost:'钓鱼帖',kalTube:'万花筒',ndlSign:'面摊'}[floor.id];
   const place=source||({forum:'论坛',pic:'图床',home:'小屋',press:'报社',room:'资料室',dv:'社团',radio:'电台'}[row.site]||'原帖');
   const label=row.id==='quote'?'回 7 楼留底':'回'+place+' '+n+' 楼';
   return {label,target:floor,title:pageTitle(floor.id)+' · '+n+' 楼　'+row.author}

@@ -11,7 +11,7 @@ from legibility import check_text
 
 # 独立于页面的清单，防止作品退回普通头像时只验证总数。
 WORKS=set("""lgn smm mdr mtg eht wve rly bkp pul egr kal jug jzi skf ses elp wnd dlx nws nph nbg cmb flr
-drf ped rfl glw pcd pxd tgm inkb sbt rbl sht wed cnr lab bth ocm hct mth cnd""".split())
+drf ped rfl glw pcd pxd tgm inkb sbt rbl sht wed cnr lab bth ocm hct mth cnd ndl""".split())
 
 
 def collect(fn):
@@ -128,7 +128,7 @@ def check_photo_filters(t,rows):
     t.url('u.wind/me')
     t.cmd('denJump')
     all_keys={r['key'] for r in rows}
-    assert len(all_keys)==111 and len(WORKS)==42 and len(all_keys-WORKS)==69
+    assert len(all_keys)==111 and len(WORKS)==43 and len(all_keys-WORKS)==68
     def inspect(expected):
         seen=set()
         for i in range((len(expected)+7)//8):

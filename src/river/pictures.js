@@ -9,6 +9,8 @@
  const frameTrip=()=>W.classic()?'':key('walk:hall',S.tasks.stl?.done?'去 2023 年的候船室':'回看 2008 候船室');
  const solved=()=>!!S.clues.l62;
  const atTable=()=>atPrint()&&dlg.open&&ins.querySelector('.rvPrintEvidence');
+ const atLetter=()=>here().id==='relay'&&dlg.open&&ins.querySelector('.rvLetterProof')&&Q.canSignHere();
+ const atStamp=()=>atTable()||atLetter();
  const papers={
   map:['逆光社 · 北栈取景图','后窗对着长椅。乙机压低，挡雨板就进了画面。'],
   photo:['照相丁 · 候船室全景','芦花面馆和售票口之间，乙机紧贴后窗那块短板。'],
@@ -93,12 +95,22 @@
    if(hand?.id!==e.pointerId)return;
    const row=ghost&&over(e);
    clear();
-   if(row&&pair.isConnected&&atTable())row.click()
+   if(row&&pair.isConnected&&atStamp())row.click()
   };
   slip.onpointercancel=slip.onlostpointercapture=clear
  }
+ W.handlers.letterCheck=()=>{
+  if(here().id!=='relay'||!Q.canSignHere()||!paper.querySelector('.parcel-wait'))return;
+  const source=Q.envelopeLatch()?'B-02 · 木窗扣':Q.lensSource();
+  modal('代转单　/　L62 署名',`<div class="rvProofPic rvLetterProof">
+   <div class="rvLeadText"><b>${source}</b><span>后窗 · 乙机</span></div>
+   <div class="rvPrintPress">${pressDesk(false)}</div>
+   <div class="rvFoot">${b('close','放回信旁')}</div></div>`,'rvProofWindow');
+  const pair=ins.querySelector('.rvRegisterPair');
+  holdSlip(pair);focusChoice(pair)
+ };
  W.handlers.pressRail=()=>{
-  if(!atTable())return;
+  if(!atStamp())return;
   const tip=ins.querySelector('.rvSlipTip');
   if(!tip)return;
   tip.textContent=checkName()?'这是冲印店的章。背签上还有谁的名字？':'甲机在临江栏杆，拍不到窗扣。';
@@ -198,13 +210,19 @@
   persist(false);badge()
  };
  W.handlers.pressPrint=()=>{
-  if(!atTable()||!Q.lensCheck().ready||(solved()?S.clues.l62Operator:!f().turned))return;
+  const letter=atLetter();
+  if(!(atTable()||letter)||!Q.lensCheck().ready||(solved()?S.clues.l62Operator:!f().turned))return;
   // 旧校对可以重看两张签。回看不改原来的凭据，也不补领物件。
   if(!solved()){
    f().l62Via=Q.lensEvidence()||'print';
    flag('l62');f().got_contact=true
   }
   flag('l62Operator');Q.audio?.camera?.();
+  if(letter){
+   shut();refresh();
+   focusChoice(paper.querySelector('[data-w="attach:title"]'));
+   notify('L62 已核。小半卷掌机，照相丁冲印。');return
+  }
   const evidence=paper.querySelector('.opt-photo');
   if(evidence)W.traceButton(evidence,evidence.dataset.face);
   updatePhoto(f().printDetail);
@@ -222,6 +240,15 @@
   if(ready)el.querySelector('.opt-toolbar').prepend(check);
   else if(!check.closest('.opt-result'))el.querySelector('.opt-result').append(check)
  }
+ // 看完局部以后，核签按钮留在放大镜的说明旁。保留同一个按钮和读屏顺序。
+ W.detailCheck=el=>{
+  if(!atPrint()||solved()||!f().turned||!Q.lensCheck().ready)return;
+  const check=el.querySelector('[data-w=comparePrint]');
+  if(!check)return;
+  check.textContent='核对背签与摄制记录';
+  el.querySelector('.opt-result').prepend(check);
+  setDutyNote()
+ };
  W.traceButton=(el,keyFace)=>{
   if(!atPrint())return;
   const tool=el.querySelector('.opt-toolbar'),flip=tool.querySelector('[data-act=optFlip]');

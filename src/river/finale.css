@@ -50,12 +50,17 @@
  .rvLayoutActions{margin-top:.35em;padding-block:.34em}
 }
 /* 短屏保留整张发稿台。宽纸条把说话人移到题名行，给引语留足一行。 */
-@container decision (min-width:40em) {
+@container decision (width>35em) {
  #web .rvLeaf .rvStrip{position:relative}
  #web .rvLeaf .rvStrip span b{position:absolute;top:.72em;right:2.3em;pointer-events:none}
 }
+@container decision (35em < width < 40em) {
+ .rvLeaf{padding-inline:.32em}
+ #web .rvLeaf .rvStrip{padding-inline:.32em}
+ #web .rvLeaf .rvStrip span{grid-column:1/-1;text-align:center}
+}
 @media (max-height:760px) {
- @container decision (min-width:40em) {
+ @container decision (width>35em) {
   .rvLeaf{padding-block:.4em;gap:.3em}
   .rvLayoutActions{margin-top:.24em;padding-block:.24em}
  }

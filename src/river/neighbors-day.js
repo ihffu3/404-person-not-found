@@ -163,6 +163,7 @@
   const line=answer?t.reply(mark):helped?t.again(mark):t.ask(mark,done);
   const news=answer?'':t.news(done,helped);
   const actions=helped?[]:t.do.map((text,n)=>main('neighbor:'+person.id+':'+n,text));
+  if(person.id==='castTea'&&W.bowlDue()&&!practice&&!S.guest)actions.unshift(main('giveBowl','把蓝边碗交给桂姨'));
   // 在对话框盖住脚边的小物件时，同一张立绘在标题边保留一个定格。
   const closeup=W.paperCanvas(84,66),c=closeup.getContext('2d');
   closeup.setAttribute('aria-hidden','true');c.scale(2,2);
@@ -502,5 +503,5 @@
    q.restore();c.drawImage(crossing,0,0)
   }else drawPerson(c,visit,e)
  }
- W.streetCast={spots,paint,familiar}
+ W.streetCast={spots,paint,familiar,present:id=>locate(W.env().name,W.env().phase)?.person.id===id}
 })();

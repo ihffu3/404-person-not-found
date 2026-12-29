@@ -127,6 +127,13 @@
   return S.tasks.edition||{branch:e,...slips[e].start}
  }
  function filed(t){return t.pin||t.tucked||t.printed||t.merged}
+ Q.editionProgress=()=>{
+  const t=slip();
+  if(!t||S.guest||practice||!S.tasks.edition)return;
+  if(!filed(t))return {note:slips[t.branch].title+'，还差一点。',label:'接着做回信夹页'};
+  const note={cs:'画已贴在报亭的玻璃上。',xs:'小汪的签收册里露出一只纸船。',ch:'阿芳已把补条贴在面摊的小窗上。',xh:'两张截图的钟对上了。谁先转的，还不知道。'};
+  return {note:note[t.branch],label:'重看回信夹页'}
+ };
  function place(t){
   const {target,by}=slips[t.branch];
   if(filed(t)&&['cs','ch'].includes(t.branch)){

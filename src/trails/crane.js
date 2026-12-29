@@ -27,9 +27,9 @@
     '捡着了。那位穿蓝衣服的说装回去也会掉，给它塞了根细线，线头让我牵在手里。一下午我像牵着只害羞的小狗。','crnRail','那根线后来还上过场'];
   Q.doorbell.crnSlip=['刚好有张空纸，多谢你送来一枚印。压在汤碗边上，还缺两根筷子。','先给你画一根勺呢？',
     '正好！这只碗借给两个小家伙吃饭，一个喝汤，一个拿筷子一个劲儿地敲，听见敲三响，老板就来续汤。','crnTray','看看今天哪几个在等汤'];
-  Q.echoPlace(A,t=>t.crn?.done,'mrbWood-1','刘海底下添了一位新客人');
-  Q.echoPlace(B,t=>t.crn?.done,'crnAsk','取物口传回一张开饭单');
-  Q.echoPlace(C,t=>t.crn?.done,'cbxCard-1','小砧板旁边备了你的那份饭');
+  Q.echoPlace(L,t=>t.crn?.done,'mrbWood-1','刘海底下添了一位新客人');
+  Q.echoPlace(C,t=>t.crn?.done,'crnAsk','取物口传回一张开饭单');
+  Q.echoPlace(N,t=>t.crn?.done,'cbxCard-1','小砧板旁边备了你的那份饭');
 
   const scarf=thread('crnScarf','home','一个人围一次，给它围得绕三圈',A,'2010-01-16 18:25',
     '给自己织的围脖起头少了十几针。拆得手疼，干脆给隔壁收银台那只布狗戴上了。它看我一眼，我把多出来的一圈也绕上去，嘴藏住，这回看着暖和。',{

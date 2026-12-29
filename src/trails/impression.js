@@ -159,7 +159,7 @@
   const borrow=S.shot&&!S.guest&&!practice&&!here().viewOnly&&!here().missing&&pageAllowed(R.imprLight);
   const d=state(),started=d.pick>=0||d.grid.some((n,i)=>n!==first[i]);
   const label=d.done?'回灯箱看试样':started?'回灯箱接着拼':'借到灯箱拼';
-  const bar=`<span class="imprEdge">试印预览${borrow?'<strong>'+label+'　↗</strong>':''}</span>`;
+  const bar=`<span class="imprEdge">2008 · 试印预览${borrow?'<strong>2023 · '+label+'　↗</strong>':''}</span>`;
   return borrow?`<button type="button" data-go="imprLight" class="imprPreview">${bar}${picture}</button>`:
    `<span class="imprPreview">${bar}${picture}</span>`
  }
@@ -179,7 +179,7 @@
   const recent=d.recent, side=recent?(S.side==='L'?'左端':'右端')+'放着张红票':'有船，柜台第一次试印';
   return `<div class="imprCard"><b>小港照相　·　同一盏灯</b>
   ${pic(!recent)}<div class="imprStamp"><span>${recent?'2023.08.16':'2008.08.16'}　${side}</span>
-  ${b('imprTurn',recent?'翻到有船的那年':'翻到昨天','', 'tool')}</div></div>`
+  ${b('imprTurn',recent?'翻到 2008 年':'翻到 2023 年','', 'tool')}</div></div>`
  }
  function tray(d){
   const done=straight(d),total=d.grid.reduce((n,t,i)=>n+(t===i?1:0),0);
@@ -187,10 +187,11 @@
   <div class="imprTag">小港照相馆　柜台试样 06<br><b>2008-08-16　20:23</b>
   <br>图栏　/beizhan/today.jpg<br>逆光社 · 北栈组　　　红 ↓ 2<br><small>原纸上的名字已遮。图像取自当时的图栏。</small></div>
   <div class="choices">${b('imprFlip','翻回正面') }${a('ledger','对一对图栏交接簿','primary')}${b('imprClip','夹起背印和整张图')}</div>
-  <p>斜口刀夹进一张昨晚的照片。两面都可以从图栏来稿页再看。</p>${doubles(d)}
-  <div class="choices">${a('now','看昨晚的投稿')}${a('offline-1','回蓝格纸袋那一楼')}</div></aside>`;
+  <p>斜口刀把 2023.08.16 的重拍照，夹在这张旧试印背后。</p>${doubles(d)}
+  <div class="choices">${a('now','看重拍组的投稿')}${a('offline-1','回蓝格纸袋那一楼')}</div></aside>`;
   const label=done?'电线接上了，椅子也是整的。':d.pick>=0?'拿起了'+spots[d.pick]+'那块。再选一格对调，点原处可以放下。':Q.inputHint('点两格换位置。','点两格换位置，或用 Tab 选格、回车交换。');
   return `<aside class="imprFrame">
+   <div class="imprToday">2023.08.17　斜口刀的灯箱</div>
    <div class="imprStamp"><b>2008 · 柜台试印</b><span>${total} / 6　到位</span></div>
    <div class="imprTiles ${done?'whole':''}">${d.grid.map((t,i)=>`<button type="button" data-act="imprPick" data-val="${i}" aria-pressed="${d.pick===i}" aria-label="${spots[i]}，${notes[t]}${d.marks?'，应在'+spots[t]:''}"><canvas width="144" height="91" data-impr="${t}" aria-hidden="true"></canvas>${d.marks?`<span>${spots[t]}</span>`:''}</button>`).join('')}</div>
    <div role="status">${label}</div>

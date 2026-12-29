@@ -40,8 +40,8 @@
     'pktTrack','放慢那只盒子的动作'
   ];
   Q.echoPlace(A,t=>t.pkt?.done,'pktTin','饭盒旁添了一位会帮忙的住客');
-  Q.echoPlace(B,t=>t.pkt?.done,'arcRule-6','借盘簿添了一张带耳朵的结业照');
-  Q.echoPlace(C,t=>t.pkt?.done,'arcKey-4','空格帽把雨兜的新本领贴在了笔筒旁');
+  Q.echoPlace(L,t=>t.pkt?.done,'arcRule-6','借盘簿添了一张带耳朵的结业照');
+  Q.echoPlace(K,t=>t.pkt?.done,'arcKey-4','空格帽把雨兜的新本领贴在了笔筒旁');
 
   const tin=thread('pktTin','home','饭盒叠了三层，最上边那一小格留着',A,'2007-09-14 17:21',
     '上夜班，楼下的同事约我分菜，我带米饭，他带两样炒的。路上颠一下三层合一层。他说不如明天就带炒饭。顶上空出来一只浅盖，搁桌上能放什么？',{

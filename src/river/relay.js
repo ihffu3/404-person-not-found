@@ -3,7 +3,7 @@
 (()=>{
  const W=QCWorld, key=W.button;
  const cards={'claim-1':'L62 取片留言',errata:'勘误第 42 条附签'};
- const questions={lens:'当年是想找拍下长椅的人吗？',prints:'那两张五寸的，后来拿到了吗？'};
+ const questions={lens:'见到拍长椅的姑娘，你想跟她说什么？',prints:'那两张五寸的，后来拿到了吗？'};
  const copies={sub:'0817 订阅信',print:'节目单背页'};
  const entries={'claim-1':'L62 取片留言 · 只附编号',errata:'勘误第 42 条附签 · 盖章联',mask:'L62 小样出处 · 后窗，人像已遮挡'};
  const rejects={
@@ -27,6 +27,8 @@
  const knowsPrint=()=>source()==='claim-1'||S.story.sawClaim||hasRead('l62')||W.flags().lensCompared||S.tasks.stl?.done;
  const addressed=()=>!!(hasRead('seek')&&oldTitle()&&S.clues.number&&W.flags().renewed&&hasRead('migrate')&&hasRead('rules'));
  Q.relayReady=()=>!!(addressed()&&S.clues.l62);
+ Q.canSignHere=()=>desk()&&!filed()&&addressed()&&!S.clues.l62&&hasRead('l62')&&W.flags().turned===true&&
+   !!Q.lensCheck().ready&&['map','photo','frame'].includes(Q.lensEvidence());
  Q.parcelComplete=()=>{
   const d=draft();
   return desk()&&!filed()&&Q.relayReady()&&owns(questions,d.question)&&d.title===true&&
@@ -58,6 +60,7 @@
   if(!oldTitle())return hasRead('print')?step('print','对照节目单背页','用原楼的首发记录核对当年剪下的题签。'):
    step('sub','查 3716 首发当天的订阅信','信封里留着楼主起的题目。');
   if(!c.l62){
+   if(Q.canSignHere())return step('relay','核对摄制人','背签上有两个人名。谁掌机，谁冲印？');
    if(Q.lensCheck?.().ready)return step('l62','核对印样背签','机位对上了。背签和摄制记录，署名也对吗？');
    if(Q.printPicks?.().held==='1')return step('l62','看五寸样的右边','挡雨板对上了。窗扇是用什么固定的？');
    return knowsPrint()?step('l62','核对 L62 印样',Q.relaySource()+'已对上。印样从哪儿拍的？'):
@@ -119,12 +122,12 @@
   if(id==='request'&&draft().origin&&draft().title&&!S.guest&&!practice)S.story.sawFullTitle=true
  }});
  Q.replyBody=()=>{
-  const opening=draft().question==='prints'?'我记得那两张五寸。后来取没取，我记不清了。留白边，是想让妈妈写上日期。那时我在找拍长椅的姑娘。':draft().question==='lens'?'对，我找的就是隔着窗拍长椅的那个姑娘。':'我找的是拍我的姑娘。';
+  const opening=draft().question==='prints'?'我记得那两张五寸。后来取没取，我记不清了。留白边，是想让妈妈写上日期。那时我在找拍长椅的姑娘。':draft().question==='lens'?'想跟拍长椅的姑娘说声谢谢。她隔着窗抬了抬手。我两只手都抱着凳子，只好冲她点了两下头。':'我找的是拍我的姑娘。';
   return [opening+'我想剪一卷给我妈，补一份退休礼物。那年我二十一，穿的是我妈的黄雨衣。这些年我翻来覆去看的，就那十秒。船钟响两下，画面就黑了。',
    '她走的那年，我把家里的磁带放了个遍。每一盘都有「各位旅客」。',
    '上回在菜场听见一个人叫我，声音像她。我拎着一袋豆子站了好久。',
    '我想留一句她下班以后叫我小名的声音。那天她喊了好几声，我好像只顾着搬凳子了。',
-   '真能找到的话，只寄给我。别放到网上，也别再登照片。',
+   '只寄给我。我想随身带着。别放到网上，也别再登照片。',
    '先替我收着也行。重楼信里留的取件号，我抄在一张旧船票背面了。等我敢听了，就带着票回北栈，坐到那张长椅上，自己按一下播放。'].join('\n\n')
  };
  const postmark=()=>W.flags().renewed?key('years','重看收件戳','jump'):'';
@@ -175,10 +178,11 @@
   if(addressed()){
    const paired=Q.lensCheck?.().ready,board=Q.printPicks?.().held==='1';
    const needed=paired?'摄制人待核':board?'挡雨板已对上':'现场凭据待核';
-   const waiting=paired?'窗扣和挡雨板都对上了。翻过来，看看谁拍的。':board?s.note:'照相丁寄来的五寸样，得先对上拍摄位置才能作凭据。';
+   const direct=Q.canSignHere();
+   const waiting=direct?(Q.envelopeLatch()?'B-02 的木窗扣和后窗的位置对上了。':'窗扣和挡雨板都对上了。')+'背签上，谁是掌机人？':paired?'窗扣和挡雨板都对上了。翻过来，看看谁拍的。':board?s.note:'照相丁寄来的五寸样，得先对上拍摄位置才能作凭据。';
    return `<div class="parcel-letter parcel-open"><h2>给 3716 的楼主　·　${draft().question?'已留稿':'草稿'}</h2>
     ${askLine()}<div class="parcel-wait"><b>随信　原题已核 · ${needed}</b><p>${waiting}</p>
-    <div class="parcel-ways">${Q.parcelButton(s)}</div></div></div>`
+    <div class="parcel-ways">${direct?key('letterCheck','核对背签与摄制记录','primary')+a('l62','重看 L62 原样 ↗'):Q.parcelButton(s)}</div></div></div>`
   }
   const other=s.target==='claim-1'?cardLink('errata','也可查勘误第 42 条附签'):s.target==='sub'?a('print','或翻节目单背页 ↗'):s.target==='print'?a('sub','或拆 0817 订阅信 ↗'):'';
   const years=!W.flags().renewed&&W.canOpenYears()&&s.action!=='years'&&!['migrate','rules'].includes(s.target)?key('years','比对续挂底单','jump'):'';

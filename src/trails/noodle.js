@@ -407,6 +407,25 @@
   const row=(...nodes)=>'<div class="ndlRow">'+nodes.join('')+'</div>';
   const image=(kind,txt,w,h)=>'<canvas data-ndl="'+kind+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+txt+'"></canvas>';
   const gift=s=>image('gift/'+s.rim+'/'+s.flower,'旧报纸上摆着一只'+design(s),168,94);
+  // 左边是赠碗，右边是自己那份。只认柜里摆在最上面的桌单，试配不改相册。
+  const keptOrder=()=>!S.guest&&!Q.practicing()?read().cards[0]:null;
+  Q.noodleGift=()=>{const card=keptOrder();return card&&design(card)};
+  Q.noodlePrint=()=>{
+    const card=keptOrder();
+    if(!card)return;
+    const g=art(null,238,94),{box:b,line:l,dot:d}=g;
+    timber(g,238,94);
+    present(g,card.rim,card.flower);
+    d(199,44,35,30,coffee);d(199,42,35,30,ink);d(199,42,34,29,cream);
+    for(let i=0;i<12;i++)b(172+i*5,42,2,1,clay);
+    bowl(g,198,40,card.base[0],card.top[0]);
+    pickle(g,179,78);
+    l(207,77,226,84,ink,3);l(207,77,226,84,china,2);
+    d(205,77,8,5,ink);d(205,76,8,5,white);d(205,76,6,3,sky);d(204,76,5,2,china);
+    for(let i=0;i<3;i++)b(168+i*3,7-i%2,2,2,mint);
+    g.c.dataset.caption=design(card)+' · '+dish(card,0);
+    return g.c
+  };
   const seal=i=>image('seal/'+i,flowers[i]+'印花',48,38);
   const meal=(s,i)=>image('dish/'+s.base[i]+'/'+s.top[i],dish(s,i),94,74);
   // 座牌和样碗的内容只取自上面的固定菜单和画布，存档只保存数字序号。
@@ -572,7 +591,7 @@
     const next=list[(i+list.length+(e.key==='ArrowLeft'?-1:1))%list.length];
     next.focus({preventScroll:true});next.click();
   }
-  Q.echoPlace('筷子笼',t=>t.ndl?.done,'hutmap-4','向晚给南门地图别了一张拼桌单');
+  Q.echoPlace('向晚',t=>t.ndl?.done,'hutmap-4','向晚给南门地图别了一张拼桌单');
   Q.modules.push({
     block(r){
       switch(r.id){

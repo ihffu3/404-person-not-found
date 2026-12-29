@@ -52,7 +52,7 @@ function clickGeneral(key,val,btn,evt){
  }
  case 'more':more();break;
  case 'last':returnToSource();break;
- case 'whole':go(val,{full:true});break;
+ case 'whole':go(val,{full:true,qrFull:true});break;
  case 'top':paper.scrollTop=0;paper.focus();break;
  case 'siteSearch':searchFor('',{site:val});break;
  case 'author':searchFor('',{author:val});break;

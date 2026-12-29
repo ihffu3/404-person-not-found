@@ -650,7 +650,7 @@
   Q.echoPlace(A,earned,'mlkWake-2','空瓶过桥又听见一声响');
   Q.echoPlace(B,earned,'mlkStub-5','领用联上的三瓣花合拢了');
   Q.echoPlace(C,earned,'movTie-4','风车箱里配出一颗小褂扣');
-  Q.echoPlace('帆布扣',earned,'movSteps-6','十三年就戳手心的钥匙有了着落');
+  Q.echoPlace(F,earned,'movSteps-6','十三年就戳手心的钥匙有了着落');
   Q.echoPlace(E,earned,'mlkErr','读者挑错栏换掉了奶箱钥匙的图说');
   Q.modules.push({block,action,hydrate(el){
     for(const c of el.querySelectorAll('canvas[data-mlk]'))draw(c);

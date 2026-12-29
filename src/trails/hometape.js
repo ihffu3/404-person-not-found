@@ -28,8 +28,8 @@
   Q.doorbell.vcrVest=['来就来嘛，怎么还带东西。你进来数一数，柜子最下层有几颗扣子，挑两个。','挑一大一小行吗？',
     '行。大的留着扣领口，那颗小的缝在里面，免得外头那颗掉了现找。梨核儿小时候以为每件衣裳都有一对眼睛。','vcrPear','她还给眼睛画了眉毛'];
   Q.echoPlace(A,t=>t.vcr?.done,'vcrPear','冰箱门上终于有了一张整画');
-  Q.echoPlace(B,t=>t.vcr?.done,'ndlFan-4','检修簿上添了一个会跳的住客');
-  Q.echoPlace(C,t=>t.vcr?.done,'choStrip-7','留在末尾的鞋带有了回信');
+  Q.echoPlace(F,t=>t.vcr?.done,'ndlFan-4','检修簿上添了一个会跳的住客');
+  Q.echoPlace(T,t=>t.vcr?.done,'choStrip-7','留在末尾的鞋带有了回信');
 
   const pear=post('vcrPear','home','今天我管举牌，念错一个倒扣一个',A,'2009-10-12 17:32',
     '班里跳绳比赛，我记数。老师借我一块硬纸板，背面是上次唱歌的分数，翻过来一个好大的九。我自己拿日历做了一套，明天给她看。',{

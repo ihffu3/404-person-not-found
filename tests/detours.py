@@ -40,7 +40,7 @@ def glass(p):
     tap(p,'replacement');t.cmd('path',0);assert t.active('path')
     desk=p.locator('#paper .ticketPick')
     assert '哪张是停航那天拍的' in desk.inner_text() and '不会刊登' in desk.inner_text()
-    assert desk.get_by_role('button',name='夹进桌样').count()==2
+    assert desk.get_by_role('button',name='交给向晚').count()==2
     assert not p.evaluate("received('image')")
     tap(p,'checkReprint')
     assert '2023' in desk.inner_text() and '右端' in desk.locator('#ticketReply').inner_text()

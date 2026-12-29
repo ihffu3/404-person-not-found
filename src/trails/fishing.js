@@ -385,6 +385,11 @@
     return `<div class="rod-switches">${command('Show','预览屏保')}${command('Wall',on?'收起鱼名屏保':'装上鱼名屏保')}
       ${on?command('Tint',s.night?'换成晚霞色':'换成深水色'):''}</div>`;
   }
+  function fathersNote(s){
+    if(s.cards.includes(1))return '三十三是「鲤」那张的页码！那年每放回一条鱼，她就在本子上添一个字。难怪两年，桶都是空的。';
+    if(s.cards.length===2)return '三十二、三十四……中间少的正是我记得的三十三。小鱼干，空桶先借爸坐一会儿。';
+    return s.cards[0]===2?'三十四！三十三就在前一页吧？我还以为她盯着水桶数鱼呢。':'都写到三十二了。怪不得她钓完就放，桶里一条也没有。再翻一页，三十三呢？'
+  }
   function book(){
     const s=state(),k=s.loose.at(-1),f=fish[k];
     const chosen=s.cards.includes(s.page)?s.page:s.cards.at(-1),last=fish[chosen];
@@ -395,7 +400,7 @@
       <p id="rodHint" role="status">拖进空格，或点一张。</p>`:'';
     const done=last?`${shelf(s,chosen)}
       <p class="rod-front" role="status">${cardText(chosen)}</p>
-      <div class="rod-reply"><b>小鱼干爸　·　刚刚</b><br>三十三是「鲤」那张的页码！那年每放回一条鱼，她就在本子上添一个字。难怪两年，桶都是空的。</div>
+      <div class="rod-reply"><b>小鱼干爸　·　刚刚</b><br>${fathersNote(s)}</div>
       ${switches(s)}
       <small>${s.cards.length===3?'三张并在一处，橘猫也跟着上了屏保。':'换个钓点，还能替这张屏保添条鱼。'}</small>`:'';
     return `<section class="rod-book" aria-label="纸背识字卡">${pending||(!last?'<p>米粒下面有一行小字。「不装进桶里的，才算我的。」</p>':'')}

@@ -218,7 +218,7 @@
   spots:()=>[
    {id:'bench',main:true,label:flags().receiptPending?'再看收件照':flags().aim?'取景框':'放下船票',face:'up',act:camera},
    {id:'window',label:'售票窗',face:'up',act:ticketWindow},
-   {id:'gate',label:'停航告示',face:'up',act:()=>examine('停航十五周年','小港图床在征集重拍照片。「拍下北栈长椅，带件自己的东西入镜。」',b('seek:bench','去长椅边'))},
+   {id:'gate',label:'停航告示',bounds:[245,128,300,178],face:'up',act:()=>examine('停航十五周年','小港图床在征集重拍照片。「拍下北栈长椅，带件自己的东西入镜。」',b('seek:bench','去长椅边'))},
    {id:'rail',label:'救生圈',face:'up',sound:'door',act:()=>examine('江边的救生圈','绳子都晒白了。过桥到对岸只要十分钟，长椅上再没人等船了。')}
   ]
  };
@@ -322,7 +322,10 @@
    // 保留回帖的楼号，交给浏览器的 splitPlace 定位。街坊图和读者版另列在内置页里。
    if(!owns(Q.records,id)&&!owns(builtins,id))return;
    const options={};
-   if(id==='l62'&&el?.hasAttribute('data-reverse'))options.optBack=true;
+   if(id==='l62'&&el?.hasAttribute('data-reverse')){
+    options.optBack=true;
+    if(!S.guest&&!practice)flags().turned=true
+   }
    if(el?.hasAttribute('data-return'))options.fromScene=R().scene;
    return W.web(id,options)
   }

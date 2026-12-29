@@ -127,7 +127,7 @@ def papertrail(t):
     p=t.p;a=t.cmd;l=t.link
     t.submit_photo();l('quote');a('compare');t.keep_pair();l('ledger');t.world('replacement');a('path',0)
     t.world('returnPhoto')
-    t.through_mail('桌样下的半张剪报');l('topic');a('holdDraft');l('show');l('seek')
+    t.through_mail('旧照下的半张剪报');l('topic');a('holdDraft');l('show');l('seek')
     t.url('bbs.qc/sub');t.titles('sub')
     t.world('slug:1');t.world('gap:1');t.world('impress')
     t.url('bbs.qc/copies');l('reprint');l('source');l('copies');t.group_press()

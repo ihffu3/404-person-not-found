@@ -284,7 +284,7 @@ def restored(t,path):
         return [rows.length,rows.reduce((n,r)=>n+r.replies.length,0),rows.filter(Q.completedWork).length,
             JSON.stringify(S.tasks)===before]
     }""")
-    assert totals==[111,266,42,True], totals
+    assert totals==[111,266,43,True], totals
     # 全城合档只合并支线。桌宠可能被收起，实际的装束仍保留在桌面蟹图层。
     samples=[('lab','labPress','#pet canvas'),('cnr','cnrDesk','[data-cnr=mark]'),
              ('wed','wedDesk','[data-wed=gift]')]

@@ -189,6 +189,22 @@ def sound():
         assert p.evaluate('Q.audio.count===0')
     print('Clock, cue, asset reuse and silent restore passed',flush=True)
 
+def wait_effect(page,name):
+    """冷启动时先等音频时钟走动，解码完成或 play() 已返回都不能代替实际开声。"""
+    began=time.monotonic()
+    while True:
+        sample=page.evaluate("""name=>usedAudio.filter(a=>a.tag===name).map(a=>({
+            time:a.currentTime,volume:a.volume,playing:!a.paused,ready:a.readyState,error:a.error?.code
+        }))""",name)
+        elapsed=time.monotonic()-began
+        if any(x['time']>0 and x['playing'] and x['volume']>0 and x['ready']>=2 and not x.get('error') for x in sample):
+            print('音频时钟起动',name,round(elapsed*1000),'ms',flush=True)
+            return
+        if elapsed>=2.5 or any(x.get('error') for x in sample):
+            raise AssertionError((name,elapsed,sample))
+        page.wait_for_timeout(20)
+
+
 def foley():
     with game(init=PROBE) as p:
         t=Player(p)
@@ -196,9 +212,7 @@ def foley():
             data=p.evaluate("""name=>usedAudio.filter(x=>x.tag===name).map(x=>[x.volume,x.currentTime,x.paused,!!x.error])""",name)
             assert len(data)==1 and abs(data[0][0]-volume)<1e-5 and data[0][1]>0 and not data[0][2] and not data[0][3],(name,data)
         def started(name,volume):
-            for _ in range(24):
-                if p.evaluate("n=>usedAudio.some(x=>x.tag===n&&x.currentTime>0)",name):break
-                p.wait_for_timeout(20)
+            wait_effect(p,name)
             played(name,volume)
         t.url('fm.qc/nctEdit')
         t.cmd('nctPad',11)

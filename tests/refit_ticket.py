@@ -320,7 +320,7 @@ def print_sample(p):
     tap(p, 'replacement')
     t.cmd('path',0)
     assert '只供核对' in p.inner_text('.ticketPick') and '不会刊登' in p.inner_text('.ticketPick')
-    assert p.get_by_role('button',name='夹进桌样').count()==2
+    assert p.get_by_role('button',name='交给向晚').count()==2
     tap(p,'checkReprint')
     assert '2023' in p.inner_text('.ticketPick #ticketReply') and not p.evaluate("received('image')")
     tap(p,'returnPhoto')

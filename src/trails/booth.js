@@ -39,7 +39,7 @@
     '再洗一份。小时候只有一条，大家拎着书包排着队到彼此家去看。现在想补几张，先得认齐人。',
     'bthRoll','留着一条窄窄的空白'
   ];
-  Q.echoPlace(I,t=>t.bth?.done,'choPress-2','汽水摊三个人，总算挤进同一条相纸');
+  Q.echoPlace(V,t=>t.bth?.done,'choPress-2','汽水摊三个人，总算挤进同一条相纸');
   Q.echoPlace(F,t=>t.bth?.done,'choSeat-7','第三十七个领结找着了袖口');
   Q.echoPlace(T,t=>t.bth?.done,'bthStrip','你那四张晾好了，随时可以来换一条');
 

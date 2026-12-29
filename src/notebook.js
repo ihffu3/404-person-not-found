@@ -102,6 +102,7 @@
     if(!hereNow)break;
     if(step.action==='years')step.target='@years';
     else if(step.action==='match')step.target='@memberPair';
+    else if(id==='relay'&&Q.canSignHere?.())point('核对摄制人','[data-w=letterCheck]');
     else if(step.action==='only'&&id==='seek')point('只看楼主','[data-act=only]');
     else if(step.target==='sub'&&['print','sub'].includes(id))point('对照这份原件','[data-act=original]');
     else if(step.target==='l62'&&id==='l62'){
@@ -177,7 +178,7 @@
     if(dawn()){
      const notes={cs:'报纸出了，旧帖里也有了新回音。',ch:'报纸出了，旧帖里也有了新回音。',xs:'专题撤下了，信箱里留着一封回信。',xh:'专题撤下了，茶馆里倒有了新发问。'};
      step.note=notes[S.ending];
-     Object.assign(step,{label:'看回信夹页',target:'@edition'});
+     Object.assign(step,{label:'看回信夹页',target:'@edition'},Q.editionProgress?.());
     }else if(S.read.includes(S.ending)){
      step.note='回执已收。'+Q.nextLetterTime(S.ending)+'还有'+under('一封来信')+'。';
      step.target='@nextDay';step.label='拆下一封信';

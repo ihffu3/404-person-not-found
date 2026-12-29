@@ -60,12 +60,13 @@
  }
  const handBack=()=>W.bowlDue()?main('giveBowl','把蓝边碗交给桂姨'):'';
  W.handlers.giveBowl=()=>{
-  if(S.guest||practice||S.river.scene!=='market'||!W.bowlDue())return;
+  const stall=S.river.scene==='market';
+  if(S.guest||practice||!W.bowlDue()||!stall&&!(W.streetCast?.present('castTea')&&!W.panel.hidden&&W.panel.querySelector('[data-w=giveBowl]')))return;
   if(f().carry==='broth')f().carry='';
   W.remember('bowlHome');W.hud();Q.audio?.spoon?.();
-  W.pop('南门蓝棚　·　桂姨',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="蓝边碗回到茶壶旁。桂姨往茶里添了三片薄荷。"></canvas>`+
+  W.pop(stall?'南门蓝棚　·　桂姨':'桂姨　·　送凉茶',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="蓝边碗回到茶壶旁。桂姨往茶里添了三片薄荷。"></canvas>`+
    slip('桂姨接过碗，往里斟了半碗凉茶。「芦花伯借走那天，壶里的薄荷才冒芽。你看，都能摘了。」')+
-   row(main('resume','坐下喝口茶'),f().carry==='coupon'&&!f().usedCoupon?b('cashSoup','再把面券递给老板'):
+   row(main('resume','坐下喝口茶'),!stall?'':f().carry==='coupon'&&!f().usedCoupon?b('cashSoup','再把面券递给老板'):
     W.earned('ndl')?b('reply:ndl','读拼桌的回信'):b('game:ndl','看看今晚的菜单')));
   tea(W.panel.querySelector('canvas').getContext('2d'))
  };
