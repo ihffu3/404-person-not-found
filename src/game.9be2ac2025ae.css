@@ -1669,11 +1669,18 @@ i.inputHint{font-style:normal;white-space:pre-line}
 .web .stlShot span{position:absolute;bottom:.9em;right:.5em;color:white;background:#201e47d9;padding:.1em .33em;font-weight:700;border:1px solid #ffffffba}
 .stlShot canvas,.stlFull canvas{width:100%;height:auto;image-rendering:pixelated}
 .stlFull p{margin:.75em .3em .35em}
-.stlMeasure{position:relative}
+.stlWindow{position:relative;overflow:hidden}
+.stlMeasure{position:relative;transform-origin:47% 60%}
+.stlMeasure.stlBefore{transform-origin:67% 60%}
+.stlMeasure.stlMagnified{transform:scale(1.62)}
+.stlWindow .stlLensBtn{position:absolute;bottom:4px;left:4px;min-height:32px;padding:.28em .5em;color:#fff5c7;background:#312745;border:1px solid #f3dbb0;font-size:clamp(13px,1.1vw,16px);cursor:zoom-in}
+.stlWindow .stlLensBtn[aria-pressed=true]{color:#fff7cc;background:#155855;cursor:zoom-out}
+.stlWindow .stlLensBtn:focus-visible{outline:2px solid white;outline-offset:1px}
 .stlMeasure canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 .stlRidges{position:absolute;top:0;height:100%;width:4%;pointer-events:none}
 .stlRidges i{display:block;position:absolute;left:0;width:100%;height:2%;background:#ffee9b;box-shadow:0 0 0 1px #501d3b,0 1px 3px #291131}
-.stlRidges i:nth-child(odd){width:68%}
+.stlRidges i:nth-child(odd){width:68%;background:#70f8e5}
+.stlRidges i::after{content:"";position:absolute;right:0;top:50%;width:clamp(3px,.8vw,7px);aspect-ratio:1;border-radius:50%;background:inherit;box-shadow:0 0 0 1px #30183b;transform:translate(50%,-50%)}
 #inside .stlRidgeKey{padding:.5em .8em;min-height:38px;border:1px solid #71534e;background:#ffecd0;color:#4f233d}
 #inside .stlRidgeKey[aria-pressed=true]{color:#fff8db;background:#126157}
 .stlTrade,.stlBook,.stlThanks,.stlVisit{color:#354851;background:#fff9df;border:1px solid #af914e;box-shadow:2px 2px #62422e22;font-family:"Microsoft YaHei",sans-serif;line-height:1.6;margin:1em 0;padding:1em}
@@ -3386,6 +3393,8 @@ i.inputHint{font-style:normal;white-space:pre-line}
 .cnrPick b,.cnrPick span{display:block}.cnrPick span{font-size:.83em;letter-spacing:.02em;border-block:1px dotted #9b7b62}
 .cnrCard button[aria-pressed="true"]{background:#f7d7ad;border-color:#953521;box-shadow:inset 0 0 0 2px #953521}
 .cnrNote{margin:.6em 0;background:#fbebc1;color:#652321;padding:.4em .7em;border-left:3px solid #a24135}
+.cnrRig [data-cnr=rig]{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}
+.cnrRig [data-cnr=rig]:active{cursor:grabbing}
 .cnrRig small{display:block;margin-top:.5em;color:#3e2b35}
 .cnrNow time,.cnrNow>span{font:normal .87em/1.2 Consolas,monospace;color:#794636}
 .cnrCard details{margin-top:.6em}
@@ -8865,7 +8874,7 @@ body>#denPractice{position:fixed;top:3.6em;left:50%;transform:translateX(-50%);w
 }
 
 .fly-box,.fly-card,.fly-old{box-sizing:border-box;max-width:100%;margin:.7em 0;padding:.62em;color:#fff9d2;background:#182543;border:2px solid #89b0c5;line-height:1.5;overflow-wrap:anywhere}
-.fly-box{container-type:inline-size;background:linear-gradient(#243658,#131b31);font:inherit}
+.fly-box{container-type:inline-size;background:linear-gradient(#243658,#131b31);font:inherit;width:min(100%,max(580px,105vh));margin-inline:auto}
 .fly-box *,.fly-card *{box-sizing:border-box;min-width:0}
 .fly-box canvas,.fly-card canvas,.fly-old canvas{display:block;image-rendering:pixelated;width:100%;max-width:100%;height:auto}
 .fly-box header,.fly-box header>div,.fly-tools,.fly-next{display:flex;align-items:center;gap:.34em;flex-wrap:wrap}
@@ -13959,6 +13968,12 @@ body:has(.rvDoorLit,#rvStreetNote:not([hidden])) #memo .job-nearby{display:none}
 #tray.mergedBar #taskDock:hover,#tray.mergedBar #status #logKey:hover{background:#fff8da}
 #tray.mergedBar #taskDock strong{white-space:nowrap;overflow:hidden}
 #tray.mergedBar #status [data-act=last]{display:block}
+#status #deskReturn{padding-inline:.55em;background:#fff6db;border-color:#b89056;color:#66401d}
+#status #deskReturn:hover{background:#fffcee;text-decoration:underline}
+@media(max-width:736px){
+ #tray.mergedBar #status:has(#deskReturn) #taskDock{display:none}
+ #tray.mergedBar #status #deskReturn:not([hidden]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
 #tray.mergedBar #status #giftKey{max-width:8em}
 #tray.mergedBar #task{max-width:12vw}
 #tray.mergedBar [hidden]{display:none!important}
@@ -14525,6 +14540,9 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
  .rvAddressTag [data-ico]{display:none}
  .rvAddressTag,.rvAddressLift{white-space:normal}
 }
+.rvInkReview{margin-top:.7em}
+.rvInkReview>summary{cursor:pointer;text-decoration:underline;text-underline-offset:.16em}
+.rvInkReview[open] .jump{margin:.45em 0}
 .rvPostalStamp{padding:.55em .72em;display:grid;gap:.2em;border:2px double #337461;background:#edf8ed;color:#205345}
 @container (max-width:26em){
  .rvDateStrip{flex-direction:column}
