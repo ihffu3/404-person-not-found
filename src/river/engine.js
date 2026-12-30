@@ -389,7 +389,7 @@
   S.hidden=false;
   const seat=W.streetSeat?.();
   if(dest)go(dest,opts,seat?.v===here()&&S.tabs.length<10);
-  else if(seat)W.returnToSeat();
+  else if(seat&&!opts.keepTab)W.returnToSeat();
   else{render();(back&&back.isConnected&&back.offsetWidth?back:paper).focus({preventScroll:true})}
   Q.audio?.mode?.()
  };

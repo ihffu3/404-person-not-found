@@ -61,9 +61,42 @@
 #inside .rvGround p{font-size:.95em;margin:.3em 0;line-height:1.56}
 .rvYears fieldset{display:grid;gap:.42em;border:1px solid #b6bfd1;padding:.6em;min-inline-size:0}
 .rvYears legend{font-weight:bold;padding:0 .5em}
+/* 回执底单和收件条分开排，老版规可随时翻回。 */
+.rvPostProof{margin:.4em 0 .65em}
+.rvPostProof summary{cursor:pointer;color:#364679;text-decoration:underline;text-underline-offset:.2em;line-height:1.75}
+.rvPostProof .rvGround{border-left:3px solid #ae846a;background:#fff9ec;padding:.1em .55em}
+.rvAddressDock{display:flex;gap:.25em .8em;align-items:center;justify-content:center;flex-wrap:wrap;margin:.12em 0 .35em;color:#444c68}
+.rvAddressTag,.rvAddressLift{color:#563522;background:#fff8d7;border:1px solid #9c724f;box-shadow:2px 2px #bc9c7b;font-weight:bold;padding:.5em .85em;white-space:nowrap}
+.rvAddressTag{position:relative;display:inline-flex;align-items:center;gap:.5em;min-height:42px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.rvAddressTag [data-ico]{width:24px;height:24px;pointer-events:none}
+.rvAddressLift{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:2;box-shadow:2px 3px #60362c66}
+.rvAddressTag:active{cursor:grabbing}
+.rvBins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.54em}
+#inside .rvYears .rvBins button.tool{text-align:center;min-height:4.3em;font-weight:650;padding:.5em .15em;background:#f6f6ff;box-shadow:inset 0 -3px #d1d5e9;border-color:#878ba7;overflow-wrap:anywhere}
+#inside .rvYears .rvBins button::before{content:"";display:block;margin:.05em auto .5em;width:70%;height:.35em;background:#353650;box-shadow:0 2px #fff}
+#inside .rvYears .rvBins button.tool:is(:hover,:focus-visible,.taking){color:#312962;background:#e4e8ff;border-color:#3f4e95}
+#inside .rvYears .rvBins button.tool.taking{outline:3px solid #316e70;outline-offset:1px;background:#d0eedc;color:#1b4537}
+@container(max-width:27em){
+ .rvBins{grid-template-columns:1fr;gap:.35em}
+ #inside .rvYears .rvBins button.tool{min-height:2.6em;text-align:left;padding:.35em .55em}
+ #inside .rvYears .rvBins button::before{display:inline-block;width:1.65em;margin:0 .55em .2em 0}
+}
 #inside .rvYears fieldset button.tool{font-weight:400;text-align:left;border:1px solid #9aa8c2;background:#f8faff;color:#243965;box-shadow:none}
 #inside .rvYears fieldset button.tool:is(:hover,:focus-visible){background:#d9e8ff;color:#142a58;border-color:#294e98}
 #inside .rvYears fieldset button.tool:focus-visible{outline:2px solid #214591;outline-offset:1px}
+@container (max-width:14em){
+ .rvYears fieldset.rvSort{grid-template-columns:minmax(0,1fr);padding:.42em .28em}
+ .rvSort legend{padding:0 .2em}
+ .rvAddressDock small{font-size:.8em}
+ .rvAddressTag,.rvAddressLift{gap:.25em;padding:.28em;max-width:100%}
+ .rvAddressTag [data-ico]{width:22px;height:22px}
+ #inside .rvYears .rvBins button.tool{padding:.22em .25em;min-height:2.15em;text-align:center}
+ #inside .rvYears .rvBins button::before{display:none}
+}
+@container(max-width:8em){
+ .rvAddressTag [data-ico]{display:none}
+ .rvAddressTag,.rvAddressLift{white-space:normal}
+}
 .rvPostalStamp{padding:.55em .72em;display:grid;gap:.2em;border:2px double #337461;background:#edf8ed;color:#205345}
 @container (max-width:26em){
  .rvDateStrip{flex-direction:column}

@@ -59,6 +59,12 @@
   if(!s.order)s.order=1+Math.max(0,...watchers().map(k=>read(k).order));
   d[id]=s;
  }
+ // 只有原信或后来补的便条已经收到答复，才算小半卷接到口信。
+ Q.thanksDelivered=()=>{
+  if(S.guest||practice||!S.ink.huthalf)return false;
+  const s=read('huthalf');
+  return !!s.slip?.reply||s.stage>=2&&s.greeting===thanks[0]
+ };
  const passing=s=>s.slip&&!s.slip.reply;
  const waiting=s=>s.stage===1||s.stage===3||passing(s);
  const fresh=s=>s.stage>0&&!waiting(s)&&!s.seen;
@@ -102,9 +108,11 @@
   if(!talk||s.stage===1)return '';
   const [answer,ask,next,to,title]=talk;
   const dated=(name,day)=>day===s.day?name:name+' · '+dateLabel(day);
+  const wave=id==='huthalf'&&S.story.parcel?.question==='wave'&&Q.thanksDelivered()?
+   '她点了两下头。第二下，怀里的凳子也跟着点了一下。':'';
   const extra=at=>s.slip?.at===at?message('值班校对员',dated('补一张纸条',s.slip.day),'当年后窗那几秒，有人托我说声谢谢。','postMe')+
-    (s.slip.reply?message(who,dated('回条',s.slip.reply),passed):''):'';
-  let body=message(who,dated('回踩',s.answerDay),s.greeting||answer)+extra(2);
+    (s.slip.reply?message(who,dated('回条',s.slip.reply),passed+wave):''):'';
+  let body=message(who,dated('回踩',s.answerDay),(s.greeting||answer)+(s.slip?'':wave))+extra(2);
   if(s.stage>=3)body+=message('值班校对员',dated('留给屋主',s.askDay),ask,'postMe');
   if(s.stage===4){
    body+=message(who,dated('又回了一趟',s.followDay),next);

@@ -436,10 +436,13 @@
   gift(row);
   const title=readOnly?'':(view.key==='end'?'回访':'主线')+' · '+view.chapter;
   const head=$('jobTitle'),back=view.act==='jobRoute'&&(
-   view.key==='photo'&&hasRead('photo')&&here().id!=='photo'?['photo','回摄影版 2180 楼']:
+   view.key==='photo'&&hasRead('photo')&&here().id!=='photo'?['photo','回 2180 号帖']:
    view.key==='finish'&&here().id!=='release'&&!S.story.public&&!S.story.envelope?['release','继续看最后一版']:null);
   head.hidden=readOnly;
-  if(back)head.innerHTML=a(back[0],'主线 · '+back[1]+' ↗','job-where');
+  if(back){
+   head.innerHTML=a(back[0],'主线 · '+back[1]+'\u00a0↗','job-where');
+   if(back[0]==='photo')head.firstElementChild.title='回摄影版 · 北栈，最后一班'
+  }
   else if(title){
    head.innerHTML=b('jobOpen',title,'','job-where');
    head.firstElementChild.title=view.label

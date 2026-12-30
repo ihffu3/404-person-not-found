@@ -218,7 +218,24 @@
   return index<0?'「'+name+'」摆在了第 '+picks.length+' 格。':'已收回「'+name+'」。'
  };
  const frameLabel=k=>S.river.picks.includes(k)?'从陈列架取下':'纪念品放上陈列架';
- function album(id='',direction=0){
+ // 相片背面只夹已经送到这张桌上的信。回信入口沿用旧楼的定位和可见性。
+ const returnLetter=new WeakMap();
+ function lettersKey(m,one=''){
+  const ids=m.r.replies,first=a(ids[0],one||'翻回信');
+  if(ids.length===1)return first;
+  const all='翻看 '+ids.length+' 封回信';
+  if(!one)return b('denLetters',all,m.key,'jump');
+  return '<span class="den-bundle">'+first+b('denLetters','共 '+ids.length+' 封 ›',m.key,'jump','aria-label="'+all+'"')+'</span>'
+ }
+ function postcard(m){
+  const list=m.r.replies.map(id=>{
+   const item=Q.echoInfo(id);
+   return '<button type="button" data-go="'+esc(id)+'"><b>'+esc(item.name)+'</b><span>'+esc(item.title)+'</span></button>'
+  });
+  return '<section class="den-letters off-echo" aria-label="相片背面的回信"><header>'+
+   b('denAlbum','翻回照片',m.key,'den-btn')+'<strong>'+list.length+' 封来信</strong></header>'+list.join('')+'</section>'
+ }
+ function album(id='',direction=0,flip=false,fromReply=''){
   if(S.guest||Q.practicing())return;
   const photos=Q.albumItems(),n=photos.length;
   if(!n)return;
@@ -228,6 +245,7 @@
   if(!pic)return;
   const next=(d,txt)=>b('denTurn',txt,d,'den-btn',`aria-label="${d<0?'上一张':'下一张'}纪念照"`);
   const from=m.r.replies[0];
+  flip=flip&&m.r.replies.length>1;
   const named=m.key==='pxd'&&pic.own&&Q.pixelName();
   const line=Q.echoInfo(from),caption=named?m.title:pic.caption||m.face?.label||line?.title||Q.giftName(m.key)||m.title;
   const stamp=pic.own?'本机留影':m.key==='stl'?'芦花伯 寄':(m.face?.author||'街坊')+'的旧头像';
@@ -237,18 +255,26 @@
   modal('窗台相册　'+(pos+1)+' / '+n,
    `<section class="den-album" data-photo-key="${m.key}" data-source="${pic.own?'work':'stamp'}" aria-label="纪念照">
     <div class="den-strip">${n>1?next(-1,'‹ 上一张'):''}<strong aria-live="polite">${esc(named||m.title)}</strong>${n>1?next(1,'下一张 ›'):''}</div>
-    <figure><div class="den-large"></div><figcaption><span>${esc(caption)}</span><small>${esc(stamp)}</small>${shelf}${work}</figcaption></figure>
-    <div class="choices off-echo">${a(from,(line?.name||'街坊')+'的回信')+a(m.r.play,'回到「'+m.r.verb+'」')}
+    ${flip?postcard(m):`<figure><div class="den-large"></div><figcaption><span>${esc(caption)}</span><small>${esc(stamp)}</small>${shelf}${work}</figcaption></figure>`}
+    <div class="choices off-echo">${(flip?'':lettersKey(m,(line?.name||'街坊')+'的回信'))+a(m.r.play,'回到「'+m.r.verb+'」')}
       ${b('denLocate','去抽屉找这张',m.key,'primary')}</div>
    </section>`,'den-zoom');
-  const box=ins.querySelector('.den-large'),image=document.createElement('canvas');
-  image.width=pic.canvas.width;image.height=pic.canvas.height;
-  image.getContext('2d').drawImage(pic.canvas,0,0);
-  image.setAttribute('role','img');image.setAttribute('aria-label',caption);
-  image.style.aspectRatio=image.width+' / '+image.height;
-  image.style.width=Math.min(100,65*image.width/image.height)+'%';
-  box.append(image);
   const zone=ins.querySelector('.den-album');
+  if(flip){
+   zone.querySelector('.den-letters').onclick=e=>{
+    const link=e.target.closest('[data-go]'),v=here();
+    if(link&&v.id==='den'&&m.r.replies.includes(link.dataset.go))
+     returnLetter.set(v,[m.key,link.dataset.go])
+   };
+  }else{
+   const box=zone.querySelector('.den-large'),image=document.createElement('canvas');
+   image.width=pic.canvas.width;image.height=pic.canvas.height;
+   image.getContext('2d').drawImage(pic.canvas,0,0);
+   image.setAttribute('role','img');image.setAttribute('aria-label',named||caption);
+   image.style.aspectRatio=image.width+' / '+image.height;
+   image.style.width=Math.min(100,65*image.width/image.height)+'%';
+   box.append(image)
+  }
   if(n>1){
    zone.onkeydown=e=>{
     if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
@@ -256,8 +282,9 @@
     if(e.key==='Home'||e.key==='End')album(photos[e.key==='Home'?0:n-1].key);
     else album(m.key,e.key==='ArrowLeft'?-1:1)
    };
-   zone.querySelector(`[data-act=denTurn][data-val="${direction<0?-1:1}"]`).focus({preventScroll:true})
+   if(!flip)zone.querySelector(`[data-act=denTurn][data-val="${direction<0?-1:1}"]`).focus({preventScroll:true})
   }
+  if(flip)focusChoice([...zone.querySelectorAll('.den-letters [data-go]')].find(el=>el.dataset.go===fromReply)||zone.querySelector('[data-act=denAlbum]'))
  }
 
  function drawThing(g,x,y,item,frame,spin){
@@ -387,7 +414,7 @@
   const face=m.face,pic=picture(m);
   const label=pic?.caption||(face?face.author+'的旧头像 · '+face.label:'街坊寄来的信');
   return title+(m.desc?`<span>${m.desc}</span>`:`<span>${esc(label)}</span>
-    <span class="den-links">${b('denAlbum','看大图',m.key,'jump')+a(m.r.replies[0],'翻回信')+b('denReplay','再玩一次',m.key,'jump','title="从头重玩，原进度和收藏不变"')+(face?a(face.id,'去屋主家'):'')}</span>`)+
+    <span class="den-links">${b('denAlbum','看大图',m.key,'jump')+a(m.r.replies[0],'翻回信')+(m.r.replies.length>1?lettersKey(m):'')+b('denReplay','再玩一次',m.key,'jump','title="从头重玩，原进度和收藏不变"')+(face?a(face.id,'去屋主家'):'')}</span>`)+
    b('denAway','收起来','','jump')
  }
  const ctrl=(k,label,value,pressed)=>b(k,label,value,'den-btn','aria-pressed="'+pressed+'"');
@@ -525,7 +552,13 @@
   if(k==='denExit'&&Q.practicing()){Q.exitPractice();return true}
   if(k==='denAgain'&&Q.practicing()){playPractice();return true}
   if(!k.startsWith('den')||S.guest||Q.practicing())return false;
-  if(k==='denAlbum'){album(val);return true}
+  if(k==='denLetters'){album(val,0,true);return true}
+  if(k==='denAlbum'){
+   const back=btn?.closest('.den-letters');
+   album(val);
+   if(back)focusChoice(ins.querySelector('[data-act=denLetters]'));
+   return true
+  }
   if(k==='denHang'){
    if(dlg.open&&ins.querySelector('[data-photo-key]')?.dataset.photoKey===val){
     notify(Q.toggleGift(val));
@@ -639,6 +672,11 @@
    }
   },
   after(v){
+   const from=returnLetter.get(v);
+   if(from){
+    returnLetter.delete(v);
+    if(!S.guest&&!S.hidden&&!Q.practicing()&&!dlg.open&&Q.hasEcho(from[1]))album(from[0],0,true,from[1])
+   }
    if(v.id==='den'&&v.denFocus&&!S.guest&&!Q.practicing()){
     delete v.denFocus;openShelf()
    }

@@ -208,9 +208,9 @@
   if(pending())return W.ticketPick();
   if(!available())return '';
   if(!compared())return `<div class="ticketTask ticketSlot" data-match-slot>
-    <b>2008 年的摄影帖用的是哪张？</b>${b('compare','把两张图叠起来','','tool')}
+    <b>哪张对得上七楼那句「还看得见路啊？」</b>${b('compare','把两张图叠起来','','tool')}
     <p id="ticketReply" role="status">也可把照片拖到这里。</p></div>`;
-  if(!record())return `<div class="ticketTask"><b>2008 年那张，后来去哪儿了？</b>${action('replacement','翻 17 日的图栏登记','primary')}</div>`;
+  if(!record())return `<div class="ticketTask"><b>${W.pickedPhoto()?'凳子快摞到她眼前了。这张图后来去哪儿了？':'2008 年那张，后来去哪儿了？'}</b>${action('replacement','翻 17 日的图栏登记','primary')}</div>`;
   return askPath()
  };
  // 原簿和桌面共用同一组判断。折起原簿时将问题和刚才答错的回话一起带回两张照片下。
@@ -290,7 +290,7 @@
  W.moves.matchPrint=which=>{
   if(!available()||compared()||here().id!=='ledger')return;
   if(which==='now'){
-   $('ticketReply').textContent='这张是 2023 年拍的。当年白菜帮看见了什么？';
+   $('ticketReply').textContent='2023 年这张，长椅'+(S.side==='R'?'右':'左')+'端是你的票。七楼说的那摞凳子呢？';
    return
   }
   if(which!=='old')return;
@@ -409,6 +409,7 @@
   if(S.guest||!pending()||!['ledger','topic'].includes(here().id))return;
   if(here().id==='topic')here().returnPair=true;
   if(here().id==='ledger'&&hasRead('seek')&&f().ticketDesk==='seek')here().knewSlip=true;
+  if(Q.hasPostNumber())f().numberAtHandover=true;
   f().returnedPhoto=true;deliver('image');refresh();
   const mounted=paper.querySelector('.ticketLayout');
   if(mounted){

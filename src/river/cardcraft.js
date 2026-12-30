@@ -39,17 +39,86 @@
   if(piece.ink)putInk(ctx,decode(piece.ink))
  };
  const board=()=>here().id==='pcdPost'&&W.inkReady();
+ // 同一帧里量取收窗后的桌面，再还原原窗口。预览不写壁纸、站内记录或回片。
+ function measureWall(view){
+  const sky=$('sky'),win=$('main'),prior=sky.dataset.pcdWall,hidden=win.hidden;
+  try{
+   sky.dataset.pcdWall=view;win.hidden=true;
+   const r=sky.getBoundingClientRect(),fit=getComputedStyle(sky).objectFit==='contain';
+   const w=fit?Math.min(r.width,r.height*2*L/F):r.width,h=fit?w*F/(2*L):r.height;
+   const items=[...$('shortcuts').querySelectorAll('button')].map(el=>({
+    rect:el.getBoundingClientRect(),icon:el.querySelector('canvas'),label:el.textContent.trim()
+   })).filter(el=>el.rect.width);
+   return {x:r.x+(r.width-w)/2,y:r.bottom-h,w,h,items,
+     memo:$('memo').getBoundingClientRect(),bar:$('tray').getBoundingClientRect()}
+  }finally{
+   win.hidden=hidden;
+   if(prior===undefined)delete sky.dataset.pcdWall;else sky.dataset.pcdWall=prior
+  }
+ }
+ function tryWall(a,view){
+  const wall=$('rvWallProof'),mask=$('rvCoverMask');
+  const {x,y,w,h,items,memo,bar}=measureWall(view);
+  wall.width=innerWidth;wall.height=innerHeight;wall.dataset.icons=items.length;
+  const g=wall.getContext('2d'),m=mask.getContext('2d');
+  g.imageSmoothingEnabled=false;
+  g.fillStyle=['#252257','#263c72','#130f38'][view];g.fillRect(0,0,wall.width,wall.height);
+  g.drawImage(P.landscape(view,-1),x,y,w,h);
+  g.drawImage(a,x,y,w/2,h);
+  m.clearRect(0,0,L,F);
+  let covered=false;
+  const block=rect=>{
+   if(!rect.width||!rect.height||rect.left>=x+w/2||rect.right<=x||rect.top>=y+h||rect.bottom<=y)return;
+   covered=true;
+   const i=(rect.left-x)*2*L/w,j=(rect.top-y)*F/h,dx=rect.width*2*L/w,dy=rect.height*F/h;
+   m.fillStyle='#211f5099';m.fillRect(i,j,dx,dy);
+   m.strokeStyle='#ffdf8d';m.setLineDash([2,2]);m.strokeRect(i,j,dx,dy)
+  };
+  g.textAlign='center';g.textBaseline='middle';g.lineWidth=4;
+  for(const {rect:r,icon,label} of items){
+   block(r);
+   const size=Math.min(r.width*.74,r.height*.68),cx=r.left+r.width/2,cy=r.bottom-r.height*.15;
+   if(icon)g.drawImage(icon,cx-size/2,r.y,size,size);
+   g.font='bold '+Math.max(10,Math.min(16,r.height/5))+'px "Microsoft YaHei",sans-serif';
+   g.strokeStyle='#151b49';g.strokeText(label,cx,cy,r.width);
+   g.fillStyle='#fff';g.fillText(label,cx,cy,r.width)
+  }
+  if(memo.width){
+   block(memo);
+   const pad=memo.width*.12;
+   g.fillStyle='#39244255';g.fillRect(memo.x+4,memo.y+4,memo.width,memo.height);
+   g.fillStyle='#ffe99a';g.fillRect(memo.x,memo.y,memo.width,memo.height);
+   g.fillStyle='#ecb465';g.fillRect(memo.x,memo.y,memo.width,9);
+   g.font='bold '+Math.min(24,memo.width*.13)+'px "Microsoft YaHei",sans-serif';
+   g.fillStyle='#684536';g.fillText('任务本',memo.x+memo.width/2,memo.y+pad+10);
+   g.fillStyle='#c39961';
+   for(let i=memo.y+pad+42;i<memo.bottom-10;i+=26)g.fillRect(memo.x+pad,i,memo.width-2*pad,2)
+  }
+  block(bar);g.fillStyle='#bcb9f0';g.fillRect(bar.x,bar.y,bar.width,bar.height);
+  g.fillStyle='#665788';g.fillRect(bar.x,bar.y,bar.width,3);
+  ins.querySelector('[data-w=wallGuide]').hidden=!covered;
+  ins.querySelector('.rvWallSheet p').textContent=covered?'试铺　·　右岸留给回片':'左岸没有遮挡　·　右岸留给回片'
+ }
+ window.addEventListener('resize',()=>{
+  const canvas=$('rvInk');
+  if(canvas&&dlg.open&&(!$('rvCoverMask').hidden||!$('rvWallProof').parentElement.hidden))canvas.preview?.()
+ });
  function workspace(){
   if(!board())return;
   const s=P.data(),pens=palette.map((p,i)=>key('pen:'+i,i?'':'擦','inkWell',`title="${colors[i]}" aria-label="${colors[i]}" style="--ink:${p||'#f9f3db'}"`)).join('');
   const brushes=['针尖','彩铅','粗笔'].map((v,i)=>key('inkSize:'+[1,2,4][i],v)).join('');
   const motifs=['星光','飞鸟','灯笼'].map((v,i)=>key('inkStamp:'+tools[i],v)).join('');
   modal('蓝筒摊　/　画你的半边江',`<div class="rvPencils">
-    <div class="rvPad"><canvas id="rvInk" width="136" height="144" role="application" tabindex="0" aria-label="在左岸作画。方向键移动，空格落笔，按住 Shift 移动加快。Z 撤销。"></canvas><i hidden></i></div>
+    <div class="rvPad"><canvas id="rvInk" width="136" height="144" role="application" tabindex="0" aria-label="在左岸作画。方向键移动，空格落笔，按住 Shift 移动加快。Z 撤销。"></canvas><canvas id="rvCoverMask" width="136" height="144" hidden aria-hidden="true"></canvas><i hidden></i></div>
     <section><h2>${P.scenes[s.view]}</h2><div class="rvPenRack">${pens}</div><div class="rvBrushes">${brushes}${motifs}</div>
     <div class="rvBrushes">${key('inkUndo','撤一笔')}${key('blankPad','空出江面')}</div>
-    <div class="rvNib" role="status"></div><div class="rvFoot">${main('dryInk','晾干，收笔')}</div></section>
-   </div>`,'rvProofWindow rvInks');
+    <div class="rvNib" role="status"></div><div class="rvFoot">${key('wallTry','试铺桌面')}${main('dryInk','晾干，收笔')}</div></section>
+   </div>
+   <section class="rvWallSheet" hidden>
+    <canvas id="rvWallProof" role="img" aria-label="左岸画片铺到桌面，标出图标、任务本和任务栏的位置"></canvas>
+    <p>试铺　·　右岸留给回片</p>
+    <div class="rvFoot">${key('wallReturn','回画板')}${main('wallGuide','标出遮挡再画')}</div>
+   </section>`,'rvProofWindow rvInks');
   const a=$('rvInk'),c=a.getContext('2d'),pad=a.parentElement,help=ins.querySelector('.rvNib'),cursor=pad.querySelector('i');
   const history=[],bg=P.layers({...s,to:-1}).sky;
   let n=6,tool='',size=2,active=false,x=66,y=53,dots=decode(s.ink),plain=s.empty;
@@ -116,8 +185,27 @@
   };
   a.onfocus=()=>cursor.hidden=false;
   a.onblur=()=>cursor.hidden=true;
+  const studio=pad.parentElement,proof=ins.querySelector('.rvWallSheet'),mask=$('rvCoverMask');
+  const trial=ins.querySelector('[data-w=wallTry]');
+  a.preview=()=>tryWall(a,s.view);
+  function livePaper(guides){
+   mask.hidden=!guides;trial.textContent=guides?'收起标线':'试铺桌面';
+   proof.hidden=true;studio.hidden=false;a.focus({preventScroll:true});
+   pad.scrollIntoView({block:'nearest',behavior:'instant'})
+  }
+  proof.onkeydown=e=>{
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();livePaper(false)}
+  };
   // 当前纸面自己接收笔盒事件，关窗后释放画布。
   a.choose=(cmd,value)=>{
+   if(cmd==='wallTry'){
+    if(!mask.hidden){livePaper(false);return}
+    a.preview();studio.hidden=true;proof.hidden=false;
+    const guide=proof.querySelector('[data-w=wallGuide]');
+    (guide.hidden?proof.querySelector('[data-w=wallReturn]'):guide).focus({preventScroll:true});
+    proof.scrollIntoView({block:'nearest',behavior:'instant'});return
+   }
+   if(cmd==='wallReturn'||cmd==='wallGuide'){livePaper(cmd==='wallGuide');return}
    if(cmd==='pen'&&palette[+value]!==undefined)n=+value;
    if(cmd==='inkSize'&&[1,2,4].includes(+value)){tool='';size=+value}
    if(cmd==='inkStamp'&&tools.includes(value))tool=value;
@@ -130,7 +218,7 @@
  }
  W.handlers.ink=workspace;
  for(const cmd of ['pen','inkSize','inkStamp'])W.moves[cmd]=v=>$('rvInk')?.choose?.(cmd,v);
- for(const cmd of ['dryInk','blankPad','inkUndo'])W.handlers[cmd]=()=>$('rvInk')?.choose?.(cmd);
+ for(const cmd of ['dryInk','blankPad','inkUndo','wallTry','wallReturn','wallGuide'])W.handlers[cmd]=()=>$('rvInk')?.choose?.(cmd);
  function picture(piece,right=true){
   const canvas=W.paperCanvas(272,F),c=canvas.getContext('2d');
   c.drawImage(P.landscape(piece.view,right?piece.to:-1),0,0);W.markBank(c,piece);return canvas

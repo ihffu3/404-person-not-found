@@ -219,7 +219,7 @@
  function work(){
   const d=M.read();
   const tip=d.done?'窗上夹着你留的那张。旧片和玻璃都还在。':d.sheet===3?'两只碗找着座了。你想吃什么冰？':
-   d.sheet===2?'杯印的缺口，还能在老桌上找到。':d.rub||d.back?'两张明信片还摊着，按刚才的样子给你留的。':'送画的人和做雨的人，说好谁先放假谁来喊。两张明信片怎么都没寄？';
+   d.sheet===2?'杯印的缺口，还能在老桌上找到。':d.rub||d.back?'两张明信片还摊着，按刚才的样子给你留的。':'今晚收桌子。他俩都说，老位子还在，就回来吃冰。';
   W.pop('明信片拼桌',slip(tip)+row(main('game:smm',d.done?'看留座片':d.sheet===3?'留一张片':d.rub||d.back?'接着拼':'翻明信片'),
    d.done?b('smmVisit','挤一挤'):b('look:smm','读冰室的信'),d.rub===7?b('reply:smm','看回信'):''))
  }

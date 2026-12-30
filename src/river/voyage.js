@@ -46,12 +46,12 @@
  W.handlers.paperBoat=()=>{
   if(S.river.scene!=='ferry'||!W.canBoard()||W.has('letterboat'))return;
   W.pickup('letterboat',true);W.dismiss();
-  W.note('「把船带上岸，停你家窗台吧！」',5600)
+  W.note('「把船带回阁楼，停在窗台上吧！」',5600)
  };
  function child(){
   const folded=W.has('letterboat');
   let line='小孩把废票叠成了船。两边都翘着尖尖的角，你看不出它要往哪头开。';
-  if(folded)line='「等你把船折完，天都黑了。」旁边的人摸摸他的头。';
+  if(folded)line='他往岸边指。「你家阁楼朝江吗？停在窗台上，我坐船就能看见。」';
   if(W.boatParked())line=f().sillBoat==='lit'?
    '他贴着玻璃从岸边数过去。「一、二……第七盏！跟咱们船上的灯一样。下次过江我就认得你家啦。」':
    '「船停在窗台上啦？」他从铅笔盒里抽出一支短铅笔。「我给它扎了七个小窗，拿盏小灯照照看。」';

@@ -329,6 +329,7 @@
  const validTitle=v=>typeof v==='string'&&v===titleText(v);
  const framed=v=>v&&!/^《.+》$/u.test(v)?'《'+v+'》':v;
  Q.goodDrawingNames=s=>(s.titles===undefined||Array.isArray(s.titles)&&s.titles.length===3&&s.titles.every(validTitle))&&
+   (s.draftTitle===undefined||validTitle(s.draftTitle))&&
    (s.sentTitle===undefined||validTitle(s.sentTitle))&&
    (s.sentSlot===undefined||s.sentSlot===-1||range(s.sentSlot,3,-1)===s.sentSlot);
  Q.pixelName=()=>S.guest||Q.practicing()?'':framed(state().sentTitle);
@@ -341,9 +342,17 @@
    undo:history(t.undo),redo:history(t.redo),
    slots:Array.from({length:3},(_,i)=>valid(t.slots?.[i])&&t.slots[i]!==blank?t.slots[i]:''),
    titles:Array.from({length:3},(_,i)=>t.slots?.[i]?titleText(t.titles?.[i]):''),
+   draftTitle:titleText(t.draftTitle),
    sentTitle:sent?titleText(t.sentTitle):'',
    sentSlot:sent?range(t.sentSlot,3,Array.isArray(t.slots)?t.slots.indexOf(sent):-1):-1,
    sent,done:!!sent}
+ }
+ // 新画没存进夹子前，题名跟着草稿走，旧帖上的留样也保留原名。
+ const namingDraft=s=>s.pic!==blank&&!s.slots.includes(s.pic)&&!Object.values(sheets).includes(s.pic);
+ const editTitle=s=>namingDraft(s)?s.draftTitle:s.titles[s.index];
+ function storePicture(s){
+  s.titles[s.index]=namingDraft(s)?s.draftTitle:'';
+  s.draftTitle='';s.slots[s.index]=s.pic
  }
  const canEdit=()=>!S.guest&&!S.hidden&&!dlg.open;
  function save(s){if(!S.guest){S.tasks.pxd=s;persist()}}
@@ -546,9 +555,10 @@
   find(ui,'Load').disabled=!cur;
   find(ui,'Hang').disabled=!cur;
   const field=root.querySelector('#pxdName');
-  field.parentElement.hidden=!cur;
-  field.parentElement.querySelector('span').textContent=slotName(s.index)+'画名';
-  if(document.activeElement!==field)field.value=s.titles[s.index];
+  const draft=namingDraft(s);
+  field.parentElement.hidden=!cur&&!draft;
+  field.parentElement.querySelector('span').textContent=draft?'草稿画名':slotName(s.index)+'画名';
+  if(document.activeElement!==field)field.value=editTitle(s);
   root.querySelector('.pxd-hung>span').textContent=s.sentTitle?'旧帖夹着'+framed(s.sentTitle):'旧帖夹着';
   // 挂到绳上的是选中画夹的副本。预览也用同一张展板，换衬纸和改草稿都不会动它。
   const preview=root.querySelector('.pxd-preview');
@@ -609,7 +619,7 @@
    case 'Color':if(range(i,16)){s.pen=i;if(s.tool!=='bucket')s.tool='pen'}break;
    case 'Sheet':
     if(!owns(sheets,val))return;
-    s.pic=sheets[val];s.x=val==='cat'?18:11;s.y=val==='cat'?6:11;s.tool='pen';
+    s.draftTitle='';s.pic=sheets[val];s.x=val==='cat'?18:11;s.y=val==='cat'?6:11;s.tool='pen';
     remember(s,before);
     message='已换成'+stamps[val]+'。按撤销能取回刚才那张。';break;
    case 'Undo':message=move(s,'undo')?'退回一步。':'已经退到底了。';break;
@@ -625,13 +635,13 @@
     }
     if(current&&current!==before){question(ui,'Overwrite','用草稿换掉'+name+'里原来那张？');return}
     if(current===before){say(ui,name+'里已经是这张了。');return}
-    s.titles[s.index]='';s.slots[s.index]=before;message='已存进'+name+'，可以挂回旧帖。';break;
+    storePicture(s);message='已存进'+name+'，可以挂回旧帖。';break;
    case 'Overwrite':
     if(s.index===s.sentSlot)s.sentSlot=-1;
-    s.titles[s.index]='';s.slots[s.index]=before;message='已换掉'+name+'里的那张，旧帖的夹子没动。';break;
+    storePicture(s);message='已换掉'+name+'里的那张，旧帖的夹子没动。';break;
    case 'Load':
     if(!current)return;
-    s.pic=current;remember(s,before);message='取出了'+name+'的画。撤销可回到上一张。';break;
+    s.draftTitle='';s.pic=current;remember(s,before);message='取出了'+name+'的画。撤销可回到上一张。';break;
    case 'Hang':
     if(!current)return;
     if(current!==before){question(ui,'Pin','草稿和'+name+'的画不同，挂'+name+'里存下来的那张？');return}
@@ -705,17 +715,21 @@
   const field=root.querySelector('#pxdName');
   const rename=()=>{
    const s=ui.s,n=s.index;
-   if(!canEdit()||!s.slots[n])return;
+   const draft=namingDraft(s);
+   if(!canEdit()||!draft&&!s.slots[n])return;
    const text=titleText(field.value);
    if(Array.from(field.value).length>20)field.value=text;
-   if(text===s.titles[n])return;
-   s.titles[n]=text;
-   if(s.sentSlot===n&&s.sent===s.slots[n])s.sentTitle=text;
+   if(text===editTitle(s))return;
+   if(draft)s.draftTitle=text;
+   else{
+    s.titles[n]=text;
+    if(s.sentSlot===n&&s.sent===s.slots[n])s.sentTitle=text
+   }
    sync(ui);save(s)
   };
   field.oninput=e=>{if(!e.isComposing)rename()};
   field.oncompositionend=rename;
-  field.onblur=()=>{rename();field.value=ui.s.titles[ui.s.index]};
+  field.onblur=()=>{rename();field.value=editTitle(ui.s)};
   field.onkeydown=e=>{
    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();field.blur()}
   };

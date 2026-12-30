@@ -250,7 +250,8 @@ def early(p, full):
     assert not p.is_visible('.gate-slip [data-w=openGate]')
     visit(p,'mailbox')
     t.cmd('mail','image')
-    assert '37□□' in p.inner_text('.mail-story')
+    note=p.inner_text('.mail-story')
+    assert '3716' in note and '37□□' not in note and '失踪' in note,note
     assert '3716' in p.inner_text('#inside .choices') and p.is_visible('#inside [data-go=seek]')
     assert not p.is_visible('#inside [data-go=show]')
     t.link('seek','#inside ')

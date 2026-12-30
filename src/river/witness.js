@@ -84,12 +84,13 @@
   if(ids.length===2)return ids.includes('seek');
   return ids[0]==='seek'?!!available().length:has('seek')
  };
- W.checkSignature=(ids,fromCard)=>{
+ W.checkSignature=(ids,fromCard,inked=false)=>{
   if(S.guest||practice)return;
   if(ids){
    if(!W.canReadCards(ids)||!ids.every(id=>S.clips.some(c=>c.id===id&&S.pins.includes(c.key))))return;
    ids.forEach(readCard);
    f().compareId=ids.find(id=>id!=='seek')||current()||chosen();
+   if(inked&&ids.length===2&&!S.clues.number){verifyCard(f().compareId);return}
    setDutyNote();persist()
   }else if(S.clues.number&&current()){
    // 从另一张会员卡打开就看手上的卡。回到代转单或信已寄出，只按正式凭据回看。

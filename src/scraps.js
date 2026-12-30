@@ -217,6 +217,9 @@ function ledgerClip(quote,extra){
 }
 function clip(id,quote='',extra={}){
  if(S.guest||!R[id])return;
+ if(id==='migrate'&&!quote&&Q.compactReading()&&!Q.knowsDoor()&&!paper.querySelector('#r-migrate [data-expand="oldAddresses"][open] [data-expand="addressRules"][open]')){
+  quote=R.migrate.text.split('。')[0]+'。'
+ }
  if(id==='sub'||id==='print'||id==='migrate-3'){
   const section=id==='migrate-3'?'transfer':id;
   if(paper.querySelector('#r-'+id+' details[data-expand="'+section+'"][open]')){
@@ -273,7 +276,7 @@ function scrapOriginal(c,r){
  }).join('\n');
  return '<details class="scrap-original"><summary><span>展开原件</span><span>收起原件</span></summary><div>'+lines+'</div></details>'
 }
-function clipCard(c,id,tag='',replace=''){
+function clipCard(c,id,tag='',replace='',pins=null){
  const r=clipRecord(c),type=clipType(c),sel=S.pins.includes(c.key);
  const lock=Q.tapeClipAllowed?.(c)===false;
  const caption=s=>r.id==='imprLight'?esc(s).replace('六联试样','<span class="ticketName">六联试样</span>'):esc(s);
@@ -295,6 +298,7 @@ function clipCard(c,id,tag='',replace=''){
  return `<article class="scrap ${sel?'selected':''}" draggable="true" data-drag="${id}">
  <div class="scrap-top">${tag?'<span class="pin-tag">'+tag+'</span>':''}<span class="scrap-type">${type}</span><b>${caption(clipTitle(c))}</b>${topPick?pick:''}</div>
  <small class="scrap-meta">${meta}</small>
+ ${pins?Q.pinProof(pins,c):''}
  ${img}
  <small class="scrap-source"><span>${source} <kbd>${esc(img&&c.id==='now'?domains.pic:address(r.id))}</kbd></span>${path}</small>
  <blockquote>${text}</blockquote>
@@ -422,7 +426,7 @@ function album(fresh='',picked=-1){
  const sameImageLink=yearPair(pinned);
  if(sameImageLink)pinned.sort((a,b)=>b.image-a.image);
  const receipt=fresh||(previous&&picked>=0&&ins.querySelector('.found')?.textContent);
- const stage=compareTwo?`<div class="pin-stage" data-count="2" data-pictures="${pinned.every(c=>c.image!=null)}">${pinned.map((c,i)=>clipCard(c,S.clips.indexOf(c),i?'对照 B':'对照 A')).join('')}</div>`:'';
+ const stage=compareTwo?`<div class="pin-stage" data-count="2" data-pictures="${pinned.every(c=>c.image!=null)}">${pinned.map((c,i)=>clipCard(c,S.clips.indexOf(c),i?'对照 B':'对照 A','',pinned)).join('')}</div>`:'';
  const replace=compareTwo?pinned[0].key===S.pins[0]?'A':'B':'';
  const register=compareTwo&&pinned.some(c=>c.id==='ledger');
  const ledger=sameImageLink?'核对交接簿':register?'回交接簿':paired?'去查交接簿':'';

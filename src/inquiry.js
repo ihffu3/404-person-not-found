@@ -213,7 +213,7 @@
   const words=captionLine(true,word=>{
    if(word.length<2)return word;
    const diff=word==='疑似';
-   return b(diff?'inqSlide':'inqCircle',word,diff?'':word,'proof-word'+(diff?' proof-qualifier':''),
+   return b(diff?'inqSlide':'inqCompareWord',word,diff?'':word,'proof-word'+(diff?' proof-qualifier':''),
     flagText(false)+' aria-label="圈出'+word+'"')
   });
   return `<div class="proof-words" role="group" aria-label="晚报图注，圈出快讯删去的词">${words}</div>`
@@ -664,7 +664,45 @@
   const k=keys.find(key=>can(key)&&from.every(id=>ids(key).includes(id)));
   if(k)return {k,from}
  }
+ // 两张纸放到同一桌上，只把原件的落款和图注翻到外面。圈哪一栏由玩家决定。
+ function sharedLines(pins){
+  if(S.guest||Q.practicing()||pins.length!==2)return '';
+  const from=pins.map(c=>c.id);
+  if(!S.clues.number&&QCWorld.canReadCards(from))return 'member';
+  if(picked(from,['source','reprint'])&&can('press'))return 'press';
+  return ''
+ }
+ Q.pinProof=(pins,c)=>{
+  const kind=sharedLines(pins);
+  if(!kind)return '';
+  const r=R[c.id];
+  const ring=(field,label)=>b('inqCircle',label,field,'pin-ring','aria-pressed="false"');
+  const line=kind==='member'?'<span>会员号</span>'+ring('member',r.member):
+   '<span>图注</span>'+ring('typo','北浅')+'候船室外… '+ring('number',sourceId);
+  return `<div class="pin-proof">${line}</div>`
+ };
+ function circle(field,btn){
+  if(!btn?.isConnected||!ins.contains(btn)||!btn.closest('.pin-stage .pin-proof'))return;
+  const pins=S.pins.map(key=>S.clips.find(c=>c.key===key)).filter(Boolean);
+  const k=sharedLines(pins);
+  if(!k||!(k==='member'?field==='member':['typo','number'].includes(field)))return;
+  const prompts=ins.querySelector('#pinZone .pin-hint');
+  const first=ins.querySelector('.pin-proof [aria-pressed=true]');
+  first?.setAttribute('aria-pressed','false');
+  if(btn===first){prompts.textContent=Q.inquiryNote(pins);return}
+  btn.setAttribute('aria-pressed','true');
+  if(first?.dataset.val!==field||first.closest('article')===btn.closest('article')){
+   prompts.textContent='另一张上也有这一处吗？';
+   Q.audio?.tapeSwitch?.();return
+  }
+  const ids=pins.map(c=>c.id);
+  if(k==='member'){QCWorld.checkSignature(ids,'',true);return}
+  const s=state('press');
+  s.cards=['source','reprint'];s.open=true;s.mark=field;
+  Q.audio?.snip?.();persist();start('press')
+ }
  Q.inquiryNote=pins=>{
+  if(sharedLines(pins))return '两边相同的地方，各圈一次。';
   const pair=titlePair(pins);
   if(!pair)return '';
   if(S.clues[pair.k])return '原题已核，可对照迁站时的题名。';
@@ -823,6 +861,7 @@
   }
   if(!action.startsWith('inq'))return false;
   if(S.guest||Q.practicing?.()||!dlg.open)return true;
+  if(action==='inqCircle'){circle(value,btn);return true}
   if(action==='inqAlbum'){
    const linkedPair=linked(S.pins.map(key=>S.clips.find(c=>c.key===key)).filter(Boolean));
    if(!linkedPair)return true;
@@ -842,7 +881,7 @@
    return true
   }
   const s=state(k),kind=type(k,s);
-  if(action==='inqCircle'&&kind==='sort'&&!s.slid){
+  if(action==='inqCompareWord'&&kind==='sort'&&!s.slid){
    const pair=btn.closest('.proof-pair');
    pair.classList.add('compared');
    pair.querySelector('footer').textContent='两句都有「'+value+'」。快讯里还有「疑似」吗？';

@@ -117,6 +117,22 @@ body>#denPractice{position:fixed;top:3.6em;left:50%;transform:translateX(-50%);w
 /* 风铃窗边的大照片。原图按比例显示，翻页不会改动窗台。 */
 #popup.den-zoom{width:min(94vw,42em);max-height:94dvh}
 #popup.den-zoom #inside{padding:.55em;background:#403453;color:#fff2ce;max-height:calc(94dvh - 54px);overflow:auto;overscroll-behavior:contain}
+/* 相片的背面。保留本页的翻页键，信按寄信人与题名分别排列。 */
+.den-bundle{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15em .34em;max-width:100%}
+#popup.den-zoom .den-bundle [data-act=denLetters]{font-size:.9em;border:1px solid #cfae74;min-height:34px;padding:.2em .4em}
+.den-letters{background:#fff6de;color:#432c43;margin:.55em .12em;padding:.5em .6em .42em;border-block:.22em solid #d99b6a;box-shadow:2px 3px #241931}
+.den-letters header{display:flex;justify-content:space-between;gap:.35em;align-items:center;flex-wrap:wrap;padding-bottom:.45em}
+.den-letters strong{font-size:.9em;color:#874327;letter-spacing:.04em}
+#popup.den-zoom .den-letters button[data-go]{display:flex;gap:.1em .65em;align-items:baseline;text-align:left;width:100%;min-height:44px;padding:.5em .35em;flex-wrap:wrap;white-space:normal;box-shadow:none;background:none;color:#513437;border:0;border-top:1px dashed #b88f76;font:inherit;line-height:1.45}
+.den-letters button b{color:#524384;flex:0 1 5.4em;min-width:0}
+.den-letters button span{flex:1 1 14em;min-width:0}
+.den-letters button span::after{content:'  ›';font-weight:700;color:#86472f}
+#popup.den-zoom .den-letters button[data-go]:hover{background:#ffe4ac}
+#popup.den-zoom .den-letters button:focus-visible{outline-color:#463a80;outline-offset:-2px}
+@media(max-width:540px){
+ .den-letters{padding:.38em}
+ .den-letters button b{flex-basis:100%}
+}
 .den-album{line-height:1.45;overflow-wrap:anywhere;min-width:0}
 .den-strip,.den-album figcaption{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;justify-content:space-between}
 .den-strip strong{text-align:center;font-size:1.1em;flex:auto;min-width:0;overflow-wrap:anywhere}

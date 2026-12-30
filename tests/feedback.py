@@ -83,7 +83,8 @@ def ledger(t):
     ledger_records(p)
     assert p.locator('.ticketPhotos figure').count()==2
     t.world('matchPrint:now')
-    assert not t.active('compared') and '2023 年拍的' in p.inner_text('#ticketReply')
+    note=p.inner_text('#ticketReply')
+    assert not t.active('compared') and all(word in note for word in ('2023 年','你的票','七楼','凳子')),note
     assert not p.locator('[data-act=path]').count()
     t.world('matchPrint:old')
     assert t.active('compared') and p.is_visible('[data-w=replacement]:focus')

@@ -530,9 +530,13 @@ function article(r,n,isFirst=false){
  if(r.id==='migrate'&&Q.compactReading()&&!Q.knowsDoor()){
   const split=r.text.indexOf('。')+1;
   const rule=r.text.slice(0,split),body=Q.highlight(r.text.slice(split),activeHit);
-  const open=body.includes('<mark>')||here().open?.includes('oldAddresses');
+  const full=body.includes('<mark>')||here().open?.includes('addressRules');
+  const open=full||here().open?.includes('oldAddresses');
   quote=`<p class="quote-text">${Q.highlight(rule,activeHit)}</p>
-   <details data-expand="oldAddresses" ${open?'open':''}><summary>风铃小屋迁站说明</summary><p>${body}</p></details>`
+   <details data-expand="oldAddresses" ${open?'open':''}><summary>风铃小屋迁站说明</summary>
+    <p>小屋另办搬家。查个人页，先试旧门牌。</p>
+    <details data-expand="addressRules" ${full?'open':''}><summary>查报错原因</summary><p>${body}</p></details>
+   </details>`
  }
  const special=storyBlock(r,n);
  const more=plug('block',r,n);

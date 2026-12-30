@@ -74,6 +74,59 @@
    <p>原账号在 2023.08.16 续过挂。版面代贴了「还找。」${Q.knowsDoor()?'一张 404 看不出关门的缘故。':''}</p>
    <div class="choices">${S.ending?b('foldParcel','合起底单','primary'):(writing?'':Q.parcelButton(s))+back}${W.mailboxLight()}</div>`
  }
+ // 这里只试放收件条。没有写入代转信，也不替本人投递。
+ function addressTrial(plan){
+  return `<fieldset class="rvSort">
+   <legend>${plan?'试填收件栏':'口信往哪儿递？'}</legend>
+   <div class="rvAddressDock"><span class="rvAddressTag">${icon('mail')}二两冰 收</span>
+   <small>拖到一格，或点选</small></div>
+   <div class="rvBins">
+    ${b('renew:auto','按空号退回','tool')}
+    ${b('renew:active','论坛信箱','tool')}
+    ${b('renew:word','小屋留言本','tool')}
+   </div></fieldset>`
+ }
+ function sortAddress(){
+  const tray=ins.querySelector('.rvSort'),tag=tray?.querySelector('.rvAddressTag');
+  if(!tag)return;
+  Q.dragSurface(tag);
+  let hold;
+  const clear=()=>{
+   hold?.bin?.classList.remove('taking');hold?.copy?.remove();hold=null
+  };
+  const update=e=>{
+   const bin=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-w^="renew:"]');
+   hold.bin?.classList.remove('taking');
+   hold.bin=bin&&tray.contains(bin)?bin:null;
+   hold.bin?.classList.add('taking');
+   if(!hold.copy){
+    const copy=document.createElement('span');
+    copy.textContent='二两冰 收';copy.className='rvAddressLift';copy.setAttribute('aria-hidden','true');
+    tag.append(copy);hold.copy=copy
+   }
+   const box=tag.getBoundingClientRect();
+   hold.copy.style.transform='translate('+(e.clientX-box.left)+'px,'+(e.clientY-box.top)+'px) translate(-50%,-70%)'
+  };
+  tag.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||!editable())return;
+   clear();hold={id:e.pointerId,x:e.clientX,y:e.clientY};
+   tag.setPointerCapture(e.pointerId)
+  };
+  tag.onpointermove=e=>{
+   if(hold?.id!==e.pointerId||!hold.copy&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<5)return;
+   update(e)
+  };
+  tag.onlostpointercapture=tag.onpointercancel=e=>{
+   if(hold?.id===e.pointerId)clear()
+  };
+  tag.onpointerup=e=>{
+   if(hold?.id!==e.pointerId)return;
+   if(hold.copy)update(e);
+   const key=hold.bin?.dataset.w;
+   clear();
+   if(key&&dlg.open&&tray.isConnected)W.moves.renew(key.slice(6))
+  }
+ }
  function exhibit(message='',keep=''){
   if(S.guest||practice||S.ending&&!f().renewed)return;
   const top=dlg.open&&dlg.classList.contains('rvDates')?dlg.scrollTop:0;
@@ -87,19 +140,18 @@
    const ready=crossed()&&step.target==='@years';
    const plan=hasRead('relay');
    const knock=step.target==='migrate'&&W.modern()&&!plan&&!Q.knowsDoor();
-   const choices=`<fieldset><legend>${plan?'这封信，投到哪里？':'想问楼主一句“还找吗”，哪条路还通？'}</legend>
-    ${b('renew:auto',(plan?'整封退回。':'都不通了。')+'论坛每年自动顶帖，旧号早就失效了。','tool')}
-    ${b('renew:active',(plan?'投原楼主信箱。':'论坛信箱。')+(Q.knowsDoor()?'原账号点过续挂，小屋打不开的原因不明。':'搬家以后，原账号还点过续挂。'),'tool')}
-    ${b('renew:word',(plan?'投风铃小屋。':'风铃小屋。')+'她每年亲手写「还找」，一定住在这里。','tool')}</fieldset>`;
+   const choices=ready?addressTrial(plan):'';
+   const lookup=keep==='renew:word'&&!Q.knowsDoor()?jump('missing','试试这张旧门牌 ↗'):'';
    const wrong=!crossed()&&tickets.includes(f().yearOther);
    const msg=wrong?'两张都在迁站'+(before(f().yearOther)?'前':'后')+'。留着 '+seen[0]+' 年这张，换另一张。':crossed()?'':'各挑一张搬家前后的回执。';
-   const note=`<div class="rvYearNote" role="status">${esc(message||msg)}</div>`;
+   const note=`<div class="rvYearNote" role="status">${esc(message||msg)}${lookup}</div>`;
    content=`<div class="rvYearList" aria-label="可换的底单">${picks}</div>
     ${crossed()?strip()+note:note+strip()}
-    ${crossed()?proof():''}
+    ${ready?'<details class="rvPostProof"><summary>版规与迁站公告</summary>'+proof()+'</details>':crossed()?proof():''}
     ${ready?choices:crossed()?`<div class="choices">${knock?jump('missing','到二两冰家留言',true):''}${jump(step.target,step.label,!knock)}</div>`:''}`
   }
   modal('失物版 3716　/　续挂底单',`<div class="rvYears">${content}</div>`,'rvDates');
+  sortAddress();
   if(keep){
    dlg.scrollTop=top;
    ins.querySelector(`[data-w="${keep}"]`)?.focus({preventScroll:true});
@@ -125,7 +177,8 @@
   if(!editable()||!crossed()||!dlg.open||f().renewed||W.renewQuestion().target!=='@years'||!ins.querySelector('.rvYears fieldset'))return;
   if(value!=='active'){
    f().wrongYear=true;persist(false);
-   exhibit(value==='auto'?'版规说，没人点就下沉。谁能按这个键？':'这两个字是版面代贴的。小屋和信箱，用的同一个门牌吗？','renew:'+value);return
+   const hut=Q.knowsDoor()?'旧小屋打不开，留言板也进不去。续挂是在哪儿点的？':'小屋能留言吗？回执上只看得出她来过论坛。';
+   exhibit(value==='auto'?'昨天还有人点过续挂。版规上说，谁能点？':hut,'renew:'+value);return
   }
   f().renewed=true;Q.audio?.snip?.();persist(false);refresh();exhibit()
  };
@@ -274,6 +327,7 @@
   const step=W.renewQuestion();
   const knock=v.id==='rules'&&W.modern()&&!Q.knowsDoor()&&!hasRead('migrate')&&!hasRead('relay')&&!f().renewed&&step.target==='@years';
   const action=knock?a('missing','去问二两冰 ↗','primary')+b('years',step.label,'jump'):f().renewed?a('relay',hasRead('relay')?'回代转单 ↗':'请站方代转 ↗'):step.target==='@years'?b('years',step.label,'primary'):jump(step.target,step.label,true);
-  insert(anchor,action,'rvYearsLead')
+  const plate=v.id==='migrate'&&!Q.knowsDoor()&&!f().renewed?a('missing','试开二两冰的旧门牌 ↗','jump'):'';
+  insert(anchor,plate+action,'rvYearsLead')
  };
 })();

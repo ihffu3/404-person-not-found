@@ -32,11 +32,22 @@ function personalLead(){
 }
 const personalPages=new Set(['relay','claim','l62','migrate','rules','register','deck','blue','terms','retire','guest','missing']);
 const pressPages=new Set(['ledger','old','now','offline','photo','quote','topic','copies','source','reprint','proof','correction']);
+// 正循着 3716 五楼的引文找白菜帮时，回看已交过的照片不算换回报社。
+function lookingBack(v){
+ if(!['photo','quote'].includes(v.id)||!QCWorld.photoReturned()||hasRead('copies')||S.clues.fold)return false;
+ const {stack,at}=tab();
+ for(let i=at-1;i>=0;i--){
+  const page=stack[i].id;
+  if(page==='seek')return true;
+  if(!['photo','quote'].includes(page))return false
+ }
+ return false
+}
 function stage(){
  if(S.ending)return 'end';
  const news=publicLead(),mail=personalLead(),id=here().id;
  if(!mail||!news)return news||mail||'finish';
- if(id==='seek'&&mail==='renew')return mail;
+ if(mail==='renew'&&(id==='seek'||lookingBack(here())))return mail;
  if(personalPages.has(id)||id==='mailbox'&&(mail==='waiting'||S.clues.consent))return mail;
  if(pressPages.has(id))return news;
  if(['print','sub','show'].includes(id)&&!hasRead('seek'))return news;
@@ -45,7 +56,7 @@ function stage(){
 }
 Q.deskVisit=v=>{
  if(S.guest||practice||S.ending)return;
- if(pressPages.has(v.id))S.story.lastDesk='press';
+ if(pressPages.has(v.id)&&!lookingBack(v))S.story.lastDesk='press';
  if(personalPages.has(v.id)||v.id==='seek'&&!S.clues.only||v.id==='mailbox'&&received('request'))S.story.lastDesk='private';
  if(v.id==='seek'){
   // 版主按地点回查，存根只夹在这一次打开的原楼，不冒充亲自看过节目单。
@@ -169,7 +180,8 @@ function deskPrompt(){
  const note={
   find:step.note,
   renew:c.only?step.note:'楼主后来又说过什么？',
-  spread:hasRead('source')&&hasRead('reprint')?'两份报道用的词一样吗？':'这几张剪报，算几家独立采访？',
+  spread:hasRead('source')&&hasRead('reprint')?'两份报道用的词一样吗？':
+   hasRead('copies')?'这几张剪报，算几家独立采访？':'「失踪」这个说法是从哪儿传开的？',
   assess:'能从原话里找到报纸上的说法吗？',
   caption:c.inked?'现场说明，今天就刊吗？':'照片到底能证明哪几句话？',
   sync:c.catalog?'两台机器，都听到了什么？':'钟声能把两段带子对上吗？',

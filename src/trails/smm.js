@@ -117,7 +117,7 @@
  const lines=[['豆，','哪天歇，','喊我。'],['帽檐，','你放假','了嘛？']];
  function description(d){
   if(d.sheet<2){
-   if(!d.back)return d.sheet?'竹筛旁的卡，玻璃底下压着字。':'车篓里那张，写给谁的？';
+   if(!d.back)return d.sheet?'竹筛旁的卡，玻璃底下压着字。':'两人都说，老位子还在就回来吃冰。车篓里这张，写给谁的？';
    const mask=d.sheet?d.mirror:d.rub;
    const text=lines[d.sheet].map((s,i)=>mask&1<<(d.sheet?2-i:i)?s:'□').join('');
    if(mask===7)return text+'\n'+(d.sheet?'青圈缺一瓣。':'桃圈缺两瓣。');

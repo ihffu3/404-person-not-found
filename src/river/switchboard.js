@@ -28,14 +28,16 @@
  // 附言先夹在当年的回信里。次年能核对原话，不能据此断定她为何又续挂。
  Q.attachedThanks=(again=false)=>{
   if(S.guest||practice||!received('return')||!S.read.includes('return')||again&&S.ending!=='ch')return '';
+  const passed=Q.thanksDelivered();
   const corner=again?'<i class="ed-hand">“我还想当面……”</i>翻去年那张附言':'随信便条 · 请重楼留着';
-  return `<details class="ed-claim-fold${again?' ed-last-year':''}">
+  const reply=passed?'你替她捎的那声谢谢，小半卷收到了。':'';
+  return `${again&&reply?'<p class="ed-thanks">小半卷收到了口信。</p>':''}<details class="ed-claim-fold${again?' ed-last-year':''}">
     <summary>${corner}</summary>
     <blockquote>要是拍长椅的姑娘也来取东西，能帮我留个口信吗？我还想当面跟她说声谢谢。</blockquote>
     <small>二两冰　·　2023.08.17</small>
-    ${S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}
+    ${passed?'<p>'+(again?'重楼　你替她捎过了。她还想自己当面说。':reply)+'</p>':S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}
     ${again?a('seek','去看她次年的那一楼 ↗'):''}
-    ${Q.canPassNote()?a('huthalf','到小半卷家留句话 ↗'):''}
+    ${Q.canPassNote()?a('huthalf',passed?'看小半卷的回话 ↗':'到小半卷家留句话 ↗'):''}
    </details>`
  };
  function current(){

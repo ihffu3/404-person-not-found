@@ -450,7 +450,8 @@
   if(W.current()!==W.maps.windowTape)return;
   if(home)W.enter('room');
   else{
-   W.web();
+   // 放映是剪辑台的临时视图。出门前留在别的标签的座位，等真正收工回去再用。
+   W.web(undefined,{keepTab:true});
    paper.querySelector('[data-w=listenDesk]')?.focus({preventScroll:true})
   }
  };
