@@ -3,12 +3,22 @@
 (()=>{
  const W=window.QCWorld,{button:b,main}=W;
  const places=[
-  {id:'Book',name:'书架',label:'书架挂画',at:[51,54],to:[81,161],face:'up',bounds:[18,36,83,78],crop:[3,23,96,64]},
-  {id:'Pane',name:'窗前',label:'窗前照片',at:[130,44],to:[136,155],face:'up',bounds:[106,28,154,61],crop:[82,11,96,64]},
-  {id:'Table',name:'圆桌',label:'圆桌相框',at:[395,221],to:[395,193],face:'down',bounds:[373,205,416,236],crop:[347,187,96,64]}
+  {id:'Book',name:'书架',at:[51,54],to:[81,161],face:'up',bounds:[18,36,83,78],crop:[3,23,96,64]},
+  {id:'Pane',name:'窗前',at:[130,44],to:[136,155],face:'up',bounds:[106,28,154,61],crop:[82,11,96,64]},
+  {id:'Table',name:'圆桌',at:[395,221],to:[395,193],face:'down',bounds:[373,205,416,236],crop:[347,187,96,64]}
  ];
  const allowed=()=>S.river?.scene==='room'&&S.river.flags.pc&&!S.guest&&!Q.practicing()&&!W.classic();
  const tag=id=>'attic'+id;
+ // 小屋里只说眼前摆着的物件。打开大图时再读整句题签。
+ const pieces={
+  eht:'夜车票',mtg:'饭桌照',mdr:'归途灯片',smm:'留座片',lgn:'三联照',cnd:'取糖口全景',
+  rbl:'猫尾圈',sbt:'桥下字幕',dlx:'衣橱',nph:'网络相册',nbg:'小菜园',cmb:'云上慢车',
+  flr:'沙发',drf:'退信鱼',ped:'送报车',rfl:'合影',wnd:'百店图',elp:'陶象',ses:'街景',
+  skf:'船窗留影',jzi:'毽子照',jug:'汤摊',kal:'万花筒',egr:'白鹭照',pul:'吊篮',
+  bkp:'立体书',rly:'接力海报',wve:'书签',glw:'灯箱',ocm:'试机照',wed:'婚宴留影',
+  inkb:'同学录',sht:'流星雨',hct:'发型照',pxd:'像素画',tgm:'糖纸',bth:'大头贴',
+  pcd:'明信片',ndl:'花碗',cnr:'黄胶鞋底样',mth:'蛾影',lab:'小蟹'
+ };
  const albums=new WeakMap();
  let looking='';
 
@@ -23,6 +33,7 @@
    if(!prints.has(m.key)){
     const canvas=Q.albumWork(m.r);
     prints.set(m.key,canvas&&{key:m.key,page:m.r.play,canvas,
+     piece:canvas.dataset.atticLabel||pieces[m.key]||'作品',
      caption:canvas.dataset.caption||Q.giftName(m.key)||m.title})
    }
    return prints.get(m.key)
@@ -42,8 +53,8 @@
  W.atticSpots=()=>{
   const a=album();
   if(!a?.frame)return [];
-  return places.flatMap(({id,label,at,to,face,bounds},i)=>{
-   const key=a.keys[i];
+  return places.flatMap(({id,name,at,to,face,bounds},i)=>{
+   const key=a.keys[i],label=key&&name+' · '+a.lookup(key).piece;
    return key?[{id:tag(id),label,at,to,face,bounds,radius:12,act:()=>{
     if(looking===id)W.root.focus({preventScroll:true});
     else open(key,true)
@@ -256,7 +267,7 @@
   zoom.dataset.work=item.key;zoom.title=item.caption;zoom.setAttribute('aria-label','放大'+item.caption);
   const at=v.keys.indexOf(item.key),picture=view();
   root.querySelector('[data-w=atticSee]').textContent=at<0?'回阁楼看看':'去'+places[at].name+'看看';
-  if(!notice&&at<0)$('atticNote').innerHTML=Q.inputHint('选一处摆上。','点位置，或把照片拖过去。');
+  if(!notice&&at<0)$('atticNote').innerHTML=Q.inputHint('选一处摆上。','点位置，或把作品拖过去。');
   else $('atticNote').textContent=notice||'在'+places[at].name+'，点别处移动。';
   root.querySelector('[data-w=atticUndo]').disabled=!v.history.length;
   for(const [i,el] of root.querySelectorAll('[data-site]').entries()){
@@ -325,7 +336,7 @@
   }else{
    if(from>=0)v.keys[from]=old;
    v.keys[to]=key;
-   save(v,old?(from>=0?places[from].name+'和'+dest+'换了位。':dest+'换了张新照。'):'摆在了'+dest+'。')
+   save(v,old?(from>=0?places[from].name+'和'+dest+'换了位。':dest+'换成了'+v.works[index].piece+'。'):'摆在了'+dest+'。')
   }
  }
  function undo(){

@@ -3,7 +3,10 @@
 (()=>{
  const W=QCWorld, key=W.button;
  const cards={'claim-1':'L62 取片留言',errata:'勘误第 42 条附签'};
- const questions={wave:'隔着窗，你和拍照的人打过招呼吗？',lens:'见到拍长椅的姑娘，你想跟她说什么？',prints:'那两张五寸的，后来拿到了吗？'};
+ const questions={greet:'你和拍照的人打过招呼吗？',wave:'隔着窗，你和拍照的人打过招呼吗？',lens:'见到拍长椅的姑娘，你想跟她说什么？',prints:'那两张五寸的，后来拿到了吗？'};
+ // 收到回信后再查到后窗，也不改寄出时写下的那句。旧问句跟原存根走。
+ const greeting=q=>['lens','wave','greet'].includes(q);
+ const wording=q=>greeting(q)?q:positionOK()?'wave':'greet';
  const copies={sub:'0817 订阅信',print:'节目单背页'};
  const entries={'claim-1':'L62 取片留言 · 只附编号',errata:'勘误第 42 条附签 · 盖章联',mask:'L62 小样出处 · 后窗，人像已遮挡'};
  const rejects={
@@ -122,7 +125,7 @@
   if(id==='request'&&draft().origin&&draft().title&&!S.guest&&!practice)S.story.sawFullTitle=true
  }});
  Q.replyBody=()=>{
-  const opening=draft().question==='prints'?'我记得那两张五寸。后来取没取，我记不清了。留白边，是想让妈妈写上日期。那时我在找拍长椅的姑娘。':draft().question==='wave'?'她隔着窗抬了抬手。我两只手都抱着凳子，只好冲她点了两下头。我找拍长椅的姑娘，就是想跟她说声谢谢。':draft().question==='lens'?'想跟拍长椅的姑娘说声谢谢。她隔着窗抬了抬手。我两只手都抱着凳子，只好冲她点了两下头。':'我找的是拍我的姑娘。';
+  const opening=draft().question==='prints'?'我记得那两张五寸。后来取没取，我记不清了。留白边，是想让妈妈写上日期。那时我在找拍长椅的姑娘。':['wave','greet'].includes(draft().question)?'她隔着窗抬了抬手。我两只手都抱着凳子，只好冲她点了两下头。我找拍长椅的姑娘，就是想跟她说声谢谢。':draft().question==='lens'?'想跟拍长椅的姑娘说声谢谢。她隔着窗抬了抬手。我两只手都抱着凳子，只好冲她点了两下头。':'我找的是拍我的姑娘。';
   return [opening+'我想剪一卷给我妈，补一份退休礼物。那年我二十一，穿的是我妈的黄雨衣。这些年我翻来覆去看的，就那十秒。船钟响两下，画面就黑了。',
    '她走的那年，我把家里的磁带放了个遍。每一盘都有「各位旅客」。',
    '上回在菜场听见一个人叫我，声音像她。我拎着一袋豆子站了好久。',
@@ -200,7 +203,7 @@
   // 冲印条只摘规格。店里的留边要求不替人签收，也不另记作看过摄影版认领。
   const [shop,order]=W.pack.printSlip;
   return `<div class="parcel-asks" role="group" aria-label="只问一件事">
-    ${pick('ask','lens',d.question==='lens'?questions.lens:questions.wave,['wave','lens'].includes(d.question))}
+    ${pick('ask','lens',questions[wording(d.question)],greeting(d.question))}
     <div id="parcelOrder">${a('claim-1','读二两冰的留言 ↗')}<span>${esc(shop)}　${esc(order.split('。')[0])}。</span></div>
     ${pick('ask','prints',questions.prints,d.question==='prints')}
    </div>`
@@ -256,10 +259,9 @@
    keepEnvelope(letter.querySelector('[data-w="attach:'+id+'"]'));return
   }
   const d=S.story.parcel??={},prior=d.paper;
-  if(kind==='ask'&&owns(questions,id)){
-   // 已经写过的旧问句保留原文。新信先从后窗里能看见的动作问起。
-   const q=id==='lens'?'wave':id;
-   if(d.question===q||d.question===id)delete d.question;else d.question=q
+  if(kind==='ask'&&(id==='lens'||id==='prints')){
+   const q=id==='lens'?wording(d.question):id;
+   if(d.question===q)delete d.question;else d.question=q
   }
   else if(kind==='attach'&&id==='title')d.title=!d.title;
   else if(kind==='attach'&&(id==='mask'||known(id)&&source()===id)){

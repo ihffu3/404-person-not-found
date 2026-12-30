@@ -9,9 +9,9 @@ from refit_parcel import w
 def ask(p):
     draft(p)
     q=p.locator('[data-w="ask:lens"]')
-    assert '隔着窗' in q.inner_text() and '打过招呼' in q.inner_text()
+    assert not p.evaluate('positionOK()') and '隔着窗' not in q.inner_text() and '打过招呼' in q.inner_text()
     w(p,'ask:lens')
-    assert p.evaluate("S.story.parcel.question==='wave'&&checkState(S)")
+    assert p.evaluate("S.story.parcel.question==='greet'&&checkState(S)")
     first=p.evaluate("Q.replyBody()")
     assert '两只手' in first and '谢谢' in first and '留白边' not in first
     w(p,'ask:prints')

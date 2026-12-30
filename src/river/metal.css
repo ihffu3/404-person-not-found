@@ -12,7 +12,7 @@
 #paper .rvPressHead{color:var(--type-note);font-size:1em;line-height:1.5;margin-bottom:.58em;font-variant-numeric:tabular-nums}
 #paper .rvPressHead span:first-child{font-weight:700}
 #paper .rvPressHead b{color:var(--type-mark);font-size:.94em}
-#paper .rvPressHead .rvSeal{
+#paper .rvPressHead :is(.rvSeal,.rvTimelineSeal){
  padding:.04em .36em;color:#913626;border:3px double currentColor;background:#faefd5;text-wrap:balance;
  line-height:1.35;font-variant-numeric:tabular-nums
 }

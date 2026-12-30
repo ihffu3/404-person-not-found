@@ -26,7 +26,7 @@
   const cls=mail?'jump':'primary';
   return mail+(here().id==='relay'?b('foldParcel','回代转单',cls):a('relay','看代转单 ↗',cls))
  }
- function reader(focus=''){
+ function reader(swapped=false){
   if(S.guest||practice)return;
   const c=S.clues,id=c.number&&locked()?current():chosen();
   const checked=c.number&&id===current();
@@ -41,14 +41,14 @@
   }
   const confirmed=id==='errata'?'附签只证明这位会员向晚报写过信。':'「抱凳子的是我」是取片人当年的自述。';
   modal('旧站会员卡　/　并排核署名',`<section class="rvReader">
-   <h2>${checked?'两个地方，都是这个号。':'两处署名，是同一个账号吗？'}</h2>
+   <h2 tabindex="-1">${checked?'两个地方，都是这个号。':'两处署名，是同一个账号吗？'}</h2>
    ${signed('seek')}
    <div id="rvRolling">${signed(id)}</div>
-   ${checked?`<p class="rvReadHint">${confirmed}</p>`:`<p class="rvReadHint">${c.number?'核准后将换用这张代转凭据。':'凭哪一栏核实？点下方选项，或拖动穿孔号码叠卡。'}</p>${checkRail()}`}
+   ${checked?`<p class="rvReadHint">${confirmed}</p>`:`<p class="rvReadHint">${c.number?'核准后将换用这张代转凭据。':'凭哪一栏核实？选下方纸签，或把两张穿孔卡叠起来。'}</p>${checkRail()}`}
    <div class="choices">${checked?resumeLetter():''}
    ${locked()?'':others(id)}${checked?a(id,'重读这处署名 ↗'):''}</div></section>`,'rvProofWindow');
   if(!checked)guidePlate();
-  if(focus)focusChoice(ins.querySelector(`[data-w="${focus}"]`)||ins.querySelector('.choices button'))
+  if(swapped)ins.querySelector('.rvReader h2')?.focus()
  }
  function readCard(id){
   const c=S.clues;
@@ -100,7 +100,7 @@
  };
  W.moves.idChoose=id=>{
   if(!dlg.open||locked()||!available().includes(id))return;
-  f().compareId=id;persist(false);reader('idPress')
+  f().compareId=id;persist(false);reader(true)
  };
  W.handlers.idPress=()=>{
   if(dlg.open&&ins.querySelector('#rvRolling'))verifyCard(chosen())

@@ -142,7 +142,10 @@ body>#denPractice{position:fixed;top:3.6em;left:50%;transform:translateX(-50%);w
 .den-large canvas{display:block;height:auto;max-width:100%;max-height:48vh;object-fit:contain;image-rendering:pixelated}
 .den-album figcaption{margin-top:.45em;font-weight:bold}
 #popup.den-zoom figcaption .den-btn{min-height:36px;padding:.18em .65em;font-size:.92em;max-width:100%;white-space:normal}
-#popup.den-zoom figcaption .den-btn[aria-pressed=true]{background:#caeccf}
+#popup.den-zoom figcaption .den-btn[aria-pressed=true]{background:#caeccf;color:#163f37;border-color:#215449;box-shadow:inset 1px 1px #508b78}
+#popup.den-zoom .den-album figcaption .den-btn:focus-visible{outline-color:#41306f}
+#popup.den-zoom figcaption [data-act="denHang"]{inline-size:10em}
+.den-album figcaption .den-position{inline-size:8em;max-width:100%;overflow-wrap:anywhere}
 .den-album figcaption small{font-weight:500;color:#664353}
 #popup .den-zoom .choices,#popup.den-zoom .choices{margin:.75em 0 .15em;justify-content:center;flex-wrap:wrap}
 #popup.den-zoom button.jump{color:#ffe4a4;font:inherit;white-space:normal}

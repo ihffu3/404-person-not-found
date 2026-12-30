@@ -389,7 +389,8 @@
   if(!entry)return '';
   const control=finished?main('replayCut','再放一遍'):silent?main('tapeNext','下一处　›'):b('tapeNext','下一处');
   const line=step===3?entry[1].split('　').map(part=>`<span>${esc(part)}</span>`).join('　'):esc(entry[1]);
-  return `<div class="rvFilm rvReel rvListen"><div class="rvDate">私下复原　·　人声以字幕呈现</div>
+  const memory=finished?'摄影版七楼　「'+esc(R['photo-6'].text)+'」':'私下复原　·　人声以字幕呈现';
+  return `<div class="rvFilm rvReel rvListen"><div class="rvDate">${memory}</div>
    <div id="rvSubtitle" role="status">${line}</div>
    <div class="rvTapeKeys"><span>${tapeStamp(entry)}</span>${control}${b('frameDesk','逐格看')}${finished?b('closeTape',home?'收好磁带':'回到剪辑'):''}</div></div>`
  }

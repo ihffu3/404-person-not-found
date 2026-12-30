@@ -310,8 +310,9 @@
 
  const has=(s,i)=>s?.won?.[i]===true;
  const complete=s=>[0,1,2].every(i=>has(s,i));
- tracks.forEach((t,i)=>Q.echoPlace(t.who,x=>has(x.fly,i),t.origin,'西塘慢车 · '+t.gift));
- Q.echoPlace(A,x=>complete(x.fly),'rskRink-6','荷塘熄灯以后');
+ tracks.forEach((t,i)=>Q.echoPlace(t.who,x=>has(x.fly,i),t.origin,'西塘慢车 · '+t.gift,null,t.msg));
+ const pondLetter='我问过她了。那天她看见的，其实就是我们三个来车站接她。她说萤火虫，是怕我们刚走近，车上那些人就把眼睛闭上睡了。后来真有两只跟过来，她倒舍不得大声喊。';
+ Q.echoPlace(A,x=>complete(x.fly),'rskRink-6','荷塘熄灯以后',null,pondLetter);
  function read(){
   const d=S.tasks.fly||{},won=tracks.map((_,i)=>has(d,i)),loc=tracks.map((t,i)=>t.shift.map((x,j)=>{
    const v=d.loc?.[i]?.[j];return Number.isInteger(v)&&v>=0&&v<=7?v:(x+8)%8
@@ -347,8 +348,8 @@
  }
  function ticket(i,from){
   const t=tracks[i];
-  return `<aside class="fly-card">${imgs(i,'车铃票背面 · '+t.gift,true)}
-   <div><b>${t.who}　·　${t.gift}</b><p>${t.msg}</p>${from?a('flyPond','回去再骑一圈'):a(t.origin,'去看那一楼')}</div></aside>`
+  return `<aside class="fly-card"${from?' data-echo-target':''}>${imgs(i,'车铃票背面 · '+t.gift,true)}
+   <div>${from?Q.replyMark(t.origin):''}<b>${t.who}　·　${t.gift}</b><p>${t.msg}</p>${from?a('flyPond','回去再骑一圈'):a(t.origin,'去看那一楼')}</div></aside>`
  }
  function view(d){
   if(S.guest)return `<div class="fly-card">${imgs(0,'夜骑过茶亭')}<div>西塘慢车　·　电台节目照<br>${a('flyInvite','谁想听车铃？')}</div></div>`;
@@ -369,7 +370,7 @@
   <div class="fly-result" role="status">${free?d.tune.map(n=>names[n]).join(' · '):report(bits)}</div>
   <div class="fly-tools">${bt('Go',free?'试听':'合奏','',true)}${bt('Step','逐拍看') }${free?bt('Keep','装进小盒')+(d.kept?bt('Open','取出老谱'):''):bt('Hint','推我一下')+bt('Reset','重排')}</div>
   ${free?'<small>小盒可以留一张谱。装新谱会换掉上一张，只在这台电脑里。</small>':has(d,i)?ticket(i,false):''}
-  ${all?'<div class="fly-next">三辆车到站了。'+a('rskRink-6','电波糖多留了一盏灯')+'　'+(free?'':bt('Pick','我也要排一首',3))+'</div>':''}
+  ${all?'<div class="fly-next">三辆车到站了。'+a('rskRink-6','莲子芯的来信 · 冰场旧帖')+'　'+(free?'':bt('Pick','我也要排一首',3))+'</div>':''}
   </section>`
  }
  function block(r){
@@ -378,8 +379,8 @@
   if(r.id==='flyStill'||r.id==='flyRepeat')return `<figure class="fly-old">${imgs(2,'水边的小点正在飞',true)}<figcaption>西塘　·　车停下以后</figcaption></figure>`;
   if(r.id==='flyFirst')return `<figure class="fly-old">${imgs(0,'停电的荷塘')}<figcaption>茶亭靠桥一头　·　第二天</figcaption></figure>`;
   if(S.guest||!S.tasks.fly)return '';
-  if(r.id==='rskRink-6'&&complete(S.tasks.fly))return `<aside class="fly-card">${imgs(2,'两盏离开水面的灯',true)}
-   <div><b>莲子芯　·　捧碗的人</b><p>我问过她了。那天她看见的，其实就是我们三个来车站接她。她说萤火虫，是怕我们刚走近，车上那些人就把眼睛闭上睡了。后来真有两只跟过来，她倒舍不得大声喊。</p>${a('flyPond','排一首给她听')}　${a('flyLater','白底青花碗')}</div></aside>`;
+  if(r.id==='rskRink-6'&&complete(S.tasks.fly))return `<aside class="fly-card" data-echo-target>${imgs(2,'两盏离开水面的灯',true)}
+   <div>${Q.replyMark(r.id)}<b>莲子芯　·　捧碗的人</b><p>${pondLetter}</p>${a('flyPond','排一首给她听')}　${a('flyLater','白底青花碗')}</div></aside>`;
   const i=tracks.findIndex(t=>r.id===t.origin);
   return i>=0&&has(S.tasks.fly,i)?ticket(i,true):''
  }

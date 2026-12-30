@@ -14,7 +14,7 @@ def note(t,question):
     assert p.evaluate('checkState(S)')
     p.reload()
     receipt=p.evaluate("Q.parcelReceipt()")
-    key={'wave':'打过招呼','lens':'想跟她说什么','prints':'那两张五寸'}[question]
+    key={'greet':'你和拍照的人打过招呼吗？','wave':'隔着窗','lens':'想跟她说什么','prints':'那两张五寸'}[question]
     assert key in receipt,(key,receipt)
     t.enter('mail','return')
     t.key('#inside .ed-claim-fold summary','Enter')
@@ -26,14 +26,14 @@ def note(t,question):
     assert '点头' not in p.inner_text('.postNote')
     answer=again(t)
     assert '谢谢你捎话' in answer and '毛豆' not in answer and '二两冰' not in answer
-    assert ('跟着点了' in answer)==(question=='wave'),answer
+    assert ('跟着点了' in answer)==(question in ('wave','greet')),answer
     p.reload()
-    assert p.evaluate('checkState(S)') and (('跟着点了' in p.inner_text('.postNote'))==(question=='wave'))
+    assert p.evaluate('checkState(S)') and (('跟着点了' in p.inner_text('.postNote'))==(question in ('wave','greet')))
 
 
 if __name__=='__main__':
     with browser_pool():
-        for k in sys.argv[1:] or ['lens','wave','prints']:
+        for k in sys.argv[1:] or ['lens','wave','greet','prints']:
             with game(390,844,reduced_motion='reduce') as p:
                 note(Player(p),k)
                 print('PASS',k,flush=True)

@@ -123,7 +123,11 @@ body.rvAway > :is(.desk,#tray,#drawer,#pet,.skip,#twinkle,#toast){visibility:hid
 .rvBill{padding:20px 18px;border:1px dashed #a88967;background:repeating-linear-gradient(0deg,#ffe4ae36 0 2px,#ffc37523 2px 4px),#f4e2ba;box-shadow:0 3px 0 #cbb285;font-family:STSong,SimSun,serif;color:#462b32;font-size:1.1em;margin-bottom:1.2em}
 .rvBill h3{font-size:1.65em;border-block:4px double currentColor;margin:.4em 0;line-height:1.6}
 .rvBill span{font-size:.94em}
-.rvBill.turned{background:#e9dfa9}
+/* 同一张纸翻过来，订书钉留下的半孔也换边。 */
+.rvBill{position:relative;clip-path:polygon(36px 0,100% 0,100% 100%,0 100%,0 33px,6px 27px,6px 24px,14px 20px,17px 15px,22px 14px,24px 10px,29px 9px)}
+.rvBill.turned{background:#e9dfa9;clip-path:polygon(0 0,calc(100% - 36px) 0,calc(100% - 29px) 9px,calc(100% - 24px) 10px,calc(100% - 22px) 14px,calc(100% - 17px) 15px,calc(100% - 14px) 20px,calc(100% - 6px) 24px,calc(100% - 6px) 27px,100% 33px,100% 100%,0 100%)}
+.rvBill::before{content:"";position:absolute;top:8px;left:11px;width:10px;height:10px;border:2px solid #c49358;border-radius:50%;background:#573d36;box-shadow:2px 1px #fff1c2;pointer-events:none}
+.rvBill.turned::before{left:auto;right:11px;transform:scaleX(-1)}
 .rvPrint{padding:.7em;background:white;box-shadow:0 2px 8px #39204544;margin:0 4px 1.2em;transform:rotate(-1deg);text-align:center}
 .rvPrint strong{line-height:2.25}
 .rvPins{margin-top:1em}

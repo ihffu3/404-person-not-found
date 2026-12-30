@@ -68,7 +68,7 @@
   const time=n=>`${n>=60?'01':'00'}:${(n%60).toFixed(1).padStart(4,'0')}`;
   const field=(key,name,max)=>`<input aria-label="${name}" data-tape="${key}" type="number" min="0" max="${max}" step="0.1" inputmode="decimal" placeholder="—">`;
   const cmd=(key,text,val='',cls='tool',props='')=>b('reel'+key,text,val,cls,props);
-  let root=null, dom={}, t, run=null, raf=0, previewAt=null, lastKey='';
+  let root=null, dom={}, t, run=null, raf=0, previewAt=null, reviewedEnd=0, lastKey='';
   const seconds=(lane=t.channel)=>clamp(t.head+(lane==='B'?t.offset:0),0,reelEnd);
   const synced=()=>!!(S.guest?t.sync:S.clues.sync)&&t.offset===shift&&t.markA===5&&t.markB===42;
   const permitted=()=>synced()&&Q.tapeCleared();
@@ -78,7 +78,8 @@
   const heard=sec=>!!(S.river.flags.tapeHeard&heardBits.get(sec));
   const heardExcerpt=()=>(S.river.flags.tapeHeard&15)===15;
   function saveLabel(){
-    dom.keep.textContent=heardExcerpt()&&!rangeWarning()?'按此范围封存':'核对选段';
+    dom['edge-end'].textContent=reviewedEnd&&t.end&&t.end!==reviewedEnd?'试听新剪口':'重听末尾';
+    dom.keep.textContent=heardExcerpt()&&!rangeWarning()?'确认选段':'核对选段';
   }
   const atSeam=()=>synced()&&seconds('B')===seam;
   const endOf=lane=>lane==='A'?filmEnd:privateOpen()?reelEnd:seam;
@@ -181,7 +182,7 @@
       <div class="tape-feedback" data-tape="feedback" role="status"></div>
       <div class="tape-access" data-tape="afterFilm" hidden></div>
       <div class="tape-access" data-tape="access"></div>
-      <details class="tape-help"><summary>校时原理与按键　·　人声以字幕呈现</summary>
+      <details class="tape-help"><summary>校时原理与按键　·　展开看钟线　·　人声以字幕呈现</summary>
         <p>两台机器录下同一艘船。先各标第一声，用乙卷读数减去甲片读数，向左移乙卷。看第二声也重合了吗？</p>
         <p>点波形定位。按 ← → 微调 0.1 秒，也可以用上一处、下一处。切换甲乙时公共轴不动。船钟和物件声有音效，波形为示意。</p>
       </details>
@@ -219,11 +220,13 @@
     dom.cut.hidden=!open||sealed;
     if(dom.cut.hidden){
       dom.cut.replaceChildren();
-      for(const k of ['start','end','edge-start','edge-end','duration','keep'])delete dom[k];
+      for(const k of ['start','end','edge-start','edge-end','duration','keep','sides'])delete dom[k];
     }else if(!dom.start){
       dom.cut.innerHTML=`<div class="tape-strip tape-points">${cutField('start','起点')}${cutField('end','终点')}</div>
         <div class="tape-strip tape-actions">${cmd('Audition','试听选段')}<span data-tape="duration"></span>
-          ${cmd('Save','核对选段','','primary','data-tape="keep"')}</div>`;
+          ${cmd('Save','核对选段','','primary','data-tape="keep" aria-describedby="cutDelivery"')}
+          <small id="cutDelivery">只存选段，交班时再定转交方式。</small></div>
+        <div class="tape-sides" data-tape="sides" role="status" hidden></div>`;
       bind(dom.cut);
       saveLabel();
       for(const key of ['start','end']){
@@ -259,11 +262,14 @@
       <small>原时 00:49.0 至 00:56.0　·　只交本人</small>
       <small>${S.ending?'已封存，原带留馆。':'原带留馆。信还没寄，交班时再定。'}</small>
       ${t.saved?'':'<small>此前已核，来源未留存。</small>'}
-      <p>母亲　「毛豆，凳子分两摞。你又看不见路了。」</p>
-      <p>近处的姑娘　「哎。」</p><div data-frame-result hidden></div></div>
+      <div data-frame-result hidden></div></div>
+      <details class="tape-note-fold"${QCWorld.modern()?'':' open'}>
+       <summary>对白与七楼原帖</summary>
+       <p>母亲　「毛豆，凳子分两摞。你又看不见路了。」</p>
+       <p>近处的姑娘　「哎。」</p>
       <aside>${a('photo-6','白菜帮 · 摄影版七楼 ↗')}<p>${esc(note)}</p>
-      ${marks?'<span class="tape-print" aria-label="芦花面馆，白杠凳八只，两组凳脚印"><i></i><i></i>两组凳脚印</span>':''}</aside></div>`;
-    // 封存键按久了也不能代替另一次主动重听。
+      ${marks?'<span class="tape-print" aria-label="芦花面馆，白杠凳八只，两组凳脚印"><i></i><i></i>两组凳脚印</span>':''}</aside></details></div>`;
+    // 确认键按久了也不能代替另一次主动重听。
     dom.done.querySelector('.primary').onkeydown=e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()};
   }
   function showGuide(){
@@ -330,6 +336,8 @@
       const height=Math.round(h);
       ctx.fillRect(x,21-height,2,2*height);
     }
+    // 第一次只给真实轮廓。标过这一轨、试错，或主动翻开校时说明，才描出两条钟线。
+    if(!mark&&!dom['row'+lane].dataset.bellHint&&!root.querySelector('.tape-help').open)return;
     ctx.fillStyle='#ffdd93';
     for(const sec of bells[lane])if(sec>=off)ctx.fillRect(Math.round((sec-off)/scale*canvas.width),2,3,38);
   }
@@ -399,6 +407,11 @@
     // 试听为半开区间。指针停在剪口，最后一格字幕和摘录均留在剪口内。
     previewAt=complete&&old?.preview?clamp(old.end-.1,old.start,reelEnd):null;
     if(root)cursor();
+    if(complete&&!old?.replay&&(old?.preview||old?.edgeKey==='end')&&privateOpen()&&!dom.cut.hidden){
+      reviewedEnd=t.end;
+      saveLabel();
+      if(old.edgeKey==='end')compareEnd()
+    }
     if(complete&&old?.preview){
       const warning=old.replay?'':cutWarning();
       const margin=old.end>t.end?'选段外的余音未剪入。':'';
@@ -466,6 +479,7 @@
     const early=pos<bell&&bell*10-Math.round(pos*10)<=4;
     if(cue!==bell&&!early){
       const msg=cue===second?'这是第二下。往前听一点。':'这里没有第一声船钟。找两根挨得很近的高峰。';
+      dom['row'+lane].dataset.bellHint='1';drawTrack(lane);
       say(msg,'bell',true,dom['row'+lane]);
       return;
     }
@@ -495,6 +509,7 @@
   function setCutPoint(key,value){
     if(!privateOpen()||dom.cut.hidden)return;
     stop();
+    dom.sides.hidden=true;dom.sides.replaceChildren();
     t[key]=clamp(value,0,reelEnd);
     dom[key].value=t[key]||'';
     selection();
@@ -520,7 +535,7 @@
     if(!privateOpen()||Q.mayRewind(S))return;
     const warning=rangeWarning()||cutWarning();
     if(warning)return say(warning,'cut');
-    // 直接填秒数也能走进试听。等字幕逐句出现，再由玩家亲手封存。
+    // 直接填秒数也能走进试听。等字幕逐句出现，再由玩家亲手确认。
     if(!heardExcerpt()){
       audition();
       say('先听选段。也可以按「下一处」逐句看。');
@@ -544,15 +559,30 @@
     say(linger?'末尾多听一小段，剪口留在原处。':'');
     play(linger?56:t.end,{preview:true});
   }
+  // 只在玩家主动听完末尾后排出两侧实际起声的字幕，不把终点那格算进选段。
+  function compareEnd(){
+    const edge=t.end;
+    if(rangeWarning()||edge<seam||S.guest)return;
+    const column=(label,from,to)=>{
+      const rows=tail.filter(([when])=>when>=from&&when<to);
+      const body=rows.map(([when,line])=>'<p>'+esc(time(when))+'　'+esc(line)+'</p>').join('');
+      return '<section><b>'+label+'</b>'+(body||'<p>没有新字幕</p>')+'</section>'
+    };
+    const start=Math.max(edge-1,t.start),end=Math.min(edge+1,reelEnd);
+    dom.sides.innerHTML=column('剪入 · 末尾',start,edge)+column('未剪入 · 终点起',edge,end);
+    dom.sides.hidden=false;
+    dom.sides.scrollIntoView({block:'nearest'})
+  }
   function listenEdge(key){
     if(!privateOpen()||dom.cut.hidden||!['start','end'].includes(key))return;
     const value=t[key];
     if(!value)return say(key==='start'?'请先标起点。':'请先标终点。','cut');
     if(value<shift)return say('按乙卷原时标记。','cut');
     const start=key==='start';
-    setHead('B',value-(start?3:1.1));
+    dom.sides.hidden=true;dom.sides.replaceChildren();
+    setHead('B',value-(start?3:1));
     say(start?'听听起点前后。':'听听终点前后。');
-    play(Math.min(reelEnd,value+(start?.8:1.5)),{edge:true});
+    play(Math.min(reelEnd,value+(start?.8:1)),{edge:true,edgeKey:key});
   }
   function nextPeak(forward){
     const lane=forward&&atSeam()&&permitted()?'B':t.channel,pos=seconds(lane),min=lane==='B'?t.offset:0;
@@ -657,6 +687,9 @@
     const box=el.querySelector('.qc-deck');
     if(!box)return;
     root=box;bind(root);
+    box.querySelector('.tape-help').addEventListener('toggle',()=>{
+      if(root===box&&box.isConnected){drawTrack('A');drawTrack('B')}
+    });
     t=S.guest?{head:0,offset:0,start:0,end:0,channel:'A'}:S.track;
     if(t.channel!=='B')t.channel='A';
     const bookmark=!S.guest&&here().anchor==='deck'&&S.clips.some(c=>
@@ -688,7 +721,7 @@
     paint();lastKey='';updateNote();
     if(!window.QCWorld?.modern?.())Q.arrangeDeck(box.closest('.lead'));
   }
-  function leave(){stop();root=null;dom={};t=null;lastKey='';previewAt=null}
+  function leave(){stop();root=null;dom={};t=null;lastKey='';previewAt=null;reviewedEnd=0}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){stop();save()}});
   Q.modules.push({block,hydrate,leave,action});
 })();

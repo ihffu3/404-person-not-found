@@ -215,7 +215,19 @@ def check_journal(t, names):
     stories=set()
     while True:
         groups=p.locator('.job-row:visible').evaluate_all("""rows=>rows.map(row=>[row.dataset.job,
-          [...row.querySelectorAll('.job-reply')].map(b=>[b.dataset.go,b.innerText])])""")
+          [...row.querySelectorAll('.job-reply')].map(b=>{
+            const letter=b.closest('.job-letter')
+            if(!letter)return [b.dataset.go,b.innerText]
+            // 信封上印署名。展开才出现旧帖链接，逐封核对回复原文和去向。
+            const id=b.dataset.go,summary=letter.querySelector('summary')
+            if(!summary.getClientRects().length || letter.querySelector('p').textContent!==Q.echoInfo(id).message)
+              throw Error('回赠署名或正文缺失 '+id)
+            letter.open=true
+            if(!b.getClientRects().length || !b.innerText.includes(R[id].at.slice(0,4)))
+              throw Error('找不到原楼 '+id)
+            letter.open=false
+            return [id,summary.innerText]
+          })])""")
         for story,group in groups:
             assert story not in stories and {dest for dest,_ in group}==owners[story],(story,group)
             stories.add(story)

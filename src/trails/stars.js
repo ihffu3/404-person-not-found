@@ -258,16 +258,39 @@
  const limit=n=>Number.isInteger(n)&&n>=0&&n<=3?n:0;
  const same=(a,b)=>a.length===b.length&&a.every((n,i)=>n===b[i]);
  const done=(d,n)=>n===3?clean(d?.saved).length>=3:!!d?.lit?.[n];
+ // 透光片只规定线条。交叉口可以先画鱼身或先画鱼尾，弯柄伞也能从柄尖起笔。
+ function strokes(p,i){
+  if(!p.way.length)return [[]];
+  const lines=p.way.slice(1).map((b,k)=>[p.way[k],b]),paths=[p.way];
+  function join(path,left){
+   if(!left.length){
+    if(!same(path,p.way))paths.push(path);
+    return
+   }
+   const x=path.at(-1);
+   left.forEach(([a,b],k)=>{
+    if(x===a||x===b)join([...path,x===a?b:a],left.filter((_,j)=>k!==j))
+   })
+  }
+  for(const n of [[11],[1,9],[1,10]][i])join([n],lines);
+  return paths
+ }
+ const options=patterns.map(strokes);
+ const route=(i,path)=>options[i].find(a=>path.every((n,k)=>n===a[k]));
+ const guidePath=(i,path)=>i===3?[]:route(i,path)||patterns[i].way;
+ const finish=(i,path)=>i<3&&path.length===patterns[i].way.length&&!!route(i,path);
+ const invitation=['从鱼尾交叉处起笔。先画尾巴还是肚子？','从伞沿或弯柄起笔，把伞撑起来。','从船头或帆脚起笔，船帆和船身都要连到。'];
  function read(){
   const d=S.guest?{}:S.tasks.sht||{},i=limit(d.i);
   const paths=patterns.map((x,j)=>{
    const a=clean(d.paths?.[j]);
-   return j<3&&!a.every((n,k)=>x.way[k]===n)?[]:a
+   return j<3&&!route(j,a)?[]:a
   });
-  return {i,paths,lit:patterns.slice(0,3).map((x,j)=>done(d,j)),saved:clean(d.saved),guide:d.guide!==false,pinned:limit(d.pinned)}
+  return {i,paths,lit:patterns.slice(0,3).map((x,j)=>done(d,j)),saved:clean(d.saved),guide:d.guide===true,pinned:limit(d.pinned)}
  }
- patterns.forEach((p,i)=>Q.echoPlace(p.author,t=>done(t.sht,i),p.from,'天台分票 · '+p.title));
- Q.echoPlace(D,t=>[0,1,2].every(i=>done(t.sht,i)),'shtAsk','一场雨，屋顶三张票');
+ patterns.forEach((p,i)=>Q.echoPlace(p.author,t=>done(t.sht,i),p.from,'天台分票 · '+p.title,null,p.msg));
+ const roofLetter='那天朝天拍的，都没拍到。三道光落在幕布上，头一回送西瓜，第二回找瓜子，第三回带小孩去看猫。我把灯点着，他只要推一下那张透明卡，白线就能跑过去。';
+ Q.echoPlace(D,t=>[0,1,2].every(i=>done(t.sht,i)),'shtAsk','一场雨，屋顶三张票',null,roofLetter);
  const W=340,Hh=172;
  function rooftops(g,extra=0){
   const {box,dot,line,star,wire,poly,grad,glow}=g;
@@ -352,13 +375,14 @@
  function board(g,i,path,guide=true,playing=true){
   const row=patterns[i];
   rooftops(g);
-  if(playing&&guide)connect(g,row.way,row.color,true);
+  if(playing)connect(g,row.way,row.color,true);
   connect(g,path,row.color);
   if(!playing)return;
   nodes.forEach(([x,y],k)=>{
-   const lit=path.includes(k+1),next=guide&&row.way[path.length]===k+1;
+   const lit=path.includes(k+1),next=guide&&guidePath(i,path)[path.length]===k+1;
+   const tip=!guide&&i<3&&(path.length?path.at(-1)===k+1:options[i].some(a=>a[0]===k+1));
    g.glow(x,y,9,lit?row.color+'82':'#84f4fe45');
-   if(next){g.dot(x,y,9,9,lemon);g.dot(x,y,8,8,navy)}
+   if(next||tip){g.dot(x,y,9,9,next?lemon:foam);g.dot(x,y,8,8,navy)}
    g.star(x,y,lit?row.color:next?lemon:white,lit?4:3)
   })
  }
@@ -369,38 +393,40 @@
 
 
  function instructions(d){
-  const i=d.i,a=d.paths[i],way=patterns[i].way;
+  const i=d.i,a=d.paths[i],way=guidePath(i,a);
   if(i===3)return a.length<3?'挑至少三颗不同的星，想画什么都行。同一颗隔一下还能连回来。':'可以继续添线，或者拉一下片子，把这一张留在天台。';
   if(a.length===way.length)return '线穿好了。拉一拉片子，朝屋顶上看！';
-  return d.guide?'下一颗是 '+way[a.length]+' 号，沿着金圈连。':'照着号码穿线。想看金圈，再点一次提示。'
+  if(d.guide)return '下一颗是 '+way[a.length]+' 号，沿着金圈连。';
+  if(!a.length)return invitation[i];
+  return '从 '+a.at(-1)+' 号沿虚线走。同一条线只描一次。'
  }
  const setBtn=(k,x,n,active=false,props='')=>b('sht'+k,x,n,'sht-key','aria-pressed="'+!!active+'" '+props);
  const canvasFor=(d)=>{
-  const i=d.i,path=d.paths[i],way=patterns[i].way;
+  const i=d.i,path=d.paths[i],way=guidePath(i,path);
   return `<div class="sht-stars"><canvas data-sht-main height="${Hh}" width="${W}" role="img" aria-label="天台放映 · 两把藤椅、一只船和十二颗星星"></canvas>
   ${nodes.map(([x,y],k)=>`<button type="button" data-act="shtDot" data-val="${k+1}" aria-label="连到第 ${k+1} 颗" title="第 ${k+1} 颗" class="${path.includes(k+1)?'sht-lit':''} ${d.guide&&way[path.length]===k+1?'sht-next':''}" style="left:${(100*x/W).toFixed(3)}%;top:${(100*y/Hh).toFixed(3)}%"><span>${k+1}</span></button>`).join('')}
   </div>`
  };
  function view(d){
   if(S.guest)return `<figure class="sht-past">${imageOf('天台的小鱼图样',0)}<figcaption>星图样张 · 纸盒开场　${a('shtAsk','楼顶的邀请')}</figcaption></figure>`;
-  const i=d.i,p=patterns[i],road=d.paths[i],free=i===3,got=done(d,i),can=free?new Set(road).size>=3:same(road,p.way);
-  const todo=free?(road.length?road.join(' · '):'还没有穿线，先点一颗星。'):p.way.map((n,k)=>`<span class="${k===road.length?'sht-on':k<road.length?'sht-ok':''}">${n}</span>`).join(' › ');
+  const i=d.i,p=patterns[i],road=d.paths[i],free=i===3,got=done(d,i),can=free?new Set(road).size>=3:finish(i,road),way=guidePath(i,road);
+  const todo=free?(road.length?road.join(' · '):'还没有穿线，先点一颗星。'):!d.guide?'描过 '+Math.max(0,road.length-1)+' / '+(way.length-1)+' 条线':way.map((n,k)=>`<span class="${k===road.length?'sht-on':k<road.length?'sht-ok':''}">${n}</span>`).join(' › ');
   return `<section class="sht" aria-label="流星雨重演">
    <div class="sht-head"><b>八楼天台　·　露天加映</b><span>铁皮片盒　/　十二孔</span></div>
    <div class="sht-row">${patterns.map((x,n)=>setBtn('Pick',(done(d,n)?'★ ':'')+x.title,n,n===i)).join('')}</div>
    ${canvasFor(d)}
    <div class="sht-numbers" role="group" aria-label="按编号连星">
-    ${nodes.map((x,n)=>b('shtNum',n+1,n+1,'sht-key'+(p.way[road.length]===n+1&&d.guide?' next':''),'aria-label="穿到 '+(n+1)+' 号星"')).join('')}
+    ${nodes.map((x,n)=>b('shtNum',n+1,n+1,'sht-key'+(way[road.length]===n+1&&d.guide?' next':''),'aria-label="穿到 '+(n+1)+' 号星"')).join('')}
    </div>
-   <div class="sht-belt"><b>${free?'我的画':'图样'}</b><span>${todo}</span></div>
+   <div class="sht-belt"><b>${free?'我的画':d.guide?'图样':p.title}</b><span>${todo}</span></div>
    <div class="sht-message" role="status">${instructions(d)}</div>
    <div class="sht-row"><div class="sht-row">
-    ${free?'':setBtn('Guide',d.guide?'关掉金圈':'打开金圈','',d.guide)}
+    ${free?'':setBtn('Guide',d.guide?'自己连':'看金圈提示','',d.guide)}
     ${b('shtUndo','退一颗','','sht-key')+b('shtClear','重新连','','sht-key')}
     </div>
-    ${b('shtRun',got&&same(road,oldPath(d,i))?'再拉一次片子':can?'拉片放流星':'试放','','sht-key beam')}
+    ${b('shtRun',got&&(free?same(road,d.saved):can)?'再拉一次片子':can?'拉片放流星':'试放','','sht-key beam')}
    </div>
-   ${got?`<div class="sht-print">${imageOf(p.title+'的票根',i)}<div><b>${p.author}留了张票</b>　${a(p.from,'读票背的回话')}
+   ${got?`<div class="sht-print">${imageOf(p.title+'的票根',i)}<div><b>${p.author} · 票背上写</b><p>${p.msg}</p>${a(p.from,'去看从前那一楼')}
      <div class="sht-row">${b('shtPin','把这张设成壁纸','','sht-key')+ (S.wall==='sht'?b('shtClearWall','换回夏末机房','','sht-key'):'')}</div></div></div>`:''}
    ${d.lit.every(Boolean)?`<div class="sht-tail">${a('shtAsk','三张票都到了，那晚下的是什么？')}　${a('shtHoles','近看那只铁皮盒')}</div>`:''}
   </section>`
@@ -413,9 +439,9 @@
   }
   if(S.guest||!S.tasks.sht)return '';
   const d=read(),n=patterns.findIndex(p=>p.from===r.id);
-  if(n>=0&&done(d,n))return `<aside class="sht-print">${imageOf('放映小票 · '+patterns[n].title,n)}<div><b>${patterns[n].author}　·　票背上写</b><p>${patterns[n].msg}</p>${a('shtRoof','带回楼顶')}</div></aside>`;
-  if(r.id==='shtAsk'&&d.lit.every(Boolean))return `<aside class="sht-print">${imageOf('十二颗星连出的船',2)}
-   <div><b>八楼向南 · 幕后的朋友说</b><p>那天朝天拍的，都没拍到。三道光落在幕布上，头一回送西瓜，第二回找瓜子，第三回带小孩去看猫。我把灯点着，他只要推一下那张透明卡，白线就能跑过去。</p>
+  if(n>=0&&done(d,n))return `<aside class="sht-print" data-echo-target>${imageOf('放映小票 · '+patterns[n].title,n)}<div>${Q.replyMark(r.id)}<b>${patterns[n].author}　·　票背上写</b><p>${patterns[n].msg}</p>${a('shtRoof','带回楼顶')}</div></aside>`;
+  if(r.id==='shtAsk'&&d.lit.every(Boolean))return `<aside class="sht-print" data-echo-target>${imageOf('十二颗星连出的船',2)}
+   <div>${Q.replyMark(r.id)}<b>八楼向南 · 幕后的朋友说</b><p>${roofLetter}</p>
    ${a('shtHoles-6','来数一数他上下了几趟')}　${a('shtRoof','再画一张自己的')}</div></aside>`;
   return ''
  }
@@ -492,14 +518,17 @@
    if(!valid(n))return true;
    if(i!==3&&road.length===p.way.length)return warn('已经画好了。拉片放流星，或者退一颗。');
    if(road.at(-1)===n)return warn('线上已经有这一颗。要退回去，用「退一颗」。');
-   if(i!==3&&p.way[road.length]!==n)return warn('线留在原来的地方。下一颗是 '+p.way[road.length]+' 号。');
+   if(i!==3&&!route(i,[...road,n])){
+    if(d.guide)return warn('线留在原来的地方。下一颗可以穿 '+guidePath(i,road)[road.length]+' 号。');
+    return warn(!road.length?invitation[i]:road.length>1&&road.at(-2)===n?'这条线已经亮了，试试另一条虚线。':'这里连不过去，笔头还在 '+road.at(-1)+' 号。')
+   }
    if(road.length===32)return warn('这一根线到头了。拉一下片子，留下来。');
    road.push(n);
-   const next=p.way[road.length];
+   const next=d.guide&&guidePath(i,road)[road.length];
    if(next)which=String(next);
-   else if(i!==3||road.length===32){focus='shtRun';which=''}
+   else if(finish(i,road)||road.length===32){focus='shtRun';which=''}
   }else if(key==='shtRun'){
-   if(i<3&&!same(road,p.way))return warn('还有 '+(p.way.length-road.length)+' 颗。下一颗穿 '+p.way[road.length]+' 号。');
+   if(i<3&&!finish(i,road))return warn(instructions(d));
    if(i===3){
     if(new Set(road).size<3)return warn('空片先挑三颗不同的星。');
     d.saved=[...road]

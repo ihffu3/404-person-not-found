@@ -122,8 +122,10 @@ body:has(.rvDoorLit,#rvStreetNote:not([hidden])) #memo .job-nearby{display:none}
 #status #deskReturn{padding-inline:.55em;background:#fff6db;border-color:#b89056;color:#66401d}
 #status #deskReturn:hover{background:#fffcee;text-decoration:underline}
 @media(max-width:736px){
- #tray.mergedBar #status:has(#deskReturn) #taskDock{display:none}
- #tray.mergedBar #status #deskReturn:not([hidden]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ #tray.mergedBar #status:has(#deskReturn,.rvFromDesk) #taskDock{display:none}
+ #tray.mergedBar #status :is(#deskReturn,.rvFromDesk):not([hidden]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ #tray.mergedBar #status [data-act=last].rvFromDesk{width:auto;font-size:12px;background:#fff6db;border-color:#b89056;color:#66401d}
+ #tray.mergedBar #status [data-act=last].rvFromDesk:before{display:none}
 }
 #tray.mergedBar #status #giftKey{max-width:8em}
 #tray.mergedBar #task{max-width:12vw}
@@ -174,7 +176,7 @@ body.rvBeginning #tray.mergedBar #status,body.rvStillPage #tray.mergedBar #statu
 }
 @media(max-width:400px){
  #tray.mergedBar #status>button,#tray.mergedBar>button{font-size:12px;padding:0 .21em}
- #tray.mergedBar #status:has(#giftKey:not([hidden])) [data-act=last]:not(.rvSeat){display:none}
+ #tray.mergedBar #status:has(#giftKey:not([hidden])) [data-act=last]:not(.rvSeat,.rvFromDesk){display:none}
  #tray.mergedBar #status #taskDock{padding:0 .2em}
 }
 body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}

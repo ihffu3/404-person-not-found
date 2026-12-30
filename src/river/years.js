@@ -69,11 +69,15 @@
   const ready=hasRead('relay')||received('request');
   const back=here().id==='relay'?b('foldParcel','回信封',writing?'primary':'jump'):jump('relay',ready?'回代转单':'去看代转单',writing);
   const lamp=W.mailboxLight();
+  const hunt=!S.ending&&s.target==='claim-1'&&s.action==='member'&&S.clues.memberSeek&&!hasRead('claim');
+  const next=hunt?a('claim','去照相丁的晾片架 ↗','primary'):Q.parcelButton(s);
   const address=S.clues.memberSeek||S.clues.number?'论坛会员 '+R.seek.member+' · 站内信箱':'失物版 3716 · 原楼主信箱';
   return `${crossed()?strip():'<p>此前已核，来源未留存。</p>'}
    <div class="rvPostalStamp"><b>${ready?'收件':'可联络'}　${esc(address)}</b>${Q.knowsDoor()&&ready?'<span>退件　风铃小屋旧地址</span>':''}</div>
    <p>原账号在 2023.08.16 续过挂。版面代贴了「还找。」${Q.knowsDoor()?'一张 404 看不出关门的缘故。':''}</p>
-   <div class="choices">${S.ending?b('foldParcel','合起底单','primary'):(writing?'':Q.parcelButton(s))+back}</div>
+    ${hunt?'<p>2008.08.17，摄影版收了一批取片留言。谁还用这个号？</p>':''}
+    <div class="choices">${S.ending?b('foldParcel','合起底单','primary'):(writing?'':next)+back}</div>
+    ${hunt?`<details class="rvFindPrint"><summary>请重楼指一指</summary><div class="choices">${Q.parcelButton(s,'jump')}${a('errata','也可翻勘误第 42 条')}</div></details>`:''}
    ${lamp?'<details class="rvInkReview"><summary>回看凭据 · 两张底单的针孔</summary>'+lamp+'</details>':''}`
  }
  // 这里只试放收件条。没有写入代转信，也不替本人投递。

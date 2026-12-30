@@ -47,7 +47,7 @@ def picture(t):
     assert changed[0] in card.inner_text() and '向晚的回信' in card.inner_text()
     assert card.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
     t.link('hutmap-4')
-    assert '向晚　「今年的桌单' in p.inner_text('#r-hutmap-4')
+    assert '向晚　「那晚的桌单' in p.inner_text('#r-hutmap-4')
     p.reload();assert art(p)==changed
     data=backup(t);put(p,data);t.cmd('loadOK')
     assert art(p)==changed and p.evaluate('checkState(S)')

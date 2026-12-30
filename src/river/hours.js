@@ -14,10 +14,12 @@
  };
  W.hourTitle=(id,text)=>{
   const value=W.flags().streetHour;
-  if(!W.hourly(id)||!hour(value))return text;
+  if(!W.hourly(id))return text;
+  const review=W.period(id).old;
+  if(!hour(value)&&(!review||id!=='coolbox'))return text;
   // 拨光不会把交接班的原时刻挪到夜里，也不让早班招牌变成日期的一部分。
   const day=String(text).match(/^\d{4}(?:\s*\/\s*\d\d){0,2}/)?.[0]||W.period(id).year;
-  return day+'　'+W.streetHourName(id)
+  return day+'　'+(review||id==='press'?'回看':'')+W.streetHourName(id)
  };
  W.hourKey=id=>{
   if(!valid(id))return '';

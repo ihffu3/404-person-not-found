@@ -219,7 +219,7 @@
  function work(){
   const d=M.read();
   const tip=d.done?'窗上夹着你留的那张。旧片和玻璃都还在。':d.sheet===3?'两只碗找着座了。你想吃什么冰？':
-   d.sheet===2?'杯印的缺口，还能在老桌上找到。':d.rub||d.back?'两张明信片还摊着，按刚才的样子给你留的。':'今晚收桌子。他俩都说，老位子还在，就回来吃冰。';
+   d.sheet===2?'杯印的缺口，还能在老桌上找到。':d.rub||d.back?'两张明信片还摊着，按刚才的样子给你留的。':'十七号晚上收桌子。他俩都说，老位子还在，就回来吃冰。';
   W.pop('明信片拼桌',slip(tip)+row(main('game:smm',d.done?'看留座片':d.sheet===3?'留一张片':d.rub||d.back?'接着拼':'翻明信片'),
    d.done?b('smmVisit','挤一挤'):b('look:smm','读冰室的信'),d.rub===7?b('reply:smm','看回信'):''))
  }
@@ -313,7 +313,65 @@
  }
  W.handlers.smmSnow=el=>{
   if(!validButton(el,'smmSnow'))return;
-  W.remember('smmIce',(level()+1)%4);machine()
+  const n=level();
+  W.remember('smmIce',(n+1)%4);
+  if(n===3)atWindow(0);else machine()
+ };
+ // 现刨的一碗端到窗台。吃的是自己的橘瓣冰，不占两位老朋友的位子。
+ function atWindow(bite){
+  const c=W.paperCanvas(320,157),g=W.ink(c.getContext('2d'),102);
+  const {r,line,poly,oval,panel,grad,rand,pick}=g;
+  r(0,0,320,89,grad(0,89,'#535b9a','#ef9670',lemon));
+  oval(68,33,18,18,cream);
+  for(let x=0;x<320;x+=12){
+   const h=rand(13)+4;r(x,53-h,12,h,'#665370');
+   if(h>10)r(x+5,55-h,3,3,honey)
+  }
+  r(0,52,320,49,grad(52,49,'#ef9670',blue,lake));
+  for(let k=0;k<107;k++){
+   const x=rand(318);r(x,54+rand(40),3+rand(11),1,Math.abs(x-68)<17?lemon:pick([sky,'#86698c','#eb9c69']))
+  }
+  const x=222+15*bite;
+  poly(ink,x-30,60,x+27,60,x+22,67,x-21,67);
+  r(x-21,51,40,9,cream);r(x-18,49,27,3,ink);
+  for(let k=0;k<5;k++)r(x-17+7*k,54,5,4,lake);
+  r(x-24,62,45,2,red);line(x-27,68,x-53,71,sky,2);
+  for(const y of [8,117,304])panel(y,0,8,96,lake,mint,ink);
+  for(let y=0;y<8;y++)r(0,y,320,1,y===7?ink:oak);
+  for(let j=0;j<3;j++)panel(-2,89+23*j,324,24,j===0?honey:oak,honey,wood);
+  oval(155,139,79,11,wood);oval(151,138,52,6,ink);
+  poly(ink,74,99,228,99,212,125,182,139,120,139,91,125);
+  poly(blue,79,100,223,100,209,122,181,135,121,135,94,122);
+  line(94,120,122,130,sky,3);line(122,130,181,130,sky,3);
+  for(const [rx,ry,col] of [[77,29,ink],[74,27,mint],[68,24,lake],[64,21,sky],[50,15,cream]])oval(151,99,rx,ry,col);
+  // 一点青花露出来，最后一勺才看清尾巴。
+  oval(151,100,14,7,blue);poly(blue,162,100,174,93,172,107);
+  r(142,98,3,3,cream);r(150,94,5,2,mint);r(154,98,3,2,mint);
+  if(bite<2){
+   const cx=bite?133:151,cy=bite?95:82;
+   oval(cx,cy,bite?30:57,bite?14:26,cream);
+   if(!bite)oval(cx,cy-12,43,22,cream);
+   for(let k=0;k<41;k++)r(cx+(rand(39)-19)*(bite?1:2),cy-8+rand(bite?16:22),rand(4)+1,2,pick([sky,'#ffdeb4','#fff']));
+   if(!bite){
+    oval(151,65,29,13,red);oval(151,62,28,13,honey);oval(151,62,25,10,lemon);
+    for(let j=0;j<7;j++)line(130+j*7,57,136+j*5,71,edge,2)
+   }
+  }
+  const sx=[192,206,240][bite],sy=[87,48,137][bite],tx=[279,285,305][bite],ty=[36,65,113][bite];
+  line(sx,sy,tx,ty,ink,10);line(sx,sy,tx,ty,sky,6);line(sx,sy-2,tx,ty-2,cream,2);
+  oval(sx,sy,20,9,ink);oval(sx,sy-1,18,7,sky);oval(sx,sy-2,14,5,blue);
+  if(bite===1){oval(sx,sy-5,17,8,cream);oval(sx,sy-10,10,6,honey);r(sx-6,sy-13,8,2,lemon)}
+  c.className='smm-orange';c.setAttribute('role','img');
+  const detail=['你把橘瓣冰端到窗边。','第一勺舀走了橘瓣。露出一点蓝。','吃完了。碗底一尾青花鱼，朝着渡船游。'][bite];
+  c.setAttribute('aria-label',detail);
+  const eat=bite===2?main('smmAgain','再摇一碗'):b('smmTaste',bite?'吃掉最后一勺':'舀一勺','rvAccept','data-scoop="'+bite+'"');
+  inset('窗边 · 橘瓣冰',c,slip(detail),row(eat,b('page:bthIce','打冰人的小屋')))
+ }
+ W.handlers.smmTaste=el=>{
+  if(validButton(el,'smmTaste')&&['0','1'].includes(el.dataset.scoop))atWindow(+el.dataset.scoop+1)
+ };
+ W.handlers.smmAgain=el=>{
+  if(validButton(el,'smmAgain'))machine()
  };
  W.handlers.smmBell=el=>{
   if(!validButton(el,'smmBell'))return;
@@ -398,7 +456,7 @@
    rain(t);frame=requestAnimationFrame(animate)
   }
   rain(0);
-  inset('靠窗和靠柜',c,slip('雨点敲着铁皮棚。两把勺子，一左一右，搁在你的'+M.names[flavour]+'冰旁边。'),
+  inset('8 月 17 日入夜 · 靠窗和靠柜',c,slip('雨点敲着铁皮棚。两把勺子，一左一右，搁在你的'+M.names[flavour]+'冰旁边。'),
    row(b('resume','把座让给别人'),b('smmVisit','重看相遇','','data-smm-beat="0"')),
    {close:()=>cancelAnimationFrame(frame)});
   if(!W.still())frame=requestAnimationFrame(animate)
@@ -414,7 +472,7 @@
    ['还真下了。这回我可没带豆子。',M.names[flavour]+'冰别端走。咱们连雨一起等完。','再坐一会儿']
   ][n];
   if(n===2&&!W.flags().smmRain)W.remember('smmRain');
-  inset('靠窗和靠柜',reunion(n,flavour),slip('七粒豆　'+talk[0])+slip('绿帽檐　'+talk[1]),
+  inset('8 月 17 日入夜 · 靠窗和靠柜',reunion(n,flavour),slip('七粒豆　'+talk[0])+slip('绿帽檐　'+talk[1]),
    row(b('smmVisit',talk[2],'rvAccept','data-smm-beat="'+(n+1)+'"'),b('resume','把座让给别人')))
  };
  function counter(){

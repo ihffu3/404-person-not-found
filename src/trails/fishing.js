@@ -360,7 +360,7 @@
   }
   function game(){
     return `<section class="rod-game" aria-label="芦桥钓摊小游戏">
-      <div class="rod-hud"><strong>芦桥钓摊</strong><span>04　小鱼干</span><span data-rod="bucket"></span></div>
+      <div class="rod-hud"><strong>旧站存档</strong><span>04　小鱼干</span><span data-rod="bucket"></span></div>
       <canvas class="rod-water" width="352" height="148" role="img" aria-label="桥下钓鱼"></canvas>
       <div class="rod-places" aria-label="钓点">${fish.map((f,k)=>command('Spot',f.spot,k,'rod-key')).join('')}</div>
       <div class="rod-body">

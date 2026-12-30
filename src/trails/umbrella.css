@@ -12,6 +12,9 @@
 .umbMail>.umbPair,.umbRack>.umbPair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:.45em;max-width:545px;margin-inline:auto}
 .umbMail>.umbPair{flex:1 1 18em}
 .umbPair>canvas,.umbPair>.umbCard{width:100%}
+.umbThank{margin:.5em auto;max-width:27em;background:#fffaeb;border-left:4px solid #42746c;padding:.48em .72em;line-height:1.65;color:#39283c;text-align:left}
+.umbThank b{color:#205954}
+.umbThank:focus-visible{outline:2px solid #83355a;outline-offset:1px}
 .umbPickShot{text-align:center;margin:.5em 0}
 .umbPrint{max-width:550px;margin:.2em auto;background:#222143;color:#fcf7df;border:2px solid #5a4472;padding:6px;text-align:center}
 .umbPrint canvas{width:100%;margin:auto}

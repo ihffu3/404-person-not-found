@@ -172,7 +172,8 @@
   Q.audio?.spoon?.();
   W.hud();W.pop('芦花伯　·　靠窗这碗',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="蓝边瓷碗，青葱、荷包蛋和一小碟笋干"></canvas>`+
    slip('「阿芳来吃面，总是多摆一只碗。后来我才知道，那是等收摊最晚的那个人。」')+
-   row(main('resume',home?'这碗在店里吃':'端起蓝边碗'),W.road('market',home?'去蓝棚吃夜宵':'吃完捎给南门蓝棚的桂姨'),b('page:stlLost','听听街坊怎么说')));
+   (home?'':slip('「对了，酸梅姐捎了话。吃完面，劳你把碗还给桂姨。」'))+
+   row(main('noodleSeat',home?'这碗在店里吃':'端起蓝边碗，坐到窗边'),W.road('market',home?'去蓝棚吃夜宵':'吃完捎给南门蓝棚的桂姨'),b('page:stlLost','听听街坊怎么说')));
   const {r,line,poly,oval,panel,rand,pick,glow}=W.ink(W.panel.querySelector('canvas').getContext('2d'));
   r(0,0,272,103,'#a34f48');
   for(let y=0;y<103;y+=23){r(0,y,272,2,'#5f344c');r(0,y+2,272,1,'#ee9d65')}
@@ -192,6 +193,114 @@
   for(const y of [75,81]){line(161,y+14,256,y,'#532036',3);line(161,y+14,256,y,sunColor)}
  };
  const paperColor='#fff1ca',sunColor='#ffb777';
+ function windowTable(c,lift){
+  const {r,line,poly,oval,grad,panel,glow,pick,rand,windowBox}=W.ink(c,522);
+  const ink='#34203c',rim='#386493',rice='#fff0c3',gold='#ffc065';
+  // 坐低了，窗外能看到对岸的楼和末班船。
+  r(0,0,272,55,grad(0,55,'#595390','#d67587','#ffb164'));
+  for(let i=0;i<23;i++)r(rand(241),6+rand(24),4+rand(29),1,'#ffb8977a');
+  oval(178,31,10,10,'#ffe89d');glow(178,31,35,'#ffc26180');
+  for(let x=0;x<270;){
+   const w=6+rand(12),h=6+rand(15),y=45-h+Math.max(0,10-Math.abs(x-173)/2);
+   r(x,y,w,45-y,pick(['#79537b','#654973','#995076']));r(x,y,1,43-y,'#dc7d79');
+   if(x%2)r(x+3,y-5,1,5,'#684671');
+   for(let a=x+2;a<x+w-1;a+=4)for(let b=y+3;b<44;b+=4)if(rand(4)===0)r(a,b,2,2,'#ffc584');
+   x+=w
+  }
+  r(0,43,272,20,grad(43,20,'#b7818e','#595786','#47406b'));
+  for(let i=0;i<93;i++)r(rand(253),44+rand(15),rand(10)+1,1,pick(['#51436b','#efa287','#c4939c']));
+  for(let y=43;y<60;y++)r(162+rand(18),y,rand(17),1,'#ffc570');
+  const ship=125+lift*12;
+  r(ship+11,36,9,6,rice);r(ship+15,32,1,5,ink);
+  r(ship+2,40,31,6,'#ffce80');r(ship+2,39,31,1,ink);
+  for(let dx=4;dx<32;dx+=4)r(ship+dx,41,2,4,'#533958');
+  poly(ink,ship-2,46,ship+38,46,ship+33,51,ship+3,51);r(ship+2,48,32,1,'#f96d4d');
+  for(let i=0;i<4;i++)r(ship-4+rand(15),52+i*2,rand(22)+4,1,'#ffca80');
+  for(const [x,w] of [[0,39],[85,6],[201,6],[237,35]])panel(x,-2,w,64,'#693543','#d9774b','#442338');
+  panel(-2,60,276,18,'#7f393a','#ffac56','#482139');
+  r(0,64,272,2,'#42203a');
+  // 店里的黄灯、隔桌的椅背和等人的那只碗。
+  line(49,0,49,8,ink,2);oval(50,20,13,15,ink);oval(50,20,12,14,'#dc4837');
+  oval(50,20,9,14,'#ff8736');oval(50,20,6,14,'#ffca4b');
+  for(const y of [5,34])panel(42,y,16,4,'#5b2937','#cf5542',ink);
+  for(let i=0;i<4;i++)r(46+i*2,38,1,7+rand(5),'#e54a35');
+  glow(50,20,44,'#ffc84386');
+  for(let i=0;i<10;i++){
+   const x=226+rand(25),y=rand(38);
+   line(244,52,x,y+8,ink,2);oval(x,y+6,6,4,'#293541');oval(x-2,y+5,5,3,'#4a6a51');
+   r(x-5,y+3,4,1,'#abab56')
+  }
+  panel(229,45,25,15,'#983b39','#eb8652','#652639');r(231,49,21,2,'#f6985b');
+  for(const x of [61,108])panel(x,47,7,35,'#9f453c','#ffab58','#612238');
+  panel(60,48,56,12,'#b94f39','#ffa355','#6b273b');r(62,51,51,1,'#df7239');
+  panel(64,67,48,6,'#84313b','#fe9f5b','#5a2332');
+  r(0,76,272,62,grad(76,62,'#dd7843','#a74a3b','#793242'));
+  for(const y of [75,89,111,136]){r(0,y,272,2,'#52243a');r(0,y+2,272,1,'#ffad63')}
+  for(let i=0;i<86;i++)r(rand(267),79+rand(59),3+rand(20),1,pick(['#ffe08949','#66233e57']));
+  glow(55,86,81,'#ffca5875');
+  oval(90,84,29,5,'#5b2440a0');oval(85,80,10,4,ink);oval(85,79,9,3,rice);
+  windowBox(60,68,50,18,()=>{
+   oval(85,69,22,12,ink);oval(85,69,21,11,'#eca778');oval(88,69,18,11,rice);
+  });
+  for(const [w,h,col] of [[22,8,rim],[21,6,rice],[17,4,'#c28469'],[15,3,'#efb97e']])oval(85,68,w,h,col);
+  for(const y of [84,87])line(66,y,119,y-4,ink,2);
+  // 把荷包蛋留在碗边，只挑起自己这一筷。
+  windowBox(66,109,130,29,()=>{
+   oval(133,128,60,10,'#5b2141');oval(126,110,54,34,ink);oval(126,110,52,32,'#c98165');
+   oval(134,110,44,31,'#f4c386');oval(126,112,53,20,rim);
+  });
+  for(const [w,h,col] of [[55,19,ink],[54,18,rice],[51,16,rim],[49,15,rice],[46,13,'#be4f36'],[44,12,'#de7e33']])oval(126,109,w,h,col);
+  for(let i=0;i<22;i++){
+   const x=106+rand(51),y=102+rand(14);
+   oval(x,y,9,3,'#ffd46c');oval(x,y,7,2,'#d67730')
+  }
+  oval(105,106,17,8,'#af4932');oval(105,105,17,8,rice);oval(108,104,8,6,'#ef7625');oval(109,102,6,4,'#ffb832');r(111,100,3,2,'#fff7bd');
+  for(let i=0;i<23;i++)r(93+rand(30),111+rand(6),4,2,pick(['#4b7843','#95af47','#265445']));
+  for(let i=0;i<3;i++)for(let j=0;j<29;j++)r(92+i*15+Math.sin((j+i*6)*.27+lift*4)*3,j+65-lift*8,3,1,'#fff5d15e');
+  const y=104-Math.round(lift*43);
+  for(let i=0;i<5;i++)for(let a=y;a<110;a++){
+   const x=136+i*4+Math.sin((a-y)*.29+i+lift*3)*1.6;
+   r(x-1,a,4,1,'#b95626');r(x,a,2,1,i%2?gold:'#ffe391')
+  }
+  for(const [dy,tip] of [[3,26],[-2,42]]){
+   line(133,y+dy,267,y-tip,ink,4);line(133,y+dy+1,267,y-tip+1,'#d5482f',2);line(134,y+dy,267,y-tip,gold)
+  }
+  oval(143,y,8,3,'#ffcc56');r(138,y-2,9,1,rice);
+  const h=y-32;
+  poly(ink,207,h+18,217,h+10,222,h-1,234,h-6,254,h+1,276,h+21,276,h+53,231,h+35);
+  poly('#d3694b',209,h+18,219,h+11,224,h,234,h-4,253,h+3,272,h+24,272,h+51,232,h+33);
+  poly('#ffa066',210,h+18,220,h+11,226,h,235,h-3,253,h+5,262,h+17,248,h+24,242,h+32,233,h+32);
+  poly(ink,207,h+18,211,h+10,225,h+2,231,h+3,233,h+8,217,h+18);
+  poly('#ffa066',209,h+17,213,h+11,225,h+4,230,h+4,232,h+7,216,h+18);
+  line(215,h+14,228,h+6,'#ffcf89',3);line(220,h+20,236,h+13,'#bd4f44',2);
+  line(217,h+20,218,h+23,ink,2);line(222,h+24,224,h+26,ink,2);
+  line(225,h+25,239,h+20,'#bd4f44',2);line(236,h+30,244,h+26,'#bd4f44',2);
+  poly(ink,241,h+38,261,h+12,272,h+14,272,h+59);
+  poly('#455580',243,h+38,262,h+14,272,h+16,272,h+56);
+  line(246,h+37,263,h+15,'#96a6b5',3);line(252,h+39,268,h+17,'#7987a5',2)
+ }
+ function atTable(action){
+  return W.live()&&S.river.scene==='noodle'&&!W.panel.hidden&&W.panel.querySelector('[data-w="'+action+'"]')
+ }
+ function sit(lifted){
+  const label=lifted?'一双筷子挑起热面。窗外小船往前挪了一截。':'河边靠窗的位子。对面的空凳前多摆着一只蓝边碗。';
+  W.pop('芦花面馆　·　靠窗的位子','<canvas class="rvSupper" width="272" height="138" role="img" aria-label="'+label+'"></canvas>'+
+   slip(lifted?'芦花伯拧小了火。「她收摊晚。汤一直热着，等她进门再煮面。」':
+    '你在白杠凳上坐下来。对面那副碗筷还摆着。「伯，还等人哪？」')+
+   row(lifted?main('resume','吃好了，起身'):main('liftNoodles','挑起一筷'),f().bowlHome?'':road('market','吃完去南门还碗')));
+  const canvas=W.panel.querySelector('.rvSupper'),c=canvas.getContext('2d');
+  if(!lifted||W.still()){windowTable(c,lifted?1:0);return}
+  const start=performance.now();
+  function raise(now){
+   if(!canvas.isConnected||W.panel.hidden)return;
+   const t=Math.max(0,Math.min(1,(now-start)/760));
+   windowTable(c,1-(1-t)**2);
+   if(t<1)requestAnimationFrame(raise)
+  }
+  raise(start)
+ }
+ W.handlers.noodleSeat=()=>{if(atTable('noodleSeat'))sit(false)};
+ W.handlers.liftNoodles=()=>{if(atTable('liftNoodles')){Q.audio?.spoon?.();sit(true)}};
  function steward(){
   const when=st().done?'十五年前':f().noodleAfter?'刚才':'今天';
   W.examine('售票员','「'+when+'这儿发停航纪念章。领章的人从我这东窗口，一直排到西头的芦花面馆。阿芳怕老人站不住，去借了凳子。」',receipt()+road('noodle',noodleWay()))
@@ -290,9 +399,15 @@
    prop('plum',plumLabel(),plumStop,{story:true,bounds:[286,57,398,152]}),
    prop('exit','去江边',()=>W.pop('灯下的巷口',row(W.road('hall','候船室'),S.clues.path?main('past','北栈渡口'):'',W.road('rails','芦桥钓摊'),b('game:jug','去后来的汤摊'),b('places','街坊图'))),{bounds:[427,131,466,165]})
   ]});
+ function rodTalk(){
+  const hidden=S.tasks.rod?.loose?.length;
+  const hint='网页上的橘猫还守着空桶。你放回去的鱼，闺女记在长凳那本攻略的背面了。';
+  return board('rod','小鱼干爸',hidden?hint:'桥边这只橘猫，网页里也有。闺女一看见它就抢我的鼠标。能替她把第四格那一竿钓完吗？',
+   hidden?hint:'网页里那只橘猫也爱盯着她的桶。有一条鱼，她一直没舍得卖。','小鱼干爸和钓竿')
+ }
  W.addPlace('rails',{title:'芦桥钓摊',area:1,phase:'morning',keys:['rod','trn'],water:.63,date:'芦桥 · 回看清晨',
-  spots:[
-   board('rod','小鱼干爸','她最喜欢我把鼠标挪给她。第四格那个旧存档，你能帮忙接着钓一竿吗？','有一条鱼她一直没舍得卖。橘猫蹲在这里等。','接过钓竿'),
+  spots:()=>[
+   rodTalk(),
    board('trn','站台值班员','进站和出站的车头对不上？上去吧。就坐蓝帘旁边，别换座。','你拍过的那节车厢回来了。车头还会换到另一边。','坐绿皮车'),
    prop('float','桥下的漂',()=>W.examine('浮标沉下去','一动就提竿，只能钩起一团水草。等它整个扎下去。',W.challenge('rod'))),
    prop('clock','站台时刻表',()=>W.examine('折返站','到站后会有一阵挂钩声。换了方向，东西就像倒着跑。',W.challenge('trn')+W.road('cabin','坐芦桥夜渡'))),

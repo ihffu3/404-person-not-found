@@ -116,7 +116,8 @@ function loosePage(id){
  return `<aside class="archive-note"><div>${found?'我的摘录':'重楼夹的留言'} · 小半卷　2009.08.16</div>
   <p>${quotation}</p><div class="choices">${next}${a('guest-blue','后排留言')}${a('retire','话筒交接簿')}</div>
   <details class="mail-archive"><summary>重楼的便条 · ${S.story.returnNote?'2009 年那封退信':'后来联系上了吗？'}</summary>
-  <p>九号窗替小半卷递了地址。那晚留言本改版，旧页只剩封面，信退了回来。后来两人有没有私下联系，我这里没记载。</p>
+  <p>九号窗那年只递来一个地址。留言本一改版，旧页只剩封面。没了署名和原话，我没敢往楼主信箱里转，只好退回去。</p>
+  <p>今晚你对上了会员号，也核过原题和印样出处，我才敢替你递信。后来两人有没有私下联系，我这里没记载。</p>
   <div class="choices">${a('guest-lost','看九号窗的退信留言')}</div></details></aside>`
 }
 document.addEventListener('toggle',e=>{
@@ -265,7 +266,8 @@ function afterThread(p){
   return `<article id="r-${r.id}" data-record="${r.id}" class="reply${seek?' seek-receipt':''}${located?' located':''}">
    <div class="by">${seek?a('missing',r.author):esc(r.author)}<span>${r.floor} 楼</span>
     <time>${Q.highlight(r.at,activeHit)}</time>　${Q.highlight(r.label,activeHit)}</div>
-   <p class="quote-text">${Q.highlight(r.text,activeHit)}</p>${seek?'':a('correction','读当日勘误 ↗')}</article>`
+   <p class="quote-text">${Q.highlight(r.text,activeHit)}</p>${seek?'':a('correction','读当日勘误 ↗')}
+    ${r.renew&&Q.canReviewThanks()?b('edPastThanks','校对席 · 翻去年那张附言','','tool'):''}</article>`
  }
  if(p.id==='forum'&&S.ending==='xh')return a('rumor','新帖 · 又有人来问失效的门牌');
  return ''

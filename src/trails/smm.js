@@ -71,7 +71,7 @@
    '给豆送画，见人枕着饼干盒睡着了。说好谁先放假谁喊，我却老问人家哪天歇，像催人交作业。回去就擦了。邮筒早送回电台了，我这张还在车篓里。'],
   ['btlQuiet-6',B,'镜子里的半句话',d=>d.mirror===7,
    '我也没寄。上回一约，帽檐把两天的画一天送完，吃冰时手还在抖。那回我说有人从「嗯」攒到「嘛」，我自己也差不多。今天我先喊了。'],
-  ['smmAsk-1',I,'今晚多摆了一只碗',d=>d.done,
+  ['smmAsk-1',I,'8 月 17 日 · 多摆的一只碗',d=>d.done,
    '你留下的片子一夹上去，窗外就有人撑住了车。七粒豆先坐下了。两个人各带两把勺，多的两把齐齐朝着你。暑假有多长？他俩说，吃完再算。']
  ];
  const blank=()=>({sheet:0,back:false,rub:0,mirror:0,pick:0,hat:-1,bean:-1,ice:-1,stamp:-1,bits:0,kept:-1,printBits:0,done:false});
@@ -107,7 +107,7 @@
  };
  const keepsake=d=>({...d,sheet:4,ice:Math.floor(d.kept/3),stamp:d.kept%3,bits:d.printBits});
  Q.smm={blank,read,names,motto,visitor,draw,keepsake};
- for(const [id,who,title,test] of letters)Q.echoPlace(who,t=>!!t.smm&&test(t.smm),id,title);
+ for(const [id,who,title,test,text] of letters)Q.echoPlace(who,t=>!!t.smm&&test(t.smm),id,title,null,text);
  const key=(act,title,v='',cls='',attrs='')=>b('smm'+act,title,v,cls,attrs);
  const hot=(act,title)=>key(act,title,'','smm-hot');
  const pressed=on=>'aria-pressed="'+!!on+'"';

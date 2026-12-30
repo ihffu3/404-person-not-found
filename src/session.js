@@ -489,6 +489,11 @@ function reject(key,text){
  S.tried[key]=(S.tried[key]||0)+1;S.loops+=2;
  persist();notify(text);badge();
 }
+function rememberPageRead(id){
+ if(S.visited.includes(id))return false;
+ S.visited.push(id);S.loops=Math.max(0,S.loops-1);
+ return true
+}
 function recordVisit(){
  const id=here().id;
  if(S.guest){
@@ -498,8 +503,7 @@ function recordVisit(){
   }
   return
  }
- if(!S.visited.includes(id)){S.visited.push(id);S.loops=Math.max(0,S.loops-1)}
- else S.loops++;
+ if(!rememberPageRead(id))S.loops++;
  if(P[id])S.lastSite=id;
  Q.deskVisit?.(here())
 }

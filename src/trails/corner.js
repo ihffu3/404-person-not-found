@@ -289,7 +289,7 @@
    if(r.id==='cnrOrders')return `<div class="choices">${a('print','按主题号翻社团剪贴')}${S.guest?'':a('sub','按主题号翻版务信封')}</div>`;
    if(!recorded(d)||S.guest)return '';
    if(r.id==='cnrSlip')return `<div class="rack">垫纸盖了「${seals[d.mark]}」章。${a('cnrThank','读午后的借章条')}</div>`;
-   return `<aside class="cnrReceipt"><div>${canvas('mark','黄胶鞋，章印为'+seals[d.mark])}</div><div><b>报亭夹页　${Q.postDate(d.day)}</b><p>${r.id==='raceBox-3'?'门口没再问价，倒有个老主顾要借印章。':r.id==='hutcoin-2'?'九号窗捎话　'+replies[d.mark]:'又有人来取那张旧鞋样。'}</p>${a('cnrTeacher','去看谁来过')}${a('cnrDesk','回到复印台')}</div></aside>`
+   return `<aside class="cnrReceipt"><div>${canvas('mark','黄胶鞋，章印为'+seals[d.mark])}</div><div><b>报亭夹页　${Q.postDate(d.day)}</b><p>${r.id==='raceBox-3'?'门口没再问价，倒有个老主顾要借印章。':r.id==='hutcoin-2'?'九号窗捎话　'+replies[d.mark]:'又有人来取那张旧鞋样。'}</p>${a('cnrTeacher','翻 2023 年的借章留言')}${a('cnrDesk','回到复印台')}</div></aside>`
   },
   hydrate(el){
    for(const c of el.querySelectorAll('[data-cnr]')){

@@ -120,7 +120,7 @@ function lastDesk(point){
  for(let i=at-1;i>=0;i--){
   const h=stack[i],id=h.id;
   if(!owns(deskLabels,id)||h.missing||h.viewOnly||!pageAllowed(P[id]))continue;
-  if(i<at-1&&id!==v.id&&id!==point.target?.id)return id;
+  if(i<at-1&&id!==v.id)return id;
   return
  }
 }
@@ -279,7 +279,11 @@ function badge(){
  setDutyNote();
  $('where').textContent=S.guest?'游客浏览中':S.ending?'回访 · '+endingNames[S.ending]:(P[current.id]?.board||Q.sites[P[current.id]?.site]||'栖川 · 本地');
  const sideStory=Q.sideStory?.();
- markDesk(sideStory&&lastDesk(point));
+ const desk=sideStory&&lastDesk(point);
+ // 同一页保留原楼的锚点。手机收到相册礼物后，也别把这一楼藏回箭头里。
+ const same=!!desk&&point.target?.id===desk;
+ back.classList.toggle('rvFromDesk',same);
+ markDesk(!same&&desk);
  $('where').classList.toggle('side-visit',!!sideStory);
  if(sideStory)$('where').textContent='街坊故事 · '+sideStory;
  else if(!S.guest&&!S.ending&&!Q.practicing?.()&&current.id==='photo'&&!S.clues.path)$('where').textContent='替向晚核对停航当天的照片';

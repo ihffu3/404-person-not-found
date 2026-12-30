@@ -66,11 +66,18 @@
     }
     break;
    case 'spread':
+    if(id==='copies'&&hereNow&&Q.compactReading()&&!S.guest&&!S.ending&&!practice&&Q.missingEdition()){
+     const first=!hasRead('source');
+     step.note=first?'晚报把什么写进了'+under('照片下的图注')+'？':'快讯用了同一个版号。再看一眼'+under('句末')+'。';
+     point(first?'翻晚报 B4 原刊':'翻港口快讯','.proof-tray [data-act=readCutting]');
+     break
+    }
     if(c.proof&&['source','reprint'].includes(step.target))break;
     if(!hasRead('copies'))step.note='「失踪」这说法怎么传开的？去'+under('三块五的剪报桌')+'，查查有几份独立消息。';
     else if(hasRead('reprint')&&hasRead('source')){
-     step.note='网摘和原刊都在了。选出能证明'+under('转载来路')+'的两条依据，再追一句话的变化。';
-     if(id==='copies'&&hereNow)point('去核对出处','[data-act=fold]');
+     const sorting=S.tasks.inquiry?.press?.slid;
+     step.note=sorting?'这些纸条上，能查明'+under('上一手')+'的是哪几张？':'原刊和网摘说的是同一个人。对齐两行，'+under('哪几个字')+'不见了？';
+     if(id==='copies'&&hereNow)point(sorting?'接着分剪报':'比一比图注','.proof-tray [data-act=fold]');
     }
     break;
    case 'assess':
@@ -358,9 +365,19 @@
   const tag=Q.replyTag(id,name);
   return a(id,name+(tag==='回信'?'的回信':tag),cls)
  }
+ function giftLetter(id,index){
+  const item=Q.echoInfo(id);
+  if(!item?.message)return replyLink(id,'jump job-reply');
+  const name=esc(item.name),label=Q.replyTag(id,item.name);
+  const subject=label==='回信'?item.title:label.replace(/^ · /,'');
+  return `<details class="job-letter"${index<0?'':' name="job-packet"'}${index?'':' open'}>
+    <summary>${name} · ${esc(subject)}</summary>
+    <p>${esc(item.message)}</p>${a(id,'翻到 '+R[id].at.slice(0,4)+' 年的旧帖','jump job-reply')}
+   </details>`
+ }
  function rowHTML(r){
   const flags=r.current&&r.more?'正在这里':mark(r);
-  const replies=r.replies.map(id=>replyLink(id,'jump job-reply')).join('');
+  const replies=r.replies.map(id=>giftLetter(id,-1)).join('');
   return `<li class="job-row" data-job="${r.key}">
     <div><span>${flags}</span>${a(r.start,r.title,'job-name')}${b('jobPin',r.pinned?'取消置顶':'置顶',r.key,'job-pin','aria-pressed="'+r.pinned+'" aria-label="'+(r.pinned?'取消置顶':'置顶')+esc(r.title)+'"')}</div>
     <p>${esc(Q.replyProgress(r)||r.note)}</p>
@@ -554,7 +571,7 @@
    if(key==='jobLetters'){
     const row=pages().find(r=>r.key===val);
     if(row?.replies.length)modal(row.title+' · 回赠','<div class="choices">'+
-     row.replies.map(id=>replyLink(id,'jump job-reply')).join('')+'</div>');
+     row.replies.map(giftLetter).join('')+'</div>');
     return true
    }
    if(key==='jobStyle'||key==='jobRoute'){

@@ -574,7 +574,7 @@
   [U,'sewshop-2','伞铺','补丁','我问过爸爸啦。他那天看见送报人先把伞放门外，就知道他来补什么，连铜钱都给他挑好了。'],
   [T,'finTurn-6','机房','桂花','失主领回筷子了。新借的伞一收，那朵桂花正好露在外头，明天我认得它。']
  ];
- keepers.forEach(([name,id,where],i)=>Q.echoPlace(name,t=>Number.isInteger(t.umb?.gifts?.[i]),id,where+'收到了借伞牌'));
+ keepers.forEach(([name,id,where],i)=>Q.echoPlace(name,t=>Number.isInteger(t.umb?.gifts?.[i]),id,where+'收到了借伞牌',null,keepers[i][4]));
  const ok=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
  const mod=n=>(n+8)%8;
  function load(){
@@ -634,15 +634,16 @@
    </section>`
  }
  function loans(s){
-  const i=s.recipient,c=s.dye;
+  const i=s.recipient,c=s.dye,delivered=s.gifts[i]===c&&s.prints[i]===s.frames[i];
   if(s.shots.length!==3)return `<div class="umbMail">${paperCard(2,0)}<div>样片拿到 ${s.shots.length} 截，集齐三截才好做牌子。<br>${a('umbWalk','带伞去拍胶片')}</div></div>`;
   return `<div class="umbRack">
    <b>借伞牌　/　换把伞给街坊</b>
    <div class="umbRow umbPair">${paperCard(i,c)}${photo(i,s.frames[i],true)}</div>
    <div class="umbPickShot" role="status">给${keepers[i][0]}的${keepers[i][3]}伞牌，夹上${scenes[i].name}这一格。</div>
    ${controls('umbColor',dyes,c)}${controls('umbWho',keepers.map((x,j)=>(s.gifts[j]!=null?'✓ ':'')+x[2]),i)}
-   <div class="umbPoint">${b('umbGive','挂到'+keepers[i][2],'','primary',s.gifts[i]===c&&s.prints[i]===s.frames[i]?'disabled':'')}${s.gifts[i]==null?'':a(keepers[i][1],'看看借伞人的留言')}</div>
-   <div class="umbTags">${keepers.map(([name,id,where],n)=>s.gifts[n]===null?'':a(id,where+' · '+dyes[s.gifts[n]])).join('')}</div>
+   <div class="umbPoint">${b('umbGive',(delivered?'已挂到':'挂到')+keepers[i][2],'','primary',delivered?'disabled':'')}</div>
+   ${delivered?`<p class="umbThank" role="status" tabindex="-1"><b>${keepers[i][0]}</b>　${keepers[i][4]}</p>`:''}
+   <div class="umbTags">${keepers.map(([name,id,where],n)=>s.gifts[n]===null?'':a(id,(i===n?'翻旧帖 · ':'')+where+' · '+dyes[s.gifts[n]])).join('')}</div>
   </div>`
  }
  function content(id,s){
@@ -653,8 +654,8 @@
   if(id==='umbLoan')return loans(s);
   const i=keepers.findIndex(k=>k[1]===id);
   if(i<0||s.gifts[i]===null)return '';
-  return `<aside class="umbMail"><div class="umbPair">${paperCard(i,s.gifts[i])}${photo(i,s.prints[i])}</div>
-    <div><b>${keepers[i][0]}　·　今日借伞</b><br>${keepers[i][4]}<br>${a('umbLoan','回资料室换把伞')}</div></aside>`
+  return `<aside class="umbMail" data-echo-target><div class="umbPair">${paperCard(i,s.gifts[i])}${photo(i,s.prints[i])}</div>
+    <div>${Q.replyMark(keepers[i][1])}<b>${keepers[i][0]}　·　今日借伞</b><br>${keepers[i][4]}<br>${a('umbLoan','回资料室换把伞')}</div></aside>`
  }
  function hydrate(root){
   for(const item of root.querySelectorAll('[data-umb-sign],[data-umb-card],[data-umb-pic],[data-umb-still]')){
@@ -720,7 +721,11 @@
    case 'umbGive':
     if(s.shots.length!==3)return true;
     s.gifts[s.recipient]=s.dye;s.prints[s.recipient]=s.frames[s.recipient];S.tasks.umb=s;persist();
-    go(keepers[s.recipient][1]);return true
+    refresh();
+    const note=paper.querySelector('.umbThank');
+    if(keyboard)note?.focus({preventScroll:true});
+    note?.scrollIntoView({block:'nearest'});
+    return true
   }
   S.tasks.umb=s;persist();root.innerHTML=content(id,s);hydrate(root);
   if(say)root.querySelector('.umbWords').textContent=say;

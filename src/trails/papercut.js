@@ -10,8 +10,14 @@
  (Q.more['kpsSill-1']??=[]).push(['nwsWindow','两扇门中间还留了个空窗']);
  (Q.more['pcdGreen-1']??=[]).push(['nwsSky','这条街的杨树多高了']);
  const hungAt=t=>t.nws?.hungAt;
- Q.echoPlace(D,t=>!!t.nws?.hung,'ponyRoom-1','向晚把你的报花放在木马旁边',hungAt);
- Q.echoPlace(M,t=>!!t.nws?.hung,'kpsSill-1','一扇小窗等着你去看',hungAt);
+ function paperNote(hung,mail){
+  const voice=['朝阳一照，马身上驮着半个红太阳。','影子落到桌子上，像一小汪蓝水。马低头的姿势正合适。','窗上的花和真叶子挨得太近，隔壁那匹马也凑过来了。'][hung.ink];
+  const shapes=hung.pattern.replaceAll('0','').length;
+  return mail?'你的报花贴在小木马旁边了。'+voice+'我把剩下那条边剪细些，让风也进来走走。':
+   '两张板凳中间那扇纸窗，贴上你的报花了。'+(shapes<5?'这么几刀，漏下来的光够在地上摆一张小桌。':'她数到一半弄乱了，索性每个亮点发一张票。')+'前排给你留了个位，手可别搁在窗上。'
+ }
+ Q.echoPlace(D,t=>!!t.nws?.hung,'ponyRoom-1','向晚把你的报花放在木马旁边',hungAt,t=>paperNote(t.nws.hung,true));
+ Q.echoPlace(M,t=>!!t.nws?.hung,'kpsSill-1','小窗前排的座位',hungAt,t=>paperNote(t.nws.hung,false));
 
  const sky=thread('nwsSky','radio','天气预报里能不能说一声，哪天别晾深色衣裳',B,'2012-04-17 08:12',
   '我家那两件黑衬衣，晾出去的时候前襟绣了两棵白树，收回来多了整整一片林子。楼下问我在哪儿新买的。我不敢抖。',
@@ -203,7 +209,10 @@
  }
  Q.flowerPrint=()=>{
   const s=read();
-  return s.hung?paint(null,s.hung):null
+  if(!s.hung)return null;
+  const canvas=paint(null,s.hung);
+  canvas.dataset.atticLabel=colors[s.hung.ink][0]+'窗花';
+  return canvas
  };
  function wall(){
   if(S.wall!=='nws')return;
@@ -243,18 +252,16 @@
   const {hung}=read();
   if(!hung)return '';
   const mail=r.id==='ponyRoom-1';
-  const voice=['朝阳一照，马身上驮着半个红太阳。','影子落到桌子上，像一小汪蓝水。马低头的姿势正合适。','窗上的花和真叶子挨得太近，隔壁那匹马也凑过来了。'][hung.ink];
-  const shapes=hung.pattern.replaceAll('0','').length;
   const author=mail?D:M;
   return `<aside class="nws-reply" aria-label="本次来信 · ${author}" data-echo-target>
    <div class="nws-letter"><strong>本次来信 · ${author}</strong>${Q.replyTime(Q.echoReceived(r.id))}</div>
    ${graphic()}<div><b>${mail?'新剪的马鬃':'窗口售票'}</b>
-   <p>${mail?voice+'我把剩下那条边剪细些，让风也进来走走。':(shapes<5?'这么几刀，漏下来的光够在地上摆一张小桌。':'她数到一半弄乱了，索性每个亮点发一张票。')+'前排给你留了个位，手可别搁在窗上。'}</p>
-   ${a(mail?'kpsSill-1':'ponyRoom-1',mail?'看板凳上的小窗 ↗':'看木头马 ↗')}${a('nwsDesk','再剪一朵 ↗')}</div></aside>`
+   <p>${paperNote(hung,mail)}</p>
+   ${a(mail?'kpsSill-1':'ponyRoom-1',mail?'慢半手的回条 ↗':'向晚的回条 ↗')}${a('nwsDesk','再剪一朵 ↗')}</div></aside>`
  }
  function saved(s){
   return s.hung?`<div class="nws-saved">${graphic()}<div><b>${colors[s.hung.ink][0]}报花已贴好</b>
-    <div class="choices">${a('kpsSill-1','去小窗前坐坐')}${a('ponyRoom-1','看看向晚怎么说')}${a('den','带回小屋')}
+    <div class="choices">${a('kpsSill-1','慢半手的回条')}${a('ponyRoom-1','向晚的回条')}${a('den','带回小屋')}
     ${b('wall','挂在我的桌面','nws','tool',pressed(S.wall==='nws'))}</div></div></div>`:''
  }
  function title(s){

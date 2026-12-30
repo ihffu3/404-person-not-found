@@ -38,14 +38,12 @@
 .postRow.post-reply>span>span{display:block;overflow:visible}
 .post-received{font-variant-numeric:tabular-nums;color:#70516a;line-height:1.45;font-size:.88em}
 .post-received time span{white-space:nowrap}
-.post-received time::after{content:" 收"}
 /* 夹在旧帖正文下的邮戳沿用本站墨色，照相簿、信箱和实物回条各用原来的纸面。 */
 .web article>.post-received[data-echo-target]{
  color:inherit;display:flex;align-items:baseline;flex-wrap:wrap;gap:.08em .65em;
  border-top:1px dashed currentColor;padding-top:.32em;margin-top:.48em;overflow-wrap:anywhere
 }
 .web article>.post-received[data-echo-target] time{max-width:100%}
-.web article>.post-received[data-echo-target] time::after{content:"\a0收"}
 /* 卡片的浅色纸底与深色站点不同，专属回条只跟随卡内的正文。 */
 .web [data-echo-target] small.post-received{display:block;color:inherit}
 .post-pages{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.36em;justify-content:center}

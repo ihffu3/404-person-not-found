@@ -134,7 +134,7 @@
   seal.setAttribute('aria-expanded',String(open));
   seal.querySelector('span').textContent=open?'合起样件':'拆开看看';
   ins.querySelector('#edUnfold').textContent=open?
-   (send?'七秒副本。信封到手以后，什么时候按下播放，由她自己定。':'只收到通知。她拿旧船票背面的号码来领，取件日才会填上。'):
+   (send?'七秒副本。下次在菜场听见有人喊她，她能掏出来听听，像不像。':'只有通知。她带旧船票来，才填取件日。她想坐回那张长椅，自己按下播放。'):
    (send?'寄到她手里的那封。':'发到她原信箱的那封。');
   drawEnvelope(seal.querySelector('canvas'),send,open)
  }

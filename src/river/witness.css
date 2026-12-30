@@ -36,9 +36,10 @@
 .rvReader:has(.rvChecks) .rvPunch{outline:1px dashed currentColor;outline-offset:3px;cursor:grab;user-select:none;touch-action:none;background:#fffef4}
 .rvReader .rvPunch.is-held{position:relative;z-index:4;pointer-events:none;box-shadow:4px 5px #1f375635}
 .rvReader:has(.is-held){cursor:grabbing}
-#inside .rvChecks{display:grid;gap:.5em;grid-template-columns:1fr 1.65fr 1fr;margin:.55em 0}
+#inside .rvChecks{display:grid;gap:.5em;grid-template-columns:repeat(3,minmax(0,1fr));margin:.55em 0}
 #inside .rvChecks .rvRivet{min-width:0;background:#fff2ca;color:#462914;border:1px solid #8b6644;box-shadow:0 3px #a47645,inset 0 -2px #efcf99;font-weight:bold;line-height:1.35;padding:.5em .26em;min-height:44px}
-#inside .rvChecks .rvRivet:is(:hover,:focus-visible,.is-under){background:#ffcf72;color:#402610}
+#inside .rvChecks .rvRivet:hover:not(:active,.is-under,[data-checked]){background:#fff2ca;color:#462914;text-decoration:none}
+#inside .rvChecks .rvRivet:is(:active,.is-under){background:#ffcf72;color:#402610}
 #inside .rvChecks .rvRivet.is-under{box-shadow:0 1px #986535;outline:2px dashed #834115}
 #inside .rvChecks .rvRivet[data-checked]{text-decoration:line-through 2px #9d3422;background:#f5eee7;color:#80533c}
 #inside .rvNames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;text-align:center}

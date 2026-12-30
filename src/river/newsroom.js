@@ -494,15 +494,15 @@
   if(S.ending)return '向晚把压版样的那枚铅字还回来了。师傅把她那张借条留在格子边。';
   return '「向晚拿那枚铅字压版样去了。」师傅把取字条翻过来。背面是她的名字。'
  }
- W.addPlace('press',{title:'晚报印刷间',date:'2023 / 08 / 17　黄昏交班',area:7,phase:'dusk',sub:'剪报、原刊和七格校样',env:()=>({level:S.clues.proof?3:1,borrowed:borrowed()}),sound:'door',
+ W.addPlace('press',{title:'晚报印刷间',date:'2023 / 08 / 17　回看黄昏交班',area:7,phase:'dusk',sub:'剪报、原刊和七格校样',env:()=>({level:S.clues.proof?3:1,borrowed:borrowed()}),sound:'door',
   focus:()=>S.clues.proof?'exit':S.story.caption||oldTitle()?'set':W.has('newsCut')&&!f().shelfB4?'source':'copies',
-  spots:[
+  spots:()=>[
    prop('type','铅字盘',()=>say('磨亮的字脚',typeTray(),main('seek:set','去压一张样'),b('work:nws','试一张报花'))),
    prop('set','七格校样',compose),
    prop('copies','摊开的剪报',()=>say('压在玻璃下的快讯',S.clues.fold?'桌上只剩两叠。左边一厚叠都有稿源，右边那张很薄，沾了一点面汤。':'右边有个稿源号。用手按一按，能透到下面那张纸上。',page('copies','比一比摘抄'),page('reprint','看快讯稿源',false),road('kiosk','去报亭找三块五'))),
    prop('source','原刊柜',drawer),
    prop('master','排字的老师傅',()=>say('老师傅',S.clues.proof?'「我那天就站在这儿。那张稿子要是换到明天登，边上就能腾出一个字。」':'「一格挤不下，谁都觉得少一个字没事。你看过最早的信吗？」',page('sub','看版务订阅信'),main('seek:set','回到字盘'))),
-   walkTo('editor','穿过走廊找向晚')
+   walkTo('editor',S.ending?'穿过走廊找向晚':'去夜班编辑室找向晚')
   ]});
  const finished=()=>!!correctionReady()&&canSend();
  function nextDesk(){
@@ -544,7 +544,7 @@
   const [line,label]=tips[id];
   say('向晚　/　'+(S.ending?'交班后':'夜班'),'「'+line+'」',page(id,label),
    S.ending?news()?road('kiosk','去看报亭玻璃窗'):page('reprint','翻旧网摘',false):
-   W.has('leadType')?b('lendType',f().lentType?'看看那枚铅字':borrowed()?'收下她的借条':'把铅字借给她'):road('press','看印刷间 · '+W.streetHourName('press')))
+   W.has('leadType')?b('lendType',f().lentType?'看看那枚铅字':borrowed()?'收下她的借条':'把铅字借给她'):road('press','翻看'+W.streetHourName('press')+'的印刷间'))
  }
  W.handlers.lendType=()=>{
   if(!W.has('leadType')||S.ending||W.current()!==W.maps.editor||!W.panel.querySelector('[data-w=lendType]'))return;
@@ -601,7 +601,7 @@
   spots:[
    prop('layout','桌上大样',layout,{at:[208,108],bounds:[184,109,251,164]}),
    prop('mail','牛皮纸信封',mail,{at:[284,101],bounds:[265,87,317,158]}),
-   prop('desk','向晚',nightdesk,{at:[150,93],bounds:[107,81,176,156]}),
+   prop('desk','向晚',nightdesk,{at:[150,74],bounds:[107,74,176,156]}),
    prop('phone','版务电话',phone,{bounds:[335,108,383,158]}),
    prop('window','报亭那盏灯',windowView,{bounds:[36,55,94,99]}),
    walkTo('kiosk','去报亭')

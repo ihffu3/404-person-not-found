@@ -74,6 +74,11 @@ def suite(p):
         chosen=shot(p,'.umbRack',i)
         assert chosen==pics[i*3+int(i==2)]
         t.enter('umbGive')
+        t.route('umbLoan')
+        thanks=p.locator('.umbThank')
+        assert thanks.is_visible() and thanks.evaluate('e=>e===document.activeElement')
+        assert thanks.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        t.link(filmed[i],'.umbTags ')
         assert shot(p,'#r-'+filmed[i]+' .umbMail',i)==chosen
         assert not p.locator('.umbMail [data-act=umbFlip]').count()
         t.link('umbLoan','.umbMail ')
@@ -85,6 +90,9 @@ def suite(p):
     assert shot(p,'.umbMail',2)==pics[7]
     t.link('umbLoan','.umbMail ')
     t.enter('umbGive');p.reload()
+    t.route('umbLoan')
+    assert '筷子' in p.inner_text('.umbThank')
+    t.link('finTurn-6','.umbTags ')
     assert shot(p,'.umbMail',2)==pics[8]
     assert p.evaluate('S.tasks.umb.gifts.join("")==="012"&&checkState(S)')
     t.url('nav.qc/correction')

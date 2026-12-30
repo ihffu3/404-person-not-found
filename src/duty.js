@@ -74,7 +74,7 @@ const dutySteps={
  paired:['两张照片共用<span class="underline">一个图址</span>。谁在什么时候动过它？','查图栏交接簿','ledger','楼上的发帖时间和图片入栏的时间是两回事。','小港图床的值班员记下了每次入栏的时间。','打开交接簿，对照旧条目和这次来稿，在图下作判断。','ledger'],
  deliverPhoto:['两张图都找到了。哪张是停航当天的？','选一张交给向晚','ledger','对一对照片的年份。','向晚只拿它和旧稿对照。','在交接簿选停航那年的照片，交给向晚。','ledger'],
  find:['剪报写“失踪”，原话怎么说？','看送审图说','topic','印刷纸上还看得出半个楼号。','逆光社在散场时念过一则启事。','打开节目单，顺着票根回到失物版原楼。','show'],
- renew:['其他人说了这么多，楼主呢？','回到 3716','seek','先把围观的人筛掉。','原帖可以只留一个人的发言。','在原楼点「只看楼主」，留意最后一次发言的日期。','seek'],
+ renew:['其他人说了这么多，楼主呢？','回 3716 找楼主的回话','seek','先把围观的人筛掉。','原帖可以只留一个人的发言。','在原楼点「只看楼主」，留意最后一次发言的日期。','seek'],
  spread:['几张剪报写的是同一件事。几家记者<span class="underline">亲自问过</span>？','翻剪报','copies','有一处错字跟着几张剪报走。','光凭错字还不够。找网摘的稿源链接和纸本的引文号。','从港口快讯查上游原文，回剪报桌核对出处。','copies'],
  assess:['十份剪报已经合拢。凭它们，<span class="underline">图注</span>里那句话站得住吗？','核对专题图注','topic','找到同一个源头，不等于知道事情的全貌。','把原楼的用词和当年那篇报道对一对。','在北栈专题判断这些转载本身能证明什么。','topic'],
  caption:['图注里还有<span class="underline">两个字</span>，有出处吗？','处理待刊图注','topic','到过北栈，能不能推出这是最后一面？','现在轮到你处理这张照片的说明了。','回专题改写图注，也可以先缓刊。','topic'],
@@ -325,6 +325,7 @@ function hint(){
  // 换了调查目标或重新点开提示，就从最轻的一层开始。
  S.hint=dlg.open&&dlg.classList.contains('duty-hint')&&S.story.hintTopic===origin?Math.min(3,S.hint+1):1;
  S.story.hintTopic=origin;
+ if(step.key==='spread'&&here().id==='copies')paper.querySelector('.proof-spread')?.classList.add('show-sources');
  modal('台灯下的便条　·　'+S.hint+' / 3','<p>'+step.hints[S.hint-1]+'</p><div class="choices">'+
   (S.hint===3?taskButton({...step,label:'带我到那一层'},'primary'):b('hint','再给一个方向'))+b('close','先自己找')+'</div>','duty-hint');
  persist()

@@ -508,11 +508,15 @@ def combined(t, path):
     assert p.is_visible('#rvPanel [data-w=attic]:focus')
     p.fill('#rvCaseFind', '')
     tap(p, 'attic')
-    art = set()
+    art, labels = set(), set()
     for key in keys:
         verify_image(p, key)
         tap(p, 'atticPlace:Book')
         assert row(p)[0] == key
+        label = p.get_attribute('[data-spot=atticBook]', 'aria-label')
+        assert label.startswith('书架 · ') and len(label) <= 12 and label not in labels, (key, label)
+        assert '作品' not in label
+        labels.add(label)
         art.add(crops(p)[0])
         p.keyboard.press('ArrowRight')
     assert len(art) == len(keys)

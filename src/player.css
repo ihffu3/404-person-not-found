@@ -129,6 +129,12 @@
 .qc-deck .tape-point {flex:1 1 18em}
 .qc-deck .tape-point [data-act=reelEdge]:disabled {visibility:hidden;pointer-events:none}
 .qc-deck .tape-actions {margin-top:.38em}
+.qc-deck .tape-sides:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-block:.5em}
+.qc-deck .tape-sides section{min-width:0;padding:.5em .65em;background:#e1f1df;color:#19413a;border-top:3px solid #367261;line-height:1.5}
+.qc-deck .tape-sides section+section{background:#f8e7cf;color:#613824;border-color:#a25e35}
+#paper .qc-deck .tape-sides p{margin:.24em 0 0}
+.qc-deck .tape-note-fold summary{cursor:pointer;color:#513662;text-decoration:underline;text-underline-offset:.21em}
+@container(max-width:20em){.qc-deck .tape-sides:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 .qc-deck [data-tape=duration] {min-width:4.25em;text-align:center}
 @container(max-width:23em){
  .qc-deck .tape-actions [data-tape=duration] {min-width:0}

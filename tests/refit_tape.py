@@ -141,6 +141,13 @@ def cut_and_visitor(t):
     assert not p.locator('.tape-print').count()
 
 
+def check_cut_choice(p):
+    assert p.inner_text('[data-act=reelSave]')=='确认选段'
+    assert '交班时再定' in p.inner_text('.tape-actions')
+    assert p.is_visible('#cutDelivery') and p.get_attribute('[data-act=reelSave]','aria-describedby')=='cutDelivery'
+    assert p.evaluate('!S.story.envelope&&!S.ending&&!S.clues.cut')
+
+
 def direct_range(t):
     """只推过黑场就输秒数，不能从错因或回执提前读到后半句。"""
     p=t.p
@@ -170,9 +177,10 @@ def direct_range(t):
     t.number('end',56)
     t.enter('reelPeak',1)
     assert '哎。' in heard(t)[2] and not t.active('cut')
-    assert '按此范围封存' in p.inner_text('[data-act=reelSave]')
+    check_cut_choice(p)
     t.enter('reelSave')
     assert p.evaluate("Q.mayRewind(S) && S.mail.includes('slice') && checkState(S)")
+    assert p.evaluate('!S.story.envelope&&!S.ending')
     receipt=p.inner_text('[data-tape=done]')
     assert all(line in receipt for line in ('只交本人','原带留馆','母亲　「毛豆，凳子分两摞。你又看不见路了。」','近处的姑娘　「哎。」')),receipt
 
@@ -189,7 +197,7 @@ def incomplete_edges(t):
     t.enter('reelSave')
     assert '还差终点' in p.inner_text('[data-tape=feedback]')
     t.number('end', 56)
-    assert '按此范围封存' in p.inner_text('[data-act=reelSave]')
+    check_cut_choice(p)
     t.number('start', 57)
     assert '核对选段' in p.inner_text('[data-act=reelSave]')
     t.number('start', 49)
@@ -208,7 +216,7 @@ def skip_middle(t):
     assert not t.active('cut') and not p.is_visible('[data-tape=done]')
     wait_preview(p)
     assert '哎。' in heard(t)[2] and '旁人' not in p.inner_text('.qc-deck')
-    assert '按此范围封存' in p.inner_text('[data-act=reelSave]')
+    check_cut_choice(p)
     assert not t.active('cut') and not p.evaluate("Q.recoveredCues().length")
     t.enter('reelSave')
     assert t.active('cut') and p.evaluate("Q.mayRewind(S)")

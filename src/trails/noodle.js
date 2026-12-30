@@ -491,7 +491,7 @@
   function receipt(s){
     if(!s.done)return row(back(),a('ndlBottom','展开报纸上的红圈'));
     const card=s.cards[0];
-    return '<section class="ndlBox ndlShelf"><div class="ndlBar"><b>南门夜市　·　拼桌留单</b><span>'+Q.postDate(card.day)+'</span></div>'+
+    return '<section class="ndlBox ndlShelf"><div class="ndlBar"><b>南门夜市 · 8月17日拼桌</b><span>留单　'+Q.postDate(card.day)+'</span></div>'+
       '<div class="ndlReceipt">'+gift(card)+'<div><b>带回家　／　'+design(card)+'</b><div>筷子笼　「'+dishTip[card.base[0]]+replies[card.top[0]]+'」</div></div></div>'+
       table(card,false)+
       '<div class="ndlTalk">'+
@@ -505,9 +505,9 @@
     const item=s.cards[0];
     if(id==='ndlColumn')return '<div class="ndlBox ndlNote"><b>向晚补记　·　'+Q.postDate(s.noteDay)+'</b>'+
       '<div>南门那张券写的是三人吃面，送一只新碗。原照右下角那只碗底朝上，打孔纸后来带回店里装零钱。至于来信人想起的那份加面，我们没问出是哪一家的。</div>'+
-      row(a('ndlBottom','修扇子时留下的整版'),a('ndlSnap-4','端碗的人怎么说'),a('ndlShelf','今年拼桌的回条'))+'</div>';
+      row(a('ndlBottom','修扇子时留下的整版'),a('ndlSnap-4','端碗的人怎么说'),a('ndlShelf','那晚拼桌的回条'))+'</div>';
     const notes={
-      'hutmap-4':'向晚　「今年的桌单我收到了。把『就这家』夹在地图边上，隔壁那张没署名的广告还单放。下次来，咱们就照这三个字找。」',
+      'hutmap-4':'向晚　「那晚的桌单我收到了。把『就这家』夹在地图边上，隔壁那张没署名的广告还单放。下次来，咱们就照这三个字找。」',
       'arcNew-2':'三号机　「这回我学乖了，桌单先翻过来看，最底下那行写着，另加面照价。」',
       ndlList:'筷子笼　「你那份'+dish(item,0)+'，我妈多切了半碟黄瓜。小勺还搁在老位置，围裙上给它单缝了一个兜。」',
       ndlBottom:fan+'　「你挑的'+design(item)+'我认得。'+[
@@ -517,7 +517,9 @@
       ][item.flower]+'」'
     };
     if(!notes[id])return '';
-    return '<div class="ndlBox ndlSmall">'+gift(item)+'<div><small>南门夜市　／　'+Q.postDate(item.day)+'</small><div>'+notes[id]+'</div>'+
+    const post=id==='hutmap-4'&&Q.hasEcho(id);
+    return '<div class="ndlBox ndlSmall"'+(post?' data-echo-target':'')+'>'+gift(item)+'<div><small>8月17日拼桌　／　'+Q.postDate(item.day)+' 留单</small>'+
+      (post?Q.replyMark(id):'')+'<div>'+notes[id]+'</div>'+
       a('ndlShelf','翻一翻拼桌单 · '+design(item))+'</div></div>';
   }
   function notice(words){

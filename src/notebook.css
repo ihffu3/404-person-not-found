@@ -203,6 +203,12 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
 }
 #memo .job-where{color:inherit;font:inherit;letter-spacing:0;text-align:left;text-decoration:underline;text-underline-offset:.2em;min-height:1.8em;padding:0}
 #memo .job-where:hover{color:#7a2d17;background:#ffdc77}
+.job-letter{width:100%;min-width:0;box-sizing:border-box;border:1px solid #ae9982;background:#fff9e7;color:#382825;padding:.4em .8em}
+.job-row .job-letter{margin:.3em 0;padding-block:.18em}
+.job-row .job-letter:not([open]){background:transparent;border-color:transparent}
+.job-letter summary{cursor:pointer;line-height:1.65;font-weight:bold;color:#364871}
+.job-letter p{margin:.5em 0;line-height:1.7}
+.job-letter[open]{padding-bottom:.75em}
 #jobList li.job-finished{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 .45em;padding:.2em 0}
 #jobList .job-finished b{width:100%;font-weight:500;color:#734633}
 #memo .job-finished .job-link{font-size:.98em;max-width:100%;min-width:0;line-height:1.42;min-height:1.9em;white-space:normal;overflow-wrap:anywhere}

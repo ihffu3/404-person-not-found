@@ -137,13 +137,15 @@
   const next=c.consent?(canSend()?(S.story.caption?a('release','回发稿桌 ↗','primary'):''):a(c.catalog?'deck':'register',c.catalog?'回电台 ↗':'查原带目录 ↗')):
    received('request')?b('mail','看代转回执','request','jump'):a('relay','给原楼主写信 ↗');
   const question=c.consent?(S.story.caption?'':'她写来的话，只留在信箱里。'):received('request')?'重楼已经把信转出去了。':
-   c.number||positionOK()?'这句话现在能递到原楼主那儿吗？':'隔着那扇窗拍的人，找到了吗？';
+   c.number||positionOK()?'这句话现在能递到原楼主那儿吗？':'这张照片是谁拍的，查到了吗？';
   return `<div class="rvFollow">${question?'<p>向晚　“'+question+'”</p>':''}
     <div class="choices">${task}${next}${!c.consent&&!received('request')&&!c.number?a('claim','翻取片条 ↗'):''}</div></div>`
  }
  function frame(){
   const locked=!!S.clues.proof,known=!folded(),have=!!oldTitle();
+  const dated=Q.titleTimelineDone()&&!locked;
   const heading=`<div class="rvPressHead"><span>2011　付印</span>
+   ${dated?'<b class="rvTimelineSeal" role="status">四版已核</b>':''}
    <span>00:12 向晚缩题　·　00:41 值班编辑添图注</span></div>`;
   const space=locked?1:!have?-1:known?erase():gap();
   const task=locked?`${strip(original,1)}
@@ -159,7 +161,7 @@
     have&&!S.ending&&(!missing||sorting)?Q.titleLink():'';
   return `${heading}
    <div class="rvTypeGrid"><section>${strip(printed,-1,space)}
-   ${have||locked?`<div class="rvPressHead"><span>2008　${locked?'八字原题':known?(carried()?'四版核过的原题':'原件对印'):'八格试排'}</span>${locked?'<b class="rvSeal">校讫 · 2023.08.17</b>':''}</div>${task}`:''}
+   ${have||locked?`<div class="rvPressHead"><span>2008　${locked?'八字原题':known?(carried()?'带来的八字原题':'原件对印'):'八格试排'}</span>${locked?'<b class="rvSeal">校讫 · 2023.08.17</b>':''}</div>${task}`:''}
    </section>${slip(known)}</div>
    <div class="rvTypeFoot">${trail}${edition}</div>
    ${locked?afterPrint():''}`

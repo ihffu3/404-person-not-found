@@ -217,7 +217,11 @@
   persist(false);Q.audio?.snip?.();
   return index<0?'「'+name+'」摆在了第 '+picks.length+' 格。':'已收回「'+name+'」。'
  };
- const frameLabel=k=>S.river.picks.includes(k)?'从陈列架取下':'纪念品放上陈列架';
+ const frameLabel=k=>S.river.picks.includes(k)?'从阁楼陈列架取下':'放上阁楼陈列架';
+ const shelfStamp=(k,stamp)=>{
+  const pos=S.river.picks.indexOf(k);
+  return pos<0?stamp:'阁楼 · 第 '+(pos+1)+' 格'
+ };
  // 相片背面只夹已经送到这张桌上的信。回信入口沿用旧楼的定位和可见性。
  const returnLetter=new WeakMap();
  function lettersKey(m,one=''){
@@ -251,13 +255,13 @@
   const stamp=pic.own?'本机留影':m.key==='stl'?'芦花伯 寄':(m.face?.author||'街坊')+'的旧头像';
   const w=window.QCWorld,home=w&&!w.classic()&&S.river.flags.pc;
   const shelf=home?b('denHang',frameLabel(m.key),m.key,'den-btn','aria-pressed="'+S.river.picks.includes(m.key)+'"'):'';
-  const work=home&&pic.own?w.button('hangOwn:'+m.key,'作品摆到窗前、书架或圆桌','den-btn'):'';
+  const work=home&&pic.own?w.button('hangOwn:'+m.key,'给作品选阁楼位置','den-btn'):'';
   modal('窗台相册　'+(pos+1)+' / '+n,
    `<section class="den-album" data-photo-key="${m.key}" data-source="${pic.own?'work':'stamp'}" aria-label="纪念照">
     <div class="den-strip">${n>1?next(-1,'‹ 上一张'):''}<strong aria-live="polite">${esc(named||m.title)}</strong>${n>1?next(1,'下一张 ›'):''}</div>
-    ${flip?postcard(m):`<figure><div class="den-large"></div><figcaption><span>${esc(caption)}</span><small>${esc(stamp)}</small>${shelf}${work}</figcaption></figure>`}
+    ${flip?postcard(m):`<figure><div class="den-large"></div><figcaption><span>${esc(caption)}</span><small${home?' class="den-position" role="status" data-stamp="'+esc(stamp)+'"':''}>${esc(home?shelfStamp(m.key,stamp):stamp)}</small>${shelf}${work}</figcaption></figure>`}
     <div class="choices off-echo">${(flip?'':lettersKey(m,(line?.name||'街坊')+'的回信'))+a(m.r.play,'回到「'+m.r.verb+'」')}
-      ${b('denLocate','去抽屉找这张',m.key,'primary')}</div>
+      ${b('denLocate','去小屋窗台',m.key,'primary')}</div>
    </section>`,'den-zoom');
   const zone=ins.querySelector('.den-album');
   if(flip){
@@ -561,7 +565,10 @@
   }
   if(k==='denHang'){
    if(dlg.open&&ins.querySelector('[data-photo-key]')?.dataset.photoKey===val){
-    notify(Q.toggleGift(val));
+    const before=S.river.picks.includes(val);
+    const msg=Q.toggleGift(val),status=ins.querySelector('.den-position');
+    if(!msg||!status)return true;
+    status.textContent=before===S.river.picks.includes(val)?'架满，先取一件':shelfStamp(val,status.dataset.stamp);
     const key=ins.querySelector('[data-act=denHang]');
     key.textContent=frameLabel(val);key.setAttribute('aria-pressed',S.river.picks.includes(val))
    }

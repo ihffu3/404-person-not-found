@@ -148,10 +148,10 @@
   return `<span class="proof-place">${words.slice(0,3).join('')}</span><span class="proof-coat">${words.slice(3,6).join('')}</span><span class="proof-end">${words.slice(6).join('')}</span>`
  }
  function cutting(id){
-  const source=id==='source';
+  const source=id==='source',folded=!hasRead(id)&&Q.compactReading()&&atDesk();
   return `<section class="proof-scrap${hasRead(id)?'':' proof-missing'}">
    <header>${a(id,source?'栖川晚报 / B4 ↗':'港口快讯 ↗')}<time>${R[id].at.slice(-5)}</time></header>
-   <div>${captionLine(source,word=>word==='北浅'?b('typo',word,id,'scrap-word'):paperToken(word))}</div>
+   <div>${folded?b('typo','北浅',id,'scrap-word')+'候船室外，<br>身穿黄雨衣的姑娘……':captionLine(source,word=>word==='北浅'?b('typo',word,id,'scrap-word'):paperToken(word))}</div>
    <footer>${source?'引文':'稿源'}　${b('ringSource',sourceId,id,'scrap-number')}</footer></section>`
  }
  Q.clippingDesk=()=>{
@@ -165,12 +165,12 @@
   const next=['source','reprint'].filter(id=>!hasRead(id));
   const status=ready?saved?.cards?.length===2?'已夹两张。':compact?'':'可比对两份原文':
    next.length===2?compact?'':'点报头查原页':compact?'还差一份原页。':'另一张报头还没翻过';
-  const label=next[0]==='source'?'查 06:30 晚报 B4 原刊 ↗':'查 08:25 港口快讯 ↗';
+  const label=next[0]==='source'?'查 06:30 晚报 B4 原刊':'查 08:25 港口快讯';
   const labelPair=saved?.open&&saved.slid?'接着分剪报':saved&&!saved.open&&!saved.mark?'接着选纸':'并排看图注';
   const open=ready?b('fold',labelPair,'','primary'):
-    !next.length||!atDesk()?'':compact?b('readCutting',label,next[0],'primary'):a(next[0],label,'primary');
+    !next.length||!atDesk()?'':compact?b('readCutting',label,next[0],'primary'):a(next[0],label+' ↗','primary');
   return `<section class="proof-desk">${deskDate}
-    <div class="paperStack proof-spread${saved?.mark?' match-'+esc(saved.mark):''}">
+    <div class="paperStack proof-spread${S.hint&&S.story.hintTopic?.startsWith('spread-')?' show-sources':''}${saved?.mark?' match-'+esc(saved.mark):''}">
      ${cutting('source')}${cutting('reprint')}
      <section class="proof-scrap short"><header>${a('copies-1','浮桥午讯 ↓')}<time>13:02 抄</time></header>
      <div>只剩两行。<br>页脚「摘自港口快讯」</div>
@@ -649,7 +649,16 @@
   if(s.line[0]!==k)return wrong(k,'原件有八个字，报社还没有碰过它。');
   if(!s.line.every((id,i)=>id===expected[i]))return wrong(k,'同一天，先出的七格报题，还是加了“失踪”的网摘？');
   s.chronology=true;shut();
-  go('proof')
+  go('proof');
+  // 先核印后补题签的人不用再看一遍排字桌，直接把核好的四版摊开。
+  if(S.clues.proof&&here().id==='proof'){
+   const trail=paper.querySelector('.rvProofTrail');
+   if(trail){
+    trail.open=true;
+    const title=trail.querySelector('summary');
+    title.focus({preventScroll:true});title.scrollIntoView({block:'start',inline:'nearest'})
+   }
+  }
  }
  function linked(pins){
   if(!pins?.length||pins.length>2)return;
@@ -811,6 +820,22 @@
   choice?.parentElement.scrollIntoView({block:'nearest'})
  }
  const atDesk=()=>!S.guest&&!S.ending&&!Q.practicing?.();
+ // 剪报桌在本页翻原件。只记玩家打开的这一份，报头仍能去原站看上下文。
+ function openCutting(id){
+  if(!atDesk()||here().id!=='copies'||S.clues.fold||!['source','reprint'].includes(id)||!pageAllowed(P[id]))return;
+  const source=id==='source',r=R[id],other=source?'reprint':'source';
+  const next=hasRead(other)?b('fold','对齐两行图注','','primary'):
+   b('readCutting',source?'翻到 08:25 快讯':'翻到 06:30 晚报 B4',other,'primary');
+  modal((source?'栖川晚报　B4':'港口快讯')+'　/　'+r.at,
+   `<article class="press-original">
+    <h3>${esc(P[id].title)}</h3>
+    <p>${esc(r.text)}</p>
+    ${source?'<p class="press-line">'+esc(r.detail.split('\n')[1])+'</p>':''}
+    <footer>${source?'文字整理　'+esc(r.author)+'　·　图注　值班编辑':'稿源　栖川晚报网'}<br>${a(id,(source?'引文 ':'原文链接 ')+r.citation+' ↗')}</footer>
+   </article><div class="choices">${next}${b('close','先放回桌上','','jump')}</div>`);
+  rememberPageRead(id);
+  refresh();focusChoice(ins.querySelector('.primary'))
+ }
  const priorPage=()=>tab().stack[tab().at-1]?.id;
  Q.modules.push({
   block(r){
@@ -834,7 +859,7 @@
    return true
   }
   if(action==='readCutting'){
-   if(atDesk()&&here().id==='copies'&&!S.clues.fold&&['source','reprint'].includes(value))go(value);
+   openCutting(value);
    return true
   }
   if(action==='readCorrection'){

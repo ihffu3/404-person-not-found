@@ -81,9 +81,11 @@ def relay(p):
     assert '只寄给我' in p.inner_text('#inside')
     assert '菜场' in p.inner_text('#inside .rvReturn')
     assert not p.locator('#inside .rvReturn details').count()
-    assert '退了回来' not in p.inner_text('#inside')
+    reasons=('没了署名和原话','只好退回去','今晚你对上了会员号','我这里没记载')
+    assert not any(text in p.inner_text('#inside') for text in reasons)
     t.key('#inside .mail-archive summary','Enter')
-    assert '退了回来' in p.inner_text('#inside')
+    note=p.inner_text('#inside .mail-archive')
+    assert all(text in note for text in reasons),note
     t.cmd('close');t.link('register','.parcel-sent ')
     t.route('register')
 

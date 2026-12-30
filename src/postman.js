@@ -32,6 +32,10 @@
  Q.replyTime=value=>Q.goodReplyTime(value)?
   `<time datetime="${value.replace(' ','T')}"><span>${value.slice(0,10)}</span> <span>${value.slice(11)}</span></time>`:
   '<span>收件时间未留存</span>';
+ const received=to=>{
+  const stamp=Q.echoReceived(to);
+  return (stamp?'收件　':'')+Q.replyTime(stamp)
+ };
  const dateLabel=day=>{
   const [year,month,date]=day.split('-');
   return year+' 年 '+Number(month)+' 月 '+Number(date)+' 日'
@@ -108,7 +112,7 @@
   if(!talk||s.stage===1)return '';
   const [answer,ask,next,to,title]=talk;
   const dated=(name,day)=>day===s.day?name:name+' · '+dateLabel(day);
-  const wave=id==='huthalf'&&S.story.parcel?.question==='wave'&&Q.thanksDelivered()?
+  const wave=id==='huthalf'&&['wave','greet'].includes(S.story.parcel?.question)&&Q.thanksDelivered()?
    '她点了两下头。第二下，怀里的凳子也跟着点了一下。':'';
   const extra=at=>s.slip?.at===at?message('值班校对员',dated('补一张纸条',s.slip.day),'当年后窗那几秒，有人托我说声谢谢。','postMe')+
     (s.slip.reply?message(who,dated('回条',s.slip.reply),passed+wave):''):'';
@@ -159,8 +163,8 @@
  }
  // 只为已出现的变化留路标。每个目的地保留一项，不把装扮切换当作又一封来信。
  const echoes=new Map();
- Q.echoPlace=(name,test,to,title,stamp)=>{
-  if(!echoes.has(to))echoes.set(to,{name,test,to,title,stamp})
+ Q.echoPlace=(name,test,to,title,stamp,message)=>{
+  if(!echoes.has(to))echoes.set(to,{name,test,to,title,stamp,message})
  };
  for(const [name,test,to,title] of [
   ['白菜帮',t=>t.crab,'relayPic','你的那一笔跟着小蟹上了桌面'],
@@ -191,7 +195,9 @@
  // 回帖的署名可能与原楼不同。只把当前桌面已收到的信交给街坊图和窗台。
  Q.echoInfo=to=>{
   const item=echoes.get(to);
-  return !S.guest&&item&&activeEcho(item)?item:null
+  if(S.guest||!item||!activeEcho(item))return null;
+  // 有些回条要认玩家贴出的那一张。只在收件人打开后按已交作品取词。
+  return typeof item.message==='function'?{...item,message:item.message(S.tasks)}:item
  };
  Q.hasEcho=to=>!!Q.echoInfo(to);
  const observed=new WeakSet();
@@ -201,7 +207,7 @@
   const stamp=item.stamp?item.stamp(S.tasks):S.tasks.echoStamp?.[to];
   return Q.goodReplyTime(stamp)?stamp:''
  };
- Q.replyMark=to=>Q.hasEcho(to)?`<small class="post-received">本次来信 · ${Q.replyTime(Q.echoReceived(to))}</small>`:'';
+ Q.replyMark=to=>Q.hasEcho(to)?`<small class="post-received">本次来信 · ${received(to)}</small>`:'';
  function pulse(update=false){
   const past=S.tasks.echo||{},items=[...echoes.values()],active=items.filter(activeEcho);
   if(update&&active.length){
@@ -409,7 +415,7 @@
    ${items.map(({to,name,title})=>`<button type="button" class="postRow post-reply" data-go="${esc(to)}">
     <strong class="post-story">${esc(story)}</strong>${icon(iconsBySite[R[to].site])}
     <span><b>${esc(name)}<small>${esc(Q.sites[R[to].site])}</small></b><span>${esc(title)}</span></span>
-    <small class="post-received">${Q.replyTime(Q.echoReceived(to))}</small></button>`).join('')}
+    <small class="post-received">${received(to)}</small></button>`).join('')}
   </div>`).join('');
   return `${sorter(rows.length,false)}<div class="postRows">${deck}</div>${pager}`
  }
@@ -488,7 +494,7 @@
    if(card){card.dataset.echoFor=id;continue}
    const original=record.querySelector(':scope > details[data-expand]')||record.querySelector(':scope > .quote-text');
    if(!original)continue;
-   original.insertAdjacentHTML('afterend',`<aside class="post-received" data-echo-target data-echo-for="${esc(id)}"><b>本次来信 · ${esc(item.name)}</b> ${Q.replyTime(Q.echoReceived(id))}</aside>`)
+   original.insertAdjacentHTML('afterend',`<aside class="post-received" data-echo-target data-echo-for="${esc(id)}"><b>本次来信 · ${esc(item.name)}</b> ${received(id)}</aside>`)
   }
  }
  function hydrate(el){

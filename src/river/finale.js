@@ -4,9 +4,9 @@
  const W=QCWorld,{button:key,main,slip,row}=W;
  const choices={
   c:['匿名更正','那个『拍』字，是我们排丢的。','夹了十二年的剪报，终于有字可改。有人会顺着版号再去找她。'],
-  x:['撤下专题','刚才贴电话号码的那楼删了。','明早这栏提醒人防午后的急雨。围观的人没法从新报查回旧楼。旧剪报仍写着“失踪”。'],
+  x:['撤下专题','刚才贴电话号码的那楼删了。','明早这栏提醒过江的人躲急雨。围观的人从新报查不回旧楼，旧剪报仍写着“失踪”。'],
   s:['定向寄出','只寄给我。我想随身带着。','她今晚就能把这七秒带走，什么时候听由她定。寄出不能收回。'],
-  h:['凭号自取','等我敢听了，就带着票回北栈。','取件号在她票背。她能把第一次播放留给北栈。若她不来，录音就一直留在馆里。']
+  h:['凭号自取','等我敢听了，就带着票回北栈。','号码在她票背。哪天坐回长椅听，由她挑。她不来，谁也领不走。']
  };
  function choice(group,k){
   const [name,excerpt]=choices[k];
@@ -217,9 +217,9 @@
  // 每一镜都带着自己的日期。放映后的电脑仍停在来信被收到的那一刻。
  const endings={
   cs:{path:'kiosk',door:'8 月 18 日清晨 · 去报亭',length:14,
-   shots:[2.1,7.1,12.9],times:[4.4,9],
-   marks:[['2023 / 08 / 17　22:21','失物版 · 3716'],['2023 / 08 / 18　清晨','西门报亭'],['2023 / 08 / 18　清晨','报亭玻璃前']],
-   words:['每年八月都是那句「还找」。今晚，楼里换了句话。','天刚亮，三块五就把勘误钉到了玻璃上。','「爸，看这个『拍』。她找的是拍照的人。」']},
+   shots:[2.1,7.75,12.9],times:[4.4,9],
+   marks:[['2023 / 08 / 17　22:21','失物版 · 3716'],['2023 / 08 / 18　清晨','西门报亭 · 她家窗边'],['2023 / 08 / 18　清晨','报亭玻璃前']],
+   words:['每年八月都是那句「还找」。今晚，楼里换了句话。','三块五钉上勘误。她把那七秒放进了菜篮。','「爸，看这个『拍』。她找的是拍照的人。」']},
   xs:{path:'quietPier',door:'8 月 18 日薄暮 · 回长椅',length:15,
    shots:[2.1,7.1,14.5],times:[4.5,11.6],
    marks:[['2023 / 08 / 17　22:26','值班信箱'],['2023 / 08 / 18　薄暮','北栈长椅'],['2023 / 08 / 18　薄暮','北栈江边']],
@@ -227,15 +227,15 @@
   ch:{path:'archive',door:'2024 年 8 月 16 日 · 回看上午换联',length:15,
    shots:[2.6,7.5,14.4],times:[4.3,9.8],
    marks:[['2023 / 08 / 18　清晨','西门报亭'],['2024 / 08 / 16　20:16','失物版 · 3716'],['2024 / 08 / 16　回看上午','北栈资料室']],
-   words:['三块五把下面压着的那份旧报，也改了一个字。','又是八月十六。楼里只多了这一行。','小汪把旧号誊到新联上。取件日那一格，他空着没填。']},
+   words:['三块五把下面压着的那份旧报，也改了一个字。','又是八月十六。楼里只多了这一行。','小汪把旧号誊到新联上。取件日那一格，留给她自己写。']},
   xh:{path:'quietPier',door:'8 月 18 日薄暮 · 去看江面',length:15,
    shots:[2,8,14],times:[4.6,9.4],
    marks:[['2023 / 08 / 18　07:42','茶馆 · 桃核的截图'],['2023 / 08 / 18　早上','北栈资料室'],['2023 / 08 / 18　薄暮','北栈江边']],
-   words:['今天早上，桃核贴了一张 404。茶馆里又猜了起来。','有人来打听。小汪合上了登记簿。','风从江面吹过来，空椅上的水痕干了一半。']}
+   words:['今天早上，桃核贴了一张 404。茶馆里又猜了起来。','有人来打听。小汪合上登记簿。「等她自己来。」','风从江面吹过来，空椅上的水痕干了一半。']}
  };
  // 画面中才能读到的字，也写进听读说明和纯网页的回访卡。
  const printLine=(k,i)=>({
-  cs:['找着了。谢谢大家。'],
+  cs:['找着了。谢谢大家。','豆荚旁的随身听停在 00:00 / 00:07。'],
   xs:['我一直记得我没理她。原来我应了。'],
   ch:['','还找。'],
   xh:['截图右上角是 07:36，牌面上露出一张红桃七。']
@@ -393,14 +393,137 @@
   }
  }
  // 已见片尾的副本只从该支剧本与播放头绘制，拒用当前场景的任务物件和来信。
+ // 玻璃里的勘误跟窗边的菜篮在同一个早晨。信已经交到她手上，不替她按下播放。
+ let basketFront;
+ function kitchen(c,t){
+  const {r,p,oval,line,path,poly,grad,panel,label,rand}=W.ink(c,818);
+  const ink='#392540',wood='#9d5144',honey='#eea356',cream='#fff1b8',gold='#ffd37b';
+  const green='#38593d',leaf='#96bd43',sun='#e9f589';
+  r(0,0,272,270,grad(0,270,'#97cfd3','#fbe294','#fca064'));
+  // 纱窗外，楼顶的水箱和早船的白线。
+  oval(207,37,20,20,'#fffbb9');
+  for(let i=0;i<18;i++){
+   const x=17*i,y=58+rand(19);
+   r(x,y,18,38,'#c58872');r(x+1,y,17,24,'#dfa06d');r(x+9,y-4,6,4,'#bc7b6f');
+   for(let j=0;j<3;j++)r(x+3+j*5,y+5,3,4,'#795e68')
+  }
+  r(0,83,272,36,'#659999');
+  for(let i=0;i<95;i++)r(rand(272),84+rand(30),3+rand(8),1,i%4?'#bfe0bf':'#ffe795');
+  r(0,25,272,6,'#7b534f');r(0,25,272,2,cream);
+  for(const x of [14,174,253]){
+   r(x,0,11,101,wood);r(x+1,0,7,101,honey);r(x+6,0,2,101,cream)
+  }
+  r(0,96,272,28,wood);r(0,96,272,3,cream);r(0,100,272,5,honey);
+  r(0,112,272,158,grad(112,158,'#ae6352','#ce784e','#ef9553'));
+  for(let i=0;i<190;i++)r(rand(272),115+rand(155),3+rand(20),1,i%3?'#723f4535':'#ffcc756c');
+  for(let y=133;y<270;y+=35){r(0,y,272,1,wood);r(0,y+1,272,1,honey)}
+  poly('#ffe78060',189,112,247,112,136,270,52,270);
+  for(let i=0;i<7;i++)p((rand(272)+Math.floor(t*6))%272,rand(93),'#fff9d2');
+  // 菜篮背面的藤圈和把手。远边的枝豆先露出一截。
+  oval(129,233,130,15,'#7136488a');
+  oval(136,163,113,49,ink);oval(136,162,111,48,gold);
+  oval(136,163,106,44,wood);oval(136,164,103,40,'#623341');
+  const arc=(x,y,w,color)=>{
+   for(let i=0;i<=150;i++){
+    const a=Math.PI*i/150;
+    r(x+102*Math.cos(a),y-116*Math.sin(a),w,w,color)
+   }
+  };
+  arc(129,150,13,ink);arc(130,151,10,wood);arc(131,151,7,honey);arc(131,151,2,cream);
+  for(let x=110;x<163;x+=3){
+   const y=34+Math.floor((x-136)**2/175);
+   r(x,y,3,14,ink);r(x,y+1,2,11,'#b45743');r(x,y+2,2,3,'#ffab61')
+  }
+  function pod(x,y,dx,dy){
+   const X=i=>x+dx*i,Y=i=>y+dy*i;
+   line(x,y,X(3),Y(3),green,9);
+   line(X(3)+4,Y(3)+4,X(3.45)+4,Y(3.45)+4,green,2);
+   for(let i=0;i<4;i++)oval(X(i)+4,Y(i)+4,8,8,green);
+   for(let i=0;i<4;i++){
+    oval(X(i)+4,Y(i)+3,7,6,leaf);
+    oval(X(i)+5,Y(i)+1,4,3,'#cbe56c');r(X(i)+4,Y(i)-1,4,1,sun)
+   }
+  }
+  pod(60,142,-11,-9);pod(195,132,8,-12);pod(217,151,9,-10);
+  // 信跟录音机一起落在豆荚之间。手只捏住信角。
+  const u=Math.max(0,Math.min(1,(t-5.54)/1.26)),ease=u*u*(3-2*u);
+  const rise=Math.max(0,Math.min(1,(t-6.73)/.68));
+  const x=55+Math.round((1-ease)*12),y=78-Math.round((1-ease)*80);
+  c.save();c.translate(x,y);
+  r(5,6,151,102,'#28162e7a');
+  panel(0,0,153,105,'#efbf73',cream,wood);
+  poly('#ffe4a3',2,2,150,2,76,48);
+  path('#b67552',2,2,76,48,150,2);
+  r(5,6,63,19,'#a3353a');r(6,7,61,17,'#fff3bc');label('本人收',36,15,13,'#a3353a');
+  // 随身录音机，计时停在带头。
+  panel(17,29,125,89,'#34344b','#efb56f',ink);
+  panel(21,33,117,50,'#50647a','#9aa8a7','#293144');
+  r(26,38,106,17,'#213239');label('00:00 / 00:07',79,47,12,'#d6f698');
+  r(26,59,106,20,ink);r(29,61,99,15,'#cd7948');
+  for(const a of [46,109]){
+   oval(a,69,7,7,ink);oval(a,69,4,4,'#f2d5a5');oval(a,69,2,2,ink)
+  }
+  r(61,65,33,7,'#502e40');r(64,66,23,5,'#fcd788');
+  for(let i=0;i<4;i++)panel(24+i*28,86,26,14,'#8c8ea1','#dad1bb',ink);
+  poly(ink,32,88,32,98,42,93);r(62,90,6,6,ink);r(90,90,2,6,ink);r(94,90,2,6,ink);
+  oval(120,93,3,3,'#b84640');
+  if(rise<1){
+   c.translate(Math.round(47*rise),-Math.round(117*rise*rise));
+   poly('#863f41',121,-13,125,-21,158,-41,168,-70,210,-70,208,-12,173,10,162,18,154,25,149,21,144,16,139,9,121,13,115,11,111,6,112,0);
+   poly('#f3a368',113,2,123,-10,144,-19,164,-41,201,-28,193,-9,164,10,158,22,154,20,146,1,133,9,117,12,113,8);
+   poly('#ffca82',113,2,128,-14,146,-24,161,-44,175,-30,144,-6,135,3,117,8,113,6);
+   oval(122,4,6,4,'#ffe1a5');
+   poly(ink,153,-49,166,-100,226,-100,217,-54,200,-13);
+   poly('#337576',155,-50,168,-100,224,-100,215,-55,200,-16);
+   line(155,-50,198,-18,'#7bcdb4',3)
+  }
+  c.restore();
+  pod(19,146,10,8);pod(76,176,-9,-11);pod(230,144,-10,10);
+  pod(178,180,14,-3);pod(49,172,13,0);
+  // 交错的竹篾在篮沿下收窄。
+  if(!basketFront){
+   basketFront=document.createElement('canvas');
+   basketFront.width=229;basketFront.height=83;
+   const strip=W.ink(basketFront.getContext('2d')).p;
+   const bow=(x,w)=>Math.round(17*(1-((x-136)/w)**2));
+   for(let j=0;j<64;j++){
+    const w=113-Math.floor(j/3);
+    for(let a=-w;a<=w;a++){
+     const x=136+a,y=164+j+bow(x,w);
+     const xx=Math.round(a*113/w)+120,b=Math.floor(j/7),stripe=(Math.floor(xx/11)+b)%2;
+     strip(x-22,y-163,Math.abs(a)===w||j>61?ink:j<8?(j===0?ink:j<3?cream:j>6?wood:xx%9<2?wood:honey):
+       j%7===0||xx%11===0?'#813a38':j%7===1?stripe?gold:honey:stripe?'#d57b3f':j%7>5?'#973e36':'#ae5736')
+    }
+   }
+  }
+  c.drawImage(basketFront,22,163);
+  for(const x of [35,228]){
+   panel(x,160,10,21,wood,honey,ink);
+   for(let n=0;n<5;n++)r(x-1,163+n*3,12,2,n%2?gold:'#e08152')
+  }
+  pod(12,242,12,1);oval(97,257,6,4,green);oval(98,256,5,3,leaf);p(100,255,cream)
+ }
+ function morningPair(c,e,t){
+  const u=Math.min(1,Math.max(0,(t-4.88)/.76)),q=u*u*(3-2*u);
+  c.save();c.translate(-Math.round(153*q),0);
+  stillPlace(c,'kiosk',{...e,ending:'cs',year:2023,phase:'morning',t:Math.max(0,t-2)});
+  c.restore();
+  if(!q)return;
+  c.save();c.translate(480-Math.round(272*q),0);
+  kitchen(c,t);
+  c.fillStyle='#372442';c.fillRect(-4,0,6,270);
+  c.fillStyle='#ffe789';c.fillRect(-2,0,2,270);
+  c.restore()
+ }
  function project(c,opts,i){
   const {ending:k,t}=opts;
   const e={...opts,layer:'back',finale:true,people:true,noActor:true,level:6,flags:{},done:{},tasks:{}};
   c.save();c.imageSmoothingEnabled=false;
   if((i===0&&k!=='ch')||(i===1&&k==='ch'))workstation(c,k,t);
   else if(k==='cs'&&i===2)W.filmGlass(c,Math.min(1,Math.max(0,(t-9.12)/1.63)));
-  else if(k==='cs'||(k==='ch'&&!i)){
-   stillPlace(c,'kiosk',{...e,ending:'cs',year:2023,phase:'morning',t:k==='ch'?7.8+t:Math.max(0,t-2)})
+  else if(k==='cs')morningPair(c,e,t);
+  else if(k==='ch'&&!i){
+   stillPlace(c,'kiosk',{...e,ending:'cs',year:2023,phase:'morning',t:7.8+t})
   }else if(k==='ch')stillPlace(c,'archive',e);
   else if(k==='xh'&&i===1)closeRegister(c,e,t);
   else{

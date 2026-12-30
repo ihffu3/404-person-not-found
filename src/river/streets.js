@@ -225,6 +225,10 @@
   if(!dest||!owns(W.maps,dest))return '';
   const action=dest===house?'visit:'+key:'walk:'+dest;
   const rail=cls==='qb-visit';
+  if(key==='rod'&&dest==='rails'){
+   const visit=source||f().been_rails?'回桥边':'去桥边';
+   return b(action,visit+(rail?'':'找小鱼干爸'),cls)
+  }
   const label=source?W.travelLabel(dest,'回'+(rail?W.placeName(dest):returnName(v,dest)),true):
     (f()['been_'+dest]?'回到':'走进')+(rail?W.placeName(dest):streets[dest].title);
   return b(action,label,cls)
@@ -256,7 +260,7 @@
   ticket:['红船票','2023 年的长椅。我把它放在了'],
   paper:['缺角拓样','门头蹭掉了一角，轮廓能和凳底的摊位图对上。'],
   lens:['后窗取景框','从候船室后窗望出去，下沿压着短挡雨板，右边露出两颗铜螺丝。'],
-  broth:['蓝边碗','碗底刻着一枝薄荷。酸梅姐托我把它捎回南门蓝棚，交给送凉茶的桂姨。']
+  broth:['蓝边碗','碗底刻着一枝薄荷。芦花伯捎了酸梅姐的话，吃完还给南门蓝棚的桂姨。']
  };
  W.pack=items;
  W.pickup=(key,equip=false)=>{
@@ -289,9 +293,10 @@
  };
  W.handlers.pins=()=>{
   const facts=dutyFacts(),lead=typeof taskNote==='function'?taskNote(stage()):null;
+  const letter=lead?.key==='relay'&&(lead.target==='relay'||lead.target==='@locate'&&lead.place==='relay')&&!S.guest&&!S.ending&&!Q.practicing?.()&&pageAllowed(P.relay);
   W.pop('随手记',slip(lead?.note?lead.note.replace(/<[^>]+>/g,''):home?areas[home.area]+' · '+home.title:'北栈停航十五周年')+
    '<div class="rvPoints">'+facts.slice(-3).map(([k,v])=>b('page:'+k,v)).join('')+'</div>'+
-   row(main('resume','回到现场'),b('book','回电脑翻全本')))
+   row(letter?main('page:relay',lead.label):'',(letter?b:main)('resume','回到现场'),b('book','回电脑翻全本')))
  };
  W.bagBtn=()=>{
   const k=f().carry,item=k&&inBag(k)&&heldItem(k)?.[0];

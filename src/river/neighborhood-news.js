@@ -99,12 +99,16 @@
  const available=n=>earned(n)&&(!n.local||seen(n));
  const onSite=n=>earned(n)&&!W.classic()&&W.live()&&S.river.scene===n.where&&W.earned(n.key)&&!dlg.open;
 
+ function sealTime(d){
+  // 场地回到 2023 年。只标出实际盖章那一刻，不拿旧楼或今天的时钟代填。
+  return '<br><small>报亭夹页 · '+(Q.goodReplyTime(d.stampedAt)?d.stampedAt+' 补盖':d.day&&d.day===Q.recordedDay(d.day)?Q.postDate(d.day)+' 补盖':'补盖时间未留存')+'</small>'
+ }
  function show(n){
   if(!onSite(n)||!seen(n))return;
   const side=+turned(n,W.flags()),line=n.look[side];
   W.pop(n.title,`<div class="nn-object" data-news="${n.key}">
     <canvas width="50" height="38" aria-hidden="true"></canvas>
-    <p role="status">${esc(typeof line==='function'?line(S.tasks[n.key]):line)}</p>
+    <p role="status">${esc(typeof line==='function'?line(S.tasks[n.key]):line)}${n.key==='cnr'?sealTime(S.tasks.cnr):''}</p>
     <div>${W.button('newsTurn:'+n.key,n.turn[side],side?'':'rvAccept')}${W.button('newsRead:'+n.key,'读'+(n.short||n.who)+'的近况 ↗',side?'rvAccept':'')}</div>
    </div>`,'nn-detail');
   picture(W.panel.querySelector('.nn-object canvas'),n)

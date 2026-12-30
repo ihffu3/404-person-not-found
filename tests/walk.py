@@ -807,7 +807,9 @@ def umbrella(t):
     c('umbTrip',2);c('umbLook',2);c('umbLook',6);t.enter('umbShoot');assert e("S.tasks.umb.shots.length===3")
     l('umbLoan','.umbFilm ');r('umbLoan')
     for i,(key,post) in enumerate([('ndlColumn','ndlColumn-5'),('sewshop','sewshop-2'),('finTurn','finTurn-6')]):
-     c('umbColor',i);c('umbWho',i);t.enter('umbGive');r(key);assert '今日借伞' in p.inner_text('#r-'+post)
+     c('umbColor',i);c('umbWho',i);t.enter('umbGive');r('umbLoan')
+     assert p.locator('.umbThank').is_visible()
+     l(post,'.umbTags ');r(key);assert '今日借伞' in p.inner_text('#r-'+post)
      l('umbLoan','.umbMail ');r('umbLoan')
     p.reload();assert e("S.tasks.umb.gifts.join('')==='012'")
     l('finTurn-6','.umbTags ');l('umbWalk','#r-finTurn-6 ');r('umbWalk')

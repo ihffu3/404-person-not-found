@@ -26,7 +26,8 @@
   S.river.flags.sawThanks=true;persist(false)
  },true);
  // 附言先夹在当年的回信里。次年能核对原话，不能据此断定她为何又续挂。
- Q.attachedThanks=(again=false)=>{
+ Q.canReviewThanks=()=>!S.guest&&!practice&&S.ending==='ch'&&received('return')&&S.read.includes('return');
+ Q.attachedThanks=(again=false,fromPost=false)=>{
   if(S.guest||practice||!received('return')||!S.read.includes('return')||again&&S.ending!=='ch')return '';
   const passed=Q.thanksDelivered();
   const corner=again?'<i class="ed-hand">“我还想当面……”</i>翻去年那张附言':'随信便条 · 请重楼留着';
@@ -36,7 +37,7 @@
     <blockquote>要是拍长椅的姑娘也来取东西，能帮我留个口信吗？我还想当面跟她说声谢谢。</blockquote>
     <small>二两冰　·　2023.08.17</small>
     ${passed?'<p>'+(again?'重楼　你替她捎过了。她还想自己当面说。':reply)+'</p>':S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}
-    ${again?a('seek','去看她次年的那一楼 ↗'):''}
+    ${again&&!fromPost?a('seek','去看她次年的那一楼 ↗'):''}
     ${Q.canPassNote()?passed?a('huthalf','看小半卷的回话 ↗'):S.ink.huthalf?
       a('huthalf','翻给小半卷的留言 ↗'):b('edThanks','替她写给小半卷 ↗','','jump'):''}
    </details>`
@@ -108,6 +109,12 @@
  Q.modules.push({
   letter(id){return id==='return'?Q.attachedThanks():''},
   action(key,val,button){
+   if(key==='edPastThanks'){
+    if(!Q.canReviewThanks()||here().id!=='seek'||!paper.contains(button)||!button.closest('#r-seek-end'))return true;
+    modal('私人校对席　·　2023 年随信便条',Q.attachedThanks(true,true));
+    ins.querySelector('.ed-last-year').open=true;
+    return true
+   }
    if(key==='edThanks'){
     const note=button?.closest('.ed-claim-fold[open]');
     if(!note||!(dlg.open?ins:paper).contains(note)||!Q.canPassNote()||S.ink.huthalf)return true;
