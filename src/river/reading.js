@@ -512,10 +512,13 @@
       .filter(n=>n>=24 && n+title.length>=41 && n<=54 && line.length-n>=15 && !/[？?]/.test(line.slice(n)));
     if (!stops.length) return;
     const cut=stops.reduce((a,b)=>Math.abs(38-a)<Math.abs(38-b)?a:b);
-    const tail=node('span','qr-later',line.slice(cut));
+    const rest=line.slice(cut);
+    const details=lead.querySelector(':scope > details[data-expand]');
+    // 单独为最后一句开个按钮，比读完这一句还费事。
+    if(!details&&(rest.length<30||!/[。！？][」』”）]?\s*[^」』”）\s]/u.test(rest)))return;
+    const tail=node('span','qr-later',rest);
     p.textContent=line.slice(0,cut);
     p.append(tail);
-    const details=lead.querySelector(':scope > details[data-expand]');
     if (details) {
       p.classList.add('qr-continued');
       const summary=details.querySelector('summary');

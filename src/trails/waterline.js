@@ -107,7 +107,8 @@
 
  const time=Q.publicClip,steps=[[0,14,28,40,52,64,78,87,100],[0,17,50,58,70,88,100]],faces=['方孔面','月牙面'];
  const papers=['蓝薄荷 · 尖','橘子糖 · 圆'],boatNames=['蓝薄荷','橘子糖','两种都要'];
- const waterWords=['玻璃轻轻碰了一下。','晚潮抄读，先念桥名。','水尺和红线正好在一处。','播报员　「今晚水位，二点……」','这里轻了一声，只看见一个小圈。','播报员　「……四米。」','播报员　「比上一次，涨三厘米。」','合上水位簿，纸上洇了一小点。','末次读数到此结束。'];
+ const rise='涨了 3 厘米';
+ const waterWords=['玻璃轻轻碰了一下。','晚潮抄读，先念桥名。','水尺和红线正好在一处。','播报员　「今晚水位，二点……」','这里轻了一声，只看见一个小圈。','播报员　「……四米。」','播报员　「比上一次，'+rise+'。」','合上水位簿，纸上洇了一小点。','末次读数到此结束。'];
  const messages={
   need:'按「下一处」翻到第二声船钟或报完涨幅。也可以直接展开场记。',
   mix:'这一面只听见钟。蓝薄荷那头得有从桥底下往上看的数。',
@@ -115,7 +116,7 @@
   wet:'尖角朝外，手一摸就找得着。再校对水位簿的小数。',
   ring:'胶片那一面贴好了。橘色圆角，指肚一滚就认得。',
   high:'这样一来就得涨三十九厘米了。上一班写的是 2.01 米。',
-  low:'那是上一班的数。这回水又长了三厘米。',
+  low:'那是上一班的数。这回'+rise+'。',
   ok:'小数点后那个零帮你圈上了。薄荷糖纸还在吗？',
   labels:'纸签还没贴齐。对两面各看一眼，再把糖纸按上去。',
   digit:'还有个零拿不准。对着方孔面底下的水位簿再看一眼。',
@@ -230,7 +231,7 @@
   const i=d.face,t=d.pos[i],stuck=(d.label&(1<<i))!==0;
   const cues=steps[i].map(at=>`<li><time>${(at/10).toFixed(1)} 秒</time><span>${esc(lineAt(i,at))}</span></li>`).join('');
   const tryTabs=`<div class="spnGroup"><b>给${faces[i]}贴纸签</b><div class="spnRow">${stuck?'✓ 已按住 '+papers[i]:papers.map((s,n)=>vkey('Tag',s,n)).join('')+a('spnTag','交班时怎么说的')}</div></div>`;
-  const digits=`<div class="spnGroup"><b>方孔面　·　晚潮末次读数</b><p>上次 2.01 米。${(d.heard&1)?'这次涨了三厘米。':'请翻到水位簿的末一行。'}</p>
+  const digits=`<div class="spnGroup"><b>方孔面　·　晚潮末次读数</b><p>上次 2.01 米。<strong data-spn-rise>${d.heard&1?rise:'翻场记查涨幅'}</strong></p>
     <div class="spnRow">${d.height?'✓ 水位 2.04 米':['2.40 米','2.01 米','2.04 米'].map((s,n)=>vkey('Meter',s,n)).join('')}</div></div>`;
   const alt=i?'月牙孔，放映组转录的江面。':'方孔，水尺靠着桥墩，水线压住了刻度。';
   return `<div class="spnRadio">
@@ -241,7 +242,7 @@
     <input data-spn-range aria-label="${faces[i]}试播进度" type="range" min="0" max="100" step="1" value="${t}"></label>
    <div class="spnRow">${vkey('Play','▶ 试播')+vkey('Step','上一处',-1)+vkey('Step','下一处',1)+vkey('Head','回卷')}</div>
    <details class="spnTranscript"${here().spnText?' open':''}><summary>翻看整面场记　·　仅船钟有声，播报用文字记录</summary><ol>${cues}</ol></details>
-   <div class="spnHelp">听到第二声船钟或报完涨幅再贴签，也能翻看场记。两面分别保留进度。</div>
+   <div class="spnHelp">${i?'第二声船钟响过':'读到涨幅'}再贴签。翻面保留进度。</div>
    ${d.done?'':tryTabs+(!i?digits:'')}
    <div class="spnMsg" role="status">${instruction(d)}</div>
    ${d.done?boat(d)+links([['spnOnAir','听值班的回话'],['spnSail','折船的人'],['schedule','看节目表'],['deck','校时台 · 接着查双钟']]):
@@ -262,11 +263,18 @@
   S.tasks.spn=live.d;
   persist()
  }
+ function heard({d,root}){
+  const bit=1<<d.face;
+  if(d.heard&bit)return;
+  d.heard|=bit;
+  const note=root.querySelector('[data-spn-rise]');
+  if(!d.face&&note)note.textContent=rise
+ }
  function paint(tick){
   const {d,c,range,timer,words}=live;
   const seconds=safeInt(tick,100),i=d.face;
   d.pos[i]=seconds;
-  if(seconds>=(i?58:78))d.heard|=1<<i;
+  if(seconds>=(i?58:78))heard(live);
   S.tasks.spn=d;
   draw(c,d);range.value=seconds;timer.textContent=(seconds/10).toFixed(1)+' 秒';
   const message=lineAt(i,seconds);if(words.textContent!==message)words.textContent=message;
@@ -301,7 +309,7 @@
   transcript.ontoggle=()=>{
    if(!root.isConnected||live?.root!==root)return;
    here().spnText=transcript.open;
-   if(transcript.open)d.heard|=1<<d.face;
+   if(transcript.open)heard(live);
    remember()
   }
  }

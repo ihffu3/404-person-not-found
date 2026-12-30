@@ -8,12 +8,16 @@
  const valid=id=>!practice&&!S.guest&&(id==='city'||W.hourly(id));
  const hour=k=>typeof k==='string'&&owns(times,k);
  W.cityHour=r=>hour(r.flags.streetHour)?r.flags.streetHour:r.flags.mapDay?'morning':'dusk';
+ W.streetHourName=id=>{
+  const value=W.flags().streetHour;
+  return times[hour(value)?value:W.streets[id].phase]
+ };
  W.hourTitle=(id,text)=>{
   const value=W.flags().streetHour;
   if(!W.hourly(id)||!hour(value))return text;
   // 拨光不会把交接班的原时刻挪到夜里，也不让早班招牌变成日期的一部分。
   const day=String(text).match(/^\d{4}(?:\s*\/\s*\d\d){0,2}/)?.[0]||W.period(id).year;
-  return day+'　'+times[value]
+  return day+'　'+W.streetHourName(id)
  };
  W.hourKey=id=>{
   if(!valid(id))return '';

@@ -7,7 +7,7 @@
  const mapKey=()=>b('places','街坊图');
  const discover=()=>b('discover','环顾');
  const inspectHint=()=>W.still()?'点物件直接调查。':Q.inputHint('轻点物件走近调查，连点两下可直达。','单击物件走近调查，双击可直达。');
- const actions=()=>discover()+(flags().returned||flags().met?W.bagBtn?.()||'':'')+((S.clues.path&&flags().gate||flags().met||W.classic()||flags().free||S.ending||W.streets?.[R().scene])?mapKey():'')+back();
+ const actions=()=>discover()+(flags().returned||flags().met||flags().got_coupon?W.bagBtn?.()||'':'')+((S.clues.path&&flags().gate||flags().met||W.classic()||flags().free||S.ending||W.streets?.[R().scene])?mapKey():'')+back();
  const pier=(ctx,env)=>W.pierPaint(ctx,env);
  const jetty=()=>({...W.pierLayout,approach:{
   bench:[189,213],gate:[273,180],boat:[249,179],window:[75,200],stools:[319,209],rail:[389,178]}});

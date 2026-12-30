@@ -15,7 +15,7 @@
   const word=lift?original.slice(0,pos)+original.slice(pos+1):printed.slice(0,pos)+metal[s]+printed.slice(pos);
   const side=word===printed||word==='找穿黄雨衣的姑娘'?'coat':word===original?'camera':'';
   const note=side==='coat'?'镜头里，谁身上有雨衣？':side==='camera'?'镜头后，谁按的快门？':
-   lift?'抽走了「'+original[pos]+'」，「拍」还在。':
+   lift?'':
    pos===1?s===2?'两个「找」挨在了一起。':'读成了找借雨衣的人。':
    pos===0?'「找」前面多了个「'+metal[s]+'」。':pos===7?'「姑娘」后面还跟着「'+metal[s]+'」。':
    '「'+printed[pos-1]+'」和「'+printed[pos]+'」被隔开了。';

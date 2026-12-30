@@ -494,7 +494,7 @@
   if(S.ending)return '向晚把压版样的那枚铅字还回来了。师傅把她那张借条留在格子边。';
   return '「向晚拿那枚铅字压版样去了。」师傅把取字条翻过来。背面是她的名字。'
  }
- W.addPlace('press',{title:'晚报印刷间',date:'2023 / 08 / 17　交接班',area:7,phase:'dusk',sub:'剪报、原刊和七格校样',env:()=>({level:S.clues.proof?3:1,borrowed:borrowed()}),sound:'door',
+ W.addPlace('press',{title:'晚报印刷间',date:'2023 / 08 / 17　黄昏交班',area:7,phase:'dusk',sub:'剪报、原刊和七格校样',env:()=>({level:S.clues.proof?3:1,borrowed:borrowed()}),sound:'door',
   focus:()=>S.clues.proof?'exit':S.story.caption||oldTitle()?'set':W.has('newsCut')&&!f().shelfB4?'source':'copies',
   spots:[
    prop('type','铅字盘',()=>say('磨亮的字脚',typeTray(),main('seek:set','去压一张样'),b('work:nws','试一张报花'))),
@@ -544,7 +544,7 @@
   const [line,label]=tips[id];
   say('向晚　/　'+(S.ending?'交班后':'夜班'),'「'+line+'」',page(id,label),
    S.ending?news()?road('kiosk','去看报亭玻璃窗'):page('reprint','翻旧网摘',false):
-   W.has('leadType')?b('lendType',f().lentType?'看看那枚铅字':borrowed()?'收下她的借条':'把铅字借给她'):road('press','回印刷间'))
+   W.has('leadType')?b('lendType',f().lentType?'看看那枚铅字':borrowed()?'收下她的借条':'把铅字借给她'):road('press','看印刷间 · '+W.streetHourName('press')))
  }
  W.handlers.lendType=()=>{
   if(!W.has('leadType')||S.ending||W.current()!==W.maps.editor||!W.panel.querySelector('[data-w=lendType]'))return;

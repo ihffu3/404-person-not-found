@@ -164,6 +164,7 @@ function pageAllowed(r){
  if(!r)return false;
  if(S.guest&&(r.page==='relay'||P[r.page]?.visibility==='desk'))return false;
  if(r.visibility!=='public'&&(r.visibility!=='desk'||S.guest))return false;
+ if(S.guest&&r.page==='offline'&&r.id!=='offline')return false;
  if(S.guest&&r.page==='topic'&&(r.id!=='topic'||S.ending.startsWith('x')))return false;
  return addOns.every(m=>!m.allowed||m.allowed(r)!==false)
 }
@@ -243,8 +244,9 @@ function badge(){
  const starKey=visitKey(current),saved=!S.guest&&S.stars.includes(starKey),starLabel=S.guest?'回校对席后可收藏':(saved?'取消收藏':'收藏')+(starKey===current.id?'当前页':'这一楼');
  $('star').textContent=saved?'★':'☆';$('star').setAttribute('aria-pressed',saved);
  $('star').title=starLabel;$('star').setAttribute('aria-label',starLabel);$('star').disabled=S.guest||current.id==='dead';
- $('light').classList.toggle('lit',S.loops>=4);
- $('light').textContent=S.loops>=4?'✦ 提示':'提示';
+ const glow=S.loops>=4&&here().id!=='missing';
+ $('light').classList.toggle('lit',glow);
+ $('light').textContent=glow?'✦ 提示':'提示';
  $('receipt').hidden=!S.shot||here().id==='camera'||!S.clues.path||S.guest;
  $('receipt').textContent=$('receipt').hidden?'':'08.16　收件照 · 票在'+(S.side==='L'?'左':'右');
  setDutyNote();
@@ -470,8 +472,10 @@ function who(name){
  return Q.people[name]?.id||(name==='二两冰'?'missing':'')
 }
 function pinButton(r){
- const has=S.clips.some(c=>c.id===r.id);
- return b('clip',has?'已摘录 ＋':'＋ 摘录',r.id,has?'chip clipped':'chip','title="可以先选中一段文字"');
+ const picture=(r.id==='old'||r.id==='now')&&here().id===r.id;
+ const has=S.clips.some(c=>c.id===r.id&&(!picture||!savedPhotoVia(c)||savedPhotoVia(c)===r.id));
+ const hint=picture?'夹整张和图注。只摘一句时先选中文字。':'可以先选中一段文字';
+ return b('clip',has?'已摘录 ＋':picture?'＋ 夹图文':'＋ 摘录',r.id,has?'chip clipped':'chip','title="'+hint+'"');
 }
 function byline(r,n){
  const id=who(r.author),ico=Q.people[r.author]?.ico||iconsBySite[r.site];
@@ -511,6 +515,13 @@ const pageDetailNames={
 };
 function article(r,n,isFirst=false){
  if(r.id==='topic'&&S.guest)return `<article class="lead ed-reader" id="r-topic" data-record="topic">${visitorNotice()}</article>`;
+ if(r.id==='offline'&&S.guest){
+  const catalog=Q.visitorRecord(r);
+  return `<article class="lead" id="r-offline" data-record="offline">
+   <h1>${Q.highlight(catalog.title,activeHit)}</h1>${byline(r,n)}
+   <p class="quote-text">${Q.highlight(catalog.text,activeHit)}</p>
+   <div class="choices">${S.ending.startsWith('c')?a('correction','读本期更正 ↗'):a('press','翻当日晚报 ↗')}</div></article>`
+ }
  const showDetail=here().open?.includes?.(r.id);
  const sealed=r.manualOpen&&!showDetail&&(S.guest||Q.foldHead());
  const archived=Q.archivedPress(r.id),oldIssue=archived&&r.id==='source';

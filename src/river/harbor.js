@@ -7,6 +7,14 @@
  const hall=()=>road('hall','进候船室',true);
  const noodleWay=()=>f().been_noodle?'回芦花面馆':'去芦花面馆';
  const film=()=>main('film','对照两张底片');
+ function leaveFilm(s){
+  const scene=S.river.scene;
+  if(!s.done&&s.seen===3){
+   if(scene==='noodle')return s.bits!==7?main('seek:chair','翻凳底的纸片'):!W.has('paper')?main('seek:sign','拓眼前的招牌'):hall();
+   if(scene==='hall')return s.bits!==7||!W.has('paper')?road('noodle',noodleWay(),true):main('seek:book','查借物簿')
+  }
+  return b('resume','放下底片')
+ }
  const receipt=()=>main('receipt','去电脑翻 2023 借物簿');
  const previous=()=>b('resume','再看看');
  function quest(){
@@ -53,7 +61,7 @@
   W.pop('小光圈　·　卷尾',`<div class="rvStrip stlMeasure">${art}</div><small>底片留存　2008.08.16　${key==='out'?'18:03　领章处':'19:31　芦花面馆'}</small>`+
    row(btn('out','16A　收摊前'),btn('in','17A　收摊后'),b('stoolEdges','沿坐面描出压痕','stlRidgeKey','aria-pressed="false"'))+
    slip(key==='out'?'先数坐面的亮边，再看凳脚下的白漆。':'认得这块门头吗？缺口在右边。')+
-   row(s.seen===3&&S.river.scene==='noodle'?s.bits!==7?main('seek:chair','翻凳底的纸片'):!W.has('paper')?main('seek:sign','拓眼前的招牌'):hall():b('resume','放下底片'),b('page:stlPair','去电脑看照片留言')),'rvPrints');hydrate(W.panel)
+   row(leaveFilm(s),b('page:stlPair','去电脑看照片留言')),'rvPrints');hydrate(W.panel)
  };
  W.handlers.stoolEdges=()=>Q.stools.ridges(W.panel);
  function chairs(){

@@ -14,7 +14,7 @@
    if(f().cabinet==='noise'||f().readNoise||hasRead('blue')){
     call('取带柜　/　旧电台','蓝单还在。拿封套上的机位和日期对一下。',web('blue','拿出蓝单 26 ↗'),b('page:deck','先校船钟 ↗'),back());return
    }
-   const lock=owns(W.maps,'archive')?road('archive','去三号柜找实物'):'';
+   const lock=owns(W.maps,'archive')?road('archive','去 3 号柜找实物'):'';
    call('取带柜　/　旧电台','两个纸袋都写着「北栈」。值班员留了张条，先查冲印店的复写联。',web('register','翻资料室清册 ↗'),lock,b('page:deck','先校船钟 ↗'));return
   }
   if(!W.has('spool'))W.pickup('spool',true);

@@ -3,22 +3,39 @@
 (()=>{
  const W=window.QCWorld,{button:b,main,row,slip,prop,board,walkTo,flags:f}=W;
  const dismiss=()=>b('resume','起身');
- W.pack.coupon=['一张旧面券','缺了半个角，背面写着「给第四个人」。'];
+ const inscription='留给第四个人';
+ W.pack.coupon=['剪角面券','2012 年南门夜市。背面手写着「'+inscription+'」。'];
+ W.couponInBag=()=>W.has('coupon')&&!f().usedCoupon&&!S.tasks.ndl?.done;
+ W.fileCoupon=()=>{
+  if(!W.couponInBag())return false;
+  if(f().carry==='coupon')f().carry='';
+  f().usedCoupon=true;
+  return true
+ };
  W.pack.starcandy=['能透光的糖星','师傅把一根细线熬进了糖里。往灯上挂，影子刚好是一颗星。'];
  function voucher(){
+  if(S.tasks.ndl?.done){
+   W.pop('蓝棚下的食客',slip('「三个人的面吃完了，第四个人那只花碗也包好了。你瞧，报纸上还沾着汤呢。」')+
+    row(main('reply:ndl','读拼桌的回信'),dismiss()));return
+  }
+  if(f().usedCoupon){
+   W.pop('蓝棚下的食客',slip('「券已经夹在老板的账本里了。去看看他怎么摆那四只碗？」')+
+    row(main('seek:ndl','去蓝棚面摊'),dismiss()));return
+  }
   const from=f().ate||W.earned('stl');
-  W.pop('蓝棚下的食客',slip(from?'「芦花伯说你认得那几只白杠凳。坐，面券给你，趁热。」':'「我们三个人来，每回都要多摆一只碗。这张券留给最后到的，你帮我交给面摊？」')+
-   row(main('takeSoup',W.has('coupon')?'拿出面券':'接过面券'),b('look:ndl','面券上的四个字'),dismiss()))
+  W.pop('蓝棚下的食客',slip(from?'「芦花伯说你认得那几只白杠凳。还认得这张旧面券吗？拿给老板看看。」':'「那年就来了三个人，桌上倒有四只碗。这张旧券你帮我拿给老板看看？」')+
+   row(main('takeSoup',W.has('coupon')?'拿出面券':'接过面券'),b('look:ndl','查旧面券的来历'),dismiss()))
  }
  W.handlers.takeSoup=()=>{
+  if(f().usedCoupon||S.tasks.ndl?.done)return;
   W.pickup('coupon',true);
-  W.pop('一张剪角的面券','<div class="rvCoupon"><b>南门　·　凭券用面</b><span>留给第四个人</span></div>'+
+  W.pop('一张剪角的面券','<div class="rvCoupon"><b>南门夜市　·　2012</b><span>'+inscription+'</span></div>'+
    row(main('resume','拿好，去面摊'),b('seek:ndl','过去坐下')))
  };
  W.handlers.cashSoup=()=>{
-  if(!W.has('coupon'))return;
-  f().carry='';W.remember('usedCoupon');W.hud();Q.audio?.spoon?.();
-  W.tell('ndl','就这家　·　多一副碗筷','老板把一只青花碗倒扣在托盘最里边。「还差位朋友。先替他占个座？」','第四个人坐下了。你看，靠里的碗沿还留着他画的蓝线。')
+  if(!W.fileCoupon())return;
+  persist(false);W.redraw();W.hud();Q.audio?.spoon?.();
+  W.tell('ndl','就这家　·　多一副碗筷','老板把旧券夹回账本。「那天总共只下了三碗面。你猜，第四只碗怎么走的？」','老板翻开账本。面券旁边，画了一只花碗。')
  };
  // 蓝边碗是芦花伯借来盛面的那只，和拼桌券上的第四只、客人挑的花碗分开放。
  function tea(c){
@@ -66,12 +83,12 @@
   W.remember('bowlHome');W.hud();Q.audio?.spoon?.();
   W.pop(stall?'南门蓝棚　·　桂姨':'桂姨　·　送凉茶',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="蓝边碗回到茶壶旁。桂姨往茶里添了三片薄荷。"></canvas>`+
    slip('桂姨接过碗，往里斟了半碗凉茶。「芦花伯借走那天，壶里的薄荷才冒芽。你看，都能摘了。」')+
-   row(main('resume','坐下喝口茶'),!stall?'':f().carry==='coupon'&&!f().usedCoupon?b('cashSoup','再把面券递给老板'):
+   row(main('resume','坐下喝口茶'),!stall?'':f().carry==='coupon'&&W.couponInBag()?b('cashSoup','再把面券递给老板'):
     W.earned('ndl')?b('reply:ndl','读拼桌的回信'):b('game:ndl','看看今晚的菜单')));
   tea(W.panel.querySelector('canvas').getContext('2d'))
  };
  function order(){
-  if(f().carry==='coupon'&&!f().usedCoupon){
+  if(f().carry==='coupon'&&W.couponInBag()){
    W.pop('就这家',slip('老板往桌上搁了三双筷子。你手上那张券的剪口，正好能对上他身后那本账。')+row(main('cashSoup','把面券递给老板'),handBack(),b('game:ndl','先看看菜单')));return
   }
   if(W.bowlDue()){
@@ -79,7 +96,7 @@
     row(handBack(),W.earned('ndl')?b('reply:ndl','读拼桌的回信'):b('game:ndl','先看看菜单'),b('seek:guest','问问食客'),dismiss()));
    return
   }
-  W.tell('ndl','蓝棚面摊',f().bowlHome?'「蓝边碗搁壶边了。今晚来碗什么面？」':'三个人的桌子，怎么摆了四只碗？掀开蓝布看看他家的规矩。','上次那只花碗还在。它的主人后来坐到了你旁边。',b('seek:guest','问问食客'))
+  W.tell('ndl','蓝棚面摊',f().bowlHome?'「蓝边碗搁壶边了。今晚来碗什么面？」':'三个人的桌子，怎么摆了四只碗？掀开蓝布看看他家的规矩。','「那只花碗，你们包得可仔细。走前还问我讨了两张旧报纸。」',b('seek:guest','问问食客'))
  }
  W.addPlace('market',{title:'南门 · 蓝棚底下',area:2,phase:'dusk',date:'傍晚　 /　灯刚亮',keys:['ndl','mrb'],sound:'spoon',
   spots:[
@@ -96,7 +113,7 @@
     oval(369,108,10,3,'#341f49');oval(369,105,9,5,'#fff3db');r(363,108,13,1,'#2554a9');
     oval(369,103,10,3,'#22386a');oval(369,103,8,2,'#f6dc9f');oval(369,103,6,1,'#c56131');r(371,102,3,1,'#528333')
    }
-   if(!e.flags.usedCoupon)return;
+   if(!e.flags.usedCoupon&&!(e.flags.got_coupon&&e.tasks?.ndl?.done))return;
    oval(337,141,7,2,'#633845');oval(337,138,7,4,'#fde0a7');
    oval(337,136,7,2,'#213764');oval(337,135,6,1,'#eab676');
    r(332,139,11,1,'#32557b')

@@ -126,7 +126,7 @@
   }
   if(d.sheet===2)return d.hat>=0&&d.bean>=0?'看看花瓣的缺口。拖动卡片可以换座。':'把两张卡拖回原座，让水印缺口对上。';
   if(d.sheet===3){
-   if(d.ice<0)return d.stamp<0?'两个人都在等对方先放假。给路过的人也留一碗吧。':'印好了。挑个口味吧。';
+   if(d.ice<0)return d.stamp<0?'都在等对方放假。留碗冰吧。':'印好了。挑个口味吧。';
    return d.stamp<0?'点冰面摆料，再印一句话。':'点冰面添料，摆好了就夹到窗边。'
   }
   return names[d.ice]+'冰 · '+motto[d.stamp]+'\n两人到齐了。去冰室找冰柜勺。'
@@ -702,6 +702,7 @@
   const albumKeys=()=>row(['车篓片','竹筛片'].map((s,i)=>key('View',s,i,'',pressed(page.sheet===i))).join(''))+
     row(key('Turn',page.back?'翻到正面':'翻到背面')+hot('Return',d.done?'看留座片':'回拼桌'));
   root.querySelector('.smm-side b').textContent=records[page.sheet];
+  root.classList.toggle('smm-compose',!album&&d.sheet===3);
   root.querySelector('.smm-line').textContent=status;
   root.querySelector('.smm-keys').innerHTML=(album?albumKeys():controls(d))+
    (links?'<div class="smm-links">'+links+'</div>':'');

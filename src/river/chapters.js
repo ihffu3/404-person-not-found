@@ -93,7 +93,7 @@
     if(!S.clues.l62)site(lead,'darkroom','去照相丁的暗房','把五寸小样从相纸里洗出来。');
     break;
    case 'register':
-    if(!v.cat&&!S.clues.catalog)site(lead,'archive','去资料室翻三号柜','柜门上贴着冲印店的纸条。');
+    if(!v.cat&&!S.clues.catalog)site(lead,'archive','去资料室翻 3 号柜','柜门上贴着冲印店的纸条。');
     if(S.clues.catalog)site(lead,'studio','去江面电台','取带卡上盖着三号柜的章。');
     break;
    case 'blue':if(S.clues.catalog)site(lead,'studio','去江面电台','值班室的双盘机还开着。');break;
@@ -132,7 +132,7 @@
   slip.querySelector('.rack [data-act=member]')?.remove();
   const mail=slip.querySelector('.rack [data-go=relay]');
   if(mail&&(hasRead('relay')||attached)){
-   mail.textContent='带回代转单 ↗';
+   mail.textContent=hasRead('relay')?'带回代转单 ↗':'带去代转 ↗';
    if(attached)feature(mail)
   }
  }

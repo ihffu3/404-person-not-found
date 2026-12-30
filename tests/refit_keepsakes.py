@@ -30,6 +30,12 @@ def check_card(p, where):
 
 def original(t, key, source, *labels, origin='#giftKey'):
     p = t.p
+    # 刚提交的作品会把回执滚到眼前。等街坊图记完当前页的位置，再比对相册前后的整份进度。
+    p.wait_for_function("""()=>{
+        const recent=S.tasks.atlas?.book?.[0];
+        return !recent || recent.id!==here().id || S.hidden || paper.dataset.page!==here().id ||
+            recent.top===paper.scrollTop
+    }""")
     before = p.evaluate('JSON.stringify(S.tasks)')
     t.click(origin)
     album = p.locator('#inside .den-album')

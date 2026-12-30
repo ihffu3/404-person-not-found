@@ -188,7 +188,7 @@
   <br>图栏　/beizhan/today.jpg<br>逆光社 · 北栈组　　　红 ↓ 2<br><small>原纸上的名字已遮。图像取自当时的图栏。</small></div>
   <div class="choices">${b('imprFlip','翻回正面') }${a('ledger','对一对图栏交接簿','primary')}${b('imprClip','夹起背印和整张图')}</div>
   <p>斜口刀把 2023.08.16 的重拍照，夹在这张旧试印背后。</p>${doubles(d)}
-  <div class="choices">${a('now','看重拍组的投稿')}${a('offline-1','回蓝格纸袋那一楼')}</div></aside>`;
+  <div class="choices">${a('now','看重拍组的投稿')}${a('offline-1','看丁叔的纸袋招领')}</div></aside>`;
   const label=done?'电线接上了，椅子也是整的。':d.pick>=0?'拿起了'+spots[d.pick]+'那块。再选一格对调，点原处可以放下。':Q.inputHint('点两格换位置。','点两格换位置，或用 Tab 选格、回车交换。');
   return `<aside class="imprFrame">
    <div class="imprToday">2023.08.17　斜口刀的灯箱</div>

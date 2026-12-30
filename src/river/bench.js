@@ -183,11 +183,11 @@
     button.type = 'button';
     button.dataset.w = 'benchOpen';
     button.className = 'qb-open';
-    button.title = '近看' + spec[0] + ' · ' + row.verb;
+    button.title = '到桌边 · ' + spec[0] + ' · ' + row.verb;
     button.setAttribute('aria-label', button.title);
     const pic = objectArt(objects[row.key] ? row.key : 'token', row.echo);
     pic.setAttribute('aria-hidden','true');
-    button.append(pic, '看近景');
+    button.append(pic, '到桌边');
     mast.querySelector('.site-title').after(button);
   }
 

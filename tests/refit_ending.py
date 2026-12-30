@@ -287,7 +287,7 @@ def check_night_shift(t):
     t.route('register')
     assert p.inner_text('#time') == '19:38'
     door = p.locator('.rvWalkCard[data-w="walk:archive"]')
-    assert '去资料室翻三号柜' in door.inner_text()
+    assert '去资料室翻 3 号柜' in door.inner_text()
     door.click()
     scene(p, 'archive')
     for reload in (False, True):

@@ -568,7 +568,9 @@
       }else{
         s.noteDay??=Q.playerDay();
         s.cards=[{...copy(s),day:Q.playerDay()},...s.cards.filter(y=>!same(s,y))];s.done=true;
-        S.tasks.ndl=s;persist();go('ndlShelf');notify('桌单收好了，向晚把旧报上的图说也补上了。');return true;
+        const filed=window.QCWorld?.fileCoupon?.();
+        S.tasks.ndl=s;persist();go('ndlShelf');
+        notify(filed?'老板把旧券夹回账本，替你包好了花碗。':'桌单收好了，向晚把旧报上的图说也补上了。');return true;
       }
     }else if(kind==='Claim'&&index(n)){
       s.claim=n;

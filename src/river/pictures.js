@@ -439,11 +439,11 @@
    if(r.id==='blue')return blueSlip();
    if(r.id==='guest-blue'){
     return `<aside class="rvTapeMemo"><div class="added-links"><span>后来补入 · 2023</span>
-     ${a('blue','三号柜 · 蓝单 26 ↗')}${S.story.returnNote?'':a('guest-lost','九号窗后来的回复 ↗')}</div>
+     ${a('blue','3 号柜 · 蓝单 26 ↗')}${S.story.returnNote?'':a('guest-lost','九号窗后来的回复 ↗')}</div>
      ${W.tapeHistory()}</aside>`;
    }
    if((r.id===filed||r.id===indexed)&&here().anchor===r.id){
-    return `<aside class="added-links"><span>后来补入 · 2023</span>${a('blue','三号柜 · 蓝单 26 ↗')}</aside>`;
+    return `<aside class="added-links"><span>后来补入 · 2023</span>${a('blue','3 号柜 · 蓝单 26 ↗')}</aside>`;
    }
    return '';
   },
@@ -484,7 +484,7 @@
   const reply=returned?'退信说只剩封面。我寄给自己一试，嘿，一张合照。':'';
   return `<div class="rvReturnLink">
    <div class="rvReelNote" role="note" tabindex="-1"><b>小半卷　·　2023.08.17</b>
-    3716 我记得。雨衣拍着了，谁的话录进去了，我没把握。2009 年托九号窗捎个网址，请版主转论坛信箱。${reply}后来光翻「北栈」，哪想到翻「室内杂声」。</div>
+    2008 年贴 3716，没想过是找我。我拍的是长椅呀。2009 年托九号窗捎网址到论坛信箱。${reply}后来只翻「北栈」，哪想到翻「室内杂声」。</div>
    ${returned?'〔附记〕'+limit:a('guest-lost','看九号窗的回话 ↗')}</div>`
  }
  function drawBack(){

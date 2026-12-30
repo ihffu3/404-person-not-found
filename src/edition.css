@@ -64,6 +64,11 @@
 #inside .ed-preview .primary:is(:hover,:focus-visible){background:#434577;color:#fff3a9}
 #inside .ed-alone{font-family:SimSun,"Songti SC",serif;color:#302131;padding:.5em .4em .8em;border-block:3px double #8d352e}
 #inside .ed-alone h2{color:#8e352b}
+.ed-packet{width:min(100%,28em);margin:auto;overflow-wrap:anywhere}
+#inside .ed-wrapper{display:block;width:100%;white-space:normal;padding:0 0 .32em;margin:.68em 0 .46em;
+ background:#fdf3d7;color:#5f3026;border:1px solid #824d3e;box-shadow:0 2px #ba956d}
+.ed-wrapper canvas{display:block;width:100%;height:auto;margin:0 auto .31em;image-rendering:pixelated}
+#inside .ed-packet p{margin:.3em 0;line-height:1.55;min-height:3.1em}
 #inside .ed-turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
 #inside .ed-turn button{white-space:normal;min-height:2.5em;color:#354775}
 #inside .ed-turn button[aria-pressed=true]{background:#253865;color:#fff8e3;border-color:#142445;box-shadow:inset 0 -.17em #e4b25f}
@@ -166,7 +171,7 @@
 .ed-inset strong {color:#90352c}
 #inside .ed-inset {display:flex;align-items:center;flex-wrap:wrap}
 #inside .ed-inset canvas {width:min(100%,12em);margin:0}
-#inside .ed-more {margin:-.4em 0 .5em}
+#inside .ed-more {display:flex;flex-wrap:wrap;gap:.2em .8em;margin:-.4em 0 .5em}
 #inside .ed-more button {white-space:normal}
 @container (min-width:40em) {
  .ed-visit {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}

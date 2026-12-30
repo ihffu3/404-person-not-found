@@ -34,7 +34,7 @@
    const card=c.memberSeek?'seek':id;
    modal('旧站会员卡',`<section class="rvReader">${card?signed(card):''}<p>版主重楼按会员号留了索引，还有一处署名可对。</p>
     <div class="choices">${c.memberSeek?a('claim-1','看 L62 取片留言 ↗','primary')+a('errata','或看勘误第 42 条来函 ↗'):a('seek',Q.hasPostNumber()?'看 3716 原楼 ↗':'看北栈失物启事 ↗','primary')}
-     ${a('relay','回代转单 ↗')}</div></section>`);return
+     ${a('relay',hasRead('relay')?'回代转单 ↗':'看代转单 ↗')}</div></section>`);return
   }
   if(!id||!owns(views,id)){
    modal('已核署名','<p>此前已核，来源未留存。</p>'+a('relay','看代转进度 ↗'));return
@@ -67,7 +67,7 @@
   const alternate=c.number&&id!==current()&&available().includes(id);
   if(c.number)next=`<p>已核　${esc(Q.relaySource())}</p>${alternate&&!locked()?
    matchLink('拿这张和首帖对照',id):matchLink(alternate?'回看已核的两张卡':'对照两处署名原文')}${a('relay','看代转单 ↗')}`;
-  else if(multiple())next=matchLink('看原文，核对署名')+a('relay','回代转单 ↗');
+  else if(multiple())next=matchLink('看原文，核对署名')+a('relay',hasRead('relay')?'回代转单 ↗':'看代转单 ↗');
   else if(c.memberSeek)next=a('claim-1','去看取片留言原帖 ↗','primary')+a('errata','或看勘误第 42 条来函 ↗');
   else if(receipt&&!locked())next=Q.parcelButton({action:'member',value:'seek',label:'翻首帖会员卡'});
   else next=a('seek',Q.hasPostNumber()?'去看 3716 原楼 ↗':'去看北栈失物帖 ↗','primary');
@@ -353,7 +353,7 @@
   const key=f().cabinet;
   const groups={noise:['室内杂声','冲印纸袋　/　影像模糊。里头有一张蓝色存根，第 26 号。','blue','取下复写联'],paper:['报刊剪存','报纸里夹着图栏撤下来的小图。没见录像带。','offline','翻 2008 年旧报'],docks:['船务值班','交接的是话筒。登记到站的末班船后面没有拍摄人。','retire','查船务交接单']};
   const slot=owns(groups,key)?groups[key]:null;
-  W.pop('北栈资料室　/　三号柜',`<div class="rvCabinet">${['paper','docks','noise'].map((k,i)=>b('bin:'+k,(i+1)+'　'+groups[k][0],'',`aria-pressed="${k===key}"`)).join('')}</div>`+
+  W.pop('北栈资料室　/　3 号柜',`<div class="rvCabinet">${['paper','docks','noise'].map((k,i)=>b('bin:'+k,(i+1)+'　'+groups[k][0],'',`aria-pressed="${k===key}"`)).join('')}</div>`+
    slip(message||slot?.[1]||'柜子按旧纸袋上的字分。丁师傅把画面看不清的都放在哪一格？')+
    row(slot?tab(slot[2],slot[3]):b('seek:wang','问小汪'),b('page:register','看全柜清册')),'rvLow')
  }
@@ -367,7 +367,7 @@
  function keeper(){
   if(!S.ending){
    const text=S.clues.catalog?'封套核好了。原件留在馆里，电台能查到副本。':'收到的是录像，纸袋上却记着杂声。翻柜子的时候我也上过这当。';
-   return say('值班员小汪','「'+text+'」',S.clues.catalog?main('seek:tape','看封签'):main('seek:case','到三号柜前'),road('darkroom','去问照相丁'))
+   return say('值班员小汪','「'+text+'」',S.clues.catalog?main('seek:tape','看封签'):main('seek:case','到 3 号柜前'),road('darkroom','去问照相丁'))
   }
   const line={
    cs:'重楼转交的那件，她收到了。你看，这里只留回执。',
@@ -414,7 +414,7 @@
  }
  function tapeCase(){
   if(S.ending)return say('原带封签',S.ending.endsWith('s')?'原带留馆。寄出的那七秒已经交给本人。':'原带留馆。自取件还封着，没人在这里拆听。',archiveReceipt(),b('seek:wang','问小汪'));
-  say('贴着封签的两只匣子',S.clues.catalog?'带号和封套都核好了。数字副本已经送往江面电台。':'老匣子只写一个编号。你需要找到照相丁当年填的蓝联。',S.clues.catalog?road('studio','拿卡去电台',true):main('seek:case','看三号柜'),b('page:guest-blue','读小半卷的交接留言'))
+  say('贴着封签的两只匣子',S.clues.catalog?'带号和封套都核好了。数字副本已经送往江面电台。':'老匣子只写一个编号。你需要找到照相丁当年填的蓝联。',S.clues.catalog?road('studio','拿卡去电台',true):main('seek:case','看 3 号柜'),b('page:guest-blue','读小半卷的交接留言'))
  }
  // 现场沿用电脑上的时钟。次年换联是晚间读到的回条里明确提及的上午。
  const nightShift=()=>Q.playerDay()==='2023-08-17';
@@ -426,7 +426,7 @@
  W.addPlace('archive',{title:'北栈资料室',area:7,date:archiveDate,phase:'night',env:()=>({phase:nightShift()?'night':'morning'}),sub:'捐赠物与旧封套',sound:'door',overlay:archiveCounter,
   focus:()=>S.ending?'box':S.clues.catalog?'tape':'case',
   spots:[
-   prop('case','三号柜',()=>file()),
+   prop('case','3 号柜',()=>file()),
    prop('paper','报纸架',()=>say('旧报纸按年装订','这里的图是夹在报纸里的，没有跟着图床一起换走。',tab('offline','看装订进袋的照片'),b('page:source','再翻三年后的报道'))),
    prop('box','交付登记',receipt,{at:[289,155],bounds:[242,151,311,181]}),
    prop('wang','小汪',keeper,{at:[230,124],bounds:[206,117,235,154]}),

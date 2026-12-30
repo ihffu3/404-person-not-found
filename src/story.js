@@ -16,7 +16,7 @@ Q.tapeMissing=()=>{
   part('mailbox','去看信','还要核对来信允许听到哪里。'):
   part(hasRead('seek')?'relay':'seek',hasRead('seek')?'查站方代转':'看失物版原楼','后段要有本人回信。');
  if(!positionOK())return part('l62','看五寸印样','还要对清后窗是哪一台。');
- if(!c.catalog)return part('register','翻三号柜','还要查到原盒的交接号。');
+ if(!c.catalog)return part('register','翻 3 号柜','还要查到原盒的交接号。');
  if(!c.terms)return part('terms','翻封套背面','还要核对小半卷留下的委托书。');
  if(!c.sync)return part('deck','对船钟','两卷的钟声还没对齐。');
  return null
@@ -194,7 +194,7 @@ function clippingProgress(){
 }
 function storyBlock(r,n){
  const c=S.clues,s=S.story;
- if(S.guest&&['release','relay','terms','deck','register','blue','proof','ledger','print','claim-1','errata'].includes(r.id))return '';
+ if(S.guest&&['offline','release','relay','terms','deck','register','blue','proof','ledger','print','claim-1','errata'].includes(r.id))return '';
  switch(r.id){
  case 'old':case 'now':case 'offline':{
   const old=r.id!=='now';

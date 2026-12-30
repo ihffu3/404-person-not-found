@@ -19,6 +19,7 @@
 #paper .smm b,#paper .smm-reply b {display:block;color:#863f32;font-size:1.05em}
 #paper .smm-line,#paper .smm-reply p {font-size:1em;color:#193b40;line-height:1.48;margin:0}
 #paper .smm-line {white-space:pre-line;text-wrap:balance}
+#paper .smm-compose .smm-line {min-height:2.96em;display:grid;align-content:center}
 .smm-row,.smm-links {display:flex;flex-wrap:wrap;align-items:stretch;gap:.32em}
 #paper .smm button {flex:1 1 auto;box-sizing:border-box;min-width:0;max-width:100%;min-height:38px;
  padding:.23em .47em;border:1px solid #846144;border-radius:2px;font:600 1em/1.37 "Microsoft YaHei",sans-serif;

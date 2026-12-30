@@ -308,6 +308,93 @@
   if(old)r(-9,8,3,3,sand);
   g.c.restore()
  }
+ // 操场全景与值班员共用地面和像素尺度。接球、回放与照片仍用近景的骨架。
+ function sideline(g,j,t,won){
+  const {c,r,p,line,path,poly,oval}=g;
+  const swing=round(1.4*sin(t*3)),braid=round(1.5*sin(t*2.2));
+  for(const old of [true,false]){
+   const x=old?110:350,h=old?0:2-j,beat=round(.7*sin(t*3+(old?0:2)));
+   const cloth=old?'#962e4b':j===2?'#407d79':'#258593',trim=old?'#e86a55':j===2?'#a7d196':sky;
+   c.save();c.translate(x,183);if(!old)c.scale(-1,1);
+   oval(-3,1,19,3,'#28183369');oval(-2,1,12,2,'#221b3a80');
+   // 支撑脚踩住底线，另一只脚托着毽子。抬脚时髋关节的位置不动。
+   function leg(kx,ky,ax,ay,toe){
+    for(const back of [true,false]){
+     const width=back?8:4,off=width/2,color=back?ink:old?violet:teal;
+     line((kx<0?-3:3)-off,-19-off+h,kx-off,ky-off,color,width);
+     line(kx-off,ky-off,ax-off,ay-off,color,width)
+    }
+    line(ax,ay-2,kx+1,ky,old?'#725c87':mint);
+    c.save();c.translate(ax,ay);if(toe<0)c.scale(-1,1);
+    r(-4,-2,10,6,ink);r(4,0,5,4,ink);r(-3,-1,8,3,old?teal:red);
+    r(-2,-3,5,2,cream);r(-2,0,3,1,sand);r(-3,2,11,1,chalk);r(4,1,3,1,apricot);
+    c.restore()
+   }
+   leg(-7,-12,-10,-4,old?1:-1);
+   if(old)leg(12,-25,21,-20+swing,1);else leg(8,-13+beat,9,-4,1);
+   c.save();c.translate(old?-1:1,h+beat);
+   for(const side of [-1,1]){
+    const u=side*12,v=old?-29:-23,hand=side*(old?19:14),y=old?(side>0?-36:-31)+swing:-18;
+    line(side*6-3,-34,u-3,v-3,ink,7);line(u-3,v-3,hand-3,y-3,ink,7);
+    line(side*6-2,-33,u-2,v-2,old?cream:trim,5);
+    line(u-2,v-2,hand-2,y-2,old?cream:skin,5);
+    oval(hand,y,3,3,ink);oval(hand,y-1,2,2,skin);p(hand+1,y-2,chalk)
+   }
+   poly(ink,-10,-33,-3,-36,6,-36,10,-33,11,-15,-10,-15);
+   r(-8,-32,17,15,cloth);r(-8,-33,15,3,cloth);r(-7,-31,2,12,trim);r(-7,-19,15,1,trim);
+   poly(cream,-4,-33,6,-33,1,-28);
+   if(old){
+    for(const y of [-27,-23])for(const xx of [-4,0,4]){
+     path(trim,xx,y,xx+1,y+1,xx+3,y);p(xx+1,y+2,sand)
+    }
+   }else if(j===2){
+    r(-3,-27,8,5,sand);r(0,-26,4,1,clay);r(-2,-24,4,1,chalk);r(-8,-18,17,2,ink)
+   }else{
+    poly(rose,-5,-32,1,-29,7,-33,1,-26,4,-22,0,-23);r(4,-26,3,3,cream)
+   }
+   c.translate(old?-2:1,-44);
+   if(old){
+    oval(-9,-7,6,6,ink);oval(-9,-7,5,5,'#736080');
+    r(-12,-10,5,2,'#b99ee2');r(-14,-5,6,2,sand)
+   }else{
+    const n=j===2?4:3;
+    for(let k=0;k<n;k++){
+     oval(-12-k%2+braid,-4+4*k,4-k%2,5,ink);r(-14+braid,-6+4*k,2,2,violet)
+    }
+    r(-15+braid,n*4-5,5,2,rose);
+    if(j===0){oval(7,7,4,7,ink);r(5,11,6,2,rose)}
+   }
+   oval(0,-1,12,12,ink);oval(3,3,10,9,ink);
+   oval(3,3,9,8,skin);r(8,0,4,6,skin);
+   oval(2,-6,10,5,old?'#ab96b3':ink);oval(-6,-3,5,7,old?'#80688a':ink);
+   oval(-5,4,2,3,'#f99862');p(-6,3,chalk);
+   if(old){
+    r(-4,-10,8,2,'#eed8c2');r(5,-9,5,2,cream);r(-7,0,10,1,ink);
+    for(const a of [0,8]){
+     r(a,0,7,6,ink);r(a+1,1,5,4,cream);r(a+1,1,3,1,chalk);r(a+3,2,2,3,ink)
+    }
+    r(6,1,3,2,ink);r(-6,6,2,2,sand);r(-1,6,3,1,rose)
+   }else{
+    r(-8,-9,9,2,violet);r(-3,-7,6,1,plum);r(-12,-7,4,3,sand);
+    poly(ink,-5,-4,11,-5,12,0,8,-2,7,0,4,-3,1,1,0,-2,-4,3);
+    for(const a of [1,9]){
+     if(won||sin(t*2.7)>.993)path(ink,a-1,4,a,3,a+2,4);
+     else{r(a,1,2,4,ink);p(a,1,chalk)}
+    }
+    r(-2,5,4,2,rose)
+   }
+   if(won){r(4,7,5,2,ink);r(5,8,3,2,rose)}else r(5,8,3,1,rust);
+   c.restore();c.restore();c.restore()
+  }
+  // 小尺寸单独点羽毛，细线不会在缩小时被吃掉。
+  c.save();c.translate(136,160+swing);
+  for(const i of [-1,1,0]){
+   const h=i?-10:-13;
+   line(-2,-5,5*i-2,h,ink,5);line(-1,-4,5*i-1,h+1,i?[cream,mint,sky][j]:red,3);
+   line(0,-4,5*i,h+2,chalk)
+  }
+  r(-5,-5,11,6,ink);r(-4,-4,9,2,sand);r(-2,-1,6,1,cream);c.restore()
+ }
  function players(g,j,t,liftL=0,liftR=0,side=-1,grin=false){
   for(const x of [yard.grand,yard.kid]){
    g.oval(x-6,218,40,6,'#27193459');g.oval(x,219,26,4,'#27193488')
@@ -450,5 +537,5 @@
   for(let i=0;i<19;i++)r(14+25*i,7,6,2,'#ffeedc');
   cache[n]=out;return out
  }
- W.courtArt={backdrop,wind,players,yard,bird,match,souvenir};
+ W.courtArt={backdrop,wind,players,sideline,yard,bird,match,souvenir};
 })();

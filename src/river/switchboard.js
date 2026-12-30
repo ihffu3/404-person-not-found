@@ -47,6 +47,11 @@
  const readKey=()=> 'readCall_'+S.ending;
  const logLabel=()=>S.river.flags[readKey()]?'翻值班来电簿':'未读 · 翻值班来电簿';
  Q.callStub=()=>current()?b('edCall',logLabel(),'','jump',S.river.flags[readKey()]?'':'data-unread="true"'):'';
+ Q.callFromLetter=()=>{
+  const item=current();
+  if(!item)return '';
+  return b('edLineSlip','来电 · '+item[1].split(' · ').at(-1),'','jump')
+ };
  function openLog(back=false){
   const record=current();
   if(!record)return;
@@ -61,11 +66,11 @@
    <canvas width="236" height="75" role="img" aria-label="${back?'听筒搁下，电话旁添了一行手记':'电话旁压着一张对折的值班记录'}"></canvas>
    <p>「${question}」</p>
    ${back?`<blockquote><b>${S.ending==='xh'?'小汪又说':'向晚回话'}</b>${answer}</blockquote>`:''}
-   <div class="choices">${back?a(target,label+' ↗'):b('edAnswer','掀开下半张','','primary')}
+   <div class="choices">${back?Q.slipAction()+a(target,label+' ↗'):b('edAnswer','掀开下半张','','primary')}
     ${b('close','合上来电簿','','jump')}</div></article>`,'ed-line-log');
   const card=ins.querySelector('.ed-line-card');
   phone(card.querySelector('canvas'),back);
-  if(back)focusChoice(card.querySelector('[data-go]'))
+  if(back)focusChoice(card.querySelector('[data-act=edOpen],[data-go]'))
  }
  function phone(canvas,back){
   const {r,path,p,oval,rand,grad}=QCWorld.ink(canvas.getContext('2d'),9);
@@ -101,7 +106,11 @@
  }
  Q.modules.push({
   letter(id){return id==='return'?Q.attachedThanks():''},
-  action(key){
+  action(key,val,button){
+   if(key==='edLineSlip'){
+    if(dlg.open&&ins.contains(button)&&button.closest('.ed-more'))openLog();
+    return true
+   }
    if(key==='edCall'){if(!dlg.open)openLog();return true}
    if(key!=='edAnswer')return false;
    if(dlg.open&&ins.querySelector('.ed-line-card')?.dataset.edLine===S.ending)openLog(true);

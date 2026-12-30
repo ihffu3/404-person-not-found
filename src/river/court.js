@@ -6,10 +6,10 @@
  const layout={
   spawn:[236,236],walk:[22,171,459,249],
   blocks:[[22,171,72,192],[80,171,132,187],[193,171,256,190],[329,171,377,187]],
-  spots:{jzi:[147,148],player:[356,133],kit:[55,163],power:[308,52],tail:[161,243],exit:[429,122]},
+  spots:{jzi:[134,165],player:[350,153],kit:[55,163],power:[308,52],tail:[161,243],exit:[429,122]},
   approach:{jzi:[157,192],player:[312,192],kit:[53,202],power:[294,176],tail:[143,223],exit:[427,176]},
   zones:{kit:[32,142,78,183],power:[287,38,326,69],tail:[157,224,250,264],exit:[402,96,454,154],
-   jzi:[65,75,166,180],player:[324,75,382,180]}
+   jzi:[84,121,150,186],player:[324,121,375,186]}
  };
  const active=()=>S.river.scene==='court';
  const day=f=>[0,1,2].includes(f.courtHour)?f.courtHour:2;
@@ -37,10 +37,7 @@
    return
   }
   c.drawImage(A.backdrop(j),0,0);A.wind(g,t,j);
-  c.save();c.translate(0,-34);
-  A.players(g,j,t,.92,0,-1,s.tasks.jzi?.point===3);
-  A.bird(g,156,175,.25+.04*Math.sin(t*2),j);
-  c.restore();
+  A.sideline(g,j,t,s.tasks.jzi?.point===3);
   // 灯杆下的分牌随着玩家的三次回球一格格翻过来。
   panel(257,107,57,36,'#322344','#ffce91','#281738');
   for(let i=0;i<3;i++){

@@ -314,7 +314,7 @@
     const allow=opts.allowed||visible;
     const matches=[];
     for(const p of Object.values(Q.pages)){
-      if(p.teaser||p.visibility!=='public'||!allow(p)||p.id==='topic'&&Q.visitorRecord(p)!==p)continue;
+      if(p.teaser||p.visibility!=='public'||!allow(p)||Q.visitorRecord(p)!==p)continue;
       let cached=normalizedTitles.get(p);
       if(!cached||cached.source!==p.title){cached={source:p.title,text:tidy(p.title)};normalizedTitles.set(p,cached);}
       const title=cached.text;

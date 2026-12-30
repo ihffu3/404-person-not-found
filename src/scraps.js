@@ -88,6 +88,7 @@ function mountViewer(old,crop,id,prior){
  }
 }
 function showZoom(id,crop=false,at=null){
+ if(S.guest&&here().id==='offline')return;
  const old=id!=='now',via=old?oldPhotoVia():'now',offline=via==='offline',print=via==='imprLight';
  if(S.guest)crop=false;
  const last=crop&&$('rvLoupe');
@@ -157,10 +158,13 @@ function stampPhoto(item,via){
  item.pagePos.open=[via==='quote'?'quoteSource':via];
  if(item.x==null)item.quote=via==='offline'?r.text:R.old.text
 }
+function missingPhotos(){
+ return [makeClip('old','',{image:1}),makeClip('now','',{image:0})].filter(item=>!hasClip(item))
+}
 function savePhotoPair(){
  if(S.guest||!evidencePath()||!oldPhotoVia('')||!(S.clues.compared||S.clues.pair||S.clues.path))return;
  // 先核对两份存件分别需要的格数。空位不够时，整套都不动。
- const missing=[makeClip('old','',{image:1}),makeClip('now','',{image:0})].filter(item=>!hasClip(item));
+ const missing=missingPhotos();
  const need=missing.length,firstPair=!S.clues.pair;
  if(S.clips.length+need>clipLimit)return notify('剪贴簿空位不足。请先取下几份摘录，留出 '+need+' 格再来。');
  // 单收过试印时，补齐的这一对也照叠图的顺序排。已有其他摘录或钉选时沿用原顺序。
@@ -227,6 +231,9 @@ function clip(id,quote='',extra={}){
    extra={...extra,pagePos:{...extra.pagePos,anchor:id,open:[section]}}
   }
  }
+ // 这两页的图注也印在整图卡上。单选的文字仍按原句另夹。
+ const picture=!quote&&(id==='old'||id==='now')&&extra.image==null&&id===here().id;
+ if(picture)extra={...extra,image:id==='old'?1:0};
  const print=id==='imprLight'&&extra.image===1&&S.tasks.impr?.done;
  const item=id==='ledger'?ledgerClip(quote,extra):makeClip(id,quote,extra);
  const prior=findClip(item);
@@ -235,7 +242,7 @@ function clip(id,quote='',extra={}){
   return notify('这条已夹过，打开剪贴簿会翻到它。')
  }
  if(addClip(item))notify(id==='ledger'?(quote?'已夹好选中的登记。':'已夹好完整登记。圈选其中几个字也能单夹那一行。'):
-   print?'已单独夹好六联试样和背印。':'已夹好，可以从剪贴簿回到原处。')
+   picture?'照片和图注一起夹好了。':print?'已单独夹好六联试样和背印。':'已夹好，可以从剪贴簿回到原处。')
 }
 function addClip(item){
  if(S.guest)return;

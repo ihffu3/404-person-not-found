@@ -69,6 +69,89 @@
    oval(x+1,y+2,4,4,ink);oval(x,y,4,4,wine);oval(x,y-1,3,3,'#ed4f46');p(x-1,y-2,light)
   }
  }
+ // 拆的是试装件。只在眼前的信封里换底纸，不取私人声轨，也不读写封版前存档。
+ function drawEnvelope(c,send,opened){
+  const {r,p,line,path,poly,oval,panel,label,grad,rand}=QCWorld.ink(c.getContext('2d'),73);
+  const edge='#36293b',wood='#845248',cream='#ffedc4',milk='#fff8dd',fold='#dbac79';
+  const red='#a63838',teal='#205453',dark='#1d3143',mint='#afd4bc',stamp=send?red:teal;
+  r(0,0,300,126,grad(0,126,'#a76451','#674043',edge));
+  for(let y=6;y<126;y+=28){r(0,y,300,1,edge);r(0,y+1,300,1,'#c17c5e')}
+  for(let i=0;i<95;i++)r(rand(294),rand(126),rand(19)+3,1,i%2?'#ffddab24':'#1b102a30');
+  // 半幅方格纸，桌边压着一枚红色铅笔头。
+  r(0,13,38,109,edge);r(0,10,35,112,cream);
+  for(let i=0;i<10;i++){r(0,18+i*10,33,1,'#c6c7ac');if(i<4)r(2+i*10,11,1,109,'#c6c7ac')}
+  r(12,0,10,71,edge);r(13,0,8,64,red);r(14,0,2,65,'#f58b59');
+  poly(edge,12,65,22,65,17,82);poly('#edc399',13,66,21,66,17,76);
+  const x=opened?35:66,y=opened?37:17,w=166,h=92;
+  if(opened){
+   poly(edge,x,y,x+82,1,x+w,y);
+   poly(fold,x+6,y,x+82,4,x+w-6,y)
+  }
+  r(x+2,y+3,w+2,h+2,edge);panel(x,y,w,h,'#edc585',cream,wood);
+  if(opened){
+   poly('#bb835e',x+2,y+2,x+w-2,y+2,x+83,y+54);
+   path(wood,x+1,y+2,x+83,y+55,x+w-2,y+2)
+  }
+  poly('#f3d399',x+2,y+h-2,x+82,y+35,x+w-2,y+h-2);
+  path('#bf8457',x+1,y+h-1,x+82,y+35,x+w-2,y+h-1);
+  if(!opened){
+   poly('#ffe7b9',x+1,y+1,x+w-2,y+1,x+82,y+56);
+   path(wood,x+1,y+1,x+82,y+56,x+w-2,y+1);
+   r(x+68,y+44,29,18,red);r(x+70,y+46,25,14,'#d55442');
+   path(cream,x+76,y+53,x+80,y+56,x+88,y+50);
+   r(x+42,y+66,80,21,stamp);r(x+44,y+68,76,17,cream);
+   label(send?'站 方 转 交':'取 件 通 知',x+82,y+76,12,stamp);
+   for(let i=0;i<12;i++)p(x+40+i*6,y+8,'#b17f59');
+   return
+  }
+  if(send){
+   // 短带的两个齿轮和透明磁窗。
+   r(112,19,166,98,edge);panel(108,15,166,98,dark,'#697e94',edge);
+   r(114,20,154,69,'#e9a55c');r(114,20,154,23,milk);
+   label('乙 · 后窗     00:49 – 00:56',191,32,10,edge);
+   for(let i=0;i<4;i++)r(114,71+i*4,154,3,i%2?red:'#ec7743');
+   for(const x of [144,238]){
+    oval(x,61,15,15,edge);oval(x,61,10,10,milk);oval(x,61,6,6,dark);
+    for(const [dx,dy] of [[-7,0],[6,0],[0,6],[0,-7]])r(x+dx-1,60+dy,3,3,edge)
+   }
+   r(166,51,50,20,edge);r(168,53,46,16,cream);r(169,56,44,10,mint);
+   for(let i=0;i<11;i++)r(170+i*4,55,1,i%2?3:6,teal);
+   poly('#4d5468',135,110,143,94,239,94,247,110);
+   for(const x of [151,169,213,231])oval(x,103,4,4,edge)
+  }else{
+   // 通知上不填取件日期。不会给玩家或当事人编造一个领取时刻。
+   r(125,13,155,95,edge);panel(121,10,155,95,milk,'#feffe8','#c9aa71');
+   r(127,15,142,23,teal);label('到 件 通 知',198,27,14,milk);
+   label('凭旧号领取',198,52,13,teal);
+   for(let i=0;i<23;i++)r(130+i*6,68,3,1,'#a1836a');
+   label('取件日',154,86,12,edge);r(183,92,76,1,edge);
+   path('#5b6b7b',247,13,247,5,260,5,260,28,252,28,252,10);
+   path('#eff3e8',246,13,246,4,259,4,259,27,251,27,251,10)
+  }
+ }
+ function packetFace(seal,open){
+  const send=seal.closest('.ed-packet').querySelector('[aria-pressed=true]').dataset.val==='s';
+  seal.setAttribute('aria-expanded',String(open));
+  seal.querySelector('span').textContent=open?'合起样件':'拆开看看';
+  ins.querySelector('#edUnfold').textContent=open?
+   (send?'七秒副本。信封到手以后，什么时候按下播放，由她自己定。':'只收到通知。她拿旧船票背面的号码来领，取件日才会填上。'):
+   (send?'寄到她手里的那封。':'发到她原信箱的那封。');
+  drawEnvelope(seal.querySelector('canvas'),send,open)
+ }
+ function sampleEnvelope(kind=S.story.envelope,turned=false){
+  if(!ready()||!S.story.envelope||!['s','h'].includes(kind))return;
+  const tab=(k,title)=>b('edSwap',title,k,'tool',`aria-pressed="${kind===k}"`);
+  modal('信封样件　/　只试拆，不寄出',`<section class="ed-packet">
+   <div class="ed-turn" role="group" aria-label="试拆她收到的信封">${tab('s','定向寄出')}${tab('h','凭号自取')}</div>
+   <button type="button" class="ed-wrapper" data-act="edSlip" aria-expanded="false" aria-controls="edUnfold">
+    <canvas width="300" height="126" aria-hidden="true"></canvas><span></span>
+   </button>
+   <p id="edUnfold" role="status"></p>
+   <div class="splitfoot">${b('close','回到发稿台','','primary')}</div>
+  </section>`,'ed-courier');
+  packetFace(ins.querySelector('.ed-wrapper'),false);
+  if(turned)focusChoice(ins.querySelector('.ed-turn [aria-pressed=true]'))
+ }
  function sample(kind=S.story.public,turned=false){
   if(!ready()||!S.story.public||!['c','x'].includes(kind))return;
   const tab=(k,title)=>b('edTrial',title,k,'tool',`aria-pressed="${kind===k}"`);
@@ -127,6 +210,12 @@
   return S.tasks.edition||{branch:e,...slips[e].start}
  }
  function filed(t){return t.pin||t.tucked||t.printed||t.merged}
+ Q.slipAction=()=>{
+  const t=slip();
+  if(!t||S.guest||practice)return '';
+  const info=slips[t.branch];
+  return b('edOpen',filed(t)?'重看 · '+info.title:info.invite,'','jump')
+ };
  Q.editionProgress=()=>{
   const t=slip();
   if(!t||S.guest||practice||!S.tasks.edition)return;
@@ -254,6 +343,16 @@
   },
   action(k,v,button){
    if(['edRouteOK','edResume','edDelete'].includes(k)){Q.routeAction(k,v);return true}
+   if(k==='edPacket'){if(!dlg.open)sampleEnvelope();return true}
+   if(k==='edSlip'){
+    if(ready()&&dlg.open&&dlg.classList.contains('ed-courier')&&ins.contains(button)&&button.closest('.ed-packet'))
+     packetFace(button,button.getAttribute('aria-expanded')!=='true');
+    return true
+   }
+   if(k==='edSwap'){
+    if(dlg.open&&dlg.classList.contains('ed-courier')&&button?.closest('.ed-turn')&&button.getAttribute('aria-pressed')!=='true')sampleEnvelope(v,true);
+    return true
+   }
    if(k==='edSample'){sample();return true}
    if(k==='edTrial'){
     if(dlg.open&&dlg.classList.contains('ed-visitor')&&button?.closest('.ed-turn')&&button.getAttribute('aria-pressed')!=='true')sample(v,true);
@@ -280,8 +379,7 @@
    if(!id.startsWith('dawn')&&id!=='xs')return '';
    const t=slip();
    if(!t)return '';
-   const info=slips[t.branch];
-   if(id==='dawn'+t.branch)return `<div class="ed-more">${b('edOpen',filed(t)?'重看 · '+info.title:info.invite,'','jump')}</div>`;
+   if(id==='dawn'+t.branch)return `<div class="ed-more">${Q.slipAction()}${Q.callFromLetter()}</div>`;
    if(id==='xs'&&t.tucked)return `<aside class="ed-inset">${scene(t)}${a('terms','水纹书签夹在签收册里')}</aside>`;
    return ''
   },

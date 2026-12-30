@@ -233,7 +233,8 @@
  W.study=()=>{
   if(!evidencePath()&&!S.clues.path)return modal('北栈　/　找旧图',`<p>今天的图有了。旧帖当时用哪张？</p><div class="choices">${a('quote','看 7 楼的小图　↗','primary')}${a('photo-4','读 5 楼　↗')}${a('offline','晚报图袋　↗')}</div>`);
   const old=W.photoSource(),view=!!(S.clues.compared||S.clues.path||S.clues.pair);
-  const collect=evidencePath()&&oldPhotoVia('')?b('pair','夹两张原图'):a('quote','到 7 楼核对原件');
+  const missing=evidencePath()&&oldPhotoVia('')?missingPhotos():null;
+  const collect=missing?b('pair',!missing.length?'看已夹的两张':missing.length===2?'夹两张原图':missing[0].image?'补夹旧图':'补夹新图'):a('quote','到 7 楼核对原件');
   modal('北栈　/　透光板',`${lightTable(old)}
    <div class="rvFind" id="ticketKeep" hidden><div>同一个图址　<kbd>/beizhan/<wbr>today.jpg</kbd></div>
     <div class="choices">${collect}${here().id==='ledger'?b('close','回交接簿','','primary'):a('ledger','查交接簿　↗','primary')}</div></div>`,'big ticketOverlay');

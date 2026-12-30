@@ -270,13 +270,13 @@
  // 甲板上学过的折法仍算数，船停在窗台时，挎包里不能再拿出一只。
  W.boatParked=()=>W.has('letterboat')&&['moored','lit'].includes(f().sillBoat);
  W.bowlDue=()=>W.has('broth')&&!f().bowlHome;
- const inBag=k=>W.has(k)&&!(k==='letterboat'&&W.boatParked()||k==='broth'&&f().bowlHome);
+ const inBag=k=>k==='coupon'?W.couponInBag():W.has(k)&&!(k==='letterboat'&&W.boatParked()||k==='broth'&&f().bowlHome);
  W.inventory=()=>Object.keys(items).filter(inBag);
  // 借出去的实物只留借条，旧档拿在手里的也按当前状态显示。
  const receipt=['向晚的借条','「借走一枚『拍』，搁在我的大样上。交班后还给印刷间。　向晚」'];
  const heldItem=k=>k==='leadType'&&f().lentType?receipt:items[k];
  W.handlers.bag=()=>{
-  const keys=W.inventory(),carry=f().carry;
+  const keys=W.inventory(),carry=keys.includes(f().carry)?f().carry:'';
   W.pop('帆布挎包',`<div class="rvPoints rvPockets">${keys.map(k=>b('hold:'+k,heldItem(k)[0],'',`aria-pressed="${carry===k}"`)).join('')}</div>`+
    (carry&&keys.includes(carry)?slip(heldItem(carry)[1]+(carry==='ticket'?(S.side==='R'?'右端。':'左端。'):'')):slip(keys.length?'选一件拿在手上，再去看看能用在哪儿。':'挎包里只有几粒沙。'))+
    (W.boatParked()?slip('折纸渡轮停在阁楼窗台。'):'')+
@@ -294,7 +294,7 @@
    row(main('resume','回到现场'),b('book','回电脑翻全本')))
  };
  W.bagBtn=()=>{
-  const k=f().carry,item=heldItem(k)?.[0];
+  const k=f().carry,item=k&&inBag(k)&&heldItem(k)?.[0];
   if(!item)return b('bag','挎包','rvBag');
   const short={negative:'五寸样',contact:'L62',spool:'乙卷卡',leadType:f().lentType?'借条':'拍字印',newsCut:'剪报'}[k]||item.slice(-4);
   const label=esc('挎包 · '+item);

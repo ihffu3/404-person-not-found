@@ -110,8 +110,13 @@
   }
   // 到访客席后，原专题的题名、作者、原始稿件和检索别名一并换下。
   Q.visitorRecord=function(r){
-    if(r.id!=='topic'||typeof S==='undefined'||!S.guest)return r;
-    return issueRecord(r,'topic');
+    if(typeof S==='undefined'||!S.guest)return r;
+    if(r.id==='offline'){
+      const {id,page,root,site,visibility,at,title,author}=r;
+      return {id,page,root,site,visibility,at,title,author,
+        text:'存目　北栈末班渡船。原片由资料组保管，公开页不附图。',tags:'晚报 旧图 留底 图袋'};
+    }
+    return r.id==='topic'?issueRecord(r,'topic'):r;
   };
   // 结帖、次年续挂与剪报窗的回话不写回旧站。校对席的匿名更正另有读者版入口。
   function currentRecords(){
@@ -129,13 +134,16 @@
       visibility:'public',at:Q.issueDay,title:'江上天气',author:'栖川晚报',
       text:'八月十八日　清晨江雾，午后急雨，薄暮放晴。',tags:'天气预报'});
     if(S.guest&&Q.pages.topic&&S.ending?.[0]!=='x')rows.push(Q.visitorRecord(Q.pages.topic));
+    if(S.guest&&Q.pages.offline)rows.push(Q.visitorRecord(Q.pages.offline));
     return rows;
   }
   // 昵称和年份的候选按搜索时的身份取。已换成游客版的稿件不再提供旧署名。
+  // 原稿与图袋各有一份公开目录。它们不走校对席的全文索引。
+  const privateEdition=r=>r.page==='topic'||r.page==='offline';
   Q.searchRecords=function*(){
     const visitor=typeof S!=='undefined'&&S.guest;
     for(const r of Object.values(Q.records)){
-      if(!visitor||r.page!=='topic')yield r;
+      if(!visitor||!privateEdition(r))yield r;
     }
     yield* currentRecords();
   };
@@ -267,7 +275,7 @@
       if (!match) return;
       matches.push(match);
     }
-    for(const doc of pool)if(!visitor||doc.r.page!=='topic')collect(doc);
+    for(const doc of pool)if(!visitor||!privateEdition(doc.r))collect(doc);
     for(const r of currentRecords()){
       const page=r.id===r.page?r:Q.pages[r.page];
       collect({r,page,fields:indexed(r,page,norm(Q.sites[r.site]))});

@@ -237,9 +237,10 @@
   const previous=tab().stack[tab().at-1];
   const label={seek:previous?.only?'回到十五年的回执':'回 3716 原楼',rules:'回续挂版规',relay:'回代转单',claim:'回取片留言',errata:'回勘误附签'}[previous?.id];
   const back=label?windowBack(label):a('seek',Q.hasPostNumber()?'回 3716 原楼':'翻北栈的失物启事');
+  const mail=previous?.id==='migrate'&&editable()&&!f().renewed&&crossed()&&W.renewQuestion().target==='@years';
   lead.classList.add('rvLostHome');
   lead.innerHTML=`<div class="rvHomePlate">风铃小屋 · 二两冰</div><div class="error404">404</div>
-    <h1>此人不存在。</h1><div class="choices">${back}${a('migrate','迁站说明 ↗')}</div>`
+    <h1>此人不存在。</h1><div class="choices">${back}${a('migrate',mail?'查收信办法 ↗':'迁站说明 ↗')}</div>`
  }
  const windowBack=label=>`<button type="button" data-act="back" class="jump">${label}</button>`;
  // 整帖里也读得到每年那两个字。只认亲眼看过的末次和另一年，不能替玩家比底单。

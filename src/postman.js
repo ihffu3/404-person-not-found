@@ -239,7 +239,16 @@
   if(S.guest||S.hidden)return;
   // arrive 在换页前执行。仅从信箱进门时接管定位，旧帖锚点和历史页滚动照常处理。
   if(!v.anchor&&!v.top&&S.ink[v.id]&&paper.dataset.page==='mailbox'&&
-     paper.querySelector('.postRows [data-post-door][data-go="'+v.id+'"]'))openNote=v;
+     paper.querySelector('.postRows [data-post-door][data-go="'+v.id+'"]')){
+   openNote=v;
+   // 只在从原屋去信箱收信又折回时接着读。换一家、新开标签或后退到旧页，都各记各的。
+   const t=tab();
+   let i=t.at-1;
+   while(t.stack[i]?.id==='mailbox')i--;
+   const origin=t.stack[i];
+   if(!v.open&&t.at===t.stack.length-1&&i<t.at-1&&origin?.id===v.id&&origin.open?.includes('reading/talk'))
+    v.open=['reading/talk']
+  }
   let arrived=false;
   for(const id of watchers()){
    const s=read(id);
