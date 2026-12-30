@@ -11147,6 +11147,7 @@ canvas[data-rbl]{display:block;image-rendering:pixelated;max-width:100%;width:10
 #paper .smm b,#paper .smm-reply b {display:block;color:#863f32;font-size:1.05em}
 #paper .smm-line,#paper .smm-reply p {font-size:1em;color:#193b40;line-height:1.48;margin:0}
 #paper .smm-line {white-space:pre-line;text-wrap:balance}
+#paper .smm-compose .smm-line {min-height:2.96em;display:grid;align-content:center}
 .smm-row,.smm-links {display:flex;flex-wrap:wrap;align-items:stretch;gap:.32em}
 #paper .smm button {flex:1 1 auto;box-sizing:border-box;min-width:0;max-width:100%;min-height:38px;
  padding:.23em .47em;border:1px solid #846144;border-radius:2px;font:600 1em/1.37 "Microsoft YaHei",sans-serif;
@@ -11749,6 +11750,11 @@ canvas[data-rbl]{display:block;image-rendering:pixelated;max-width:100%;width:10
 #inside .ed-preview .primary:is(:hover,:focus-visible){background:#434577;color:#fff3a9}
 #inside .ed-alone{font-family:SimSun,"Songti SC",serif;color:#302131;padding:.5em .4em .8em;border-block:3px double #8d352e}
 #inside .ed-alone h2{color:#8e352b}
+.ed-packet{width:min(100%,28em);margin:auto;overflow-wrap:anywhere}
+#inside .ed-wrapper{display:block;width:100%;white-space:normal;padding:0 0 .32em;margin:.68em 0 .46em;
+ background:#fdf3d7;color:#5f3026;border:1px solid #824d3e;box-shadow:0 2px #ba956d}
+.ed-wrapper canvas{display:block;width:100%;height:auto;margin:0 auto .31em;image-rendering:pixelated}
+#inside .ed-packet p{margin:.3em 0;line-height:1.55;min-height:3.1em}
 #inside .ed-turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
 #inside .ed-turn button{white-space:normal;min-height:2.5em;color:#354775}
 #inside .ed-turn button[aria-pressed=true]{background:#253865;color:#fff8e3;border-color:#142445;box-shadow:inset 0 -.17em #e4b25f}
@@ -11851,7 +11857,7 @@ canvas[data-rbl]{display:block;image-rendering:pixelated;max-width:100%;width:10
 .ed-inset strong {color:#90352c}
 #inside .ed-inset {display:flex;align-items:center;flex-wrap:wrap}
 #inside .ed-inset canvas {width:min(100%,12em);margin:0}
-#inside .ed-more {margin:-.4em 0 .5em}
+#inside .ed-more {display:flex;flex-wrap:wrap;gap:.2em .8em;margin:-.4em 0 .5em}
 #inside .ed-more button {white-space:normal}
 @container (min-width:40em) {
  .ed-visit {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
@@ -13889,7 +13895,7 @@ body.rvModern .rvPast{padding:6px 13px;font-size:1em}
 #drawer #rvNew{border-bottom:1px solid #b3abca}
 body.rvBeforeSlip:not(.rvFullDesk) #status #logKey:not([data-both]){display:none}
 body.rvBeginning:not(.rvFullDesk) #tray #mailKey{display:none}
-body.rvStillPage #memo,body.rvStillPage #taskDock,body.rvStillPage #status :is(#light,#jobBadge,#where),body:has(.parcel-response) #memo,body:has(.parcel-response) #taskDock{display:none!important}
+body.rvStillPage #memo,body.rvStillPage #taskDock,body.rvStillPage #status :is(#jobBadge,#where),body:has(.parcel-response) #memo,body:has(.parcel-response) #taskDock{display:none!important}
 body.rvStillPage .desk{justify-content:center}
 body.rvStillPage #status #logKey{margin-left:auto}
 #noteTab{display:none}
