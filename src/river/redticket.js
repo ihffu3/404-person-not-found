@@ -134,7 +134,7 @@
    <div class="ticketReturn" data-print-desk><div${mark?' class="ticketSample"':''}>
     ${mark?'<canvas width="64" height="48" aria-hidden="true"></canvas>':''}
     <b>${mark?'你圈出的'+mark+'，在这张旧照上。':lead+(picked?'':'哪张是停航那天拍的？')}</b>
-    <span>照片只供核对，不会刊登。</span></div></div>
+    <span>${S.clues.fold?'剪报一并交给向晚。':''}照片只供核对，不会刊登。</span></div></div>
    <div class="ticketPickGrid${picked?' ticketPicked':ledger?' ticketPhotos':''}">
     ${figure(true)}${picked?'':figure(false)}
     <p id="ticketReply" role="status"></p>
@@ -151,7 +151,7 @@
     <span>失物版 ${Q.cutNumber}　北栈，十六号傍晚……</span>
     <span>向晚　“这半张剪报，和你读过的 3716 说的是同一件事吗？”</span>
     ${a('seek','比对 3716 原话 ↗','primary')}</div>`;
-   return lead?`<div class="ticketFiled"><b>编辑校样 · 旧照已核回</b>${lead}</div>`:''
+   return lead?`<div class="ticketFiled"><b>${f().copiesAtHandover?'向晚已收下旧照和剪报':'编辑校样 · 旧照已核回'}</b>${lead}</div>`:''
   }
   const {gate,seenTorn}=f();
   const place=seenTorn&&!gate?W.gateSlip():'';
@@ -410,6 +410,7 @@
   if(here().id==='topic')here().returnPair=true;
   if(here().id==='ledger'&&hasRead('seek')&&f().ticketDesk==='seek')here().knewSlip=true;
   if(Q.hasPostNumber())f().numberAtHandover=true;
+  if(S.clues.fold)f().copiesAtHandover=true;
   f().returnedPhoto=true;deliver('image');refresh();
   const mounted=paper.querySelector('.ticketLayout');
   if(mounted){

@@ -516,6 +516,7 @@
   const extra=left?'<nav class="job-papers" aria-label="未完稿"><b>还夹在桌边</b>'+left+'</nav>':'';
   return extra+`<section class="job-section" aria-label="已发现的支线">
     <header><h3>支线 · 已发现 ${list.length}</h3>${QCWorld.doorNote?.()?QCWorld.button('stepOut',QCWorld.doorLabel(),'jump'):a('atlas','逛街坊图 ↗')}</header>
+    ${QCWorld.keptIce?.()?QCWorld.button('keptIce','夹页 · 江堤冰室的邀约 ↗','jump'):''}
     ${add}${box}<div id="jobPages" aria-live="polite">${section(list,'')}</div>${rest}</section>`
  };
  ins.addEventListener('input',e=>{

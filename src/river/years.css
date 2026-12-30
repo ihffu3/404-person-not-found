@@ -97,6 +97,9 @@
  .rvAddressTag [data-ico]{display:none}
  .rvAddressTag,.rvAddressLift{white-space:normal}
 }
+.rvInkReview{margin-top:.7em}
+.rvInkReview>summary{cursor:pointer;text-decoration:underline;text-underline-offset:.16em}
+.rvInkReview[open] .jump{margin:.45em 0}
 .rvPostalStamp{padding:.55em .72em;display:grid;gap:.2em;border:2px double #337461;background:#edf8ed;color:#205345}
 @container (max-width:26em){
  .rvDateStrip{flex-direction:column}

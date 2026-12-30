@@ -93,7 +93,7 @@ def backward(p):
     for key in ('sub','source','reprint','seek'):
         a('inqOrder',key)
         assert '找拍黄雨衣' not in p.inner_text('#inside')
-    a('inqCheck');tap(p,'slug:1');tap(p,'gap:1');tap(p,'impress')
+    a('inqCheck');t.impress_carried()
     assert t.active('proof') and not t.active('fold')
     t.link('relay','.rvFollow ');verify(t);t.link('l62','.parcel-ways ')
     if not p.evaluate("here().optBack"):a('optFlip')

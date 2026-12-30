@@ -403,6 +403,16 @@
   const root=el.querySelector('.fly-box');
   if(root)paint(root,read())
  }
+ // 只在开演或逐拍查看时校准阅读位置，不让每一拍继续拉动页面。
+ function showStage(root){
+  const first=root.querySelector('[data-fly-field]').getBoundingClientRect();
+  const last=root.querySelector('.fly-tools').getBoundingClientRect();
+  const win=paper.getBoundingClientRect(),room=paper.clientHeight;
+  if(last.bottom-first.top>room)return;
+  const gap=Math.min(12,Math.floor((room-last.bottom+first.top)/2));
+  const shift=Math.min(0,first.top-win.top-gap)||Math.max(0,last.bottom-win.top-room+gap);
+  if(shift)paper.scrollTop+=Math.sign(shift)*Math.ceil(Math.abs(shift))
+ }
  function run(root,d,step){
   const one=step||S.quiet||reduce;
   if(live&&live.root===root&&!step&&!live.one){stop();root.querySelector('.fly-result').textContent='车停了。再合奏一回，从第一拍开始。';return}
@@ -432,7 +442,8 @@
     line.textContent+='　·　到岸';job.index=0;play.textContent=d.i===3?'试听':'合奏'
    }
   };
-  tick()
+  tick();
+  showStage(root)
  }
  function action(key,v,btn){
   if(!key.startsWith('fly')||S.guest||here().id!=='flyPond')return false;

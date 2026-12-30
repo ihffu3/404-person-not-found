@@ -30,7 +30,7 @@
   if(f().usedCoupon||S.tasks.ndl?.done)return;
   W.pickup('coupon',true);
   W.pop('一张剪角的面券','<div class="rvCoupon"><b>南门夜市　·　2012</b><span>'+inscription+'</span></div>'+
-   row(main('resume','拿好，去面摊'),b('seek:ndl','过去坐下')))
+   row(main('seek:ndl','拿好，去面摊'),b('resume','先收进挎包')))
  };
  W.handlers.cashSoup=()=>{
   if(!W.fileCoupon())return;
@@ -38,7 +38,7 @@
   W.tell('ndl','就这家　·　多一副碗筷','老板把旧券夹回账本。「那天总共只下了三碗面。你猜，第四只碗怎么走的？」','老板翻开账本。面券旁边，画了一只花碗。')
  };
  // 蓝边碗是芦花伯借来盛面的那只，和拼桌券上的第四只、客人挑的花碗分开放。
- function tea(c){
+ function tea(c,sip=-1){
   const {r,line,poly,oval,rand}=W.ink(c,72);
   const ink='#291f3c',blue='#285092',ivory='#fff4cc',mint='#70b576';
   r(0,0,272,103,'#9c4940');
@@ -64,9 +64,19 @@
   oval(170,83,63,14,'#2a143c88');
   for(const [y,rx,ry,col] of [[66,55,29,ink],[64,52,29,'#929ec2'],[62,52,28,ivory],[59,53,25,blue],[55,54,23,ink],[54,52,22,ivory],[54,49,19,blue],[54,47,17,ivory],[56,44,14,'#b3552f'],[54,42,12,'#df8134']])oval(164,y,rx,ry,col);
   for(let i=0;i<7;i++)r(139+i*8,58+Math.sin(i)*2,4,1,'#ffd66f');
-  line(110,41,138,52,'#ad5737',3);line(110,41,138,52,'#ffbc46',2);
-  oval(139,54,10,3,'#f69a3d');r(138,54,8,1,'#fee78c');r(130,52,3,1,ivory);
-  for(const [x,y] of [[173,53],[187,48],[180,57]]){
+  if(sip<0){
+   line(110,41,138,52,'#ad5737',3);line(110,41,138,52,'#ffbc46',2);
+   oval(139,54,10,3,'#f69a3d');r(138,54,8,1,'#fee78c');r(130,52,3,1,ivory)
+  }else{
+   const h=Math.round(sip*6),w=Math.round(sip*15);
+   oval(164,54,47,17,ivory);
+   oval(164,53,44,14,'#dab584');oval(164,54,41,13,'#efd6a4');
+   oval(164,56+h,43-w,14-h,'#9f502a');oval(164,54+h,41-w,12-h,'#d5792e');
+   r(146+w,56+h,11,1,'#ffdd7d');r(159+w,56+h,4,1,'#ffdd7d');
+   r(134,48,5,2,'#d6843d');r(138,48,3,1,'#ffe2a0')
+  }
+  const drift=Math.round(Math.max(0,sip)*6);
+  for(const [x,y] of [[173-drift,53+drift],[187-drift,48+drift*2],[180-drift,57+drift]]){
    oval(x,y,7,3,'#254646');oval(x,y-1,6,2,mint);line(x-3,y,x+5,y-2,'#b8e990')
   }
   for(let i=0;i<4;i++)line(169+i*4,87,171+i*4,84,blue);
@@ -81,11 +91,28 @@
   if(S.guest||practice||!W.bowlDue()||!stall&&!(W.streetCast?.present('castTea')&&!W.panel.hidden&&W.panel.querySelector('[data-w=giveBowl]')))return;
   if(f().carry==='broth')f().carry='';
   W.remember('bowlHome');W.hud();Q.audio?.spoon?.();
-  W.pop(stall?'南门蓝棚　·　桂姨':'桂姨　·　送凉茶',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="蓝边碗回到茶壶旁。桂姨往茶里添了三片薄荷。"></canvas>`+
-   slip('桂姨接过碗，往里斟了半碗凉茶。「芦花伯借走那天，壶里的薄荷才冒芽。你看，都能摘了。」')+
-   row(main('resume','坐下喝口茶'),!stall?'':f().carry==='coupon'&&W.couponInBag()?b('cashSoup','再把面券递给老板'):
+  serveTea(stall,false)
+ };
+ function serveTea(stall,sipped){
+  const label=sipped?'喝过的蓝边碗，茶浅了一截，三片薄荷漂到了一处。':'蓝边碗回到茶壶旁。桂姨往茶里添了三片薄荷。';
+  W.pop(stall?'南门蓝棚　·　桂姨':'桂姨　·　送凉茶',`<canvas class="rvSupper" width="272" height="103" role="img" aria-label="${label}"></canvas>`+
+   slip(sipped?'你坐了一会儿。碗边沾了一小圈茶渍，刚好压住那道蓝线。桂姨把壶往你这边推了推。':
+    '桂姨接过碗，往里斟了半碗凉茶。「芦花伯借走那天，壶里的薄荷才冒芽。你看，都能摘了。」')+
+   row(sipped?main('resume','起身'):main('sipMint','坐下喝口茶'),!stall?'':f().carry==='coupon'&&W.couponInBag()?b('cashSoup','再把面券递给老板'):
     W.earned('ndl')?b('reply:ndl','读拼桌的回信'):b('game:ndl','看看今晚的菜单')));
-  tea(W.panel.querySelector('canvas').getContext('2d'))
+  const canvas=W.panel.querySelector('.rvSupper'),c=canvas.getContext('2d');
+  if(!sipped||W.still()){tea(c,sipped?1:-1);return}
+  const start=performance.now();
+  function drink(now){
+   if(!canvas.isConnected||W.panel.hidden)return;
+   const t=Math.min(1,Math.max(0,(now-start)/620));
+   tea(c,1-(1-t)**2);
+   if(t<1)requestAnimationFrame(drink)
+  }
+  drink(start)
+ }
+ W.handlers.sipMint=()=>{
+  if(f().bowlHome&&!W.panel.hidden&&W.panel.querySelector('[data-w=sipMint]'))serveTea(S.river.scene==='market',true)
  };
  function order(){
   if(f().carry==='coupon'&&W.couponInBag()){

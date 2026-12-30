@@ -100,7 +100,7 @@ function checkState(x){
  if(x.river){
   const flags=x.river.flags;
   if(flags.preferences!==1)return false;
-  for(const key of ['confirmPreferences','fullWeb','free','returnedPhoto','onWalk','doorShown','leftStreet','markedLatch','bowlHome','numberAtHandover']){
+  for(const key of ['confirmPreferences','fullWeb','free','returnedPhoto','onWalk','doorShown','leftStreet','markedLatch','bowlHome','numberAtHandover','copiesAtHandover']){
    if(owns(flags,key)&&typeof flags[key]!=='boolean')return false
   }
  }

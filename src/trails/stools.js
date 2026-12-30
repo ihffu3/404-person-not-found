@@ -218,6 +218,19 @@
     return `<canvas data-stl="${which}" width="300" height="128" role="img" aria-label="${shots[which][1]}"></canvas>`;
   }
   // 划线在坐面旁边。只照亮凳子上的压痕，回单上的归还数量仍由玩家填写。
+  function viewer(key,art){
+    if(key==='hall')return art;
+    // 把片孔边框留在外层。描线和底片在同一层缩放，侧边始终对着实际坐面。
+    return `<div class="stlWindow"><div class="stlMeasure${key==='out'?' stlBefore':''}">${art}</div>
+      <button type="button" class="stlLensBtn" aria-pressed="false">放大凳子</button></div>`
+  }
+  document.addEventListener('click',e=>{
+    const key=e.target.closest('.stlWindow .stlLensBtn');
+    if(!key)return;
+    const on=key.parentElement.querySelector('.stlMeasure').classList.toggle('stlMagnified');
+    key.setAttribute('aria-pressed',String(on));
+    key.textContent=on?'看整张':'放大凳子'
+  });
   function ridges(root){
     const picture=root.querySelector('.stlMeasure'),control=root.querySelector('.stlRidgeKey');
     if(!picture||!control)return;
@@ -266,7 +279,7 @@
     trace(i){
       if(!S.guest&&Number.isInteger(i)&&i>=0&&i<3)st().bits|=1<<i
     },
-    sheets:scraps,slip,ridges,marks,progress,oldNote
+    sheets:scraps,slip,viewer,ridges,marks,progress,oldNote
   };
   function contact(s){
     const key=s.frame==='in'?'in':'out';
@@ -379,7 +392,7 @@
         const tool=val==='hall'?'':b('stlRidges','沿坐面描出压痕','','tool stlRidgeKey',pressed(false));
         const line=val==='out'?'领章处，牌子右边。坐面上沿有一道亮漆。':
           val==='in'?'面馆右端的招牌缺了一角，凳脚下的白漆还在。':shots[val][1];
-        modal(shots[val][0],'<div class="stlFull"><div class="stlMeasure">'+canvas(val)+'</div><p>'+line+'</p>'+tool+'</div>','big');
+        modal(shots[val][0],'<div class="stlFull">'+viewer(val,canvas(val))+'<p>'+line+'</p>'+tool+'</div>','big');
         return true;
       }
       if(key==='stlRidges'){ridges(ins);return true}

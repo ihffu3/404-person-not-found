@@ -245,6 +245,13 @@
   }
 
 
+  function fishReply(){
+    const stamp=Q.echoReceived('rodPost-10');
+    if(!stamp)return '<b>小鱼干</b> '+Q.replyMark('rodPost-10');
+    const h=Number(stamp.slice(11,13));
+    const when=stamp.slice(0,10)!==Q.playerDay()?'':h<6?'凌晨':h<12?'今早':h<18?'今天下午':'今晚';
+    return '<b>'+(when?when+'的新回复 · ':'')+'小鱼干</b> '+Q.replyMark('rodPost-10')
+  }
   function state(){
     const store=activityView('rod');
     let s=store.rod;
@@ -419,7 +426,7 @@
       case 'rodPond':return game();
       case 'rodMat':return mat();
       case 'rodBook':return book();
-      case 'rodPost-10':return S.tasks.rod&&state().cards.length?`<div class="rod-follow"><b>今晚的新回复 · 小鱼干</b><p>爸，你把第三十三页翻过来。你替我写了鱼字，上头的小撇还带着一个指头印。是你教我按鼠标那根手指。</p>${a('rodLetter','看她今年新做的字卡')}</div>`:'';
+      case 'rodPost-10':return Q.hasEcho('rodPost-10')&&state().cards.length?`<div class="rod-follow" data-echo-target data-echo-for="rodPost-10">${fishReply()}<p>爸，你把第三十三页翻过来。你替我写了鱼字，上头的小撇还带着一个指头印。是你教我按鼠标那根手指。</p>${a('rodLetter','看她今年新做的字卡')}</div>`:'';
       default:return '';
     }
   }

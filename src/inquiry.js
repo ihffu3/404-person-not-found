@@ -744,7 +744,7 @@
  const evidence=()=>`<aside class="proof-review" aria-label="校对凭据">
    <p>${a('seek','3716 二两冰 ↗')}<span>${esc(R.seek.text)}</span></p>
    <p>${a('source','06:30 原刊 ↗')}<span>三年前的今天，北栈渡船停航。<br>疑似失踪。</span></p>
-   <p>${a('reprint','08:25 快讯 ↗')}<span>失踪。</span></p>
+   <p>${a('reprint','08:25 快讯 ↗')}<span>失踪。　${a('copies','同源剪报 ↗')}</span></p>
    <p>${a('ledger','交接簿 ↗')}<span>19:55 入栏。</span></p>
    <details><summary>照片背后</summary>
     <p>${a('photo','摄影帖 ↗')}<span>「北栈，最后一班」。</span></p>

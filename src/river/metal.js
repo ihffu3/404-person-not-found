@@ -6,6 +6,9 @@
  const metal=['穿','拍','找','借'],printed='找黄雨衣的姑娘',original='找拍黄雨衣的姑娘';
  const num=(n,last)=>Number.isInteger(n)&&n>=0&&n<=last?n:-1;
  const selected=()=>num(f().slug,metal.length-1),gap=()=>num(f().gap,printed.length);
+ // 四版都核妥，带原件来抽字。已经放上去的试排铅字留在原位。
+ const carried=()=>Q.titleTimelineDone()&&gap()<0&&selected()<0;
+ const folded=()=>Q.foldHead()&&!carried();
  const valid=()=>here().id==='proof'&&!S.guest&&!S.ending&&!Q.practicing?.()&&oldTitle()&&!S.clues.proof;
  const lever=(id,txt,sel,cls,props='')=>key(id,txt,cls,`aria-pressed="${sel}" ${props}`);
  const erase=()=>num(S.story.erase,7);
@@ -21,11 +24,11 @@
    '「'+printed[pos-1]+'」和「'+printed[pos]+'」被隔开了。';
   return {word,note,side,lift,code:(lift?32:s*8)+pos,match:word===(lift?printed:original)}
  }
- const current=()=>Q.foldHead()?sample(false,gap(),selected()):sample(true,erase());
+ const current=()=>folded()?sample(false,gap(),selected()):sample(true,erase());
  function lastMiss(){
   const code=num(f().typeTest,39);
   if(code<0)return f().trial?current():null;
-  if(code>=32&&Q.foldHead())return null;
+  if(code>=32&&folded())return null;
   return sample(code>=32,code%8,Math.floor(code/8))
  }
  // 只画题目里的两个位置，不借用任何人的相片。
@@ -139,7 +142,7 @@
     <div class="choices">${task}${next}${!c.consent&&!received('request')&&!c.number?a('claim','翻取片条 ↗'):''}</div></div>`
  }
  function frame(){
-  const locked=!!S.clues.proof,known=!Q.foldHead(),have=!!oldTitle();
+  const locked=!!S.clues.proof,known=!folded(),have=!!oldTitle();
   const heading=`<div class="rvPressHead"><span>2011　付印</span>
    <span>00:12 向晚缩题　·　00:41 值班编辑添图注</span></div>`;
   const space=locked?1:!have?-1:known?erase():gap();
@@ -156,7 +159,7 @@
     have&&!S.ending&&(!missing||sorting)?Q.titleLink():'';
   return `${heading}
    <div class="rvTypeGrid"><section>${strip(printed,-1,space)}
-   ${have||locked?`<div class="rvPressHead"><span>2008　${locked?'八字原题':known?'原件对印':'八格试排'}</span>${locked?'<b class="rvSeal">校讫 · 2023.08.17</b>':''}</div>${task}`:''}
+   ${have||locked?`<div class="rvPressHead"><span>2008　${locked?'八字原题':known?(carried()?'四版核过的原题':'原件对印'):'八格试排'}</span>${locked?'<b class="rvSeal">校讫 · 2023.08.17</b>':''}</div>${task}`:''}
    </section>${slip(known)}</div>
    <div class="rvTypeFoot">${trail}${edition}</div>
    ${locked?afterPrint():''}`
@@ -182,16 +185,16 @@
   setDutyNote();persist(false)
  }
  for(const [id,max] of [['slug',3],['gap',7]])W.moves[id]=val=>{
-  if(!valid()||!Q.foldHead()||num(+val,max)<0)return;
+  if(!valid()||!folded()||num(+val,max)<0)return;
   f()[id]=+val;f().trial=false;Q.audio?.tapeSwitch?.();redraw(id+':'+val)
  };
  W.liftLetter=val=>{
-  if(!valid()||Q.foldHead()||num(+val,7)<0)return;
+  if(!valid()||folded()||num(+val,7)<0)return;
   S.story.erase=+val;f().trial=false;
   Q.audio?.tapeSwitch?.();redraw('',`[data-act=erase][data-val="${+val}"]`)
  };
  W.handlers.unsealTitle=()=>{
-  if(!valid()||!Q.foldHead())return;
+  if(!valid()||!folded())return;
   S.story.sawFullTitle=true;f().trial=false;redraw('','[data-act=erase]')
  };
  W.handlers.impress=()=>{

@@ -109,6 +109,33 @@ function returnPoint(){
  }
  return v.id==='photo'?{label:'去栖川导航',target:{id:'start'}}:{label:'去摄影版',target:{id:'photo'}}
 }
+// 走进街坊故事两页以后，仍能翻回这个标签刚才摊开的那一页。
+// 只认已经走过的历史，前进栈、别的标签和下一步的答案都不借用。
+const deskLabels={photo:'摄影帖',quote:'七楼',ledger:'交接簿',show:'放映单',seek:'3716',
+ sub:'订阅信',print:'节目单',source:'B4 原刊',reprint:'快讯',copies:'剪报桌',proof:'校样',
+ claim:'取片簿',errata:'勘误',l62:'试印',migrate:'迁站记录',rules:'版规'};
+function lastDesk(point){
+ const {stack,at}=tab(),v=here();
+ if(S.guest||S.ending||Q.practicing?.()||point.seat||point.desk||v.missing||v.viewOnly)return;
+ for(let i=at-1;i>=0;i--){
+  const h=stack[i],id=h.id;
+  if(!owns(deskLabels,id)||h.missing||h.viewOnly||!pageAllowed(P[id]))continue;
+  if(i<at-1&&id!==v.id&&id!==point.target?.id)return id;
+  return
+ }
+}
+function markDesk(id){
+ let key=$('deskReturn');
+ if(!id)return key?.remove();
+ if(!key){
+  key=document.createElement('button');
+  key.id='deskReturn';
+  $('where').before(key)
+ }
+ key.dataset.go=id;
+ key.textContent='回'+deskLabels[id];
+ key.title='刚才在看 · '+pageTitle(id)
+}
 function returnToSource(){
  const pt=returnPoint();
  if(pt.seat)return QCWorld.returnToSeat();
@@ -252,6 +279,7 @@ function badge(){
  setDutyNote();
  $('where').textContent=S.guest?'游客浏览中':S.ending?'回访 · '+endingNames[S.ending]:(P[current.id]?.board||Q.sites[P[current.id]?.site]||'栖川 · 本地');
  const sideStory=Q.sideStory?.();
+ markDesk(sideStory&&lastDesk(point));
  $('where').classList.toggle('side-visit',!!sideStory);
  if(sideStory)$('where').textContent='街坊故事 · '+sideStory;
  else if(!S.guest&&!S.ending&&!Q.practicing?.()&&current.id==='photo'&&!S.clues.path)$('where').textContent='替向晚核对停航当天的照片';

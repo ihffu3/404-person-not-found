@@ -201,8 +201,11 @@ def resume_work(p):
     address(t,'relay');address(t,'ledger')
     assert p.is_visible('.ticketBook .primary[data-go=relay]'), '最近在代转，不应只回向晚的图说'
     assert not t.active('number') and not t.active('cite')
-    address(t,'sub');t.titles('sub');t.route('proof')
+    address(t,'sub');t.pair_title('sub');t.cmd('inqSkipTime');t.route('proof')
     tap(p,'slug:2');tap(p,'gap:3')
+    t.order_titles('sub')
+    t.route('proof')
+    assert p.is_visible('[data-w="gap:3"][aria-pressed=true]')
     address(t,'ledger');p.reload()
     assert p.is_visible('.ticketBook .primary[data-go=proof]'), '排到一半的题签应保留'
     assert not t.active('proof') and '37□□' not in p.inner_text('.ticketBook')

@@ -49,6 +49,9 @@ const letters={
  get image(){
   const late=latePicture();
   const draft='照片下那行字，是早班照着旧网摘写的。那年的回条没夹进剪报袋。';
+  if(S.river?.flags?.copiesAtHandover)return ['向晚','旧照和剪报一起收到了',
+   '你把剪报夹在一块儿，我才看清，厚厚一叠都从同一张晚报上来。转到快讯，连“疑似”都丢了。\n\n我把旧照换回去了。底下那行字，麻烦你再看一眼。',
+   [['topic','核对旧照下的图说'],['ledger','回看交给向晚的旧照']]];
   return ['向晚',late?'旧照收到了，图说还得核':'旧照下的半张剪报',
    late?'旧照我换回去了。'+draft+'\n\n你查过的材料都留着，咱们只把稿上没核准的地方过一遍。':
     S.river?.flags?.numberAtHandover?draft+'\n\n剪报上那半句话，和你查到的 3716 对上了。那“失踪”两个字，是从哪儿来的？':
@@ -98,7 +101,7 @@ function envelopeInfo(id){
 function loosePage(id){
  if(id==='image'){
   const w=window.QCWorld;
-  const corner=latePicture()?a('copies','三块五的剪报桌 ↗'):
+  const corner=S.river?.flags?.copiesAtHandover?a('copies','翻回夹好的剪报 ↗'):latePicture()?a('copies','三块五的剪报桌 ↗'):
    Q.hasPostNumber()?a('seek','拿半张剪报对一对 3716 原话 ↗'):
    w.numberTorn()?w.button('torn','翻旧照下的剪报','primary'):a('show','逆光社 · 散场代读 ↗');
   const meet=w.modern()?w.button('walk:editor','去编辑室问向晚 ↗','jump'):'';

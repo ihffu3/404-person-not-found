@@ -66,6 +66,17 @@
    c.restore()
   }
  }
+ function projectionist(){
+  const s=S.tasks.rhs,n=s?.done?s.seen?.[0]:null;
+  const memory=[
+   '「车开上水塔顶那会儿，后排有个小孩站到椅子上，也想看看江。」',
+   '「第八颗星停在摩天轮上。灯都亮了，前排还坐着俩人，等它转回来。」',
+   '「晾衣绳那站，有人指着银幕喊，白衬衣该收啦！我还真抬头看了眼窗外。」'
+  ][n];
+  text('放映员',memory||'「那辆木头小车，开到第八颗星就没路了。你看，桌下还有三块布景，挑一块给它当终点？」',
+   memory?main('page:rhsMark','重看那一场'):main('seek:rhs','看看桌下的小车'),
+   b('seek:reel',f().leader?'翻片卷里的剪贴':'一起穿片'),pause())
+ }
  function project(msg=''){
   const yes=f().leader;
   W.pop('放映员　/　纸条夹在哪一头？','<div class="rvStrip"><canvas class="rvFilm" width="320" height="72" role="img" aria-label="'+(yes?'江面，船，切黑，启事':'启事，黑场，船，江面')+'"></canvas></div>'+
@@ -118,6 +129,7 @@
    board('elp','碎纸盒里的小象','「伞脚那截弯还挂在帘子上。拿象鼻捡回来，试试能不能撑开。」','回形针扣住了伞。小象站到了箱子上，下一场你还挑谁来接伞？','演皮影戏'),
    board('lkr','两把同号的扇子','「认领十二号？失物和衣钩可各有一套号码。」','扇子回了两个人手里。柜上的十二号终于清清爽爽。','验扇子'),
    prop('reel','片卷与油印单',()=>project()),
+   prop('projectionist','放映员',projectionist),
    prop('window','朝北的窗',windowLight),
    walkTo('screen','回到银幕前')
   ]});

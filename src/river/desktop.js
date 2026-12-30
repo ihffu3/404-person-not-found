@@ -78,6 +78,14 @@
   $('logKey').classList.toggle('rvDoorLit',narrow&&!pocket?.offsetWidth)
  }
  W.doorNote=()=>offered&&offHours()&&!$('rvHome').offsetWidth;
+ // 错过一次不再催。邀请夹在任务本，读到原信或进过冰室就取下。
+ W.keptIce=()=>!offered&&!S.guest&&!practice&&!W.live()&&!!W.flags().doorShown&&W.access().street&&iceOpen();
+ W.handlers.keptIce=()=>{
+  if(!W.keptIce())return;
+  W.keepSeat();
+  if(W.classic()){shut();go('smmAsk')}
+  else W.enter('coolbox')
+ };
  W.streetSeat=()=>{
   if(!offHours()||!S.river?.flags?.onWalk)return null;
   for(const [i,t] of S.tabs.entries()){

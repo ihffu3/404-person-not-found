@@ -1,5 +1,5 @@
 .fly-box,.fly-card,.fly-old{box-sizing:border-box;max-width:100%;margin:.7em 0;padding:.62em;color:#fff9d2;background:#182543;border:2px solid #89b0c5;line-height:1.5;overflow-wrap:anywhere}
-.fly-box{container-type:inline-size;background:linear-gradient(#243658,#131b31);font:inherit}
+.fly-box{container-type:inline-size;background:linear-gradient(#243658,#131b31);font:inherit;width:min(100%,max(580px,105vh));margin-inline:auto}
 .fly-box *,.fly-card *{box-sizing:border-box;min-width:0}
 .fly-box canvas,.fly-card canvas,.fly-old canvas{display:block;image-rendering:pixelated;width:100%;max-width:100%;height:auto}
 .fly-box header,.fly-box header>div,.fly-tools,.fly-next{display:flex;align-items:center;gap:.34em;flex-wrap:wrap}

@@ -39,6 +39,7 @@ class Investigator(play.Player):
     def world(self,key):
         super().world(key)
         if key=='renew:active':
+            self.key('.rvYears .rvInkReview summary','Enter')
             super().world('idDates')
             self.key('.rvInkStrip input','End')
             assert self.p.evaluate("QCWorld.sameMailbox()")

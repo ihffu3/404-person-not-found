@@ -68,11 +68,13 @@
   const s=Q.relayStep(),writing=s.target==='relay'&&!s.action;
   const ready=hasRead('relay')||received('request');
   const back=here().id==='relay'?b('foldParcel','回信封',writing?'primary':'jump'):jump('relay',ready?'回代转单':'去看代转单',writing);
+  const lamp=W.mailboxLight();
   const address=S.clues.memberSeek||S.clues.number?'论坛会员 '+R.seek.member+' · 站内信箱':'失物版 3716 · 原楼主信箱';
   return `${crossed()?strip():'<p>此前已核，来源未留存。</p>'}
    <div class="rvPostalStamp"><b>${ready?'收件':'可联络'}　${esc(address)}</b>${Q.knowsDoor()&&ready?'<span>退件　风铃小屋旧地址</span>':''}</div>
    <p>原账号在 2023.08.16 续过挂。版面代贴了「还找。」${Q.knowsDoor()?'一张 404 看不出关门的缘故。':''}</p>
-   <div class="choices">${S.ending?b('foldParcel','合起底单','primary'):(writing?'':Q.parcelButton(s))+back}${W.mailboxLight()}</div>`
+   <div class="choices">${S.ending?b('foldParcel','合起底单','primary'):(writing?'':Q.parcelButton(s))+back}</div>
+   ${lamp?'<details class="rvInkReview"><summary>回看凭据 · 两张底单的针孔</summary>'+lamp+'</details>':''}`
  }
  // 这里只试放收件条。没有写入代转信，也不替本人投递。
  function addressTrial(plan){

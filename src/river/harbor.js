@@ -58,7 +58,7 @@
   }
   W.hud();persist(false);
   const btn=(k,txt)=>b('film:'+k,txt,'',`aria-pressed="${k===key}"`);
-  W.pop('小光圈　·　卷尾',`<div class="rvStrip stlMeasure">${art}</div><small>底片留存　2008.08.16　${key==='out'?'18:03　领章处':'19:31　芦花面馆'}</small>`+
+  W.pop('小光圈　·　卷尾',`<div class="rvStrip">${Q.stools.viewer(key,art)}</div><small>底片留存　2008.08.16　${key==='out'?'18:03　领章处':'19:31　芦花面馆'}</small>`+
    row(btn('out','16A　收摊前'),btn('in','17A　收摊后'),b('stoolEdges','沿坐面描出压痕','stlRidgeKey','aria-pressed="false"'))+
    slip(key==='out'?'先数坐面的亮边，再看凳脚下的白漆。':'认得这块门头吗？缺口在右边。')+
    row(leaveFilm(s),b('page:stlPair','去电脑看照片留言')),'rvPrints');hydrate(W.panel)

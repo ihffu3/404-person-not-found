@@ -138,13 +138,14 @@
    ${waiting(s)?'<p class="postWait">纸条留好了。逛一页回来，或先去信箱看看。</p>':''}
    <div class="choices">${actions}</div></aside>`
  };
- Q.doorWrite=id=>{
+ const thanksLine='北栈那晚，多亏你没关机。有人托我说声谢谢。';
+ Q.doorWrite=(id,withThanks=false)=>{
   if(S.guest||!valid(id))return;
   const s=read(id),edit=!!S.ink[id];
   modal(edit?'改脚印':'风铃留言本',`<form id="postForm" data-page="${id}" data-stamp="${s.stamp}">
    <label for="greetingText">给 <b>${esc(P[id].author)}</b> 留一句</label>
    ${canThank(id)&&!edit?b('postThanks','替她道谢',id,'jump'):''}
-   <textarea id="greetingText" rows="3" maxlength="120" placeholder="写句话，或挑一枚邮票。">${esc(S.ink[id]||'')}</textarea>
+   <textarea id="greetingText" rows="3" maxlength="120" placeholder="写句话，或挑一枚邮票。">${esc(S.ink[id]||(withThanks&&canThank(id)?thanksLine:''))}</textarea>
    <div class="postPicks">${postage().map(([label],i)=>`<button type="button" class="postPick" data-act="postPick" data-val="${i}" aria-pressed="${s.stamp===i}">${stamp(i)}<span>${label}</span></button>`).join('')}</div>
    <small id="postExample" aria-live="polite"></small>
    <div class="splitfoot"><small>只存在本机，游客看不到。${edit?'改动不会重发回信。':''}</small>
@@ -423,7 +424,7 @@
   if(!['postPass','postThanks','postPick','postRead','postCheck','postAsk','postErase','postConfirm','postBox'].includes(k))return false;
   if(S.guest)return true;
   if(k==='postThanks'){
-   const field=$('greetingText'),line='北栈那晚，多亏你没关机。有人托我说声谢谢。';
+   const field=$('greetingText'),line=thanksLine;
    if(canThank(val)&&!S.ink[val]&&here().id===val&&dlg.open&&btn.closest('#postForm')?.dataset.page===val&&field){
     const draft=field.value;
     if(!isThanks(val,draft)&&draft.length+line.length+1<=field.maxLength)field.value=(draft?draft+'\n':'')+line;

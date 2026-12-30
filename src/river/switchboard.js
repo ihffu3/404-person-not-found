@@ -37,7 +37,8 @@
     <small>二两冰　·　2023.08.17</small>
     ${passed?'<p>'+(again?'重楼　你替她捎过了。她还想自己当面说。':reply)+'</p>':S.ending?'<p>重楼　口信已留，等她本人来问。</p>':''}
     ${again?a('seek','去看她次年的那一楼 ↗'):''}
-    ${Q.canPassNote()?a('huthalf',passed?'看小半卷的回话 ↗':'到小半卷家留句话 ↗'):''}
+    ${Q.canPassNote()?passed?a('huthalf','看小半卷的回话 ↗'):S.ink.huthalf?
+      a('huthalf','翻给小半卷的留言 ↗'):b('edThanks','替她写给小半卷 ↗','','jump'):''}
    </details>`
  };
  function current(){
@@ -107,6 +108,12 @@
  Q.modules.push({
   letter(id){return id==='return'?Q.attachedThanks():''},
   action(key,val,button){
+   if(key==='edThanks'){
+    const note=button?.closest('.ed-claim-fold[open]');
+    if(!note||!(dlg.open?ins:paper).contains(note)||!Q.canPassNote()||S.ink.huthalf)return true;
+    S.river.flags.sawThanks=true;
+    go('huthalf');Q.doorWrite('huthalf',true);return true
+   }
    if(key==='edLineSlip'){
     if(dlg.open&&ins.contains(button)&&button.closest('.ed-more'))openLog();
     return true

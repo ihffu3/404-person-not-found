@@ -112,7 +112,7 @@
  const note={
    sport:'八月十五日，体育版。这里的雨靴是比赛借来的，找错了一天。',
    copy:'摘报上引了读者来信的号，底下却写着「图片从略」。哪儿容得下这只鞋？',
-   match:'两联给你。一张签了题头，一张签了图说，把上沿的蓝黑十字线推到一起。',
+   match:'蓝联压着黑联。横着拖动蓝十字，叠到黑十字上。',
    left:'蓝十字落在黑十字左边。',right:'蓝十字落在黑十字右边。',
    near:'两色十字靠近了。看看中间那一横。',
    aligned:'两道准线合上了。蓝联的签字和黑联的签字在同一分钟吗？',
@@ -178,7 +178,14 @@
   write('栖 川 晚 报  /  B4',118,23);
   write('题签 00:12',40+dx,54,14,blue);write('排七格　向晚',40+dx,75,13,blue);
   for(let j=0;j<7;j++){box(39+dx+j*17,88,15,18,blue);box(40+dx+j*17,89,13,16,cream)}
-  write('补图 00:41',177,54,13);write('图说签入',174,74,12);write('值班编辑',174,92,12);
+  if(d.x){
+   box(169,37,90,81,'#d0dcdf');
+   for(let y=39;y<116;y+=4)for(let x=171;x<258;x+=6)box(x+y%8/2,y,1,1,'#98b5c8');
+   for(const y of [51,72,89])box(178,y,y===89?51:62,4,'#7997ab');
+   write('黑联待套印',180,111,11,blue)
+  }else{
+   write('补图 00:41',177,54,13);write('图说签入',174,74,12);write('值班编辑',174,92,12)
+  }
   box(263,38,1,84,dark);shoe(272,55);
   write('B4  /  0816  /  07',27,145,11,burnt);write('送印　01:05',177,145,11,dark);
   if(recorded(d))stamp(d.mark)
@@ -187,7 +194,8 @@
  const position=d=>d.x===0?'十字线重合':
    ['left','right'].includes(d.tip)?(d.x<0?'偏左':'偏右')+Math.abs(d.x)+' 格':'对齐十字';
  const plateLabel=d=>position(d)+'。'+(d.x?'蓝十字在黑十字'+(d.x<0?'左侧。':'右侧。'):'')+
-   '蓝联，零时十二分，排七格，向晚。黑联，零时四十一分，补图说，值班编辑。';
+   '蓝联，零时十二分，排七格，向晚。'+(d.x?'黑联待套印。':'黑联，零时四十一分，补图说，值班编辑。');
+ const printTimes=d=>'蓝联　00:12　题签 · 向晚<br>'+(d.x?'黑联　待套印':'黑联　00:41　图说 · 值班编辑');
  const question=x=>x===0?`<b>哪一次添上图说？</b><div class="choices">${['00:12 题签','00:41 配图','08:25 转载'].map((s,i)=>btn('Time',s,i,null)).join('')}</div>`:'';
  // 移动蓝联时保留原按钮和整篇报纸。整页重绘会重新插入页首跳转条，滚动位置随之累加。
  function shift(card,d){
@@ -195,8 +203,49 @@
   draw(c,d);
   c.setAttribute('aria-label',plateLabel(d));
   card.querySelector('.cnrDock b').textContent=position(d);
+  card.querySelector('.cnrRig small').innerHTML=printTimes(d);
   card.querySelector('.cnrNote').textContent=note[d.tip];
   card.querySelector('.cnrQuestion').innerHTML=question(d.x)
+ }
+ function place(card,d,x){
+  const old=Math.abs(d.x);
+  d.x=Math.max(-5,Math.min(5,x));
+  d.tip=d.x===0?'aligned':Math.abs(d.x)<old?'near':d.x>0?'right':'left';
+  S.tasks.cnr=d;shift(card,d);persist()
+ }
+ function dragPlate(c){
+  const card=c.closest('.cnrCard');
+  let hand;
+  c.onpointerdown=e=>{
+   if(hand||!e.isPrimary||e.button!==0||S.guest||here().id!=='cnrDesk')return;
+   const d=read();
+   if(d.i!==1||d.correct)return;
+   hand={id:e.pointerId,start:e.clientX,d,x:d.x,step:c.getBoundingClientRect().width*6/c.width};
+   c.setPointerCapture(e.pointerId)
+  };
+  const move=e=>{
+   if(!hand||e.pointerId!==hand.id)return;
+   const {start,step,d}=hand;
+   const dx=e.clientX-start;
+   // 以蓝十字为准。手指越过黑十字时停在套准处，松手以后还能继续向两边挪。
+   const raw=d.x+Math.round(dx/step);
+   const x=Math.abs(dx)<3?d.x:d.x&&d.x*raw<=0?0:Math.max(-5,Math.min(5,raw));
+   if(hand.x===x)return;
+   hand.x=x;draw(c,{...d,x})
+  };
+  c.onpointermove=move;
+  c.onpointerup=e=>{
+   if(!hand||e.pointerId!==hand.id)return;
+   move(e);
+   const {d,x}=hand;hand=null;
+   if(!c.isConnected||S.guest||here().id!=='cnrDesk')return;
+   const current=read();
+   if(current.i!==1||current.correct||current.x!==d.x||x===d.x){draw(c,current);return}
+   place(card,current,x)
+  };
+  c.onlostpointercapture=c.onpointercancel=e=>{
+   if(hand?.id===e.pointerId){hand=null;draw(c,read())}
+  }
  }
  Q.cornerPrint=()=>{
   const d=read();
@@ -216,7 +265,7 @@
   const correct=recorded(d),hint=d.tip?note[d.tip]:'先找准报纸。三张都跟北门沾边，认一认是哪一张。';
   const plates=`<div class="cnrRig">${canvas('rig',plateLabel(d))}
    <div class="cnrDock">${btn('Shift','← 蓝联左移',-1,null)}<b aria-live="polite">${position(d)}</b>${btn('Shift','蓝联右移 →',1,null)}</div>
-   <small>蓝联　00:12　题签 · 向晚<br>黑联　00:41　图说 · 值班编辑</small></div>`;
+   <small>${printTimes(d)}</small></div>`;
   return `<section class="cnrCard"><div class="cnrLabel"><strong>北门复印台</strong><span>十六日　读者来信</span></div>
    ${d.i!==1?`<div class="cnrPick">${slips.map((v,i)=>`<button type="button" data-act="cnrSlip" data-val="${i}" aria-pressed="${i===d.i}"><b>${['体育短讯','来信栏','网页留存'][i]}</b><span>${v}</span><small>${['比赛借靴','页脚广告','图片从略'][i]}</small></button>`).join('')}</div>`:d.correct?canvas('mark',correct?'鞋样已加盖「'+seals[d.mark]+'」':'小黄鞋，二〇一一年八月十六日，纸底留画押处'):plates}
    <div class="cnrNote" role="status">${correct?now(d):esc(hint)}</div>
@@ -242,7 +291,12 @@
    if(r.id==='cnrSlip')return `<div class="rack">垫纸盖了「${seals[d.mark]}」章。${a('cnrThank','读午后的借章条')}</div>`;
    return `<aside class="cnrReceipt"><div>${canvas('mark','黄胶鞋，章印为'+seals[d.mark])}</div><div><b>报亭夹页　${Q.postDate(d.day)}</b><p>${r.id==='raceBox-3'?'门口没再问价，倒有个老主顾要借印章。':r.id==='hutcoin-2'?'九号窗捎话　'+replies[d.mark]:'又有人来取那张旧鞋样。'}</p>${a('cnrTeacher','去看谁来过')}${a('cnrDesk','回到复印台')}</div></aside>`
   },
-  hydrate(el){for(const c of el.querySelectorAll('[data-cnr]'))draw(c,read())},
+  hydrate(el){
+   for(const c of el.querySelectorAll('[data-cnr]')){
+    draw(c,read());
+    if(c.dataset.cnr==='rig'&&c.closest('.cnrCard'))dragPlate(c)
+   }
+  },
   action(key,v,button){
    if(!key.startsWith('cnr'))return false;
    if(S.guest||here().id!=='cnrDesk')return true;
@@ -257,10 +311,7 @@
     case 'cnrShift':{
      const card=button?.closest('.cnrCard');
      if(!card||d.i!==1||d.correct||Math.abs(n)!==1)return true;
-     const old=Math.abs(d.x);
-     d.x=Math.max(-5,Math.min(5,d.x+n));
-     d.tip=d.x===0?'aligned':Math.abs(d.x)<old?'near':d.x>0?'right':'left';
-     S.tasks.cnr=d;shift(card,d);persist();return true
+     place(card,d,d.x+n);return true
     }
     case 'cnrTime':
      if(d.i!==1||d.x||![0,1,2].includes(n))return true;

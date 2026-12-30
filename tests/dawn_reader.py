@@ -113,6 +113,8 @@ def seal(p, source='errata', touch=False):
     assert not p.locator('[data-w=idDates]').count()
     w(p,'renew:active')
     assert not t.active('consent')
+    assert not p.is_visible('.rvYears [data-w=idDates]')
+    p.locator('.rvYears .rvInkReview summary').press('Enter')
     w(p,'idDates','key')
     assert '2011.08.16' in p.inner_text('.rvLaminate') and '2018.08.16' in p.inner_text('.rvLaminate')
     assert '2023.08.16' not in p.inner_text('.rvLaminate')

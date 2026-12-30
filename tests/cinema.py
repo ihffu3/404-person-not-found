@@ -5,7 +5,7 @@ SOURCE = ROOT / 'src' / 'river' / 'cinema.js'
 
 VERIFY = """() => {
     const W=QCWorld,canvas=W.paperCanvas(),g=canvas.getContext('2d');
-    const names={screen:'oac mth cnd screen vendor exit',booth:'cap rhs lkr elp reel window exit'};
+    const names={screen:'oac mth cnd screen vendor exit',booth:'cap rhs lkr elp reel projectionist window exit'};
     const zones={screen:{oac:[116,34,234,106],mth:[9,38,112,100],cnd:[341,142,126,75]},
                  booth:{elp:[330,164,130,71],cap:[209,75,105,70],rhs:[17,145,156,70],lkr:[14,36,106,115]}};
     const moving={
@@ -41,7 +41,7 @@ VERIFY = """() => {
             turns+=trail.length>1; routes++;
         }
         for(let j=0;j<270;j++)for(let i=0;i<480;i++)area+=f.clear([i,j]);
-        eq(routes===(name==='booth'?56:42)&&area>25000&&turns,name+' 走道 '+area);
+        eq(routes===(name==='booth'?72:42)&&area>25000&&turns,name+' 走道 '+area);
         return {area,turns,routes};
     }
     window.cinemaFrame=(name,opts={},main=true)=>{

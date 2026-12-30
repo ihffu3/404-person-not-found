@@ -179,7 +179,7 @@ class Player:
             self.cmd('strike','lost');self.cmd('strike','last')
         self.cmd('strike','time');self.cmd('checkCopy')
         assert self.active('inked') and self.p.is_visible('[data-act=caption]')
-    def titles(self,id,miss=False):
+    def pair_title(self,id,miss=False):
         self.cmd('original',id)
         if miss:
             self.evidence('photo',id)
@@ -188,10 +188,21 @@ class Player:
             self.evidence('seek')
         else:self.evidence(id,'seek')
         assert self.p.is_visible('.inq[data-step=paired]')
+    def order_titles(self,id):
         self.cmd('titleTimeline')
         for key in [id,'source','reprint','seek']:self.cmd('inqOrder',key)
         self.cmd('inqCheck')
-        assert self.active(id)
+        assert self.active(id) and self.p.evaluate("Q.titleTimelineDone()")
+    def titles(self,id,miss=False):
+        self.pair_title(id,miss)
+        self.order_titles(id)
+    def impress_carried(self):
+        self.route('proof')
+        assert self.p.evaluate("Q.titleTimelineDone()&&!S.clues.proof")
+        assert self.p.locator('.rvOverlay [data-act=erase]').all_inner_texts()==list('找拍黄雨衣的姑娘')
+        self.enter('erase',1)
+        self.world('impress')
+        assert self.active('proof') and self.p.evaluate("QCWorld.flags().typeMethod==='lift'")
     def signatures(self,id='claim-1',miss=False):
         self.cmd('match')
         assert self.p.locator('#inside .rvRegistry').count()==2

@@ -119,6 +119,12 @@ body:has(.rvDoorLit,#rvStreetNote:not([hidden])) #memo .job-nearby{display:none}
 #tray.mergedBar #taskDock:hover,#tray.mergedBar #status #logKey:hover{background:#fff8da}
 #tray.mergedBar #taskDock strong{white-space:nowrap;overflow:hidden}
 #tray.mergedBar #status [data-act=last]{display:block}
+#status #deskReturn{padding-inline:.55em;background:#fff6db;border-color:#b89056;color:#66401d}
+#status #deskReturn:hover{background:#fffcee;text-decoration:underline}
+@media(max-width:736px){
+ #tray.mergedBar #status:has(#deskReturn) #taskDock{display:none}
+ #tray.mergedBar #status #deskReturn:not([hidden]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
 #tray.mergedBar #status #giftKey{max-width:8em}
 #tray.mergedBar #task{max-width:12vw}
 #tray.mergedBar [hidden]{display:none!important}
