@@ -90,14 +90,17 @@ def ledger(p):
     t.world('returnPhoto')
     assert p.locator('.ticketReview [data-go=topic]').count()==1
     assert p.locator('.ticketReview [data-go=show]').count()==1
-    assert '37□□' in p.inner_text('.ticketReview [data-go=topic]')
-    assert '黄雨衣姑娘失踪前的最后一张照片' in p.inner_text('.ticketPencil')
+    assert '送审图说' in p.inner_text('.ticketReview [data-go=topic]')
+    assert '37□□' in p.inner_text('.ticketReview [data-w=torn]')
+    assert '黄雨衣姑娘失踪前的最后一张照片' in p.inner_text('.ticketDraft')
+    assert not p.locator('.ticketDraft em').count(), '不先替玩家圈词'
     t.key('.ticketReview [data-go=topic]','Enter')
     t.route('topic')
     t.cmd('back')
     t.link('show')
     t.cmd('back')
-    assert p.is_visible('.ticketFiled [data-go=seek]') and '37□□' not in p.inner_text('.ticketBook')
+    assert p.is_visible('.ticketBrief [data-go=seek]') and '37□□' not in p.inner_text('.ticketBook')
+    assert '3716' in p.inner_text('.ticketBook') and not p.evaluate("hasRead('seek')")
 
 
 def programme(p):

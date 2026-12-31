@@ -68,16 +68,20 @@
    case 'spread':
     if(id==='copies'&&hereNow&&Q.compactReading()&&!S.guest&&!S.ending&&!practice&&Q.missingEdition()){
      const first=!hasRead('source');
-     step.note=first?'晚报把什么写进了'+under('照片下的图注')+'？':'快讯用了同一个版号。再看一眼'+under('句末')+'。';
-     point(first?'翻晚报 B4 原刊':'翻港口快讯','.proof-tray [data-act=readCutting]');
+     step.note=hasRead('source')||hasRead('reprint')?'另一张的图注怎么写？':'两家都去过现场吗？';
+     step.hints=['两家都去过现场吗？','两张纸下边都印了编号。',first?'翻开晚报那张纸，看看纸边。':'翻开快讯那张纸，看看纸边。'];
+     point(first?'翻晚报 B4 原刊':'翻港口快讯','.two-papers [data-act=readCutting][data-val="'+(first?'source':'reprint')+'"]');
      break
     }
     if(c.proof&&['source','reprint'].includes(step.target))break;
     if(!hasRead('copies'))step.note='「失踪」这说法怎么传开的？去'+under('三块五的剪报桌')+'，查查有几份独立消息。';
     else if(hasRead('reprint')&&hasRead('source')){
      const sorting=S.tasks.inquiry?.press?.slid;
-     step.note=sorting?'这些纸条上，能查明'+under('上一手')+'的是哪几张？':'原刊和网摘说的是同一个人。对齐两行，'+under('哪几个字')+'不见了？';
-     if(id==='copies'&&hereNow)point(sorting?'接着分剪报':'比一比图注','.proof-tray [data-act=fold]');
+     step.note=sorting?Q.pressProgress()||'这些纸条上，能查明'+under('上一手')+'的是哪几张？':'原刊和网摘说的是同一个人。对齐两行，'+under('哪几个字')+'不见了？';
+     if(id==='copies'&&hereNow){
+      if(!sorting)step.hints=['两家都去过现场吗？','两张纸下边都印了编号。','把两行图注并排，读到末尾。'];
+      point(sorting?'接着分剪报':'比一比图注','.proof-tray [data-act=fold]')
+     }
     }
     break;
    case 'assess':
@@ -443,6 +447,45 @@
   edge.hidden=!saved;
   if(edge.innerHTML!==saved)edge.innerHTML=saved
  };
+ // 默认底栏只负责本页。正文滑走才提供原地定位，不翻开材料也不替玩家选答案。
+ let dockObserver,localTarget,dockRevision=0;
+ function pageTool(view,footer){
+  dockObserver?.disconnect();localTarget=null;
+  const rev=++dockRevision;
+  const quiet=Q.compactReading()&&!!view.key&&!S.ending&&S.story.questionsOnly!==false;
+  footer.classList.toggle('page-tool',quiet);
+  footer.classList.remove('page-away');
+  if(!quiet)return;
+  for(const k of ['go','val','memberCard'])delete footer.dataset[k];
+  const label=$('taskShort');
+  $('dockStep').textContent=footer.lastElementChild.textContent='';
+  function display(away){
+   footer.classList.toggle('page-away',away);
+   footer.dataset.act=away?'paperFocus':'jobRoute';
+   label.textContent=away?'定位本页':'显示方向';
+   footer.setAttribute('aria-label',away?'定位到本页的操作处':'在便签中显示方向')
+  }
+  display(false);
+  // 等原帖、物件、打开的折页和上次阅读位置全都就位后再观察。
+  requestAnimationFrame(()=>{
+   if(rev!==dockRevision||S.hidden||!footer.isConnected)return;
+   const at={
+    photo:'[data-go=quote]',ledger:'.ticketOffset .primary,.ticketFiled .primary,.ticketTask button',
+    show:'.gate-stub',seek:'[data-act=only]',copies:'.proof-missing .paper-turn,.proof-tray .primary',
+    deck:'.tape-cut:not([hidden]) button,.tape-keys [data-tape=play]'
+   }[here().id];
+   for(const sel of [view.selector,at,'.qr-action button,.lead .primary,.lead .qr-picks button']){
+    if(!sel)continue;
+    localTarget=[...paper.querySelectorAll(sel)].find(el=>!el.disabled&&el.getClientRects().length);
+    if(localTarget)break
+   }
+   if(!localTarget||!window.IntersectionObserver)return;
+   dockObserver=new IntersectionObserver(([entry])=>{
+    if(rev===dockRevision&&entry.target===localTarget)display(!entry.isIntersecting&&localTarget.getClientRects().length>0)
+   },{root:paper});
+   dockObserver.observe(localTarget)
+  })
+ }
  Q.journalSummary=(view,early)=>{
   // 路过一条支线允许打开街坊图，不把这次访问当成接下了任务。
   Q.weaveTab?.();
@@ -495,7 +538,12 @@
    if(value==null)delete footer.dataset[k];else footer.dataset[k]=value
   }
   $('dockStep').textContent=title;
-  $('dockStep').title=view.note.replace(/<[^>]+>/g,'');
+  const question=view.note.replace(/<[^>]+>/g,'');
+  $('dockStep').title=question;
+  const tab=$('noteTab');
+  tab.textContent=question||'便签';tab.title=question;tab.setAttribute('aria-label','展开便签，'+question);
+  document.body.classList.toggle('note-muted',!!S.story.noteMuted);
+  pageTool(view,footer);
  };
  const filters={all:'全部',more:'未完',echo:'有回信'};
  let filter='all',page=0;
@@ -546,10 +594,24 @@
     if(!S.guest&&!practice&&!$('jobTitle').hidden)$('clip').click();
     return true
    }
+   if(key==='paperFocus'){
+    if(localTarget?.isConnected&&localTarget.getClientRects().length){
+     localTarget.scrollIntoView({block:'center',inline:'nearest'});
+     localTarget.focus({preventScroll:true})
+    }
+    return true
+   }
+   if(key==='hideNote'){
+    if(S.guest||practice)return true;
+    S.story.noteFolded=true;S.story.noteMuted=true;
+    if(dlg.open)shut();
+    setDutyNote();persist();$('logKey').focus({preventScroll:true});return true
+   }
    if(key==='foldNote'){
     if(S.guest||practice)return true;
     if(dlg.open)shut();
     S.story.noteFolded=!S.story.noteFolded;
+    delete S.story.noteMuted;
     setDutyNote();persist();
     const targets=S.story.noteFolded?['noteTab','logKey']:['noteFold','taskDock','logKey'];
     (targets.map(id=>$(id)).find(el=>el?.getClientRects().length)||paper).focus({preventScroll:true});return true

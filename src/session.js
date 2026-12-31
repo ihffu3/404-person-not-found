@@ -88,7 +88,7 @@ function checkState(x){
  if(owns(x.tasks,'pxd')&&!Q.goodDrawingNames(x.tasks.pxd))return false;
  if(owns(x.tasks,'echoStamp')&&(!dict(x.tasks.echoStamp)||!Object.values(x.tasks.echoStamp).every(t=>Q.goodReplyTime?.(t))))return false;
  if(owns(x.story,'questionsOnly')&&typeof x.story.questionsOnly!=='boolean')return false;
- for(const key of ['sawTransfer','sawFullTitle','returnNote','heldDraft','noteFolded']){
+ for(const key of ['sawTransfer','sawFullTitle','returnNote','heldDraft','noteFolded','noteMuted']){
   if(owns(x.story,key)&&typeof x.story[key]!=='boolean')return false
  }
  if(owns(x.story,'parcel')&&!Q.goodParcel?.(x.story.parcel))return false;

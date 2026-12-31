@@ -25,7 +25,8 @@ def verify(p,aside=False):
     assert '楼主' in p.evaluate("taskNote('renew').label")
     papers=p.locator('.proof-spread .proof-scrap')
     assert '疑似' not in papers.first.inner_text()
-    t.enter('ringSource','source')
+    assert 'B4-0816-07' not in p.inner_text('.proof-spread')
+    assert not p.locator('.proof-spread .scrap-number').count()
     assert not p.evaluate('hasRead("source")||hasRead("reprint")')
     t.enter('readCutting','source')
     t.route('copies')
@@ -69,15 +70,26 @@ def quiet(p):
     lines="""els=>els.map(e=>{const s=getComputedStyle(e);
         return s.borderBottomStyle==='dotted'&&s.borderBottomColor!=='rgba(0, 0, 0, 0)'
     })"""
-    assert markers.count()==4 and not any(markers.evaluate_all(lines))
+    assert markers.count()==0 and p.locator('.paper-turn').count()==2
     t.enter('hint')
+    assert '两家都去过现场吗' in p.inner_text('#inside')
     t.cmd('close')
-    assert all(markers.evaluate_all(lines))
     assert not t.active('fold') and not p.evaluate("hasRead('source')||hasRead('reprint')")
+    t.enter('readCutting','source')
+    t.cmd('close')
+    assert markers.count()==2 and not any(markers.evaluate_all(lines))
     t.enter('typo','source')
     assert p.is_visible('.proof-spread.match-typo')
     t.enter('ringSource','source')
     assert p.is_visible('.proof-spread.match-number')
+    t.enter('readCutting','reprint')
+    t.cmd('close')
+    assert markers.count()==4 and not any(markers.evaluate_all(lines))
+    t.enter('hint')
+    t.enter('hint')
+    assert '编号' in p.inner_text('#inside')
+    t.cmd('close')
+    assert all(markers.evaluate_all(lines))
     assert not t.active('fold')
 
 

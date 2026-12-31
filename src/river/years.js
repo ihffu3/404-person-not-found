@@ -214,7 +214,7 @@
   const ticket=document.createElement('section');
   ticket.className='gate-paper';ticket.setAttribute('aria-label','逆光社 · 节目单留存件');
   const mark=text=>Q.highlight(text,activeHit);
-  ticket.innerHTML=`<div><b>${mark('散场代读')}</b><blockquote>${mark(R.seek.text)}</blockquote><small>${mark('不要在台下报名字。')}</small></div>
+  ticket.innerHTML=`<div><b>${mark('散场代读')}</b>　<time datetime="2008-08-18">2008.08.18</time><blockquote>${mark(R.seek.text)}</blockquote><small>${mark('不要在台下报名字。')}</small></div>
    <button type="button" data-go="seek" class="gate-stub"><span>${mark('失物版 '+R.seek.topic+'　›')}</span></button>`;
   const notes=document.createElement('details');
   notes.dataset.expand='show';notes.className='rvBehind gate-notes';
@@ -302,6 +302,7 @@
    if(!roll||!row)return;
    roll.after(row);
    row.classList.add('rvYearsLead');
+   if(W.modern()&&hasRead('rules'))row.insertAdjacentHTML('beforeend','<span class="rvRuleNote">原账号点续挂，论坛才代贴。</span>');
    if(received('request'))return;
    const door=row.querySelector('[data-go=missing]');
    const checked=Q.knowsDoor();

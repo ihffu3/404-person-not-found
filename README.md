@@ -33,6 +33,8 @@
 
 推荐在电脑上用 Edge 或 Chrome 打开。鼠标点击即可走动和调查，也可用方向键或 WASD 行走，按 <kbd>E</kbd> 互动、<kbd>Esc</kbd> 返回。
 
+**读帖与回访**　默认「精简阅读」先展示眼前的材料。想看生活帖原话，可展开帖子下的原帖和回复，也可在「网页排版」中选「完整网页」。摘录保留原句。任务本收起后仍会记住你翻过的材料，回到剪报桌可以接着比对。
+
 **离线游玩**　完整解压上方离线包，双击 `《404：此人不存在》.html`。保留同一目录下的 `src/` 文件夹。游戏无需安装或联网。
 
 **带走存档**　进度保存在当前浏览器中。网页和离线版的存档各自独立。在「菜单」或「开始」中打开「存档与重玩」，先导出个人备份，再到另一边导入。多条路线需分别导出。
@@ -53,12 +55,16 @@
 
 线上版从 `gh-pages` 分支发布。运行 `python -B build_pages.py` 可在 `work/pages/` 生成同样的站点。脚本按入口中的顺序合并样式和脚本，保留原有音频路径，并在 `downloads/` 中生成离线包及校验文件。输出目录需为空，源码和离线版可以直接打开。
 
-测试使用 Python、Playwright 和 Microsoft Edge。在项目根目录运行以下命令，可分别检查开场与同档四结局。
+测试使用 Python、Playwright 和 Microsoft Edge。在项目根目录运行以下命令，可分别检查开场、同档四结局、调查页首屏、全站文字与入口、固定样帖回访及窄屏操作。
 
 ```sh
 python -m pip install playwright
 python -B tests/refit_ticket.py baseline
 python -B tests/dawn_run.py
+python -B tests/reading_workbench.py
+python -B tests/reading_city.py --scan
+python -B tests/reading_routes.py
+python -B tests/reading_sizes.py
 ```
 
 </details>

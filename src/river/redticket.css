@@ -5,7 +5,7 @@
 .scrapbook .scrap .ticketName{white-space:nowrap}
 /* 原片完整放在任务栏上沿。宽屏不拉伸，竖屏在上方接出夜空。 */
 #sky[data-ticket-wall]{
- height:calc(100% - 42px);object-fit:contain;object-position:50% 100%;
+ height:calc(100% - var(--tray-height));object-fit:contain;object-position:50% 100%;
  background:#20275e var(--ticket-sky,none) 50% calc(100% - 42.12963vw) / 100% auto no-repeat;
 }
 @media(min-width:876px){
@@ -123,7 +123,8 @@
  #main.large-copy #paper #r-now .ticketOrigin>button{order:-1;line-height:1.33;text-wrap:balance}
 }
 #paper .ticketPost details[data-expand=postCaption]:not([open]),#paper .ticketPost details[data-expand=postCaption]:not([open])+.ticketSources{display:inline-flex;margin-right:.7em;vertical-align:baseline}
-#paper .ticketPost .ticketOriginal summary{min-height:2.2em}
+#paper .ticketPost .ticketOriginal summary{min-height:max(2.2em,var(--qr-hit));align-content:center}
+#paper .ticketPost .rise{min-height:var(--qr-hit)}
 #paper .ticketPost .post{display:flex;align-items:stretch;flex-direction:column;justify-content:center;gap:.82em;background:#e5ecff;padding:1.15em 1.18em;margin:0;align-self:start;line-height:1.55}
 #paper .ticketPost .speech{flex:none;min-width:0}
 #paper .ticketPost .speech>div{color:#244f9b;font-weight:bold;font-size:max(15px,1em);margin-bottom:.52em}
@@ -482,4 +483,35 @@
  #main.short:not(.large-copy) #paper .ticketPost #line{font-size:max(16px,1.06em);line-height:1.46}
  #main.short:not(.large-copy) #paper .ticketPost .rise{padding:.26em .44em}
  #main.short:not(.large-copy) #paper .ticketPost .ticketSources{order:4}
+}
+/* 交图后留下已核原片和两份措辞。重拍图仍在簿里。 */
+#paper #r-ledger .ticketReview.ticketBrief{grid-template-columns:minmax(0,18em) minmax(0,26em);gap:1.45em;align-items:start}
+#paper .ticketBrief .ticketLayout{padding:.52em;gap:.45em}
+#paper .ticketBrief .ticketLayout>div{font-size:max(.9em,14px);justify-content:flex-start;align-items:center}
+#paper .ticketBrief .ticketLayout time{font-variant-numeric:tabular-nums}
+#paper .ticketDraft{line-height:1.52;color:#243853;min-width:0}
+#paper #r-ledger .ticketBrief .ticketByline{
+ font-size:max(.9em,14px);line-height:1.45;min-height:var(--qr-hit,40px);text-decoration:underline;text-underline-offset:.22em
+}
+#paper #r-ledger .ticketBrief .ticketByline:not(:hover,:focus-visible){color:#6b4939}
+#paper .ticketDraft b{display:block;font-size:1.18em;margin:.16em 0 .48em;text-wrap:balance}
+#paper .ticketDraft .ticketOffset{display:block}
+#paper .ticketDraft p{color:#703e34;margin:.65em 0}
+#paper .ticketDraft .ticketFragment{
+ display:block;text-align:left;color:#412e20;background:#fff4ce;max-width:100%;padding:.46em .76em;width:100%;
+ border:1px solid #cbb184;border-left:.23em solid #b37849;box-shadow:2px 2px #c0ae914d;line-height:1.58;white-space:normal
+}
+#paper .ticketDraft button.ticketFragment:is(:hover,:focus-visible){background:#ffe39c}
+#paper .ticketDraft .ticketFragment span{display:inline-block;margin-left:.5em}
+#paper .ticketDraft .primary{min-height:44px;line-height:1.5;white-space:normal;text-wrap:balance;max-width:100%}
+#paper #r-ledger .rvBehind .ticketReprint{max-width:29em;margin:.6em 0}
+@container(max-width:41em){
+ #paper #r-ledger .ticketReview.ticketBrief{grid-template-columns:minmax(0,1fr);gap:.7em}
+ #paper #r-ledger .ticketBrief .ticketLayout{grid-template-columns:minmax(0,8.3em) minmax(0,1fr);align-items:center;justify-content:start}
+ #paper .ticketDraft .ticketFragment span{display:block;margin-left:0}
+}
+/* 大字时让核验戳和日期排到相片下方，不让数字挤成一列。 */
+@container(max-width:19.5em){
+ #paper #r-ledger .ticketBrief .ticketLayout{grid-template-columns:minmax(0,1fr)}
+ #paper #r-ledger .ticketBrief .ticketLayout time{white-space:nowrap}
 }

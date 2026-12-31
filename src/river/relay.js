@@ -65,7 +65,7 @@
   if(!c.l62){
    if(Q.canSignHere())return step('relay','核对摄制人','背签上有两个人名。谁掌机，谁冲印？');
    if(Q.lensCheck?.().ready)return step('l62','核对印样背签','机位对上了。背签和摄制记录，署名也对吗？');
-   if(Q.printPicks?.().held==='1')return step('l62','看五寸样的右边','挡雨板对上了。窗扇是用什么固定的？');
+   if(Q.printPicks?.().held==='1')return step('l62','看五寸样的右边',Q.boardEvidence()+'。窗扇是用什么固定的？');
    return knowsPrint()?step('l62','核对 L62 印样',Q.relaySource()+'已对上。印样从哪儿拍的？'):
     step('l62','看照相丁的五寸样','署名对上了。哪张照片能让她认出当年的事？')
   }
@@ -181,9 +181,9 @@
   const s=Q.relayStep();
   if(addressed()){
    const paired=Q.lensCheck?.().ready,board=Q.printPicks?.().held==='1';
-   const needed=paired?'摄制人待核':board?'挡雨板已对上':'现场凭据待核';
+   const needed=paired?'摄制人待核':board?Q.boardEvidence():'现场凭据待核';
    const direct=Q.canSignHere();
-   const waiting=direct?(Q.envelopeLatch()?'B-02 的木窗扣和后窗的位置对上了。':'窗扣和挡雨板都对上了。')+'背签上，谁是掌机人？':paired?'窗扣和挡雨板都对上了。翻过来，看看谁拍的。':board?s.note:'照相丁寄来的五寸样，得先对上拍摄位置才能作凭据。';
+   const waiting=direct?(Q.envelopeLatch()?'B-02 的木窗扣和后窗的位置对上了。':'窗扣和挡雨板都对上了。')+'背签上，谁是掌机人？':paired?'窗扣和挡雨板都对上了。翻过来，看看谁拍的。':board?'窗扇是用什么固定的？':'照相丁寄来的五寸样，得先对上拍摄位置才能作凭据。';
    return `<div class="parcel-letter parcel-open"><h2>给 3716 的楼主　·　${draft().question?'已留稿':'草稿'}</h2>
     ${askLine()}<div class="parcel-wait"><b>随信　原题已核 · ${needed}</b><p>${waiting}</p>
     <div class="parcel-ways">${direct?key('letterCheck','核对背签与摄制记录','primary')+a('l62','重看 L62 原样 ↗'):Q.parcelButton(s)}</div></div></div>`

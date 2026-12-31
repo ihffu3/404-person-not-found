@@ -23,6 +23,7 @@
     return ''
   };
   Q.lensSource=()=>sources[Q.lensEvidence()]||'';
+  Q.boardEvidence=()=>({photo:'旧照里有这块挡雨板',map:'机位图标出了挡雨板',prior:'旧档已核挡雨板'})[Q.lensEvidence()]||'挡雨板已核';
   // 旧档 fixedLatch / fixedBoard 只证明放大镜看过。机位依据可抵一处，
   // 新档主动放大过窗扣，可配合机位图或现场照片。默认镜头、扫过相片都不算。
   Q.envelopeLatch=()=>{

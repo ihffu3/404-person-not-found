@@ -141,7 +141,7 @@ def sources(page, size):
         visit(page, name)
         evidence(page, name, size)
         if name == 'stool':
-            assert page.inner_text('.lead').count('后来补入 · 2008 年原页') == 1
+            assert page.inner_text('.lead').count('补链 · 2008原页') == 1
             for dest in ('show', 'stlLost'):
                 assert '后来补入' in page.locator(f'.lead [data-go="{dest}"]').get_attribute('aria-label')
             assert not page.locator('.lead [data-go="quote"]').get_attribute('aria-label')
@@ -154,7 +154,7 @@ def sources(page, size):
             continue
         assert page.locator('.lead .quote-text').evaluate('el=>parseFloat(getComputedStyle(el).fontSize)>=17*S.size')
         if name == 'hut3':
-            t.key('.qr-house > summary', 'Enter')
+            t.key('.qr-menu > summary', 'Enter')
             assert page.is_visible('.qr-home .jump') and page.is_visible('.qr-home [data-act=profile]')
             continue
         if name == 'stool':
@@ -164,7 +164,7 @@ def sources(page, size):
         assert page.locator(f'.lead [data-go="{target}"]').count() == 1, (name, target)
         assert tile.locator('canvas').is_visible()
         if name == 'frqCut':
-            assert '重放完整的三回' in tile.inner_text() and '后来补入 · 2021 年原页' in tile.inner_text()
+            assert '重放完整的三回' in tile.inner_text() and '补链 · 2021原页' in tile.inner_text()
             t.key('.qr-readon', 'Enter')
             assert page.inner_text('.lead .quote-text') == page.evaluate('P.frqCut.text')
             t.key('.qr-more > summary', 'Space')

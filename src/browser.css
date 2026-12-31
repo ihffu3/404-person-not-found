@@ -17,7 +17,7 @@ button[aria-pressed=true].tool:before{content:'✓ '}
 .skip:focus-visible{position:fixed;top:8px;z-index:15}
 #main{display:flex;flex-direction:column;min-width:0;max-height:calc(100dvh - 62px);height:min(85vh,910px);width:min(64vw,126vh,1150px)}
 #main.short{height:auto;width:min(62vw,115vh,1090px)}
-#main.wide{position:fixed;inset:0 0 42px;width:100%;height:auto;max-height:none;border-radius:0;z-index:3}
+#main.wide{position:fixed;inset:0 0 var(--tray-height);width:100%;height:auto;max-height:none;border-radius:0;z-index:3}
 #main.wide+#memo,#main.wide:not([hidden])~#memo{display:none}
 #main>.title,#tabs,#tools,#status{flex:none}
 .title b{overflow:hidden;text-overflow:ellipsis}
@@ -175,7 +175,7 @@ body.stationary *,body.asleep *,body.stationary *::after,body.asleep *::after{an
 @media(max-width:875px),(max-height:525px){#main,#main.short{width:min(83vw,124vh)}.desk{padding-left:10%}.front .content{padding:.6em .8em}.post{flex-wrap:wrap}.post .speech{flex:1 1 14em}}
 @media(max-height:625px){#shortcuts{gap:0}.shortcut .ico{width:2.8em;height:2.8em}.shortcut{font-size:12px}}
 @media(max-width:670px){
- body{overflow:hidden}.desk{position:fixed;inset:0 0 42px;padding:0 4px;gap:5px;justify-content:start}
+ body{overflow:hidden}.desk{position:fixed;inset:0 0 var(--tray-height);padding:0 4px;gap:5px;justify-content:start}
  #main,#main.short{width:100%;max-height:100%;flex:1;height:0;margin:0;min-height:0;padding:3px}
  #main.short{flex:0 1 auto;height:auto}
  #main.wide{max-height:none;height:auto}

@@ -30,7 +30,7 @@ def origins(p):
     t=Player(p)
     settings(p)
     visit(p,'stool')
-    assert '后来补入' in p.inner_text('#r-stool'), '精简版把补链移到正文后丢了来源'
+    assert '补链 · 2008原页' in p.inner_text('#r-stool'), '精简版把补链移到正文后丢了来源'
     for mode in ('story','classic'):
         for full in (False,True):
             settings(p,mode,full)
@@ -43,7 +43,7 @@ def origins(p):
             assert later.is_visible()
             assert later.evaluate("""b=>{
                 const box=b.closest('.added-links')||b;
-                return /后来补入.*2008/s.test(box.innerText) &&
+                return /(?:后来补入|补链).*2008/s.test(box.innerText) &&
                     [box,b].some(el=>['Top','Left'].some(k=>getComputedStyle(el)['border'+k+'Style']==='dashed'))
             }""")
             t.key('#r-stool [data-go=show]','Enter')
@@ -91,7 +91,7 @@ def portals(p,w,size,full):
             const b=paper.querySelector('.site-title span'),r=b.getBoundingClientRect();
             const title=paper.querySelector('.lead>h1');
             return r.width>20 && r.height>20 && getComputedStyle(b).clipPath==='none' &&
-                parseFloat(getComputedStyle(title).fontSize)>=23.9*S.size
+                parseFloat(getComputedStyle(title).fontSize)>=(matchMedia('(max-width:620px)').matches?20:22)*S.size
         }"""),(site,suffix)
         shot(p,suffix+'_'+site)
         if not full:
@@ -124,11 +124,13 @@ def portals(p,w,size,full):
         assert not p.is_visible('#r-claim .quote-text')
         p.locator('#r-claim .rvBehind summary').press('Enter')
     assert p.is_visible('#r-claim .quote-text') and p.is_visible('#r-claim .by time')
-    assert p.evaluate("""size=>{
-        const px=selector=>parseFloat(getComputedStyle(paper.querySelector(selector)).fontSize);
-        return px('h1')>=23*size && px('#r-claim .by time')>=16.9*size &&
-          px('#r-claim .quote-text')>=16.9*size && px('#r-claim-1 .quote-text')>=20.9*size
-    }""",size),suffix
+    # 正文与时分维持原下限，标题、证据句分别应用桌面与窄屏的字号范围。
+    assert p.evaluate("""([size,small])=>{
+        const px=selector=>parseFloat(getComputedStyle(paper.querySelector(selector)).fontSize)/size;
+        return px('h1')>=(small?20:22) && px('h1')<=(small?22:26) &&
+          px('#r-claim .by time')>=16.9 && px('#r-claim .quote-text')>=16.9 &&
+          px('#r-claim-1 .quote-text')>=(small?18:20) && px('#r-claim-1 .quote-text')<=(small?20:22)
+    }""",[size,w<600]),suffix
     shot(p,suffix+'_claim_open')
     print('PASS: seven portals, keyboard, labels',suffix,flush=True)
 

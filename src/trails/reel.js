@@ -500,6 +500,7 @@
     $('capRange').textContent=problem||`成条 ${d.end-d.start} 秒　·　468 × 112　·　仅在自己的电脑上看`;
   }
   function blocked(){
+    if(Q.compactReading())return `<div class="cap-note"><b>从哪一格开剪？</b><p>先对齐两台放映机，把黑场的缘由回信告诉师傅。</p>${a('capDesk','去核片头','primary')}　${a('capNight','听现场的人讲')}</div>`;
     return `<div class="cap-note"><b>尺子上还没定好起头那一格。</b><p>要翻到纸背，先在放映室把两台机子对上，再回信告诉师傅黑场的缘由。</p>${a('capDesk','去核片头','primary')}　${a('capNight','听听现场的人怎么讲')}</div>`;
   }
   function block(r){

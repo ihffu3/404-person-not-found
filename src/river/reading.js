@@ -489,18 +489,83 @@
   function homeStrip(sheet, v) {
     const strip=sheet.querySelector(':scope > .home-strip');
     const friends=sheet.querySelector(':scope > .home-strip + .choices');
-    if(!strip || !friends) return;
-    const house=fold(v,'house','qr-house','近况与好友');
+    const menu=sheet.parentElement.querySelector('.qr-menu');
+    if (!strip || !menu) return;
+    // 小屋的署名和站名旁的导航都能打开屋主名片。不要先展开导航、再展开一次好友。
     const panel=node('div','qr-home');
-    const status=strip.querySelector(':scope > div'), profile=strip.querySelector('[data-act=profile]');
-    if (status) panel.append(status);
-    if (profile) panel.append(profile);
-    panel.append(friends);
-    house.append(panel);
     const avatar=strip.querySelector('.ico');
-    if (avatar) panel.prepend(avatar);
-    strip.prepend(house);
+    const profile=strip.querySelector('[data-act=profile]');
+    for(const part of [avatar,strip.querySelector(':scope > div'),profile,friends])if(part)panel.append(part);
+    strip.prepend(panel);
+    menu.querySelector('summary').after(strip);
+    const sign=sheet.querySelector(':scope>.lead>.by .signed');
+    if (sign?.dataset.go===v.id) {
+      sign.setAttribute('aria-label',sign.textContent+'，近况与好友');
+      sign.title='近况与好友 · 留脚印';
+      sign.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.stopPropagation();
+        menu.open=true;
+        const focus=profile||menu.querySelector('summary');
+        focus.scrollIntoView({block:'nearest'});focus.focus({preventScroll:true})
+      })
+    }
+    if(v.open?.includes('reading/house')||strip.querySelector('mark'))menu.open=true;
+    // 留过脚印后，回话与之前的留言仍直接摆在正文上方。
+    const thread=strip.querySelector('[data-act=postRead],[data-act=greet]');
+    if(thread&&S.ink?.[v.id])sheet.prepend(thread);
   }
+
+  // 有明确的时分证据、原楼或搜索命中时，按原样保留时间和楼号。
+  function compactLine(lead,v) {
+    const rec=R[v.id],by=lead.querySelector(':scope > .by'),time=by?.querySelector('time');
+    if(!by||!rec||v.anchor||v.all||v.toReply||lead.matches('.located')||lead.querySelector('mark,[data-echo-target]'))return;
+    const clip=by.querySelector('[data-act=clip]:not(.clipped)');
+    if(clip)clip.textContent='摘录';
+    if(!time||!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(rec.at)||rec.member||
+       /\d{1,2}[:：]\d{2}|发帖时间|校时|收件|对钟|时间戳|时差/.test(rec.text+' '+rec.title))return;
+    const day=fold(v,'date','qr-date',rec.at.slice(0,10).replaceAll('-','.'));
+    const label=day.querySelector('summary');
+    label.title=rec.at+' · 查看时分';label.setAttribute('aria-label',rec.at+'，时间与当日记录');
+    const link=time.querySelector('.by-date');
+    time.before(day);
+    time.dateTime=rec.at.replace(' ','T');
+    time.textContent=rec.at.slice(11);
+    day.append(time);
+    if(link){link.textContent='看这一天';day.append(link)}
+  }
+
+  // 预览和原句都跟随发帖人。展开原帖或摘录即恢复原句；搜索与引用不经过预览。
+  function preview(lead,v){
+    const text=world.postPreviews?.[v.id];
+    const original=lead.querySelector(':scope > .quote-text');
+    if(!text||!original||original.childElementCount||v.anchor||v.toReply||v.all||v.full||v.qrLong||v.qrFull||
+       v.hits?.length||lead.matches('.located')||lead.querySelector('mark,[data-echo-target]')||
+       !lead.parentElement.querySelector(':scope > .reply'))return false;
+    const front=node('p','qr-preview',text);
+    original.before(front);
+    lead.classList.add('qr-brief');
+    if(v.id==='pktTin'){
+      const link=lead.querySelector('[data-go=pktPlay]');
+      if(link){
+        const label='领只电子宠物，跟我挤一层';
+        const original=link.textContent;
+        link.title=original;link.textContent=label;
+        link.setAttribute('aria-label',(link.getAttribute('aria-label')||original).replace(original,label))
+      }
+    }
+    return true;
+  }
+  world.restoreQuote=id=>{
+    const lead=document.getElementById('r-'+id);
+    if(!lead?.classList.contains('qr-brief')||!lead.querySelector('.qr-preview')?.getClientRects().length)return false;
+    here().qrLong=true;
+    lead.querySelector('.qr-preview').remove();
+    lead.classList.remove('qr-brief');
+    const summary=lead.closest('.sheet').querySelector('.qr-talk>summary b');
+    if(summary)summary.textContent=summary.textContent.replace(/^原帖和 /,'');
+    return true
+  };
 
   // 长留言只在完整句之后收起。末尾发问、选中原楼和检索命中一律不截短。
   function excerpt(lead, v) {
@@ -522,7 +587,7 @@
     if (details) {
       p.classList.add('qr-continued');
       const summary=details.querySelector('summary');
-      if (summary?.textContent==='查看详细参数') summary.textContent='展开全文与详细参数';
+      if(summary)summary.textContent='续读与'+summary.textContent;
       return;
     }
     const button=node('button','qr-readon');
@@ -622,13 +687,18 @@
       faces.append(face);
       if (names.size>=3) break;
     }
-    title.append(faces,node('b','',rows.length+' 条回复'));
+    const front=sheet.querySelector(':scope>.lead.qr-brief');
+    title.append(faces,node('b','',(front?'原帖和 ':'')+rows.length+' 条回复'));
     const badge=enclosure(sheet,v,rows,roll);
     if (badge) title.append(badge);
-    else if (links) title.append(node('span','qr-references',links+' 条附链接'));
+    else if (links) {
+      const pin=node('span','qr-references');
+      pin.title=links+' 条回复带链接';
+      pin.setAttribute('aria-label',pin.title);pin.setAttribute('role','img');title.append(pin);
+    }
     // 第一位街坊只留了一句话时，原句就露在信封边上，不从长留言中间截字。
     const first=rows[0].querySelector(':scope > .quote-text')?.textContent.trim();
-    if (!badge && !sheet.closest('.qr-case') && first && first.length<=19 && !rows[0].querySelector('mark,[data-echo-target]'))
+    if (!badge && !front && sheet.closest('.forum') && !sheet.closest('.qr-case') && first && first.length<=19 && !rows[0].querySelector('mark,[data-echo-target]'))
       title.append(node('span','qr-voice','「'+first+'」'));
     rows[0].before(roll);
     roll.append(...rows);
@@ -641,6 +711,11 @@
         map.title=map.textContent;
         map.setAttribute('aria-label',map.textContent);
         map.textContent='街坊图';
+        const menu=sheet.parentElement.querySelector('.qr-menu');
+        if(menu&&!v.anchor&&!sheet.querySelector('.qr-desk,.qr-inset')&&!S.guest){
+          menu.append(atlas);
+          return
+        }
       }
       const tray=node('div','qr-foot');
       roll.before(tray);
@@ -692,7 +767,7 @@
     if (!next && !scene) return;
     const action=node('div','qr-action');
     let pictured;
-    const native=lead.querySelector(':scope > :not(h1,.by,.quote-text,details,.choices,.added-links,.qr-copy)');
+    const native=lead.querySelector(':scope > :not(h1,.by,.quote-text,details,.choices,.added-links,.qr-copy,.qr-preview)');
     if (street && !native && !v.anchor && !lead.querySelector('mark')) {
       const rows=Q.atlasEntries();
       const direct=!Q.practicing?.()&&jumps.find(b=>b.dataset.go===street.play);
@@ -721,13 +796,15 @@
         }
       }
     }
+    // 桌上的实物已有可操作入口，帖内的参考链接只作出处。
+    const inUse=!!lead.querySelector(':scope > :not(.choices,.added-links) .primary[data-go]');
     // 有明确的原楼可追时，先让读者去找那件东西。回现场仍保留在旁边。
     const trace=next && !S.guest && next.dataset.go===Q.pages[v.id]?.traceTo;
     if (scene && !trace) action.append(scene);
     function put(link,hot,to=action) {
       if (link.closest('.added-links')) {
         link.querySelector('.qr-link-year')?.remove();
-        link.append(node('span','qr-link-year','后来补入 · '+edition(link)));
+        link.append(node('span','qr-link-year','补链 · '+edition(link).replace(' 年','')));
         link.classList.add('qr-recovered');
       }
       link.classList.toggle('qr-next',hot);
@@ -736,7 +813,7 @@
     const duplicate=next && (scene||lead.classList.contains('qr-inset')) && [...lead.querySelectorAll('[data-go]')].some(el=>
       !jumps.includes(el) && !el.closest('.by') && el.dataset.go===next.dataset.go);
     // 有可点的实物时，保留原帖里的文字出处，不再用第二块底色催去同一处。
-    if (next && !duplicate && next!==pictured) put(next,(!scene || trace) && !pictured && !lead.matches('.qr-inset'));
+    if (next && !duplicate && next!==pictured) put(next,!inUse && (!scene || trace) && !pictured && !lead.matches('.qr-inset'));
     if (scene && trace) {
       scene.classList.add('qr-return');
       action.append(scene);
@@ -746,12 +823,13 @@
     const other=[];
     for (const link of jumps) {
       if (link===pictured || link.parentElement===action) continue;
+      if (duplicate&&link===next&&!link.closest('.added-links')){link.remove();continue}
       if (originals.has(link.dataset.go.split('-')[0])) put(link,false);
       else other.push(link);
     }
     if (other.length===1) put(other[0],false);
     if (other.length>1) {
-      const more=fold(v,'links','qr-more','另有 '+other.length+' 个链接');
+      const more=fold(v,'links','qr-more','相关链接 '+other.length);
       for (const el of chunks) {
         if (el.querySelector('button')) more.append(el);
         else el.remove();
@@ -770,7 +848,7 @@
       const group=node('aside','added-links qr-links');
       const title='后来补入 · '+date;
       group.setAttribute('aria-label',title);
-      group.append(node('span','',title));
+      group.append(node('span','','补链 · '+date.replace(' 年','')));
       const items=node('div','choices');
       for(const link of links) {
         link.querySelector('.qr-link-year')?.remove();
@@ -873,7 +951,7 @@
     // 原楼、搜索命中和来信定位仍从作者的原话读起。
     if (!S.guest && !v.anchor && !v.toReply && !lead.matches('.qr-desk,.located') &&
         !lead.querySelector('mark,[data-echo-target]') && Q.streetPage?.(v.id) &&
-        lead.querySelector(':scope > :not(.by,.quote-text,.choices,.added-links,details,h1) [data-act]')) {
+        lead.querySelector(':scope > .stlBook,:scope > :not(.by,.quote-text,.choices,.added-links,details,h1) [data-act]')) {
       lead.classList.add('qr-inset');
     }
     if (lead.matches('.qr-desk,.qr-inset')) {
@@ -881,7 +959,8 @@
       if (lead.classList.contains('qr-inset')) mainAction(sheet,lead,v);
     }
     else if (!lead.classList.contains('qr-album')) {
-      excerpt(lead,v);
+      compactLine(lead,v);
+      if(!preview(lead,v))excerpt(lead,v);
       mainAction(sheet,lead,v);
     }
     conversation(sheet,v);

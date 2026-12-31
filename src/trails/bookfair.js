@@ -428,7 +428,18 @@
       ${mark?`<div class="bkfLabel">书签　${edge(i,mark)}　${pageInfo(i,mark)[1]}</div>`:''}
     </div>`;
   }
+  const customer=s=>valid(here().bkfPeer,2,s.step)?here().bkfPeer:s.step;
   function trade(s){
+    if(Q.compactReading()){
+      const who=customer(s),[person]=stalls[who];
+      const others=stalls.map(([name],i)=>i<s.step?'':key('Ask',name,i,i===who,'tool','aria-label="问问'+name+'"')).join('');
+      const offers=s.tag[s.step]?stalls.map(([name],i)=>i<s.step?'':key('Trade','跟'+name+'换',i+1)).join(''):'';
+      return `<aside class="bkfStalls bkfNearby">
+        <div class="bkfRow" role="group" aria-label="问问摊主">${others}</div>
+        <div class="bkfAsk">${a(Q.people[person].id,person)}　《${books[who+1][0]}》<span>${stalls[who][1]}</span></div>
+        ${offers?row(offers):''}
+      </aside>`
+    }
     return `<div class="bkfStalls">
       ${stalls.map(([person,need],k)=>`<div class="bkfOwner${k<s.step?' bkfPast':''}">
         <div>${a(Q.people[person].id,person)}　<small>${k<s.step?'已换得《'+books[k][0]+'》':'《'+books[k+1][0]+'》'}</small></div>
@@ -462,6 +473,10 @@
     const current=s.opened[s.step],mark=s.tag[s.step];
     if(current&&mark&&current!==mark)return '书签仍在'+edge(s.step,mark)+'。要改到这页，按「夹在这页」。';
     if(s.step<3){
+      if(!current&&!mark&&Q.compactReading()){
+        const [person,need]=stalls[customer(s)];
+        return person+'　「'+need+'」'
+      }
       if(!mark&&current)return '选好就按「夹在这页」，再找摊主换书。';
       if(!mark)return ['翻翻书，哪一页能帮车圈儿挡雨？','翻翻书，怎么让花盆在车筐里坐稳？','翻翻书，怎么把叶脉留在布上？'][s.step];
       return '书签夹好了。哪位摊主用得着这页？';
@@ -479,7 +494,7 @@
     return '<section class="bkfBox"><div class="bkfTitle"><b>西门书市　·　开摊时的四本书</b></div><div class="bkfGuest">'+display+'</div></section>'+windowNote(s);
   }
   function marketDesk(s){
-    return `<section class="bkfBox bkfMarket" data-book="${s.step}">
+    return `<section class="bkfBox bkfMarket${s.opened[s.step]||s.tag[s.step]?' bkfReading':''}" data-book="${s.step}">
       <div class="bkfTitle"><b>手里《${books[s.step][0]}》</b>${here().bench==='bkf'?shelf(s):''}<small>已换 ${s.step} / 3</small></div>
       <div class="bkfMsg" role="status">${hint(s)}</div>
       <div class="bkfWork">${spread(s)}${s.step===3?proof(s):trade(s)}</div>
@@ -571,6 +586,7 @@
     paper.querySelector('.bkfMsg').textContent=hint(s);
     // 提示换行也不让手下的翻页键挪位。只更新借读本，保留焦点和原帖。
     paper.scrollTop+=book.getBoundingClientRect().top-y;
+    book.closest('.bkfMarket').classList.toggle('bkfReading',!!newPage);
     if(btn.dataset.act==='bkfTurn'&&document.activeElement===btn)tabs[newPage].focus({preventScroll:true});
     S.tasks.bkf=s;persist();
   }
@@ -599,6 +615,15 @@
       return true;
     }
     if(id!=='bkfMarket')return true;
+    if(k==='bkfAsk'&&valid(n,2,i)){
+      here().bkfPeer=n;
+      const area=btn.closest('.bkfNearby'),person=stalls[n][0];
+      if(!area)return true;
+      area.querySelectorAll('[data-act=bkfAsk]').forEach(chip=>chip.setAttribute('aria-pressed',String(btn===chip)));
+      area.querySelector('.bkfAsk').innerHTML=a(Q.people[person].id,person)+'　《'+books[n+1][0]+'》<span>'+stalls[n][1]+'</span>';
+      paper.querySelector('.bkfMsg').textContent=person+'　「'+stalls[n][1]+'」';
+      persist();return true
+    }
     let msg='',top=false;
     if(k==='bkfPrev'||k==='bkfNext'||k==='bkfTurn'){
       slide(s,k==='bkfTurn'?n:(p+(k==='bkfNext'?1:2))%3,btn);return true;
@@ -616,7 +641,7 @@
       if(mark!==correct[i]){
         report(stalls[i][0]+'　「书没拿错，不过'+['这个袋子只够装顶针。去找宽一点、有翻盖的那页。','铃铛上有花可以，车筐里的盆还得有个座。','铅笔只能描个轮廓。我想留住的是叶子背面一条条的筋。'][i]+'」　换好页再夹一次。');return true;
       }
-      s.step++;msg=stalls[i][0]+'　「'+stalls[i][2]+'」';
+      s.step++;msg=stalls[i][0]+'接过《'+books[i][0]+'》。「'+stalls[i][2]+'」';
       top=true;
     }else if(k==='bkfUndo'&&i>0&&!s.done){
       s.step--;s.side=0;s.seen=false;s.claim=-1;
@@ -632,6 +657,7 @@
       closeOrder(s);return true;
     }else return true;
     const focused=btn===document.activeElement,y=btn.getBoundingClientRect().top;
+    if(top)delete here().bkfPeer;
     S.tasks.bkf=s;refresh();
     if(msg)report(msg);
     if(top)showBook();

@@ -1,9 +1,9 @@
 /* 正文、批注、操作沿用各站自己的墨色。仪器面板的内部尺寸由对应站点决定。 */
 #paper .web {
-  --qr-small:calc(clamp(14px,1.05vw,16px)*var(--sz));
-  --qr-body:calc(clamp(17px,1.28vw,19px)*var(--sz));
-  --qr-title:calc(clamp(24px,1.85vw,28px)*var(--sz));
-  --qr-quote:calc(clamp(21px,1.58vw,24px)*var(--sz));
+  --qr-small:calc(clamp(14px,1.05vw,15px)*var(--sz));
+  --qr-body:calc(clamp(17px,1.28vw,18px)*var(--sz));
+  --qr-title:calc(clamp(22px,1.85vw,26px)*var(--sz));
+  --qr-quote:calc(clamp(20px,1.58vw,22px)*var(--sz));
 }
 #paper .web .sheet > .lead[data-record]:not(.qr-desk) > h1 {
   font-size:var(--qr-title);
@@ -311,7 +311,7 @@
   to {opacity:1;transform:none}
 }
 @container (max-width:38em) {
-  #paper .web .sheet {--qr-title:calc(24px*var(--sz))}
+  #paper .web .sheet {--qr-title:calc(22px*var(--sz))}
   #paper .web .qr-years {grid-template-columns:repeat(3,minmax(0,1fr));gap:.32em}
   #paper .web .qr-years .qr-stamp > summary {padding:.27em .23em;gap:.09em .24em}
 }
@@ -877,4 +877,63 @@
  #paper #web.qr-focus.qr-big-print .sheet > .lead:not(.qr-desk,.qr-portal) > :is(.quote-text,.qr-copy){
   margin-block:.32em .46em;line-height:1.52;
  }
+}
+/* 原帖、年份和出处。主标题与证词有分寸，站点各用自己的纸和墨。 */
+#paper :is(.web.qr-read,.ticketPost){--qr-hit:40px}
+#paper .qr-focus .lead .qr-preview{
+ margin:.5em 0 .68em;max-inline-size:33em;line-height:1.62;font-size:var(--qr-body);
+ color:var(--w-ink);white-space:pre-line;text-wrap:pretty;user-select:text
+}
+#paper .qr-focus .sheet>.lead:not(.qr-desk)>.quote-text,#paper .qr-focus .qr-copy{max-inline-size:33em}
+#paper .qr-focus .sheet:not(:has(.qr-talk[open]))>.lead.qr-brief>.quote-text,
+#paper .qr-focus .sheet:has(.qr-talk[open])>.lead>.qr-preview{display:none}
+#paper .qr-focus .by .qr-date{margin-inline-start:auto;font-variant-numeric:tabular-nums;min-width:0;max-width:100%}
+#paper .qr-focus .by .qr-date summary{
+ cursor:pointer;align-content:center;line-height:1.5;text-decoration:underline dotted;text-underline-offset:.25em;
+ margin:0;min-height:var(--qr-hit);color:inherit;padding:0 .2em;text-wrap:nowrap
+}
+#paper .qr-focus .by .qr-date[open]{display:flex;align-items:center;flex-wrap:wrap;gap:.4em}
+#paper .qr-focus .by .qr-date[open] time{order:0;margin:0;flex:none}
+#paper .qr-focus .by .qr-date+.chip{margin-inline-start:0}
+#paper .qr-focus .qr-menu .home-strip{
+ flex:1 0 100%;order:0;min-width:0;width:100%;gap:.5em .9em;align-items:center;flex-wrap:wrap;
+ background:var(--w-paper);color:var(--w-ink);border:1px solid var(--w-edge);padding:.35em;margin:.2em 0
+}
+#paper .qr-focus .qr-menu .qr-home{border:0;background:var(--w-paper);line-height:1.58;color:var(--w-ink);padding:.14em .45em;flex:1 1 17em;min-width:0}
+#paper .qr-focus .qr-menu .qr-home .choices{flex:1 1 100%;margin:0}
+#paper .qr-focus .qr-menu .at-tail{margin:0;text-align:left}
+#paper .qr-focus .qr-menu .at-tail .jump{background:var(--w-paper);color:var(--w-link)!important;padding:.45em .72em}
+#paper .qr-focus .qr-menu .at-tail .jump:is(:hover,:focus-visible){background:#ffefb7!important;color:#233e8b!important}
+#paper .qr-focus .qr-talk .qr-references{
+ display:inline-block;vertical-align:middle;height:1em;width:.6em;transform:rotate(32deg);
+ border:2px solid currentColor;border-radius:6px;position:relative;margin-left:.8em
+}
+#paper .qr-focus .qr-talk .qr-references:before{
+ content:"";position:absolute;left:25%;width:.3em;top:-.36em;height:.78em;border:2px solid currentColor;border-radius:.3em;background:var(--w-paper)
+}
+#paper .qr-case .qr-talk .qr-references{display:none}
+#paper .web.qr-read :is(.qr-menu>summary,.lead>.by>.signed,.lead>.by .chip,.lead>.by .by-date,
+ .qr-action>.jump,.qr-action>.qr-more>summary,.qr-talk>summary,.rvBehind>summary,.gate-stub,.proof-later>summary){
+ min-height:var(--qr-hit);align-content:center
+}
+#paper .web.qr-read :is(.lead>.by>.signed,.lead>.by .chip){min-width:var(--qr-hit)}
+#paper .web.qr-read .by{font-variant-numeric:tabular-nums}
+#paper .qr-read #r-show>.rvBehind>summary,
+#paper .qr-read #r-seek :is(.archive-mark,[data-act=only],[data-act=layWord]){
+ min-height:var(--qr-hit);align-content:center
+}
+#paper .web.qr-read .by .chip{white-space:nowrap}
+#paper .web.qr-read .by .qr-date time{font-size:var(--qr-small);min-width:0}
+#paper .web.qr-read .by time{font-variant-numeric:tabular-nums}
+#paper .qr-case #r-seek>.quote-text,#paper .qr-case .gate-paper blockquote{font-size:var(--qr-quote);line-height:1.6}
+#paper .qr-case .gate-paper time{font-variant-numeric:tabular-nums;font-size:var(--qr-small)}
+@media (pointer:coarse){
+ #paper :is(.web.qr-read,.ticketPost){--qr-hit:44px}
+}
+@media (max-width:620px){
+ #paper .web.qr-read .sheet{--qr-title:calc(21px*var(--sz));--qr-quote:calc(19px*var(--sz))}
+ #paper .qr-focus .sheet .lead>.by{gap:.25em .5em}
+ #paper .web.qr-read :is(.by,.qr-menu>summary){font-size:var(--qr-small)}
+ #paper .qr-focus .lead>.by>.qr-date{margin-inline-start:0}
+ #paper .qr-focus .lead>.by>.qr-date+.chip{margin-inline-start:auto}
 }

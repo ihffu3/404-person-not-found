@@ -141,7 +141,10 @@ function returnToSource(){
  if(pt.seat)return QCWorld.returnToSeat();
  if(pt.desk)return Q.openInquiry(pt.desk);
  if(pt.delta)return travel(pt.delta);
- const {id,...rest}=pt.target;go(id,rest)
+ const {id,...rest}=pt.target;
+ const resume=id==='copies'&&rest.anchor==='copies'&&Q.pressResume?.();
+ go(id,rest);
+ if(resume)Q.focusPaperPart(resume)
 }
 // 允许 F6 修正站内拼写。陌生域、认证信息、查询串和自由文本不写进地址历史。
 function editableAddress(value){
@@ -248,7 +251,7 @@ function wallpaper(){
  plug('wall')
 }
 function badge(){
- const current=here(),unread=S.mail.filter(k=>!S.read.includes(k)).length+(Q.doorUnread?.()||0);
+ const current=here(),unread=S.guest?0:S.mail.filter(k=>!S.read.includes(k)).length+(Q.doorUnread?.()||0);
  $('mailKey').classList.toggle('new',unread>0);$('mailLabel').textContent='信箱'+(unread?' ('+unread+')':'');
  $('task').classList.toggle('on',!S.hidden);
  const fullTitle=pageTitle(current.id);
@@ -256,7 +259,8 @@ function badge(){
  const shortTitle=$('taskLabel').textContent;
  $('task').title=fullTitle;
  $('task').setAttribute('aria-label',fullTitle.includes(shortTitle)?fullTitle:shortTitle+' · '+fullTitle);
- $('count').textContent='剪贴簿 ('+S.clips.length+')';
+ $('count').textContent=S.guest?'剪贴簿':'剪贴簿 ('+S.clips.length+')';
+ $('guestSeat').hidden=!S.guest;
  const point=returnPoint(),back=$('status').querySelector('[data-act=last]');
  back.classList.toggle('rvSeat',!!point.seat);
  back.textContent='↩ '+point.label;back.title=point.title||point.label;
@@ -281,7 +285,8 @@ function badge(){
  const sideStory=Q.sideStory?.();
  const desk=sideStory&&lastDesk(point);
  // 同一页保留原楼的锚点。手机收到相册礼物后，也别把这一楼藏回箭头里。
- const same=!!desk&&point.target?.id===desk;
+ const work=desk==='copies'&&Q.pressResume?.();
+ const same=!!desk&&point.target?.id===desk&&!(work&&point.target.anchor!=='copies');
  back.classList.toggle('rvFromDesk',same);
  markDesk(!same&&desk);
  $('where').classList.toggle('side-visit',!!sideStory);
@@ -405,9 +410,12 @@ function exitVisitor(mode){
  if(['nws','sbt','pcd'].includes(S.wall))wallpaper();
  if(mode==='return'||privateVisit(id)||!R[id]&&!owns(builtins,id)||id==='topic'&&S.ending.startsWith('x'))return go('correction');
  S.hidden=false;
- v.top=oldTop;
+ // “在本页摆机位”明确要求操作相机。只读工具栏切换身份时，仍以原楼为准。
+ const toMap=mode==='here'&&id==='show';
+ if(toMap)v.focusCamera=true;
+ v.top=toMap?0:oldTop;
  recordVisit();render();
- const target=mark&&$(mark.id);
+ const target=!toMap&&mark&&$(mark.id);
  if(target&&oldTop>0)paper.scrollTop+=target.getBoundingClientRect().top-paper.getBoundingClientRect().top-dy;
  const first=mode==='here'&&paper.querySelector('[data-act=pawPeek],[data-act=optFlip],[data-act=optCheck],[data-act=optRoll],[data-act=original]');
  if(first)focusChoice(first);else paper.focus({preventScroll:true});
@@ -540,7 +548,41 @@ function archiveLinks(r){
  return links(original)+(later.length?'<aside class="added-links" aria-label="'+title+'"><span>'+title+'</span>'+links(later)+'</aside>':'')
 }
 // 让人知道翻开后能读到什么。旧站杂页沿用站内通用的折页名。
+// 附件不是楼主原话。把借据、台本等写在封套上，免得和「原帖和回复」混在一起。
 const pageDetailNames={
+ pktFirst:'夜班记录',ponyStall:'桌边棋谱',slvGone:'架子底下',dplTurn:'格子笔迹',
+ btlFloatPic:'试色纸背面',votPlans:'图样细节',tosPhoto:'相片背注',finPocket:'小图栏第七格',brfSign:'夹子的位置',
+ slvPrint:'桥湾相册',hctSample:'栗色线样',ponySlip:'周三寄存簿',rskFloor:'镜头方位',dplRoll:'布光手记',
+ arcLeaf:'杯垫背面',ltnMarket:'沿街手记',mlkPhoto:'旧箱尺寸',help:'贴图与图号',brfSlip:'两张纸头',
+ lkrPair:'扇面合照',trnWindow:'相片时刻',cnrEdge:'广告编号',mdmCard:'垫纸上的时间',
+ tosWindow:'镜头外的摊位',tosRush:'小样画幅',oacStitch:'银幕正背',rhsLine:'五月排练单',votStill:'样片留言',
+ rhsClass:'四月试映',lioCheck:'机位手记',reutable:'拍摄手记',pktLesson:'接球动作',tosFrame:'元宵侧拍',
+ hctCut:'逐秒看画面',rhsMark:'社课日记',
+ ponyRoom:'木马旧事',ltnSock:'去年那双袜子',
+ pxdRoll:'围裙针脚',movKitchen:'借用存根',dplPouch:'三张背面',sodEast:'棚里的纸片',dyrCopy:'借展清单',
+ lkrTear:'余纸背记',spnParcel:'当日存件',mrbSheet:'雨天班手抄页',arcRule:'鼠标课规则',lkrTags:'两种纸签',
+ slvRods:'用秤方法',sbtClock:'停表记录',imeFind:'展台附条',lexClass:'手写说明',ocmCard:'两卷袋签',
+ pktList:'三格抄本',pcdStamp:'木柄来历',trnPlan:'第七柜展签',pgrSheet:'夹页原话',lkrList:'六窗登记',
+ mlkStub:'骑缝印',mlkCopy:'交车簿原文',pgrBook:'抄本说明',frqMap:'三张图的位置',slvYard:'三包纸签',
+ mrbClass:'复写纸用法',rskBulb:'失物簿',clnBill:'修补单摹本',movRule:'随车借物册',penStub:'捐件记事',
+ pktFold:'放假步骤',typBook:'上机练习',clnList:'九号封登记',sodFlip:'正反抄件',dyrSleeve:'随箱旧纸',
+ lkrPeg:'银杏叶编号',
+ clnErr:'借阅页',clnNews:'九月二日原报',lexFood:'油条摊的说法',cnrOrders:'B4付印登记',oacWest:'报亭转贴',
+ cbxRing:'亭里的声音',wedPaper:'茶馆请帖',mlkRetire:'旧箱交接',ktfPress:'另一封信',wthFold:'十二月剪报',
+ penMeet:'摄影手记',rskSlip:'街角一课',slvPickup:'收条存根',wedInk:'桌牌原样',ponyPress:'D3原版',
+ clnFine:'第一张条子',mlkErr:'展板说明',pcdAd:'五月摊期',bkfFair:'换书会启事',choPaper:'小报付印记',
+ mlkPaper:'退瓶通知',clnOpen:'医院地址',trnBox:'厂志杂记',ndlPrint:'夜市联办启事',bkfError:'读者手稿',
+ cbxAsk:'亭里人原话',cnrSlip:'补条交付簿',dyrCall:'读者会启事',pgrBand:'九月节目单',slvNews:'收纸手记',
+ bthRoll:'两条底片',brfAnswers:'早饭问答',btlNotice:'旧台历',dyrColumn:'报尾存样',frqPay:'补扇摊的回话',
+ nctClip:'节目小报',penPair:'照片背题',clnAsk:'来信节选',bthNews:'小启下方',slvNotice:'收旧规矩',
+ lkrPress:'另一份招领',frqNote:'来稿角',crnFair:'摊主的办法',
+ imeTin:'两遍播词',blbAir:'大姐的原话',reusignal:'值班时刻表',tosMic:'话筒架借条',mlkTips:'来信附图',
+ nctList:'六格台本',ktfCast:'当班记录',votOld:'旧投票办法',blbRadio:'试音记录',mlkWake:'早班征集',
+ btlLamp:'试灯手记',cbxReplay:'碰面记录',lexVoices:'图书角来信',wedCast:'节目单',rodSound:'听写纸',
+ nctShow:'九月六日台本',hctClose:'合片手记',tosBack:'展品交还单',votNew:'图样来信',rskLine:'临时节目',
+ mlkClick:'准播范围',lexReplay:'话筒前原话',spnRead:'早班抄本',tosTin:'袋口清单',pcdRead:'小画家回话',
+ blbTape:'带头声音',lexAir:'两次试念',wedCall:'收市后短讯',pgrRain:'听写页',trnChime:'节目手记',
+ imeWire:'话筒外的对话',pcdSlip:'拆信清单',
  sub:'展开原件',print:'展开原件',migrate:'会员号与旧帖标题',rules:'结帖和代转办法',
  source:'B4 版署名与引文号',reprint:'网摘稿源与原栏',proof:'付印单上的三个时间',
  errata:'读者附签与原话',topic:'旧版资料袋',offline:'当晚的存图记录',show:'完整节目单'
@@ -602,7 +644,7 @@ function readPage(p){
  let rows=visible.filter(r=>(!here().only||r.author===p.author)&&(!merged||r.root!=='source'));
  if(S.ending==='cs'&&seek)rows=rows.filter(r=>!r.renew||r.at.slice(0,4)<='2023');
  if(merged&&!Q.compactReading())html+=`<div class="found">收起同源剪报 10 张。${b('unfold','摊开原件')}</div>`;
- if(seek&&here().only)html+=`<div class="rack"><b>只看楼主 · 续挂记录</b>${a('rules','每次都一样？')}</div>`;
+ if(seek&&here().only)html+=`<div class="rack"><b>只看楼主 · 续挂记录</b>${a('rules','续挂版规')}</div>`;
  html+=rows.map(r=>article(r,floors.get(r))).join('');
  html+=afterThread(p)+plug('tail',p);
  html+=`<div class="threadEnd">${a(p.site,'↑ '+Q.sites[p.site])}${b('siteSearch','在本站找',p.site)}${b('top','回页首')}</div>`;

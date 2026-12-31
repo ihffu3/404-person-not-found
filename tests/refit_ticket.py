@@ -118,7 +118,7 @@ def address(t, name):
 def attachment(p):
     quote(p)
     t=Player(p)
-    t.key('.ticketPencil [data-go=topic]','Enter');t.route('topic')
+    t.key('.ticketReview [data-go=topic]','Enter');t.route('topic')
     t.cmd('back');t.route('ledger')
     assert not p.is_visible('.ticketBook [data-w=openGate]'), '仅进过送审页不能算翻过附件'
     assert not p.evaluate('S.river.flags.seenTorn')

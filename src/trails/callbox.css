@@ -93,3 +93,4 @@
  .web .cbx-desk .cbx-hop{display:flex;flex-wrap:wrap;gap:.35em}
 }
 @media(max-width:540px){.web .cbx-box,.web .cbx-fig{padding:.34em}}
+.web .cbx-help>summary{min-height:var(--qr-hit,40px);color:#d7eef7;cursor:pointer;align-content:center;text-decoration:underline;text-underline-offset:.2em}

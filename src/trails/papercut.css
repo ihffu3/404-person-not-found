@@ -77,3 +77,7 @@
 @media(forced-colors:active){
  .nws-choice[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
 }
+.nws-sheet{min-width:0;padding:4px}
+.nws-sheet.nws-large{overflow:auto;max-height:max(16em,66vh)}
+.nws-sheet.nws-large .nws-cut{width:max(396px,100%);max-width:none}
+.nws-desk .nws-tools [data-act=nwsZoom][aria-pressed=true]{background:#723323;color:#fff}

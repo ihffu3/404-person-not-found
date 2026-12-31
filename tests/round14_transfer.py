@@ -1,4 +1,5 @@
 """上一版离线桌面的旧问句和没有连完的星图，转到本版网页、续画、再转回本版离线。"""
+import json
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -9,14 +10,24 @@ from round4_transfer import fresh,local_site
 from round9_post import draft
 
 
+# 第十三轮的旧稿已写“隔着窗”。第十四轮起，没看过机位时只问候。
+QUESTIONS={'wave':'隔着窗，你和拍照的人打过招呼吗？','greet':'你和拍照的人打过招呼吗？'}
+
+
 def export_old(p):
     t=draft(p)
+    line=p.locator('[data-w="ask:lens"]')
+    text=line.inner_text().strip()
+    assert text in QUESTIONS.values() and not p.evaluate('Q.lensEvidence()')
     w(p,'ask:lens')
-    assert p.evaluate("S.story.parcel.question==='wave' && !Q.lensEvidence()")
+    question=p.evaluate('S.story.parcel.question')
+    assert line.get_attribute('aria-pressed')=='true' and QUESTIONS[question]==text
     t.url('dv.qc/shtRoof')
     for n in [11,5,6]:t.enter('shtNum',n)
     assert p.evaluate('S.tasks.sht.paths[0].join() === "11,5,6" && checkState(S)')
-    return backup(t)
+    data=backup(t)
+    assert json.loads(data)['desk']['story']['parcel']['question']==question
+    return data
 
 
 def restore(p,data):
@@ -35,7 +46,9 @@ def continue_web(p,data):
     assert '那两根胡须' in p.inner_text('.sht-print')
     visit(p,'relay')
     line=p.locator('[data-w="ask:lens"]')
-    assert line.get_attribute('aria-pressed')=='true' and '隔着窗' in line.inner_text()
+    question=json.loads(data)['desk']['story']['parcel']['question']
+    assert p.evaluate('S.story.parcel.question')==question and not p.evaluate('Q.lensEvidence()')
+    assert line.get_attribute('aria-pressed')=='true' and line.inner_text().strip()==QUESTIONS[question]
     w(p,'ask:lens')
     assert '窗' not in line.inner_text() and line.get_attribute('aria-pressed')=='false'
     w(p,'ask:lens')

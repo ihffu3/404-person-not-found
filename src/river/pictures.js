@@ -142,7 +142,7 @@
   });
   root.querySelector('.rvPrintQuestion').textContent=signed?'五寸试印　·　北栈收班':ready?(checkName()?'乙机在后窗。对照背签与摄制记录，补上署名。':'机位已核。还需核对背签与摄制记录。'):
    '临江栏杆边，拍得到这张照片吗？';
-  root.querySelector('.rvPickLabel').textContent=ready?'已核的两处固定物':held?'已有黑边作证，再选一处固定物':'选两处固定物，排除临江机位';
+  root.querySelector('.rvPickLabel').textContent=ready?'已核的两处固定物':held?Q.boardEvidence()+'，再选一处固定物':'选两处固定物，排除临江机位';
   const why=[];
   if(chosen.includes('2'))why.push('凳子能整摞搬走。');
   if(chosen.includes('3'))why.push('从临江栏杆也看得见渡轮。');

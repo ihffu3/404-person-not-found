@@ -231,15 +231,15 @@
   const choose=(key,labels,start=0)=>labels.map((label,i)=>b(key,label,i+start,'nws-choice')).join('');
   return `<section class="nws-desk" aria-label="报花手工桌">
     <div class="nws-fold">
-     <div class="nws-cut">
+     <div class="nws-sheet"><div class="nws-cut">
       <canvas width="216" height="216" aria-hidden="true"></canvas>
       <div class="nws-hit" role="group" aria-label="点纸面剪一刀，方向键移动，回车键剪纸，再剪同样的口子就复原">${cells}</div>
-     </div>
+     </div></div>
      <div class="nws-panel">
       <div class="nws-status" role="status"></div>
       <div><b>纸色</b><div class="nws-row" role="group" aria-label="纸色">${choose('nwsInk',colors.map(row=>row[0]))}</div></div>
       <div><b>剪口</b><div class="nws-row" role="group" aria-label="剪口">${choose('nwsTool',tools.slice(1),1)}</div></div>
-      <div class="nws-tools">${b('nwsUndo','退一刀')}${b('nwsBlank','清空草稿')}${b('nwsRestore','取回原样','','jump')}${b('nwsHang','贴上窗','','primary')}</div>
+      <div class="nws-tools">${b('nwsUndo','退一刀')}${b('nwsZoom','放大纸面','','tool','aria-pressed="false"')}${b('nwsBlank','清空草稿')}${b('nwsRestore','取回原样','','jump')}${b('nwsHang','贴上窗','','primary')}</div>
      </div>
     </div>
     <div data-nws-foot></div>
@@ -336,6 +336,15 @@
   if(S.guest||here().id!=='nwsDesk')return true;
   const root=button.closest('.nws-desk');
   if(!root)return true;
+  if(key==='nwsZoom'){
+   const sheet=root.querySelector('.nws-sheet'),zoom=sheet.classList.toggle('nws-large');
+   button.setAttribute('aria-pressed',String(zoom));
+   button.textContent=zoom?'还原纸面':'放大纸面';
+   const tile=sheet.querySelector('[tabindex="0"]');
+   if(tile)sheet.scrollLeft=tile.offsetLeft+tile.offsetWidth/2-sheet.clientWidth/2;
+   tile?.scrollIntoView({block:'nearest',inline:'center'});
+   return true
+  }
   const s=read(),before=plate(s);
   let say='',placed=false;
   switch(key){

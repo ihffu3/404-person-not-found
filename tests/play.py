@@ -360,7 +360,11 @@ def audio(t, before_save=None):
     if not p.evaluate('S.sound.all'):t.cmd('mute')
     t.cmd('close')
     assert p.evaluate('S.sound.all')
+    manual='[data-tape=manual]'
+    collapsed=p.locator(manual+':not([open])').count()
+    if collapsed:t.key(manual+'>summary','Enter')
     t.enter('reelSync');assert not t.active('sync')
+    if collapsed:t.key(manual+'>summary','Enter')
     for lane,n in [('A',5),('B',42)]:
         loc=p.locator('[data-tape=pos'+lane+']')
         loc.press('Home')

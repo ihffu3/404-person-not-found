@@ -23,8 +23,30 @@
  function clip(lead){
   const desk=lead.querySelector('.proof-desk,.proof-sorted');
   if(!desk)return;
-  // 12:54 的问题始终在纸夹外。只折叠重复入口和十份摘抄。
-  W.under(all(lead,':scope>.choices,:scope>.added-links'),'当年的原页链接',desk)
+  const links=all(lead,':scope>.choices,:scope>.added-links'),v=here();
+  const original=lead.querySelector(':scope>.quote-text'),heading=lead.querySelector('h1');
+  // 查某一楼、主动展开或搜原话时保持在原帖。首访把楼主最后的疑问移到两张纸上方。
+  if(!desk.classList.contains('two-papers')||!original||!heading||v.anchor||v.all||v.toReply||
+     lead.parentElement.querySelector('mark,.located,[data-echo-target]')){
+   W.under(links,'当年的原页链接',desk);return
+  }
+  const sheet=lead.parentElement,thread=sheet.querySelector('.qr-thread');
+  const last=original.textContent.trim().match(/[^。！？]+？$/u);
+  if(!last)return;
+  const title=document.createElement('h1');
+  title.textContent=last[0];heading.before(title);
+  // 以原帖替换闲聊折叠。一次开合就能读到全部原楼、边报和签名。
+  const groups=all(sheet,':scope>.qr-fold');
+  // 旧档可能停在一组回帖或圆剪报背面。合并后沿用展开状态，手动合上仍由阅读记录优先。
+  const reading=!!v.qrFull||groups.some(group=>group.open)||!!sheet.querySelector('.qr-round[open]');
+  for(const group of groups)group.replaceWith(...all(group,':scope>.reply'));
+  const rows=all(sheet,':scope>.reply');
+  const count=rows.length;
+  thread?.remove();
+  W.under([heading,original,...links,...rows],count?'原帖和 '+count+' 条回复':'三块五的原帖',desk,reading);
+  sheet.classList.add('qr-uncut');
+  heading.setAttribute('aria-level','2');
+  lead.classList.add('rvPaperPair')
  }
  Q.cutNumber='37<i class="rvClippingStaple" role="img" aria-label="末两位被订书钉打穿">□□</i>';
  W.numberTorn=()=>!!(!S.guest&&!S.ending&&S.clues.path&&W.photoReturned()&&!hasRead('seek')&&!S.clues.postNo&&!oldTitle());
@@ -35,7 +57,7 @@
    <div class="rvFragment"><span>失物版　${Q.cutNumber}</span>
    <b>北栈，十六号傍晚……</b>${a('show','逆光社 · 散场代读 ↗')}</div>
    ${W.gateSlip()}
-   <div class="choices">${a('source','查 2011 年原刊 ↗')}${b('search','搜这半句','北栈 十六号傍晚','jump')}${here().id==='topic'?'':a('topic','回送审图说 ↗')}</div></div>`)
+   <div class="choices">${a('source','查 2011 年原刊 ↗')}${b('search','搜这半句','北栈 十六号傍晚','jump')}${here().id==='topic'?'':a('topic',hasRead('topic')?'回送审图说 ↗':'看送审图说 ↗')}</div></div>`)
  };
  W.pressReady=()=>!S.guest&&!practice&&!S.ending&&correctionReady()&&canSend();
  W.pressDoor=()=>W.pressReady()?a('release','去发稿台看最后一版','primary'):'';
@@ -132,7 +154,7 @@
   slip.querySelector('.rack [data-act=member]')?.remove();
   const mail=slip.querySelector('.rack [data-go=relay]');
   if(mail&&(hasRead('relay')||attached)){
-   mail.textContent=hasRead('relay')?'带回代转单 ↗':'带去代转 ↗';
+   mail.textContent=attached?(hasRead('relay')?'带签名回代转单 ↗':'带签名去代转 ↗'):'回代转单 ↗';
    if(attached)feature(mail)
   }
  }

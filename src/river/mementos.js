@@ -77,7 +77,10 @@
  const top=group=>picked(group,notes(group));
  W.clipButton=group=>{
   const note=top(group);
-  return note?b('reviewNotes:'+group,note.name+' ›','rvClipButton','aria-label="翻开桌边纸夹 · '+esc(note.name)+'"'):''
+  if(!note)return '';
+  const fixed=W.flags()[places[group]]===note.id;
+  const label=(fixed?'已夹 · ':'')+note.name;
+  return b('reviewNotes:'+group,label+' ›','rvClipButton'+(fixed?' rvClipped':''),'aria-label="翻开桌边纸夹 · '+esc(label)+'"')
  };
  W.clipThought=k=>{
   const note=top(k==='c'||k==='x'?'public':'envelope');

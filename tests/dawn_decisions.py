@@ -86,7 +86,7 @@ def go(p, tag, *, classic=False, width=1366, size=1, proof=False, output=None, a
     t.enter('close')
     assert not p.evaluate('S.story.public||S.story.envelope')
     t.enter('public',tag[0]);t.enter('envelope',tag[1])
-    assert ('版号' if tag[0]=='c' else '地名') in p.inner_text('.rvLayoutActions')
+    assert ('版号' if tag[0]=='c' else '新报不再引路，旧网摘仍在') in p.inner_text('.rvLayoutActions')
     assert ('到手' if tag[1]=='s' else '通知') in p.inner_text('.rvLayoutActions')
     snap('desk')
     t.enter('edSample');public_text(p.inner_text('#inside'),tag);snap('sample')

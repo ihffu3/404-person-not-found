@@ -18,7 +18,14 @@ def decision(p):
 def inspect(p):
     t=Player(p)
     old_copy(t)
-    assert p.locator('[data-act=edPacket]').count()==1 and p.locator('[data-act=edPacket]').is_disabled()
+    assert p.locator('[data-act=edPacket]').count()==1 and p.locator('[data-act=edPacket]').is_enabled()
+    before=decision(p)
+    t.enter('edPacket')
+    t.enter('edSwap','h')
+    t.enter('edSlip')
+    assert '只有通知' in p.inner_text('#edUnfold')
+    t.enter('close')
+    assert decision(p)==before
     t.enter('envelope','h')
     assert p.locator('[data-act=preview]').is_disabled()
     saved=decision(p)

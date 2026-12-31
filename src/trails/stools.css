@@ -91,3 +91,7 @@
  .stlMap .stlSlip,.stlEmpty,.stlShot{border:1px solid CanvasText}
  .stlTools [aria-pressed=true],.stlLine [aria-pressed=true]{outline:2px solid Highlight}
 }
+.stlReceipt{scroll-margin-block:18px;padding-block:.35em;min-width:0}
+.web .stlBook .stlList .primary{min-height:44px;white-space:normal}
+.web .stlBook .stlLine .tool,.web .stlBook .stlLoose .tool{min-height:44px;min-width:44px}
+.stlBook .stlReceipt .stlMarks{margin-top:.5em}

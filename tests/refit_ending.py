@@ -139,7 +139,9 @@ def seal(t, tag, pure):
     public_text(p.inner_text('.publicSample'), tag)
     assert ('本人凭取件号' in p.inner_text('.ed-private')) == (tag[1] == 'h')
     cost=p.locator('.rvSamples .ed-cost').all_inner_texts()
-    assert '剪报' in cost[0] and ('再' in cost[0] if tag[0]=='c' else '围观' in cost[0])
+    assert len(cost)==2
+    expected=('剪报','顺着版号再去找她') if tag[0]=='c' else ('不再指向旧楼','原帖仍可搜到','旧剪报仍写着“失踪”')
+    assert all(text in cost[0] for text in expected), cost
     assert '收回' in cost[1] if tag[1]=='s' else ('票背' in cost[1] and '不来' in cost[1])
     t.enter('seal')
     if pure:

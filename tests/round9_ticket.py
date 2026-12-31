@@ -43,9 +43,17 @@ def verify(p,slot):
 
 
 def slide(p,from_,to_,**kw):
-    p.locator(to_).evaluate('e=>e.scrollIntoView({block:"center"})')
+    # 在可滚动的网页内对准两张实物的中点，避免最窄屏把拖片起点藏到工具栏下。
+    p.evaluate("""([start,end])=>{
+      const mid=r=>(r.top+r.bottom)/2;
+      const [a,b]=[start,end].map(sel=>mid(document.querySelector(sel).getBoundingClientRect()));
+      const pane=document.getElementById('paper');
+      pane.scrollTop+=(a+b)/2-mid(pane.getBoundingClientRect());
+    }""",[from_,to_])
     a,b=[center(p.locator(k)) for k in (from_,to_)]
     assert min(a[1],b[1])>0 and max(a[1],b[1])<p.viewport_size['height']
+    for selector,(x,y) in [(from_,a),(to_,b)]:
+        assert p.evaluate("""([s,x,y])=>!!document.elementFromPoint(x,y)?.closest(s)""",[selector,x,y]),(selector,x,y)
     touch(p,a,b,**kw)
     assert not p.is_visible('#popup') and not p.locator('.ticketLift,.taking').count()
 

@@ -327,7 +327,7 @@
   function tuningNote(s,d){
     if(s.dialError)return '试灯和留言没重合。车缝组的下工铃在整点，灯是在铃前还是铃后亮的？';
     if(s.timed)return d===-1?'已对准。梆子早一分钟，灯跟着梆子亮。四次留言都能对上。':'原先对好的四个钟点已夹进节目笺。这里可以试别的时差。';
-    return '把「试灯」调到四年留言都吻合的位置。'
+    return Q.compactReading()?'让试灯和四年留言对上。':'把「试灯」调到四年留言都吻合的位置。'
   }
   function dial(s){
     const d=offset(s);
@@ -336,7 +336,7 @@
     const grid='<div class="win-meters" data-aligned="'+(!!s.timed&&d===-1)+'"><div class="win-line"><b>年份</b><b>当值</b><b>铃响</b><b>留言</b><b>试灯</b></div>'+
       groups.map((group,i)=>'<div class="win-line"><span>'+(2019+i)+'</span><span>'+group+'</span><span>'+times[i]+'</span><span>'+observations[i]+'</span><strong data-win-time="'+i+'">'+shifted(i,d)+'</strong></div>').join('')+'</div>';
     return '<div class="win-tuner">'+grid+
-      '<div class="win-scale"><label for="winMinute">试着挪动开灯时刻</label><output for="winMinute">'+relative(d)+'</output></div>'+
+      '<div class="win-scale"><label for="winMinute">'+(Q.compactReading()?'试灯':'试着挪动开灯时刻')+'</label><output for="winMinute">'+relative(d)+'</output></div>'+
       '<div class="win-dial">'+b('winStep','早一分',-1,'tool',d===-3?'disabled':'')+
       '<input id="winMinute" type="range" min="-3" max="3" step="1" value="'+d+'" aria-valuetext="'+relative(d)+'">'+b('winStep','晚一分',1,'tool',d===3?'disabled':'')+'</div></div>'+
       controls(b('winAlign','把四行叠起来','','primary'),a('winTap','哪一声叫楼上开灯？'))+

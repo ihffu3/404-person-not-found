@@ -54,7 +54,11 @@ def finish(t):
     assert t.active('path') and not p.evaluate('QCWorld.photoReturned()')
     assert not p.locator(QUESTION).count()
     t.key('[data-issue=old]','Enter')
-    assert '编辑校样' in p.inner_text('#r-ledger .ticketBook')
+    review=p.inner_text('#r-ledger .ticketBook')
+    if p.evaluate('Q.compactReading()'):
+        assert '送审图说 · 未刊' in review and '旧照已核 · 同址换图' in review,review
+    else:
+        assert '编辑校样 · 尚未刊出' in review and '旧照已核回' in review,review
     assert p.evaluate("received('image')&&QCWorld.photoReturned()&&checkState(S)")
 
 

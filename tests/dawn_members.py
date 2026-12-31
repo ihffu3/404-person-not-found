@@ -212,6 +212,8 @@ def dock(t):
     t.link('seek')
     assert not p.is_visible('#popup') and not t.active('memberSeek')
     visit(p,'relay')
+    assert p.get_attribute('#taskDock','data-act')=='jobRoute'
+    p.locator('#taskDock').tap()
     assert p.get_attribute('#taskDock','data-member-card')=='seek'
     p.locator('#taskDock').tap()
     t.route('seek')

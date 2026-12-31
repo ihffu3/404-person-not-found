@@ -138,8 +138,9 @@
    (send?'寄到她手里的那封。':'发到她原信箱的那封。');
   drawEnvelope(seal.querySelector('canvas'),send,open)
  }
- function sampleEnvelope(kind=S.story.envelope,turned=false){
-  if(!ready()||!S.story.envelope||!['s','h'].includes(kind))return;
+ // 样件只读取桌面选择。还没选时翻开第一份，翻页不写入信封或报样。
+ function sampleEnvelope(kind=S.story.envelope||'s',turned=false){
+  if(!ready()||!['s','h'].includes(kind))return;
   const tab=(k,title)=>b('edSwap',title,k,'tool',`aria-pressed="${kind===k}"`);
   modal('信封样件　/　只试拆，不寄出',`<section class="ed-packet">
    <div class="ed-turn" role="group" aria-label="试拆她收到的信封">${tab('s','定向寄出')}${tab('h','凭号自取')}</div>
@@ -152,8 +153,8 @@
   packetFace(ins.querySelector('.ed-wrapper'),false);
   if(turned)focusChoice(ins.querySelector('.ed-turn [aria-pressed=true]'))
  }
- function sample(kind=S.story.public,turned=false){
-  if(!ready()||!S.story.public||!['c','x'].includes(kind))return;
+ function sample(kind=S.story.public||'c',turned=false){
+  if(!ready()||!['c','x'].includes(kind))return;
   const tab=(k,title)=>b('edTrial',title,k,'tool',`aria-pressed="${kind===k}"`);
   modal('游客试读　/　翻页不改稿',`<div class="ed-turn" role="group" aria-label="对看两份报样">
     ${tab('c','刊登勘误')}${tab('x','换登天气')}</div>

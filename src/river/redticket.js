@@ -143,7 +143,36 @@
  };
  const recordText=()=>`<div class="ticketRecord"><time>2023.08.17　08:16 入栏</time>
   <span>${esc(R.ledger.selection)}</span></div>`;
+ // 校样只用在交图以后。残页、已核号码和已经读过的原话是三件不同的事。
+ function briefReview(){
+  const read=hasRead('seek'),number=Q.hasPostNumber(),via=oldPhotoVia('');
+  const next=read?a('seek','对照原帖','primary'):number?a('seek','读失物版 3716','primary'):
+   a('show','逆光社 · 散场代读　翻节目单','primary');
+  const text=read||f().gate?esc(R.seek.text):'北栈，十六号傍晚……';
+  const attached=!!(!number&&!read&&!f().gate&&W.numberTorn?.());
+  const edge=`<strong>失物版 ${read||number?'3716':Q.cutNumber}</strong>${text}`;
+  // 原件和送审稿分开。只有翻过向晚的附件，才留下闸口的回访入口。
+  const slip=attached?`<button type="button" class="ticketFragment" data-w="torn">${edge}<span>翻向晚的附件 ›</span></button>`:
+   `<div class="ticketFragment">${edge}</div>`;
+  return `<div class="ticketReview ticketBrief" role="region" tabindex="-1" aria-label="换好旧照的送审稿">
+   <div class="ticketLayout">
+    <button data-act="zoom" data-val="old" class="ticketEnlarge" aria-label="看大图，2008 年原件">${pic(true)}</button>
+    <div><strong>旧照已核${S.clues.path?' · 同址换图':''}</strong><time>2008.08.16</time>${via?'<span>'+W.photoSource()+'</span>':''}</div>
+   </div>
+   <div class="ticketDraft">${a('topic','送审图说 · 未刊 ↗','jump ticketByline')}
+    <b>黄雨衣姑娘失踪前的最后一张照片</b>
+    <div class="ticketOffset">
+     ${slip}
+     <p>向晚　原来的启事也这么写吗？</p>
+     ${next}
+    </div>
+   </div>
+   <button class="ticketReprint" data-go="now">${pic(false)}<span>重拍组　/　同一把长椅<br><small>2023.08.16　红票在${S.side==='R'?'右':'左'}</small></span></button>
+  </div>${f().seenTorn&&!f().gate&&!number&&!read?W.gateSlip():''}`
+ }
  function torn(){
+  if(Q.compactReading()&&!S.ending&&!S.story.caption&&!S.clues.fold&&!oldTitle()&&
+    (proofDesk()||!hasRead('seek')&&S.clues.postNo||here().knewSlip&&!S.clues.only))return briefReview();
   if(!proofDesk()){
    const lead=S.ending?'':continueWork();
    const earlier=here().knewSlip&&hasRead('seek')&&!S.clues.only&&!S.clues.fold&&!oldTitle()&&!S.ending;
@@ -251,7 +280,17 @@
   if(!desk||desk.dataset.ready)return;
   desk.dataset.ready='1';
   const notes=[...lead.querySelectorAll(':scope>.by,:scope>.quote-text,:scope>details[data-expand],:scope>.choices,:scope>.added-links')];
-  const source=W.under(notes,'值班原簿、收件时间与原图',desk);
+  const brief=desk.querySelector('.ticketBrief');
+  if(brief){
+   notes.unshift(brief.querySelector('.ticketReprint'));
+   const title=lead.querySelector(':scope>h1');
+   if(title&&!title.childElementCount)title.textContent='北栈图栏'
+  }
+  const source=W.under(notes,brief?'重拍与原簿':'值班原簿、收件时间与原图',desk);
+  if(brief&&source){
+   source.querySelector('summary').title='重拍图、值班原簿、收件时间与原图';
+   if(here().open?.includes('source/值班原簿、收件时间与原图'))source.open=true
+  }
   if(source){
    const raw=source.querySelector('[data-expand=ledger]');
    if(raw){raw.open=true;raw.querySelector('summary').textContent='图栏登记原件'}

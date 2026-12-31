@@ -170,9 +170,9 @@ details.mail-archive{display:block;background:#fff6da;cursor:auto;line-height:1.
 }
 /* 横屏时把拍摄操作放到照片旁。短窗仍可直接点到快门和七楼。 */
 @media(min-width:510px) and (max-height:555px){
- .desk:has(#main.short:not([hidden])){inset:0 0 42px;position:fixed;align-items:center;justify-content:center;padding:0 4px;min-height:0}
+ .desk:has(#main.short:not([hidden])){inset:0 0 var(--tray-height);position:fixed;align-items:center;justify-content:center;padding:0 4px;min-height:0}
  .desk:has(#main.short:not([hidden])) #shortcuts{display:none}
- #main.short:not([hidden]){flex:none;height:calc(100dvh - 44px);max-height:none;width:min(100%,860px);padding:3px;margin:0}
+ #main.short:not([hidden]){flex:none;height:calc(100dvh - var(--tray-height) - 2px);max-height:none;width:min(100%,860px);padding:3px;margin:0}
  #main.short #tools{flex-wrap:nowrap;padding:2px 0;gap:3px}
  #main.short #tools #lookup{flex:0 1 32%;order:0}
  #main.short .front .forum-bar{padding:.22em .65em;gap:.4em}

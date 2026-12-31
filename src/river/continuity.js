@@ -84,15 +84,23 @@
   if(anchor&&R[anchor]&&pageAllowed(R[anchor])&&Q.focusPaperPart('#r-'+CSS.escape(anchor)+' .quote-text'))return;
   Q.focusPaperPart('h1,[role=heading]')
  }
+ // 未翻完、未滑开和已分拣都能从桌面续做，不改变“回原楼”的历史。
+ Q.pressResume=()=>{
+  if(!recording()||S.ending||S.clues.fold||!hasRead('copies'))return '';
+  if(!Q.compactReading())return Q.pressProgress()?'.proof-tray [data-act=fold]':'';
+  return hasRead('source')&&hasRead('reprint')?'.proof-tray [data-act=fold]':'.two-papers .paper-turn'
+ };
  Q.resumePaper=(target,btn,other)=>{
-  if(!recording()||other||!btn.closest('.ticketFiled,#clip,#also,#taskDock,#jobTitle,#rvFact,.duty-item,.duty-facts,.duty-answer,.duty-hint'))return false;
+  if(!recording()||other||!btn.closest('#deskReturn,.ticketFiled,#clip,#also,#taskDock,#jobTitle,#rvFact,.duty-item,.duty-facts,.duty-answer,.duty-hint'))return false;
   const id=R[target]?.page||target;
   if(!trail.has(id))return false;
   const anchor=id===target?'':target;
   const fact=!!btn.closest('#rvFact,.duty-facts');
   const same=here().id===id&&(!anchor||anchor===here().anchor);
   const paused=!!(fact&&btn.closest('#rvFact')&&W.pausedWork()?.[0]===target);
+  const cutting=id==='copies'&&!anchor&&btn.closest('#rvFact,#deskReturn,.duty-item,#taskDock,#clip')&&Q.pressResume();
   if(same&&fact){
+   if(cutting){shut();Q.focusPaperPart(cutting);return true}
    shut();
    if(paused&&Q.focusPaperPart(taskNote(stage()).selector))return true;
    land(id,anchor,true);return true
@@ -105,17 +113,21 @@
    go(id);notify('这层在当前版本里看不到了。已回到原帖。');return true
   }
   const copy={};
-  for(const field of ['top','anchor','open','folds','only','lays','optBack','geometry','deskFocus','cat','all','full','qrFull','qrExcerpts','moreLedger','fromPier','focusCamera']){
+  for(const field of ['top','anchor','open','folds','only','lays','optBack','geometry','deskFocus','cat','all','full','qrFull','qrLong','qrExcerpts','moreLedger','fromPier','focusCamera']){
    if(owns(entry,field))copy[field]=Array.isArray(entry[field])?[...entry[field]]:entry[field]
   }
   if(anchor)copy.anchor=anchor;
+  if(cutting){delete copy.anchor;delete copy.top;delete copy.deskFocus}
   go(id,copy);
-  if(!paused&&!btn.closest('.ticketFiled'))land(id,anchor,fact);
+  // 工作入口落在尚未分完的纸上。显式的楼层链接、地址和后退仍回到原楼。
+  if(cutting)Q.focusPaperPart(cutting);
+  else if(!paused&&!btn.closest('#deskReturn,.ticketFiled'))land(id,anchor,fact);
   return true
  };
  // 进度只叙述玩家亲手做过的事，不把半成品当作已核实的材料。
  W.pausedWork=(current=stage())=>{
   const {track:t,story:s,clues:c}=S,f=S.river.flags;
+  if(current==='spread'&&Q.pressProgress())return ['copies',Q.pressProgress()];
   if(current==='sync'&&!c.sync){
    if(t.offset>0)return ['deck','乙卷已左移 '+t.offset.toFixed(1)+' 秒'];
    if(t.markA&&t.markB)return ['deck','两轨都标了第一声'];

@@ -51,10 +51,12 @@ def desks(p):
     for k in ('xs','ch'):
         t.enter('public',k[0]);t.enter('envelope',k[1])
         line=p.inner_text('.rvLayoutActions [role=status]')
-        assert ('问路' if k=='xs' else '版号') in line
+        assert ('新报不再引路，旧网摘仍在' if k=='xs' else '凭版号能翻回旧帖') in line
+        assert ('今晚到手' if k=='xs' else '只发通知') in line
         t.enter('preview')
         costs=p.locator('.rvSamples .ed-cost').all_inner_texts()
         assert ('旧楼' if k=='xs' else '版号') in costs[0]
+        if k=='xs':assert '原帖仍可搜到' in costs[0]
         assert ('收回' if k=='xs' else '不来') in costs[1]
         assert not any(s in p.inner_text('.publicSample') for s in ('随身','两只手','问路','敢听'))
         t.cmd('close')

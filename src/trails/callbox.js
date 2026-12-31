@@ -551,8 +551,10 @@
   function phone(){
     if(S.guest)return '<figure class="cbx-fig">'+canvas('sample','蓝顶亭旁，白幕前的长脖子抬起了头')+
       '<figcaption>节目文字摘录　「长脖子的，今天晚上吃什么？」<br>访客只能看演出。回校对席可插卡接听。</figcaption></figure>';
+    const brief=Q.compactReading();
+    const keys='选中按键区后可用键盘。C 插退卡，H 摘挂机，数字拨分机或回话。＊退一位，＃换分机。人声用文字记录，静音也能玩。';
     return '<section class="cbx-box'+(S.size>1?' cbx-large':'')+'" aria-label="蓝顶电话亭，本机文字演出">'+
-      '<div class="cbx-top"><strong>蓝顶亭　◇　场外小窗</strong><span>本机文字演出 · 不接真实电话</span></div>'+
+      '<div class="cbx-top">'+(brief?'<strong>蓝顶亭</strong><span>本机文字演出 · 不接外线</span>':'<strong>蓝顶亭　◇　场外小窗</strong><span>本机文字演出 · 不接真实电话</span>')+'</div>'+
       canvas('show','蓝顶公话亭和放映场')+
       '<div class="cbx-unit"><div class="cbx-phone">'+
         '<div class="cbx-tools">'+btn('Card','插卡','','cbx-key cbx-card')+btn('Hook','摘机','','cbx-key cbx-hook')+'</div>'+
@@ -564,7 +566,7 @@
       '<div class="cbx-replies">'+[0,1].map(i=>btn('Answer','回话',i,'cbx-key cbx-answer')).join('')+'</div>'+
       '<div class="cbx-hop">'+btn('Look','回按键','grid')+btn('Look','看幕布','show')+'</div>'+
       '<div class="cbx-below"></div></div></div>'+
-      '<div class="cbx-help">选中按键区后可用键盘。C 插退卡，H 摘挂机，数字拨分机或回话。＊退一位，＃换分机。人声用文字记录，静音也能玩。</div>'+
+      (brief?'<details class="cbx-help" data-expand="cbx-keys"><summary>键盘操作</summary>'+keys+'</details>':'<div class="cbx-help">'+keys+'</div>')+
       '<figure class="cbx-gift"></figure></section>';
   }
   function block(r){
@@ -597,7 +599,7 @@
     return '影子留在卡上了。拨下一组分机，或换一句。';
   }
   function message(s){
-    if(!s.card)return s.saved?'带回了小画。门口、电话旁和送话梅的小凳上都能再看。':'〔玻璃门响〕放映场留了一盏灯。桌边有张空卡，三段节目，各挑一句回话就能画满。';
+    if(!s.card)return s.saved?'带回了小画。门口、电话旁和送话梅的小凳上都能再看。':Q.compactReading()?'〔玻璃门响〕三段节目，各回一句，画满这张卡。':'〔玻璃门响〕放映场留了一盏灯。桌边有张空卡，三段节目，各挑一句回话就能画满。';
     if(!s.up)return '〔咔嗒〕'+(count(s)?'卡面已画了 '+count(s)+' 格。'+(s.saved?'换画前，那张旧的还替你留着。':'收好卡再来，画过的不会丢。'):'亭子里的灯亮了。幕布背后有人把一张纸擎得老高。');
     if(s.code.length<2)return s.code?'〔等候〕已经按下 '+s.code+'。':'〔通了〕这里是蓝顶亭。今晚放什么，由拿听筒的人来定。';
     const line=lines[channel(s)];

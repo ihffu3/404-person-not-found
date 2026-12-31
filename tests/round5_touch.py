@@ -44,6 +44,7 @@ def receipt(p):
     borrow(t)
     p.evaluate("delete S.river.flags.fullWeb; refresh()")
     assert p.evaluate('Q.compactReading()')
+    t.enter('stlPrepare')
     t.cmd('stlCount',8)
     t.cmd('stlOwner',2)
     p.locator('.stlMap').evaluate("el=>el.scrollIntoView({block:'start'})")

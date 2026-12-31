@@ -330,9 +330,12 @@
       <div class="choices">${a('l62',S.clues.l62?'去原页重看 L62 ↗':'拿旧照去核对 L62 ↗')}${a('stlLost','看芦花伯的新回帖')}${a('stlPair','再看收摊图')}${a('guest-blue','去逆光社看后窗那卷')}</div>
     </section>`;
   }
+  // 先拼归还联。旧档上已经填过的数字、摊位或主动翻开的联不能被藏起来。
+  const filling=s=>!Q.compactReading()||!!(s.count||s.owner>=0||s.order.length===3||here().stlPrepare);
   function book(s){
     if(s.done)return rewardPage();
     if(S.guest)return '<p>回到校对席，能在这册借物簿里补回单。</p>';
+    const compact=Q.compactReading();
     const review=(id,name)=>b('stlReview','✓ '+name,id,'jump stlGot','aria-expanded="false"');
     const missing=scraps.map((v,i)=>s.bits&(1<<i)?review(i,v.year+' · '+v.who):a(v.id,v.year+' · 找'+v.who));
     const position=(pos)=>{
@@ -348,20 +351,23 @@
     }).join('');
     return `<section class="stlBook">
       <div class="stlTop"><b>北栈 · 领用归还联</b><span>2008.08.16　№ 031</span></div>
-      <div class="stlHint">2023.08.17　芦花伯「${oilNote}」 ${a(foundSlip.id,'读寻物原帖')}</div>
-      ${marks()}
-      <div class="stlHint">补录　·　三次转手的摊位图　${progress(s)}</div>
+      <div class="stlHint">${compact?'2023.08.17 补记　芦花伯「老伴说，阿芳没欠我们什么。」':'2023.08.17　芦花伯「'+oilNote+'」'} ${a(foundSlip.id,'读寻物原帖')}</div>
+      ${compact?'':marks()}
+      <div class="stlHint">${compact?'归还联沾了油。先拼摊位图':'补录　·　三次转手的摊位图'}　${progress(s)}</div>
       <div class="stlList">
-        ${s.seen===3?review('film','两张底片'):a('stlPair','查收摊前后两张照')}
+        ${s.seen===3?review('film','两张底片'):a('stlPair','看收摊前后两张照',compact?'primary':'jump')}
         ${missing.join('')}
       </div>
       <div class="stlReview" role="region" aria-label="夹页留底" hidden></div>
-      <div class="stlHint">面朝江水，左西右东。点纸片依次贴到空格，点已贴的可以揭下。</div>
-      <div class="stlMap">${position(0)}${position(1)}${position(2)}</div>
+      ${compact&&!s.bits?'':'<div class="stlHint">'+(compact?'面朝江水，从西往东贴。'+(s.order.length?'点纸可揭。':''):'面朝江水，左西右东。点纸片依次贴到空格，点已贴的可以揭下。')+'</div>'}
+      ${compact&&!s.bits?'':'<div class="stlMap">'+position(0)+position(1)+position(2)+'</div>'}
       <div class="choices stlLoose">${loose}${loose?b('stlAgain','重排纸片','','jump',s.order.length?'':'disabled'):''}</div>
+      ${filling(s)?`<section class="stlReceipt" aria-label="补录数量与去向">
+      ${compact?marks():''}
       <div class="stlLine"><b>收回几只</b>${[6,8].map(n=>b('stlCount',n+' 只',n,'tool',pressed(s.count===n))).join('')}</div>
       <div class="stlLine"><b>归还到</b>${scraps.map((v,i)=>b('stlOwner',v.name,i,'tool',pressed(s.owner===i))).join('')}</div>
       <div class="stlLine">${b('stlSign','补好收条，盖章','','primary')}${a('stlPair','再数一遍')}</div>
+      </section>`:s.bits===7?b('stlPrepare','先填回单','','jump'):''}
       <div class="stlError" role="status">${esc(s.error)}</div>
     </section>`;
   }
@@ -417,8 +423,10 @@
         box.scrollIntoView({block:'nearest'});
         return true
       }
+      const ready=filling(s);
       s.error='';
       switch(key){
+        case 'stlPrepare':here().stlPrepare=true;break;
         case 'stlKeep':
           if(!ok)break;
           Q.stools.trace(i);
@@ -445,6 +453,14 @@
         paper.querySelector('.stlError')?.scrollIntoView({block:'nearest'});
       }else if(key==='stlKeep'){
         paper.querySelector('.stlTrade [data-go]')?.focus({preventScroll:true});
+      }else if(!ready&&filling(s)){
+        const target=paper.querySelector('[data-act=stlCount]'),form=target?.closest('.stlReceipt');
+        target?.focus({preventScroll:true});
+        if(form&&form.offsetHeight<=paper.clientHeight-36)form.scrollIntoView({block:'nearest'});
+        else target?.scrollIntoView({block:'center'});
+        persist();
+      }else if(key==='stlCount'||key==='stlOwner'){
+        paper.querySelector('[data-act="'+key+'"][aria-pressed=true]')?.focus({preventScroll:true});
       }else if(key==='stlPlace'||key==='stlPeel'||key==='stlAgain'){
         const next=paper.querySelector('[data-act=stlPlace]:enabled')||paper.querySelector('[data-act=stlCount]');
         next?.focus({preventScroll:true});

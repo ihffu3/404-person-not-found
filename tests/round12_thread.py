@@ -9,6 +9,7 @@ from dawn_retake import dispatch
 def letters(t):
     p=t.p
     view(p,at='huthalf')
+    t.key('.qr-menu > summary','Enter')
     t.cmd('greet','huthalf')
     p.fill('#greetingText','门口捡到一颗星。')
     t.click('#postForm [type=submit]')

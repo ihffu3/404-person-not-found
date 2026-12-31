@@ -6,7 +6,9 @@ from round5_touch import borrow
 def check(t):
     p=t.p
     borrow(t)
-    t.cmd('stlPlace',2);t.cmd('stlCount',8)
+    t.cmd('stlPlace',2)
+    if not p.is_visible('[data-act=stlCount]'):t.enter('stlPrepare')
+    t.cmd('stlCount',8)
     state=lambda:p.evaluate("JSON.stringify(S.tasks.stl)")
     before=state()
     keys=p.locator('#paper .stlList [data-act=stlReview]')

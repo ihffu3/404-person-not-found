@@ -69,6 +69,8 @@ def reading(t):
     t.click('.qr-full')
     assert not p.is_visible('#r-stool-2')
     t.link('stlLost')
+    assert p.locator('.qr-menu [data-act=atlasReturn]').count()==1
+    t.key('.qr-menu > summary','Enter')
     t.cmd('atlasReturn')
     t.route('atlas')
     t.link('stlLost')
@@ -162,9 +164,9 @@ def accessible(t):
         t.key('.lead > details summary','Enter')
         assert '空当里有没有别的话' in pane.aria_snapshot()
         t.url(p.evaluate("address('hut3')"))
-        t.key('.qr-house summary','Space')
+        t.key('.qr-menu > summary','Space')
         assert '头像沿革' in pane.aria_snapshot() and p.is_visible('.qr-home .jump')
-        t.key('.qr-house summary','Enter')
+        t.key('.qr-menu > summary','Enter')
         assert '头像沿革' not in pane.aria_snapshot()
         t.url(p.evaluate("address('press')"))
         t.key('.qr-options summary','Enter')
@@ -290,14 +292,28 @@ def coverage(p):
 def check_pages(p):
     result = p.evaluate("""()=>{
         S.quiet=S.sound.all=true;
-        const audit={pages:0,tools:0,groups:0,streets:0,missing:[]};
+        const audit={pages:0,tools:0,groups:0,streets:0,missing:[],merged:[]};
         const original=QCWorld.readPage;
         const controls='button,a,input,select,summary,textarea,[role=button],[tabindex="0"]';
         const street=new Set(Q.atlasEntries().map(r=>r.play));
         QCWorld.readPage=(box,v)=>{
             const before=[...box.querySelectorAll(controls)].filter(el=>
                 !el.closest('details:not([open]) > :not(summary)')&&el.getClientRects().length);
+            // 只认同一首帖内两个完全相同的原生去向。补链、楼层参数和其他工具不可替代。
+            const plain=before.filter(el=>el.matches('button[data-go]:enabled')&&
+                el.closest('.lead')&&!el.closest('.added-links,.by')&&Object.keys(el.dataset).length===1);
+            const references=plain.filter(el=>el.matches('.lead > .choices .jump'));
+            const merged=new Set();
             original(box,v);
+            for(const el of references){
+                if(box.contains(el))continue;
+                const pair=plain.filter(btn=>btn.dataset.go===el.dataset.go);
+                const kept=pair.find(btn=>btn!==el);
+                if(pair.length===2&&kept?.matches(':enabled')&&box.contains(kept)&&kept.getClientRects().length){
+                    merged.add(el);
+                    audit.merged.push([v.id,el.dataset.go]);
+                }
+            }
             const extra=box.querySelector('.guide.qr-brief .qr-excerpts');
             if(extra)extra.click();
             // 从外往内逐层展开，确认每一层都有玩家能直接用的开关。
@@ -309,6 +325,7 @@ def check_pages(p):
             }
             for(const el of before){
                 audit.tools++;
+                if(merged.has(el))continue;
                 if(!box.contains(el)||!el.getClientRects().length)
                     audit.missing.push([v.id,el.outerHTML.slice(0,90)])
             }
@@ -331,6 +348,21 @@ def check_pages(p):
     }""")
     print(result, flush=True)
     assert not result['missing'] and result['streets'] >= 91 and result['groups'] > 0
+    # 物件上已有同一条路的十二处。保留唯一可操作的原入口，并检验真正到达的页面。
+    destinations = {
+        'stlBook':'stlPair', 'rodBook':'rodPond', 'capCut':'capDesk', 'sgnThread':'sgnDoor',
+        'sewledger':'sewair', 'sewnews':'sewair', 'sewbox':'sewfair', 'mthGlass':'mthHat',
+        'bkfFold':'bkfRain', 'pawSlip':'pawLane', 'umbLoan':'umbWalk', 'ktfTail':'ktfFly',
+    }
+    assert sorted(tuple(r) for r in result['merged']) == sorted(destinations.items())
+    t = Player(p)
+    for source, target in destinations.items():
+        p.evaluate('id=>{S.tabs=[freshTab(id,{full:true})]; S.active=0; render()}', source)
+        control = p.locator(f'#paper .lead [data-go="{target}"]')
+        assert control.count() == 1 and control.is_visible() and control.is_enabled(), (source, target)
+        control.click()
+        t.route(target)
+    print('同帖合并的十二个重复入口逐个点击并核对落点通过')
 
 
 def renewals(t):

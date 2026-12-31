@@ -304,16 +304,16 @@
   }
   function charts(m,edit){
     const head=cues.map(([tag],i)=>key('Solo',String(i+1)+' '+tag,i,null,'nctHead',
-      'aria-label="试听第'+(i+1)+'格，'+trackNames[i]+'" data-nct-slot="'+i+'"')).join('');
+      (edit?'tabindex="-1" ':'')+'aria-label="试听第'+(i+1)+'格，'+trackNames[i]+'" data-nct-slot="'+i+'"')).join('');
     const pads=sounds.map(([name,short,type],i)=>{
       const tiles=m.map((_,j)=>{
         const k=i*6+j,label='第'+(j+1)+'格，'+trackNames[j]+'，'+name+'，'+short+'，'+type;
-        return edit?key('Pad',on(m,k)?'●':'·',k,on(m,k),'nctPad','data-nct-slot="'+j+'" aria-label="'+label+'"'):
+        return edit?key('Pad',on(m,k)?'●':'·',k,on(m,k),'nctPad','tabindex="'+(k?-1:0)+'" data-nct-slot="'+j+'" aria-label="'+label+'"'):
           `<span class="nctPad" data-nct-slot="${j}" data-lit="${on(m,k)}" aria-label="${label}${on(m,k)?'有':'无'}">${on(m,k)?'●':'·'}</span>`;
       }).join('');
       return `<div class="nctLane"><strong>${name}</strong>${tiles}</div>`;
     }).join('');
-    return `<div class="nctGrid" role="group" aria-label="六格拟音台"><div class="nctLane nctTicks"><strong>单听</strong>${head}</div>${pads}</div>`;
+    return `<div class="nctGrid" role="group" aria-label="六格拟音台${edit?'，方向键选格，回车选择，首行单听':''}"><div class="nctLane nctTicks"><strong>单听</strong>${head}</div>${pads}</div>`;
   }
   function meter(){
     return `<div class="nctVU" aria-hidden="true">${Array.from({length:14},()=>'<i></i>').join('')}</div>`;
@@ -335,7 +335,7 @@
         <div class="nctDeck">
           ${edit?`<div class="nctTip" role="status">${cue(s)}</div>`:'点格号重听，也可从头试播。'}
           ${charts(m,edit)}
-          ${edit?ribbon(key('Check','对值机单'),key('Undo','撤回'),key('Send','收台留版')):''}
+          ${edit?ribbon(key('Check','对值机单'),key('Undo','撤回'),key('Zoom','放大格子','',false),key('Send','收台留版')):''}
         </div>
         <div class="nctView">
           <div class="nctOutput" role="status" aria-atomic="true"><b></b><span></span></div>
@@ -357,10 +357,10 @@
     </div>`;
   }
   function slip(){
-    return `<div class="nctPaper"><b>末页　·　六格值机单　2014.09.06</b>
+    return `<div class="nctPaper"><b>末页　·　${Q.compactReading()?'':'六格值机单　'}2014.09.06</b>
       <div class="nctSlip"><span>一　晴字后挂机</span><span>二　黄豆上筛</span><span>三　掀帘</span><span>四　让座</span><span>五　只留对白</span><span>六　〔缺〕</span></div>
       <strong>旁注　③或④拖凳一次。端碗时，勺子才碰得到碗沿。</strong>
-      ${ribbon(a('nctEdit','照着单子试一回'),a('nctClip','翻报纸原话'))}
+      ${ribbon(a('nctEdit','照着单子试一回',Q.compactReading()&&!S.guest?'primary':'jump'),a('nctClip','翻报纸原话'))}
     </div>`;
   }
   function letterBox(s){
@@ -456,18 +456,20 @@
     }
     prompts(m);display(i);note(reason||cue(s));persist();
   }
+  // 顶行单听与四行音效共用一个 Tab 停靠点。上行可试听，返回仍在同一列。
   function switchFocus(ev){
-    const el=ev.target.closest('button.nctPad');
-    if(!el||ev.altKey||ev.ctrlKey||ev.metaKey)return;
-    const n=+el.dataset.val;
+    const el=ev.target.closest('.nctGrid button');
+    if(!el||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
+    const n=+el.dataset.val+(el.classList.contains('nctHead')?0:6);
     const next={
       ArrowRight:n%6===5?n:n+1,ArrowLeft:n%6===0?n:n-1,
-      ArrowUp:n<6?n:n-6,ArrowDown:n>=18?n:n+6,
+      ArrowUp:n<6?n:n-6,ArrowDown:n>=24?n:n+6,
       Home:n-n%6,End:n-n%6+5
     }[ev.key];
-    if(!valid(next,24))return;
-    ev.preventDefault();
-    panel.el.querySelector('[data-act="nctPad"][data-val="'+next+'"]').focus();
+    if(!valid(next,30))return;
+    ev.preventDefault();ev.stopPropagation();
+    const sel=next<6?'nctSolo':'nctPad';
+    panel.el.querySelector('[data-act="'+sel+'"][data-val="'+(next<6?next:next-6)+'"]').focus();
   }
   function hydrate(el){
     for(const image of el.querySelectorAll('canvas[data-nct]'))postcard(image);
@@ -475,7 +477,17 @@
     if(!desk||S.guest)return;
     const edit=desk.dataset.nctMode==='edit',s=read();
     panel={edit,el:desk,visit:here(),mix:edit?s.mix:s.saved[0],timer:0,play:desk.querySelector('[data-act="nctPlay"]')};
-    if(edit){desk.addEventListener('keydown',switchFocus);prompts(s.mix)}
+    if(edit){
+      desk.addEventListener('keydown',switchFocus);
+      const grid=desk.querySelector('.nctGrid');
+      grid.addEventListener('focusin',e=>{
+        if(!e.target.matches('.nctGrid button'))return;
+        const old=grid.querySelector('[tabindex="0"]');
+        if(old)old.tabIndex=-1;
+        e.target.tabIndex=0;
+      });
+      prompts(s.mix)
+    }
     display(position());stop();
   }
   function action(key,val,btn){
@@ -501,6 +513,12 @@
     }
     const p=panel;
     if(!p||!p.el.contains(btn)||!['nctEdit','nctLetter'].includes(id))return true;
+    if(key==='nctZoom'&&p.edit){
+      const grid=p.el.querySelector('.nctGrid'),zoom=grid.classList.toggle('nctLarge');
+      btn.setAttribute('aria-pressed',String(zoom));btn.textContent=zoom?'还原格子':'放大格子';
+      grid.querySelector('[tabindex="0"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      return true
+    }
     const wasPlaying=!!p.timer;
     stop();
     if(key==='nctPlay'){

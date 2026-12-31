@@ -102,4 +102,9 @@
 @container(max-width:16em){
   .nctDesk .nctTip{min-height:3.38em;display:grid;align-items:center}
 }
-
+.nctGrid.nctLarge{overflow:auto;scroll-padding-inline-start:3em;padding:.16em;box-sizing:border-box}
+.nctGrid.nctLarge .nctLane{min-width:calc(3em + 296px)}
+.nctGrid.nctLarge .nctLane button{min-width:44px;min-height:44px}
+.nctGrid.nctLarge .nctLane strong{position:sticky;left:0;z-index:1;background:#102d41;padding-block:.56em}
+.nctGrid .nctLane button:focus-visible{outline:3px solid #fff4a1;outline-offset:-4px}
+.web .nctDesk .nctRow [data-act=nctZoom][aria-pressed=true]{color:#142839;background:#ffe9a7}

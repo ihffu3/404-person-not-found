@@ -30,14 +30,25 @@ def verify(t,which):
     if which=='old':
         assert p.locator('.reply:visible').count()>=13 and not p.locator('.qr-round').count()
         return
-    if which=='legacy':
-        p.evaluate("here().open=['reading/copies-6','reading/copies-10'];refresh()")
+    if which in ('legacy','round'):
+        saved=['reading/roundCut'] if which=='round' else ['reading/copies-6','reading/copies-10']
+        p.evaluate("keys=>{here().open=keys;refresh()}",saved)
+        if which=='round':
+            assert p.is_visible('#r-copies-4 .qr-round[open] .qr-back')
         assert p.is_visible('#r-copies-6') and p.is_visible('#r-copies-11')
-        p.locator('.qr-fold:has(#r-copies-11) summary').press('Enter')
+        p.reload()
+        assert p.is_visible('#r-copies-6') and p.is_visible('#r-copies-11')
+        p.locator('.rvPaperPair > .rvBehind > summary').press('Enter')
         assert not p.is_visible('#r-copies-11')
-        t.link('copies-2','.paperStack ')
+        t.key('.proof-later > summary','Enter')
+        t.link('copies-2','.proof-later ')
         t.cmd('back')
         assert not p.is_visible('#r-copies-6') and not p.is_visible('#r-copies-11')
+        p.reload()
+        assert not p.is_visible('#r-copies-6') and not p.is_visible('#r-copies-11')
+        p.locator('.rvPaperPair > .rvBehind > summary').press('Enter')
+        if which=='round':assert p.is_visible('#r-copies-4 .qr-round[open] .qr-back')
+        assert p.evaluate('checkState(S)&&!S.clues.fold&&!S.clues.cite')
         return
     if which=='done':
         p.evaluate("S.clues.fold=true;refresh()")
@@ -54,18 +65,23 @@ def verify(t,which):
         t.cmd('unfold')
         assert p.locator('.reply:visible').count()>=13
         return
-    assert p.locator('.qr-fold .reply[id^="r-copies"]').count()==9
-    assert p.locator('.reply:visible').count()==4
+    original=p.locator('.rvPaperPair > .rvBehind > summary')
+    assert original.inner_text()=='原帖和 13 条回复'
+    assert p.locator('.rvPaperPair .reply[id^="r-copies"]').count()==13
+    assert not p.locator('.reply:visible').count()
+    assert not p.locator('.proof-later [data-go]:visible').count()
+    t.key('.proof-later > summary','Enter')
     for key in ('copies-1','copies-2','copies-5'):
         assert not p.is_visible('#r-'+key)
-        t.link(key,'.paperStack ')
+        t.link(key,'.proof-later ')
         assert p.is_visible('#r-'+key) and p.is_visible('#r-'+key+' [data-go]')
+        assert p.locator('.qr-fold .reply[id^="r-copies"]').count()==9
         t.cmd('back')
-    paper(t)
-    p.locator('.qr-full').first.press('Enter')
+    original.press('Enter')
     assert p.locator('.reply:visible').count()==13
-    p.locator('.qr-full').first.press('Enter')
-    assert p.locator('.reply:visible').count()==4
+    paper(t)
+    original.press('Enter')
+    assert not p.locator('.reply:visible').count()
     assert p.evaluate('checkState(S)&&!S.clues.fold&&!S.clues.cite')
     fit(p,'#paper')
 
@@ -86,7 +102,7 @@ def scraps(t):
 
 if __name__=='__main__':
     with browser_pool():
-        for k in sys.argv[1:] or ['desk','small','done','old','legacy','strips']:
+        for k in sys.argv[1:] or ['desk','small','done','old','legacy','round','strips']:
             with game(*((320,675) if k=='small' else (390,844) if k=='done' else (1366,768)),story=True,reduced_motion='reduce') as p:
                 p.set_default_timeout(4100)
                 t=Player(p)

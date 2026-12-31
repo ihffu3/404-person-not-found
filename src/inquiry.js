@@ -104,6 +104,7 @@
  const chainMark={wire:'chainWire',original:'chainOriginal',screen:'chainScreen'};
  const pinned=()=>S.river?.flags?.chainBulletin===true;
  const bulletinLabel=()=>bulletin.name+(pinned()?' · 另夹':'');
+ const pinLabel=on=>on?'取下简报':'另夹简报（不计数）';
  const leafButton=(leaf,label)=>b('chainRead',label,leaf,'chain-leaf','aria-expanded="false"');
  const publication=id=>R[id].at.slice(-5);
  const traceWord=(word,step)=>b('chainTrace',word,step,'chain-word');
@@ -123,7 +124,7 @@
  function chainCutting({leaf,id,name,word,steps},step){
   const r=R[id];
   const text=word?esc(r.text).replace(word,traceWord(word,steps[0])):esc(r.text);
-  const pin=leaf==='bulletin'&&!S.ending?b('chainPin',pinned()?'取下简报':'另夹简报','','chain-pin',flagText(pinned())):'';
+  const pin=leaf==='bulletin'&&!S.ending?b('chainPin',pinLabel(pinned()),'','chain-pin',flagText(pinned())):'';
   return `<article class="chain-cutting" data-leaf="${leaf}">
    <header><b>${name}</b>${a(id,r.author+'　'+publication(id)+' 回帖 ↓')}</header>
    <p class="chain-quote">${text}</p>${leaf==='screen'?a('source','按编号查原刊 ↗'):pin}
@@ -147,13 +148,45 @@
   const words=copyTokens.map(word=>word==='疑似'&&!qualified?'':render(word));
   return `<span class="proof-place">${words.slice(0,3).join('')}</span><span class="proof-coat">${words.slice(3,6).join('')}</span><span class="proof-end">${words.slice(6).join('')}</span>`
  }
- function cutting(id){
-  const source=id==='source',folded=!hasRead(id)&&Q.compactReading()&&atDesk();
-  return `<section class="proof-scrap${hasRead(id)?'':' proof-missing'}">
-   <header>${a(id,source?'栖川晚报 / B4 ↗':'港口快讯 ↗')}<time>${R[id].at.slice(-5)}</time></header>
-   <div>${folded?b('typo','北浅',id,'scrap-word')+'候船室外，<br>身穿黄雨衣的姑娘……':captionLine(source,word=>word==='北浅'?b('typo',word,id,'scrap-word'):paperToken(word))}</div>
-   <footer>${source?'引文':'稿源'}　${b('ringSource',sourceId,id,'scrap-number')}</footer></section>`
+ function cutting(id,brief){
+  const source=id==='source',read=hasRead(id);
+  const head=`<header>${a(id,source?'栖川晚报 B4 ↗':'港口快讯 ↗')}<time>${R[id].at.slice(-5)}</time></header>`;
+  // 未翻过的纸，整块纸身都能点。报头单独链接到原站，避免两个按钮互相嵌套。
+  if(brief&&!read)return `<section class="proof-scrap proof-missing">${head}
+    <button type="button" class="paper-turn" data-act="readCutting" data-val="${id}">
+     <span>北浅候船室外，<wbr>身穿黄雨衣的姑娘……</span><b>${source?'翻晚报':'翻快讯'}</b>
+    </button></section>`;
+  // 阅读区与点字区用同一条图注，尚未读齐时不让比较入口代替阅读。
+  const compare=brief&&can('press');
+  const typo=b('typo','北浅',id,'scrap-word','aria-label="圈出北浅"');
+  const line=captionLine(source,word=>word==='北浅'?(compare?'':typo):paperToken(word));
+  const excerpt=copyTokens.filter(w=>source||w!=='疑似').join('');
+  // b() 只接收纯文字。这里的分行来自固定的图注词组，保留行内结构，避免把标签当成正文。
+  const content=compare?typo+`<button type="button" data-act="fold" data-val="" class="paper-line" aria-label="${esc(excerpt)} 对照两行图注">${line}</button>`:line;
+  return `<section class="proof-scrap${read?'':' proof-missing'}">${head}
+   <div class="paper-caption">${content}</div><footer>${source?'引文':'稿源'}　${b('ringSource',sourceId,id,'scrap-number')}</footer></section>`
  }
+ // 桌外与桌内只报同一个进度。简报是另夹的旁证，不会使分母变成四张。
+ Q.pressProgress=()=>{
+  const s=S.tasks.inquiry?.press;
+  if(S.clues.fold||!atDesk()||!s?.open||!s.slid||!can('press'))return '';
+  const count=s.paths.filter(Boolean).length;
+  return '已贴 '+count+'/3 · '+(count===3?'待核对':'在看'+scraps[s.strip??0].name)+(pinned()?' · 另夹简报':'')
+ };
+ const nextCutting=s=>s?.open&&s.slid?'接着分剪报':s&&!s.open&&!s.mark?'接着选纸':'并排看图注';
+ function syncTray(){
+  const tray=paper.querySelector('.proof-desk .proof-tray'),button=tray?.querySelector('[data-act=fold]');
+  if(!button||!can('press'))return;
+  const state=S.tasks.inquiry?.press;
+  button.textContent=nextCutting(state);
+  tray.querySelector('#proofMatch').textContent=Q.pressProgress();
+  setDutyNote();
+  if(!dlg.open)focusChoice(button)
+ }
+ // 原稿与对照窗共用弹窗。只在放下剪报时刷新纸桌，不动玩家选过的楼层。
+ dlg.addEventListener('close',()=>{
+  if(here()?.id==='copies'&&!dlg.open&&ins.querySelector('.inq[data-file=press]'))syncTray()
+ },true);
  Q.clippingDesk=()=>{
   if(S.clues.fold)return `<section class="proof-sorted">${deskDate}
    <div class="proof-folder">${chainMap()}
@@ -163,25 +196,29 @@
    </section>`;
   const ready=can('press'),saved=S.tasks.inquiry?.press,compact=Q.compactReading();
   const next=['source','reprint'].filter(id=>!hasRead(id));
-  const status=ready?saved?.cards?.length===2?'已夹两张。':compact?'':'可比对两份原文':
+  const status=ready?Q.pressProgress()||(compact?'':'可比对两份原文'):
    next.length===2?compact?'':'点报头查原页':compact?'还差一份原页。':'另一张报头还没翻过';
   const label=next[0]==='source'?'查 06:30 晚报 B4 原刊':'查 08:25 港口快讯';
-  const labelPair=saved?.open&&saved.slid?'接着分剪报':saved&&!saved.open&&!saved.mark?'接着选纸':'并排看图注';
+  const labelPair=nextCutting(saved);
+  const brief=compact&&atDesk();
   const open=ready?b('fold',labelPair,'','primary'):
-    !next.length||!atDesk()?'':compact?b('readCutting',label,next[0],'primary'):a(next[0],label+' ↗','primary');
-  return `<section class="proof-desk">${deskDate}
-    <div class="paperStack proof-spread${S.hint&&S.story.hintTopic?.startsWith('spread-')?' show-sources':''}${saved?.mark?' match-'+esc(saved.mark):''}">
-     ${cutting('source')}${cutting('reprint')}
-     <section class="proof-scrap short"><header>${a('copies-1','浮桥午讯 ↓')}<time>13:02 抄</time></header>
+    !next.length||!atDesk()||brief?'':a(next[0],label+' ↗','primary');
+  const other=`<section class="proof-scrap short"><header>${a('copies-1','浮桥午讯 ↓')}<time>13:02 抄</time></header>
      <div>只剩两行。<br>页脚「摘自港口快讯」</div>
-     <footer>${a('copies-2','售票屏幕 ↓')}　${a('copies-5','航运简报 ↓')}</footer></section>
+     <footer>${a('copies-2','售票屏幕 ↓')}　${a('copies-5','航运简报 ↓')}</footer></section>`;
+  return `<section class="proof-desk${brief?' two-papers':''}">${deskDate}
+    <div class="paperStack proof-spread${S.hint>=2&&S.story.hintTopic?.startsWith('spread-')?' show-sources':''}${saved?.mark?' match-'+esc(saved.mark):''}">
+     ${cutting('source',brief)}${cutting('reprint',brief)}${brief?'':other}
     </div>
-    <div class="proof-tray"><span role="status" id="proofMatch">${status}</span>${open}</div></section>`
+    <div class="proof-tray"><span role="status" id="proofMatch">${status}</span>${open}</div>
+    ${brief?'<details class="proof-later" data-expand="other-press"'+(here().open?.includes('other-press')?' open':'')+'><summary>其余剪报</summary>'+other+'</details>':''}
+   </section>`
  };
  Q.sortClippings=(key,v)=>{
   if(S.guest||Q.practicing?.()||S.ending||S.clues.fold)return;
   // 已经找齐原页，摊开的是刚才那两份。主动返回选纸时，沿用手里的摆法。
   if(key==='fold'&&!can('press'))return;
+  if(key!=='fold'&&Q.compactReading()&&!hasRead(v))return;
   const previous=S.tasks.inquiry?.press;
   const s=state('press');
   if(key==='fold'){
@@ -198,10 +235,11 @@
     box.classList.add('match-'+s.mark)
    }
    const note=$('proofMatch');
-   if(note)note.textContent=(key==='typo'?'都写成了「北浅」。':'两个号能叠到一起。')+(can('press')?'再比一比句末。':'还要看原页。');
+   if(note)note.textContent=can('press')?(key==='typo'?'都写成了「北浅」。':'两个号能叠到一起。')+'再比一比句末。':
+    (Q.compactReading()?(key==='typo'?'记下了「北浅」。':'记下了编号。')+'另一张呢？':'还要看原页。');
    Q.audio?.snip?.();persist();
    if(!can('press')){
-    focusChoice(paper.querySelector('.proof-tray .primary'));return
+    focusChoice(paper.querySelector('.proof-missing .paper-turn,.proof-tray .primary'));return
    }
    s.open=true
   }
@@ -209,14 +247,15 @@
  };
  // 初次只排出两行铅字。所有词都能点、拖或用键盘圈，选对就沿用原来的试删动作。
  const excerpt=captionLine(false);
- function proofWords(){
-  const words=captionLine(true,word=>{
+ function proofWords(original=true){
+  const words=captionLine(original,word=>{
    if(word.length<2)return word;
    const diff=word==='疑似';
    return b(diff?'inqSlide':'inqCompareWord',word,diff?'':word,'proof-word'+(diff?' proof-qualifier':''),
     flagText(false)+' aria-label="圈出'+word+'"')
   });
-  return `<div class="proof-words" role="group" aria-label="晚报图注，圈出快讯删去的词">${words}</div>`
+  const help=original?'晚报图注，圈出快讯删去的词':'快讯图注，点词和晚报对照';
+  return `<div class="${original?'proof-words':'proof-reprint'}" role="group" aria-label="${help}">${words}</div>`
  }
  const sourceNames=['栖川晚报','港口快讯',missingHand,labels[3]];
  const sourceNote=key=>key==='source'||key==='reprint'?'← '+publication(key)+(key==='source'?' 晚报':' 快讯'):labels[routes.indexOf(key)]||'';
@@ -245,7 +284,7 @@
    <header>${a('source','栖川晚报 / B4 ↗')}<time>06:30</time> <small>${sourceId}${s.slid?' · 试删':''}</small></header>
    ${s.slid?'<div>'+excerpt+'</div>':proofWords()}
    <hr><header>${a('reprint','港口快讯 ↗')}<time>08:25</time></header>
-   <div>${excerpt}</div>
+   ${s.slid?'<div>'+excerpt+'</div>':proofWords(false)}
    <footer role="status">${s.slid?putBack+'　两字一抹，推测就变成了断言。':''}</footer></div>`;
   const tabs=scraps.map(({name},i)=>`<button type="button" data-act="inqStrip" data-val="${i}" aria-current="${i===selected}">
     <b>${name}</b><span>${sourceNote(s.paths[i])}</span></button>`).join('');
@@ -261,7 +300,7 @@
   const words=ins.querySelector('.proof-words');
   if(!words)return;
   const free=dlg.scrollHeight<=dlg.clientHeight+1&&ins.scrollHeight<=ins.clientHeight+1;
-  words.classList.toggle('free-push',free);
+  for(const line of ins.querySelectorAll('.proof-words,.proof-reprint'))line.classList.toggle('free-push',free);
   ins.querySelector('.proof-push span').textContent=free?'点词，或把它推开。':'点词，或向左右推开。'
  }
  window.addEventListener('resize',fitWords);
@@ -299,6 +338,17 @@
   chip.addEventListener('pointermove',move);
   for(const type of ends)chip.addEventListener(type,release)
  });
+ // 移到下一张时纸边会多出上一份签名。标题栏下还放得下整组时连同末行一起带回。
+ function fitStrip(){
+  const tab=ins.querySelector('.proof-tabs [aria-current=true]').getBoundingClientRect();
+  const card=ins.querySelector('.inq-sort fieldset:not([hidden])').getBoundingClientRect();
+  const top=dlg.querySelector('.title').getBoundingClientRect().bottom+8;
+  const bottom=dlg.getBoundingClientRect().bottom-14;
+  const first=Math.min(tab.top,card.top),last=Math.max(tab.bottom,card.bottom);
+  if(last-first>bottom-top)return;
+  if(last>bottom)dlg.scrollTop+=last-bottom;
+  else if(first<top)dlg.scrollTop+=first-top
+ }
  function showStrip(s,n){
   if(s.strip!==n){
    delete s.trace;
@@ -315,7 +365,8 @@
   const feedback=$('inqFeedback');
   feedback.textContent='';
   field.querySelector('.chain-cutting').after(feedback);
-  focusChoice(field.querySelector('.chain-word'))
+  focusChoice(field.querySelector('.chain-word'));
+  fitStrip()
  }
  function placeTag(s,index,source){
   const field=ins.querySelectorAll('.inq-sort fieldset')[index];
@@ -332,7 +383,8 @@
  }
  // 拖放和键盘共用一次贴签。取消、拖出空栏和浏览器补发的 click 都不能落笔。
  function prepareTag(tag){
-  const slot=tag.closest('fieldset').querySelector('.chain-slot');
+  const field=tag.closest('fieldset');
+  const slot=field.querySelector('.chain-slot');
   let moved=false;
   Q.dragSurface(tag);
   tag.addEventListener('click',e=>{if(moved&&e.detail)e.stopPropagation()});
@@ -341,9 +393,13 @@
    const {pointerId:id,clientX:x,clientY:y}=e;
    moved=false;
    tag.setPointerCapture(id);
-   const over=e=>{
-    const r=slot.getBoundingClientRect();
-    return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
+   // 上一手的空栏、正在读的纸和它当前的页签等价。出处章本就在原纸上，需拖出才算。
+   const tab=tag.closest('.proof-compare').querySelector('.proof-tabs [aria-current=true]');
+   const targets=[slot,tab];
+   if(!tag.closest('.chain-cutting'))targets.push(field.querySelector('.chain-cutting'));
+   const over=(el,e)=>{
+    const r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
    };
    function move(e){
     if(e.pointerId!==id)return;
@@ -351,16 +407,20 @@
     if(!moved&&Math.hypot(dx,dy)<6)return;
     moved=true;tag.classList.add('lifted');
     tag.style.translate=dx+'px '+dy+'px';
-    slot.classList.toggle('receiving',over(e))
+    for(const target of targets){
+     target.classList.add('can-receive');
+     target.classList.toggle('receiving',over(target,e))
+    }
    }
    const ends=['pointerup','pointercancel','lostpointercapture'];
    function release(e){
     if(e.pointerId!==id)return;
     for(const type of ends)tag.removeEventListener(type,release);
     tag.removeEventListener('pointermove',move);
-    tag.classList.remove('lifted');slot.classList.remove('receiving');
+    tag.classList.remove('lifted');
+    for(const target of targets)target.classList.remove('receiving','can-receive');
     tag.style.removeProperty('translate');
-    if(moved&&e.type==='pointerup'&&over(e)&&tag.isConnected&&dlg.open)tag.click()
+    if(moved&&e.type==='pointerup'&&targets.some(target=>over(target,e))&&tag.isConnected&&dlg.open&&!field.hidden)tag.click()
    }
    tag.addEventListener('pointermove',move);
    for(const type of ends)tag.addEventListener(type,release)
@@ -389,7 +449,7 @@
    if(S.ending||!pane.contains(btn)||!btn.closest('[data-leaf=bulletin]'))return;
    const on=!pinned();
    QCWorld.flags().chainBulletin=on;
-   btn.setAttribute('aria-pressed',on);btn.textContent=on?'取下简报':'另夹简报';
+   btn.setAttribute('aria-pressed',on);btn.textContent=pinLabel(on);
    desk.querySelector('.chain-leaf[data-val=bulletin]').textContent=bulletinLabel();
    Q.audio?.snip?.();persist();return
   }
@@ -578,6 +638,7 @@
     active.closest('.proof-tabs').scrollIntoView({block:'start',inline:'nearest'});
     focusChoice(active)
    }
+   fitStrip()
   }
   if(kind==='time')Q.syncPapers();
   persist()
@@ -834,7 +895,10 @@
     <footer>${source?'文字整理　'+esc(r.author)+'　·　图注　值班编辑':'稿源　栖川晚报网'}<br>${a(id,(source?'引文 ':'原文链接 ')+r.citation+' ↗')}</footer>
    </article><div class="choices">${next}${b('close','先放回桌上','','jump')}</div>`);
   rememberPageRead(id);
-  refresh();focusChoice(ins.querySelector('.primary'))
+  refresh();
+  // 已翻开的纸换成了原文。放下原件时，焦点还给留下的纸或刚出现的对照键。
+  oldFocus=paper.querySelector('.proof-missing .paper-turn,.proof-tray .primary')||oldFocus;
+  focusChoice(ins.querySelector('.primary'))
  }
  const priorPage=()=>tab().stack[tab().at-1]?.id;
  Q.modules.push({
@@ -851,7 +915,7 @@
    // 只从桌上出去翻原刊、快讯时才接着读纸夹。首次从报纸过来，保留三块五的开场白。
    const {stack,at}=tab();
    const prior=stack.slice(0,at).findLast(page=>!['source','reprint'].includes(page.id));
-   if(prior?.id==='copies')focusChoice(paper.querySelector('.proof-tray .primary'))
+   if(prior?.id==='copies')focusChoice(paper.querySelector('.proof-missing .paper-turn,.proof-tray .primary'))
   },
   action(action,value,btn){
   if(action==='carryTitle'){
@@ -909,7 +973,8 @@
   if(action==='inqCompareWord'&&kind==='sort'&&!s.slid){
    const pair=btn.closest('.proof-pair');
    pair.classList.add('compared');
-   pair.querySelector('footer').textContent='两句都有「'+value+'」。快讯里还有「疑似」吗？';
+   for(const word of pair.querySelectorAll('.proof-word'))word.classList.toggle('paired',word.dataset.val===value);
+   pair.querySelector('footer').textContent='两句都有「'+value+'」。哪一个只印在晚报上？';
    return true
   }
   if(action==='inqSlide'&&kind==='sort'){

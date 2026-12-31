@@ -180,8 +180,8 @@ function deskPrompt(){
  const note={
   find:step.note,
   renew:c.only?step.note:'楼主后来又说过什么？',
-  spread:hasRead('source')&&hasRead('reprint')?'两份报道用的词一样吗？':
-   hasRead('copies')?'这几张剪报，算几家独立采访？':'「失踪」这个说法是从哪儿传开的？',
+  spread:Q.pressProgress()||(hasRead('source')&&hasRead('reprint')?'两份报道用的词一样吗？':
+   hasRead('copies')?'两家都去过现场吗？':'「失踪」这个说法是从哪儿传开的？'),
   assess:'能从原话里找到报纸上的说法吗？',
   caption:c.inked?'现场说明，今天就刊吗？':'照片到底能证明哪几句话？',
   sync:c.catalog?'两台机器，都听到了什么？':'钟声能把两段带子对上吗？',
@@ -313,7 +313,8 @@ function showNotebook(){
  const style=S.ending?'':`<div class="job-style" role="group" aria-label="桌面便签">
   <span>桌面便签</span>${[['route','写下一步'],['ask','只留疑问']].map(([id,title])=>
    b('jobStyle',title,id,'tool','aria-pressed="'+((id==='ask')===!!S.story.questionsOnly)+'"')).join('')}
-   ${b('foldNote',S.story.noteFolded?'展开便签':'收起便签','','jump')}</div>`;
+   ${b('foldNote',S.story.noteFolded?'展开便签':'收起便签','','jump')}
+   ${S.story.noteMuted?'':b('hideNote','完全隐藏','','jump')}</div>`;
  modal('任务本　·　'+dutyStamp(),'<div class="duty-sheet">'+detour+(intro?'<p class="duty-intro">'+intro+'</p>':'')+rows.join('')+off+
   trail+Q.journalPages()+style+(help?'<p class="duty-help">'+help+'</p>':'')+'<div class="splitfoot">'+
   b('hint','给我一点提示')+b('close','回到刚才的页面')+'</div></div>','duty-log');
@@ -325,7 +326,7 @@ function hint(){
  // 换了调查目标或重新点开提示，就从最轻的一层开始。
  S.hint=dlg.open&&dlg.classList.contains('duty-hint')&&S.story.hintTopic===origin?Math.min(3,S.hint+1):1;
  S.story.hintTopic=origin;
- if(step.key==='spread'&&here().id==='copies')paper.querySelector('.proof-spread')?.classList.add('show-sources');
+ if(step.key==='spread'&&here().id==='copies')paper.querySelector('.proof-spread')?.classList.toggle('show-sources',S.hint>=2);
  modal('台灯下的便条　·　'+S.hint+' / 3','<p>'+step.hints[S.hint-1]+'</p><div class="choices">'+
   (S.hint===3?taskButton({...step,label:'带我到那一层'},'primary'):b('hint','再给一个方向'))+b('close','先自己找')+'</div>','duty-hint');
  persist()

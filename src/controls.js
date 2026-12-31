@@ -83,7 +83,9 @@ function clickGeneral(key,val,btn,evt){
  case 'crop':showZoom(val,true);break;
  case 'cropAt':{const [id,x,y]=val.split(':');clipImage(id,+x,+y);break}
  case 'clip':{
-  const t=selectedText&&selectedText.id===val?selectedText.text:'';
+  const restored=window.QCWorld?.restoreQuote?.(val);
+  // 生活帖的短读版不会进入剪贴簿。摘录前先换回原文，选词也只能来自原楼。
+  const t=!restored&&selectedText&&selectedText.id===val?selectedText.text:'';
   clip(val,t,{pagePos:{full:!!v.full,anchor:val}});
   selectedText=null;btn.classList.add('clipped');btn.textContent='已摘录 ＋';break;
  }
@@ -276,7 +278,8 @@ dlg.addEventListener('close',()=>{
  // close 事件晚于跳页。触屏有时仍停在已关闭窗口的关闭键，此时也要补位，不能覆盖新页或用户刚选的控件。
  if(document.activeElement===document.body||dlg.contains(document.activeElement)){
   const trigger=oldFocus!==document.body&&oldFocus?.getClientRects().length?oldFocus:null;
-  (trigger||(S.hidden?$('task'):paper)).focus({preventScroll:true})
+  if(trigger?.matches('.paper-turn,.proof-tray .primary'))focusChoice(trigger);
+  else (trigger||(S.hidden?$('task'):paper)).focus({preventScroll:true})
  }
  oldFocus=null
 });

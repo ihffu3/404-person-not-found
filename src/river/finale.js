@@ -2,9 +2,10 @@
 // 同一张桌上的两个决定。印刷稿和转交件各有自己的去处。
 (()=>{
  const W=QCWorld,{button:key,main,slip,row}=W;
+ const withdrawn='新报登急雨预报，不再指向旧楼。原帖仍可搜到，旧剪报仍写着“失踪”。';
  const choices={
   c:['匿名更正','那个『拍』字，是我们排丢的。','夹了十二年的剪报，终于有字可改。有人会顺着版号再去找她。'],
-  x:['撤下专题','刚才贴电话号码的那楼删了。','明早这栏提醒过江的人躲急雨。围观的人从新报查不回旧楼，旧剪报仍写着“失踪”。'],
+  x:['撤下专题','刚才贴电话号码的那楼删了。',withdrawn],
   s:['定向寄出','只寄给我。我想随身带着。','她今晚就能把这七秒带走，什么时候听由她定。寄出不能收回。'],
   h:['凭号自取','等我敢听了，就带着票回北栈。','号码在她票背。哪天坐回长椅听，由她挑。她不来，谁也领不走。']
  };
@@ -12,7 +13,7 @@
   const [name,excerpt]=choices[k];
   // 纸条直接引用当班材料。没收到向晚来电记录的旧存档，仍看 2011 年删帖回话。
   const reason=k==='x'&&received('checked')?'今年在哪儿能见着她？':excerpt;
-  const who=k==='c'?'编辑部':k==='x'?(received('checked')?'来电':'老贺'):'';
+  const who=k==='c'?'编辑部':k==='x'?(received('checked')?'来电':'老贺 · 2011'):'';
   return `<button type="button" data-act="${group}" data-val="${k}" class="ed-choice rvStrip" aria-pressed="${S.story[group]===k}" aria-label="${name}" aria-describedby="strip-${k}"><strong>${name}</strong><span id="strip-${k}">${who?`<b>${who}</b>`:''}「${reason}」</span></button>`
  }
  const choicesFor=(group,heading,prompt,keys,reference)=>{
@@ -21,7 +22,7 @@
    <header><span><b>${heading}${W.clipButton(group)}</b><strong id="rvPrompt-${group}">${prompt}</strong></span>
    <canvas data-rv-print="${group}" width="142" height="155" role="img"></canvas></header>
    ${keys.map(id=>choice(group,id)).join('')}
-   <div class="rvRefs">${reference}${isPublic?b('edSample','游客试读两版','','jump',S.story.public?'':'disabled'):a('terms','委托书 ↗')+b('edPacket','试拆两封','','jump',S.story.envelope?'':'disabled')}</div>
+   <div class="rvRefs">${reference}${isPublic?b('edSample','游客试读两版','','jump'):a('terms','委托书 ↗')+b('edPacket','试拆两封','','jump')}</div>
   </section>`
  };
  const callText=()=>S.read.includes('checked')?'向晚记的来电':'来电 · 未读';
@@ -33,7 +34,7 @@
   </div>
   <div class="rvLayoutActions">
    <span role="status" aria-live="polite"></span>
-   ${b('clearDraft','收回两张','','jump')}
+   ${b('clearDraft','重选报纸和信封','','jump')}
    ${b('preview','看报样和信封 ›','','primary')}
   </div>
  </section>`;
@@ -41,7 +42,7 @@
  const weight=k=>{
   const note=W.clipThought(k);
   if(!note)return choices[k][2];
-  const price={c:'剪报能改，版号也能引人再去找她。',x:'新报只登急雨预报，从这页查不回旧楼。旧剪报仍写着“失踪”。',
+  const price={c:'剪报能改，版号也能引人再去找她。',x:withdrawn,
    s:'寄出不能收回。听的日子由她定。',h:'号码在她票背。她不来，录音就不离柜。'};
   return '<span class="rvCostMemo">'+esc(note)+'</span>'+price[k]
  };
@@ -139,11 +140,9 @@
   }
   const actions=frame.querySelector('.rvLayoutActions');
   actions.querySelector('[role=status]').textContent=!(p||m)?'点纸条，或按住标题拖到上方。':[
-   p==='c'?'凭版号能翻回旧帖':p==='x'?'问路的人查不到地名':'报纸待定',
+   p==='c'?'凭版号能翻回旧帖':p==='x'?'新报不再引路，旧网摘仍在':'报纸待定',
    m==='s'?'今晚到手，想听再听':m==='h'?'只发通知，等她来领':'信封待定'
   ].join('　·　');
-  frame.querySelector('[data-act=edSample]').disabled=!p;
-  frame.querySelector('[data-act=edPacket]').disabled=!m;
   actions.querySelector('[data-act=clearDraft]').disabled=!(p||m);
   actions.querySelector('[data-act=preview]').disabled=!(p&&m)
  }

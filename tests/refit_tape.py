@@ -196,6 +196,9 @@ def incomplete_edges(t):
     assert '核对选段' in p.inner_text('[data-act=reelSave]'), '没落终点即提示封存'
     t.enter('reelSave')
     assert '还差终点' in p.inner_text('[data-tape=feedback]')
+    for end in (54.8,55.5,56.1):
+        t.number('end', end)
+        assert p.inner_text('[data-act=reelSave]')=='核对选段', '剪口尚有缺失或越界时不能声称已能封存'
     t.number('end', 56)
     check_cut_choice(p)
     t.number('start', 57)
@@ -448,6 +451,10 @@ def deck_links(t):
             enter_page(t,modern=mode)
             def count(id):
                 return p.locator('#r-deck [data-go="'+id+'"]:visible').count()
+            if not full:
+                assert not any(count(k) for k in ('blue','terms','show','guest-blue'))
+                t.key('[data-tape=access] summary','Space')
+                t.key('.tape-origin summary','Enter')
             for id in ('blue','terms'):
                 assert count(id)==(2 if full else 1),(mode,full,id,count(id))
                 assert p.is_visible('[data-tape=access] [data-go='+id+']')
@@ -457,6 +464,9 @@ def deck_links(t):
             t.key('[data-tape=posA]','Home')
             assert count('guest-blue')==1
             enter_page(t,modern=mode,clues=all_clear,track=seam)
+            if not full:
+                assert not p.is_visible('[data-tape=access]')
+                t.key('.tape-origin summary','Enter')
             assert all(count(id)==1 for id in ('blue','terms','show','guest-blue'))
 
 
@@ -626,6 +636,10 @@ def bell_window(t):
         for _ in range(7):
             t.key('[data-tape=pos'+lane+']','ArrowRight')
         assert '第一下' in heard(t)[2]
+        prior=p.evaluate('S.track.markA')
+        t.enter('reelMark',lane)
+        assert not p.evaluate('lane=>S.track["mark"+lane]',lane)
+        if lane=='B':assert p.evaluate('S.track.markA')==prior
         t.enter('reelMark',lane)
         assert p.evaluate('S.track.head')==beat
     t.number('offset',37)
@@ -713,6 +727,10 @@ def layout(t):
             p.set_viewport_size({'width':w,'height':h})
             enter_page(t,modern=mode)
             assert p.evaluate('[QCWorld.modern(),Q.compactReading()]')==[mode,not full]
+            if not full:
+                visible_controls(t,*together,'[data-tape=manual]>summary')
+                assert not p.is_visible('[data-tape=offset]')
+                t.key('[data-tape=manual]>summary','Enter')
             visible_controls(t,*together,'[data-tape=shift]','[data-tape=offset]','[data-act=reelSync]')
             enter_page(t,modern=mode,clues=all_clear,track=seam)
             t.enter('reelEnd')

@@ -434,9 +434,10 @@ def stool_web(p):
     t.link('stlTag')
     t.cmd('stlKeep',0);t.link('stlMiddle','.stlTrade ')
     t.cmd('stlKeep',1);t.link('stlSoup','.stlTrade ');t.cmd('stlKeep',2);t.link('stlBook','.stlTrade ')
+    assert not p.locator('.stlBook .stlMarks').count()
+    for i in [2,1,0]:t.cmd('stlPlace',i)
     assert p.locator('.stlBook .stlMarks svg').count()==2
     assert '凳脚刷白杠' in p.inner_text('.stlBook') and '凳底写「芳」' in p.inner_text('.stlBook')
-    for i in [2,1,0]:t.cmd('stlPlace',i)
     snap(p,'book')
     t.cmd('stlCount',8);t.cmd('stlOwner',2);t.cmd('stlSign')
     assert t.active('camera') and p.evaluate("!QCWorld.has('paper') && !QCWorld.has('lens')")

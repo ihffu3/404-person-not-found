@@ -199,3 +199,19 @@
  .rvLeaf header strong{grid-column:1/-1;line-height:1.36;font-size:1em}
  #web .rvLeaf .rvClipButton{margin:.1em 0;padding:.1em .22em}
 }
+#web .rvLeaf .rvClipButton.rvClipped{
+ color:#284a3c;background:#e2efcb;border:1px solid #527451;border-inline-start:5px double #365441;
+ box-shadow:1px 2px #3a58464a
+}
+#web .rvLeaf .rvRefs button{min-height:40px}
+@media (pointer:coarse){#web .rvLeaf .rvRefs button{min-height:44px}}
+/* 发稿台足够宽时，返回编辑室与标题共用一行，预览和重选留在两份材料下方。 */
+@container (min-width:36em){
+ #paper .web.qr-read .sheet:has(.rvComposing){position:relative}
+ #paper .web.qr-read .sheet:has(.rvComposing)>.rvPaperBack{
+  position:absolute;inset:.7em 1.5em auto auto;min-height:var(--qr-hit)
+ }
+ #paper .qr-read #r-release:has(.rvComposing){margin-top:0}
+ #paper .qr-read #r-release:has(.rvComposing)>h1{min-height:var(--qr-hit);margin-bottom:.34em;padding-inline-end:7em}
+}
+#paper #web.qr-read .rvLayoutActions button{min-height:var(--qr-hit)}

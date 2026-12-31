@@ -245,8 +245,10 @@ def early(p, full):
     t.cmd('path', 0)
     tap(p, 'returnPhoto')
     paper = ''.join(p.inner_text('#paper').split())
-    assert '37□□' in paper and '3716' in paper, ('已知编号时保留纸孔，直接比对原话', paper)
-    assert p.is_visible('#paper .rvClippingStaple')
+    assert '37□□' not in paper and '3716' in paper, ('已读过原楼就补全残号', paper)
+    assert '北栈，十六号傍晚，烦请本人联系。' in p.inner_text('.ticketBrief .ticketFragment')
+    assert p.inner_text('.ticketBrief [data-go=seek]')=='对照原帖'
+    assert not p.is_visible('.ticketBrief [data-go=show]')
     assert not p.is_visible('.gate-slip [data-w=openGate]')
     visit(p,'mailbox')
     t.cmd('mail','image')

@@ -33,6 +33,9 @@ def follow(p,c,full=False):
 def fish(p):
     view(p,at='rodLetter')
     t=Player(p)
+    assert not p.is_visible('[data-act="greet"][data-val="rodLetter"]')
+    t.key('.qr-menu > summary','Enter')
+    assert '留脚印' in p.inner_text('.qr-menu [data-act="greet"][data-val="rodLetter"]')
     t.cmd('greet','rodLetter')
     p.fill('#greetingText','看你们一起写鱼，我也想起我爸。')
     t.click('#postForm [type=submit]')

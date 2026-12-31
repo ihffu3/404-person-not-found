@@ -22,6 +22,9 @@ def cuttings(t):
     for target in ('source','reprint'):
         assert p.locator(f'.proof-desk [data-go="{target}"]:visible').count()==1, '报头之外还在重复给出查原刊入口'
     assert not p.inner_text('#proofMatch')
+    assert not p.locator('.scrap-word,.scrap-number').count()
+    t.enter('readCutting','source')
+    t.cmd('close')
     t.enter('typo','source')
     assert '北浅' in p.inner_text('#proofMatch')
     assert not t.active('fold') and not p.is_visible('[data-act=fold]')

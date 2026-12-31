@@ -163,18 +163,18 @@
 .proof-push b{color:#372b43;font-size:1.1em}
 #inside .proof-pair .proof-word{
  position:relative;display:inline-block;vertical-align:baseline;font:inherit;color:inherit;padding:0;
- border:0;background:none;box-shadow:none;touch-action:pan-y;cursor:grab;transform:translateX(var(--proof-drag,0));
+ border:0;background:none;box-shadow:none;touch-action:pan-y;user-select:none;cursor:grab;transform:translateX(var(--proof-drag,0));
 }
-#inside .proof-words.free-push .proof-word{
+#inside :is(.proof-words,.proof-reprint).free-push .proof-word{
  touch-action:none;transform:translate(var(--proof-drag,0),var(--proof-drag-y,0))
 }
 #inside .proof-pair .proof-word:is(:hover,:focus-visible,:active){z-index:1;background:#ffeab1}
 #inside .proof-pair .proof-word:active{cursor:grabbing}
-#inside .proof-words .proof-word:active::after,#inside .proof-pair.compared .proof-qualifier::after{
+#inside :is(.proof-words,.proof-reprint) .proof-word:active::after,#inside .proof-pair.compared .proof-word.paired::after{
  content:"";position:absolute;inset:.08em -.2em;transform:rotate(-6deg);
  border:2px solid #a13024;border-radius:50%;pointer-events:none;
 }
-#inside .proof-pair.compared .proof-qualifier{color:#8a2a1c}
+#inside .proof-pair.compared .proof-word.paired{color:#8a2a1c}
 #inside .proof-pair .proof-qualifier[aria-pressed=true]{
  background:#ffedca;border:1px dashed #cc955f;color:#742c24;text-decoration:line-through 2px #a83320;
  padding:.16em .48em;box-shadow:none;transform:rotate(-5deg) translateX(var(--proof-drag,0));
@@ -233,7 +233,8 @@
  margin:.62em 0 .52em;border:1px dashed #987756;color:#66442a;background:#fcf5e2;
  min-block-size:2.9em;padding:.18em .62em;font-size:.94em;
 }
-.chain-slot.receiving{outline:2px solid #2c6471;background:#e9f8f4}
+.proof-compare .can-receive{outline:2px dashed #2c6471;outline-offset:-2px}
+.proof-compare .can-receive.receiving{outline:3px solid #2c6471;background:#e9f8f4}
 .chain-slot:has(>span){justify-content:flex-start;column-gap:1em}
 .chain-slot:has(b){border-style:solid;box-shadow:inset 4px 0 #9c4f32}
 .chain-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
@@ -443,3 +444,52 @@
 @media(prefers-reduced-motion:no-preference){
  body:not(.stationary) .inq :is(.inq-card,.inq-tag):active{transform:scale(.96)}
 }
+/* 校对夹。窄屏叠放，仍可先碰任意一张纸，报头只负责打开原站。 */
+#paper .two-papers .proof-spread{max-width:49em;grid-template-columns:repeat(2,minmax(0,1fr));margin:.45em 0 .8em}
+#paper .two-papers .proof-scrap{padding:.56em .78em;gap:.32em;box-shadow:2px 3px #d7c9b3}
+#paper .two-papers .proof-scrap header{padding-bottom:.12em}
+#paper .two-papers .proof-missing header .jump:not(:hover,:focus-visible){background:transparent;box-shadow:none}
+#paper .two-papers .proof-scrap header .jump{min-height:2.4em}
+#paper .two-papers .paper-turn{
+ flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.44em;
+ width:100%;text-align:left;line-height:1.58;font:inherit;color:inherit;background:transparent;
+ border:0;box-shadow:none;padding:.21em 0;cursor:pointer;white-space:normal
+}
+#paper .two-papers .paper-turn span{font:1.1em/1.58 SimSun,serif;text-wrap:pretty}
+#paper .two-papers .paper-turn b{
+ display:inline-flex;align-items:center;justify-content:center;min-height:2.5em;padding:0 .83em;
+ color:#fff8ed;background:linear-gradient(135deg,#764019 calc(100% - .7em),#dca876 0);border:1px solid #54280f
+}
+#paper .two-papers .proof-scrap:nth-child(2) .paper-turn b{
+ background:linear-gradient(135deg,#274770 calc(100% - .7em),#95b5d6 0);border-color:#102d58
+}
+#paper .two-papers .paper-turn:is(:hover,:focus-visible){background:#f8e5aa}
+#paper .proof-later>summary{cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:.18em;padding-block:.44em}
+#paper .proof-later .short{max-width:28em}
+@container(max-width:36em){
+ #paper .two-papers .proof-spread{grid-template-columns:minmax(0,1fr);padding-right:.22em}
+ #paper .two-papers .proof-scrap{padding:.37em .58em}
+ #paper .two-papers .paper-turn{gap:.22em .47em}
+ #paper .two-papers .paper-turn span{flex:1 1 9.4em;font-size:1em}
+ #paper .two-papers .paper-turn b{min-height:44px;padding-inline:.64em}
+}
+/* 铅字和余下的原句各自可点，保留各自的焦点与读屏名称。 */
+#paper .two-papers .paper-caption:has(.paper-line){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start}
+#paper .two-papers .paper-caption .scrap-word{
+ min-width:max(2em,var(--qr-hit));min-height:var(--qr-hit);text-align:left;line-height:max(var(--qr-hit),1.6em);
+ padding-inline-start:clamp(0px,var(--qr-hit) - 2em, .52em);margin-inline-start:clamp(-.52em,2em - var(--qr-hit),0px)
+}
+#paper .two-papers .paper-caption .scrap-word::after{left:clamp(0px,var(--qr-hit) - 2em,.52em)}
+#paper .two-papers .paper-caption .paper-line{
+ min-width:0;min-height:var(--qr-hit);font:inherit;text-align:left;white-space:normal;line-height:max(var(--qr-hit),1.6em);
+ padding:0;color:inherit;cursor:pointer;background:transparent;border:0;box-shadow:none;text-decoration:none
+}
+#paper .two-papers .paper-caption .proof-token{max-width:100%;overflow-wrap:anywhere}
+#paper .two-papers .paper-caption .paper-line:hover{background:#f8e5aa}
+#paper .two-papers .proof-tray{justify-content:flex-start;gap:.5em .9em}
+#paper .two-papers .proof-tray .primary{order:-1;min-height:44px;scroll-margin-block:20px}
+#paper .two-papers #proofMatch{font-variant-numeric:tabular-nums;font-size:1em}
+#paper .two-papers .scrap-number{min-height:var(--qr-hit);white-space:nowrap}
+#paper .two-papers .proof-scrap header .jump{min-height:var(--qr-hit)}
+#paper .web .sheet.qr-uncut .rvPaperPair>.by{column-gap:.45em}
+#paper .web .sheet.qr-uncut .rvPaperPair>.by time{font-size:var(--qr-small);flex:0 1 auto}

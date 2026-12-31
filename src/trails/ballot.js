@@ -572,15 +572,16 @@
   }
   function pollBody(s){
     const draft=valid(s.draft),newChoice=draft&&s.vote!==s.draft;
-    const top='<div class="vot-head"><b>江面电台　◇　小票箱</b><span>原纸签 47 张'+(S.guest?' · 访客只读':' · 本机另计一票')+'</span></div>';
+    const brief=Q.compactReading()&&!S.guest;
+    const top=brief?'<div class="vot-head"><b>小票箱</b><span>47 张纸签 · 本机可投一票</span></div>':'<div class="vot-head"><b>江面电台　◇　小票箱</b><span>原纸签 47 张'+(S.guest?' · 访客只读':' · 本机另计一票')+'</span></div>';
     if(S.guest)return top+chart(s)+'<div class="vot-explain">访客只读橱窗底票。回校对席可以选样、投票。</div>';
     const label=!s.done?'投一票':newChoice?'改投这件':'已经投好';
     return top+chart(s)+
-      '<div class="vot-speech">'+(draft?'<b>'+artists[s.draft]+'</b>　「'+flaglines[s.draft]+'」':'点一张图听听它的主人怎么说，再按「投一票」。')+'</div>'+
+      '<div class="vot-speech">'+(draft?'<b>'+artists[s.draft]+'</b>　「'+flaglines[s.draft]+'」':brief?'挑一幅，听听画画的人怎么说。':'点一张图听听它的主人怎么说，再按「投一票」。')+'</div>'+
       '<div class="vot-actions">'+btn('Vote',label,'','vot-btn vot-main','aria-keyshortcuts="V"'+(!newChoice?' disabled':''))+
         (s.done?btn('Undo','收回我的票'):'')+'</div>'+
-      '<div class="vot-hint">'+(s.done?'已投给'+names[s.vote]+'。再选一件可改票。':'三款都可选。')+
-      '选中票箱后，数字 1、2、3 选样，V 投票。</div>'+outcome(s);
+      '<div class="vot-hint">'+(s.done?'已投给'+names[s.vote]+'。再选一件可改票。':brief?'':'三款都可选。')+
+      (brief?'票箱内按 1–3 选样，V 投票。':'选中票箱后，数字 1、2、3 选样，V 投票。')+'</div>'+outcome(s);
   }
   function counter(s,small){
     const idx=!small&&s.inside?s.inner:s.vote;

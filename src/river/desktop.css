@@ -189,9 +189,33 @@ body:has(#tray.mergedBar) #main:not([hidden])+#memo{display:none}
 @container task-line (max-width:10em){
  #tray.mergedBar #status #taskDock[data-act="jobRoute"] #taskShort{display:none}
 }
-@media(max-width:340px){
+@media(max-width:374px){
  #tray.mergedBar #status #taskDock[data-act="jobRoute"]>span:last-child{font-size:12px}
  #tray.mergedBar #status #taskDock{min-width:58px}
  #tray.mergedBar>button[data-act=start],#tray.mergedBar #status :is(#logKey,#light){padding-inline:1px;gap:1px}
  #tray.mergedBar :is(#mailKey,#soundKey),#tray.mergedBar #status [data-act=folder]{min-width:26px;padding-inline:0}
 }
+/* 定位键与相邻操作共用整条底栏的高度。触屏还要留出系统手势区。 */
+#tray.mergedBar{padding-block:1px 0}
+@media(pointer:coarse){
+ body:has(#tray.mergedBar){--tray-height:calc(47px + env(safe-area-inset-bottom,0px))}
+ #tray.mergedBar{padding-bottom:calc(1px + env(safe-area-inset-bottom,0px))}
+}
+/* 收起只留疑问。完全隐藏后，从任务本恢复。 */
+body.note-folded #noteTab{
+ writing-mode:horizontal-tb;top:auto;bottom:3.3rem;line-height:1.48;letter-spacing:0;padding:.5em .75em;
+ max-width:min(30em,36vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+body.note-muted #noteTab{display:none!important}
+#tray.mergedBar #status #taskDock.page-tool,#main #taskDock.page-tool{
+ color:#34345c;background:#e4e3f9;border-color:#afaec9;justify-content:center;box-shadow:none;gap:0
+}
+#taskDock.page-tool strong{font-weight:400;text-overflow:ellipsis}
+#taskDock.page-tool span{display:none!important}
+#tray.mergedBar #status #taskDock.page-tool:is(:hover,:focus-visible,.page-away),
+#main #taskDock.page-tool:is(:hover,:focus-visible,.page-away){background:#fff5cb;color:#633a1c;border-color:#b99351}
+#taskDock.page-tool.page-away strong{font-weight:700}
+#tray.mergedBar #status #taskDock.page-tool #taskShort{display:block;white-space:nowrap}
+#tray.mergedBar #status #taskDock.page-tool{min-width:56px}
+#tray.mergedBar #status #guestSeat{padding-inline:.6em;color:#493318;background:#fff6db;border:1px solid #926632}
+#tray.mergedBar #status #guestSeat:hover{background:#fffcee;text-decoration:underline}

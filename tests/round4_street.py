@@ -224,7 +224,7 @@ def phone_gift(p):
     assert p.evaluate('S.tasks.smm.done && Q.hasEcho("smmAsk-1") && checkState(S)')
     back = p.locator('#status [data-act=last].rvSeat')
     assert RETURN.search(back.inner_text())
-    for width in (390, 360, 340, 320):
+    for width in (412, 401, 400, 390, 375, 374, 366, 365, 361, 360, 359, 341, 340, 320):
         p.set_viewport_size(dict(width=width, height=844))
         for ctrl in (p.locator('#giftKey'), back, p.locator('#logKey'), p.locator('#taskDock'),
                      p.locator('#tray [data-act=start]')):
@@ -237,7 +237,7 @@ def phone_gift(p):
         assert p.evaluate("""()=>{
            const boxes=[...tray.querySelectorAll('button')].filter(b=>b.offsetWidth)
               .map(el=>el.getBoundingClientRect()).sort((a,b)=>a.left-b.left)
-           return boxes.every((r,i)=>!i||r.left>=boxes[i-1].right-1)
+           return boxes.every((r,i)=>r.x>=0&&r.right<=innerWidth&&(!i||r.left>=boxes[i-1].right))
         }"""), ('底栏按键相互覆盖', width)
     back.click()
     t.route('relay')

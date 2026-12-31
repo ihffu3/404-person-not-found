@@ -180,12 +180,14 @@ def clippings(t):
     p=t.p
     visit(t,'source');visit(t,'copies')
     tray=p.locator('.proof-tray')
-    assert '08:25' in tray.inner_text() and '快讯' in tray.inner_text(),tray.inner_text()
+    other=p.locator('.proof-missing')
+    assert '08:25' in other.inner_text() and '快讯' in other.inner_text()
     assert not p.is_visible('.proof-tray [data-act=fold]')
     t.enter('ringSource','source')
-    assert not p.is_visible('#popup') and '08:25' in tray.inner_text()
+    assert not p.is_visible('#popup') and '08:25' in other.inner_text()
+    assert '记下了编号' in tray.inner_text() and '两个号' not in tray.inner_text()
     fits(p,'.proof-tray','.proof-desk','#paper')
-    tray.locator('.primary').press('Enter')
+    other.locator('.paper-turn').press('Enter')
     t.route('copies')
     assert p.evaluate('R.reprint.text') in p.inner_text('.press-original')
     assert not t.active('fold')
@@ -224,20 +226,22 @@ def narrow(t):
     p=t.p
     visit(t,'source');visit(t,'copies')
     assert p.evaluate('paper.scrollTop')<80,'第一次进剪报桌时应从三块五的帖子读起'
-    p.locator('[data-act=typo][data-val=reprint]').tap()
-    button=p.locator('.proof-tray .primary')
+    p.locator('[data-act=typo][data-val=source]').tap()
+    assert not p.evaluate("hasRead('reprint')")
+    button=p.locator('.proof-spread .paper-turn')
     visible="""el=>{
        const r=el.getBoundingClientRect();
        return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
     }"""
     assert button.evaluate(visible),'圈过错字后，缺页入口在小屏上不可见'
-    fits(p,'.proof-tray','.proof-tray .primary','#paper')
+    fits(p,'.proof-tray','.proof-spread .paper-turn','#paper')
     button.tap()
     t.route('copies')
     assert '08:25' in p.inner_text('#wtitle') and not t.active('fold')
     fits(p,'.press-original','#inside')
     p.locator('#inside [data-act=close]').tap()
     t.route('copies')
+    button=p.locator('.proof-tray .primary')
     assert button.evaluate(visible) and '并排看图注' in button.inner_text()
     button.tap()
     assert p.is_visible('.proof-words') and not t.active('fold')

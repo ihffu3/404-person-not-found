@@ -79,7 +79,7 @@
   const heardExcerpt=()=>(S.river.flags.tapeHeard&15)===15;
   function saveLabel(){
     dom['edge-end'].textContent=reviewedEnd&&t.end&&t.end!==reviewedEnd?'试听新剪口':'重听末尾';
-    dom.keep.textContent=heardExcerpt()&&!rangeWarning()?'确认选段':'核对选段';
+    dom.keep.textContent=heardExcerpt()&&!cutProblem()?'确认选段':'核对选段';
   }
   const atSeam=()=>synced()&&seconds('B')===seam;
   const endOf=lane=>lane==='A'?filmEnd:privateOpen()?reelEnd:seam;
@@ -106,11 +106,12 @@
   function save(){if(!S.guest){updateNote();QCWorld.refreshFact?.();persist()}}
   function say(message,error='',warning=!!error,trackRow=null){
     // 标记时紧跟在该卷波形后。校钟与剪辑仍用表单下方的同一个状态栏。
-    if(trackRow)trackRow.after(dom.feedback);
+    if(trackRow&&dom.manual)dom.tracks.after(dom.feedback);
+    else if(trackRow)trackRow.after(dom.feedback);
     else if(dom.feedback.parentElement!==root)dom.afterFilm.before(dom.feedback);
     dom.feedback.classList.toggle('tape-warning',warning);
     dom.feedback.textContent=message;
-    if(trackRow)dom.feedback.scrollIntoView({block:'nearest'});
+    if(trackRow||error==='cut'||error==='sync')dom.feedback.scrollIntoView({block:'nearest'});
     if(error&&!S.guest){
       S.tried[error]=(Number(S.tried[error])||0)+1;
       S.loops+=2;
@@ -125,6 +126,7 @@
         <canvas data-tape="canvas${lane}" width="960" height="42" aria-hidden="true"></canvas>
         <span data-tape="beyond${lane}" class="tape-hatch" aria-hidden="true"></span>
         ${isA?'':'<span class="tape-selection" data-tape="segment" aria-hidden="true" hidden></span>'}
+        <span class="tape-scale" data-tape="scale${lane}" aria-hidden="true"></span>
         <i class="tape-pin" data-tape="pin${lane}" hidden></i><i class="tape-head"></i>
         <input type="range" min="0" step="0.1" max="${isA?filmEnd:seam}" data-tape="pos${lane}" aria-label="${name}原带播放头" aria-describedby="reel-note">
       </div>
@@ -141,7 +143,14 @@
       !positionOK()&&a('l62','后窗机位 ↗'),
       !c.terms&&a('terms','封套背面 · 委托书 ↗')
     ].filter(Boolean);
-    return missing.length?'船钟可听，后段待核　'+missing.join('　'):'';
+    if(!missing.length)return '';
+    if(!dom.manual)return '船钟可听，后段待核　'+missing.join('　');
+    // 听公共段时随时能查完整清单。钟对上以后，把眼下要补的一件移到外面。
+    const first=synced()?'后段待核　'+missing.shift():'';
+    if(!missing.length)return first;
+    const open=dom.access.querySelector('details')?.open??here().open?.includes('tape-access');
+    return first+'<details data-expand="tape-access"'+(open?' open':'')+'><summary>'+
+      (first?'其余凭据':'后段待核')+'</summary>'+missing.join('　')+'</details>';
   }
   function cutField(key,txt){
     return `<div class="tape-point"><label>${txt} ${field(key,'乙卷'+txt+'秒数',reelEnd)}</label>
@@ -150,7 +159,8 @@
   }
   function block(r){
     if(r.id!=='deck')return '';
-    return `<section class="qc-deck" aria-label="江面电台双轨核听">
+    const brief=Q.compactReading()&&!S.guest;
+    return `<section class="qc-deck${brief?' tape-first':''}" aria-label="江面电台双轨核听">
       <div class="tape-done" data-tape="done" hidden></div>
       <div class="tape-panel">
         <div class="tape-screen">
@@ -158,7 +168,7 @@
           <span class="tape-source" data-tape="status"></span>
           <span>乙卷原时 <time data-tape="timeB"></time></span>
         </div>
-        <div class="tape-tracks">${trackRow('A')}${trackRow('B')}</div>
+        <div class="tape-tracks" data-tape="tracks">${trackRow('A')}${trackRow('B')}</div>
         <div class="tape-caption">
           <span data-tape="source"></span><strong data-tape="caption" role="status"></strong>
           <span class="tape-audition" data-tape="audition" role="status"></span>
@@ -172,17 +182,19 @@
         </div>
       </div>
       <p id="reel-note" data-tape="guide"></p>
+      ${brief?'<details data-tape="manual" data-expand="tape-manual"'+(here().open?.includes('tape-manual')?' open':'')+'><summary>手动校时</summary>':''}
       <div class="tape-strip tape-tune" data-tape="tune">
         <label for="reel-shift">乙卷左移</label>
         <input id="reel-shift" type="range" min="0" max="45" step="0.1" data-tape="shift">
         <label>${field('offset','乙卷左移秒数',45)} 秒</label>
         ${cmd('Sync','校准双钟','','primary')}
       </div>
+      ${brief?'</details>':''}
       <div class="tape-cut" data-tape="cut" hidden></div>
       <div class="tape-feedback" data-tape="feedback" role="status"></div>
       <div class="tape-access" data-tape="afterFilm" hidden></div>
       <div class="tape-access" data-tape="access"></div>
-      <details class="tape-help"><summary>校时原理与按键　·　展开看钟线　·　人声以字幕呈现</summary>
+      <details class="tape-help"><summary>${brief?'按键与钟线':'校时原理与按键　·　展开看钟线　·　人声以字幕呈现'}</summary>
         <p>两台机器录下同一艘船。先各标第一声，用乙卷读数减去甲片读数，向左移乙卷。看第二声也重合了吗？</p>
         <p>点波形定位。按 ← → 微调 0.1 秒，也可以用上一处、下一处。切换甲乙时公共轴不动。船钟和物件声有音效，波形为示意。</p>
       </details>
@@ -205,17 +217,42 @@
     if(dom.guestEntry)dom.guestEntry.hidden=!dom.afterFilm.hidden;
     const sources=document.createElement('div');
     sources.className='tape-sources';
-    sources.append(notes,links);desk.after(sources);
+    if(dom.manual){
+      const title=lead.querySelector('h1');
+      if(title&&!title.querySelector('mark')&&!synced()){
+        const brief=document.createElement('h1');
+        brief.textContent='江面十秒 · 公共段';
+        title.before(brief);title.setAttribute('aria-level','2');
+        notes.querySelector('summary').after(title)
+      }
+      // 来源和站外链接同在录音说明。黑场时把后排留言放回播放器下。
+      notes.querySelector('summary').textContent='录音说明';
+      notes.append(links);sources.append(notes)
+    }else sources.append(notes,links);
+    desk.after(sources);
   };
   function bind(section){
     for(const node of section.querySelectorAll('[data-tape]'))dom[node.dataset.tape]=node;
   }
   function controls(){
     const locked=synced(),open=privateOpen(),sealed=Q.mayRewind(S);
+    if(dom.manual){
+      // 只在未对钟时把问题放到波形之前，私段和重听仍紧跟播放键。
+      if(!locked&&dom.guide.nextElementSibling!==dom.tracks)dom.tracks.before(dom.guide);
+      if(locked&&dom.guide.parentElement!==root)dom.manual.before(dom.guide)
+    }
     root.classList.toggle('tape-aligned',locked);
     dom.tune.hidden=locked;
     dom.seam.hidden=!locked;
-    dom.access.innerHTML=gate();
+    if(dom.manual){
+      dom.manual.hidden=locked;
+      // 只在进入双标记状态时自动展开，手动收合或拖动滑杆时不抢焦点。
+      const both=!!(t.markA&&t.markB);
+      if(!locked&&both&&!dom.bothMarked)dom.manual.open=true;
+      dom.bothMarked=both
+    }
+    const needed=gate();
+    if(needed!==dom.lastGate){dom.access.innerHTML=needed;dom.lastGate=needed}
     dom.access.hidden=!dom.access.textContent;
     dom.cut.hidden=!open||sealed;
     if(dom.cut.hidden){
@@ -238,7 +275,7 @@
       dom['mark'+lane].hidden=locked;
       dom['bells'+lane].hidden=!locked;
     }
-    dom.status.textContent=locked?'原带 · 2008　/　乙卷左移 37.0 秒':'原带回放 · 2008';
+    dom.status.textContent=locked?'原带 · 2008　/　乙卷左移 37.0 秒':dom.manual?'':'原带回放 · 2008';
     receipt();
   }
   function receipt(){
@@ -256,7 +293,7 @@
     dom.done.innerHTML=`<div class="tape-strip tape-listen">
       ${replay}${QCWorld.button('frameDesk','逐格看','tool',privacy)}<span id="tape-privacy">仅限私人校对席</span>
       ${onward}
-      ${a('mailbox','看回执 ↗')}</div>
+      ${a('mailbox',S.ending?'看回执 ↗':received('slice')?'信箱 · 装封单 ↗':'查看信箱 ↗')}</div>
       <div class="tape-slip"><div>
       <b>七秒剪辑单　·　乙卷 B-02</b>
       <small>原时 00:49.0 至 00:56.0　·　只交本人</small>
@@ -282,18 +319,19 @@
     }
     root.classList.toggle('tape-black',black);
     const msg=Q.mayRewind(S)?'':
-      privateOpen()?'按乙卷原时剪选，含起点，不含终点。':
+      privateOpen()?'乙卷游标 '+time(seconds('B'))+'　含起点，不含终点。':
       atSeam()?(permitted()?'乙卷还在录。按「下一处」或向右推过黑场。':t.channel==='B'?'甲片已结束。':''):
       synced()?'两对钟点都合上了。银幕黑下去时，乙卷呢？':
       black?(S.clues.consent&&!S.guest?'十秒里没她的声音。后窗那台呢？':'两声船钟。后窗那台也录到了吗？'):
       both?(exploring()?'两声钟都能重合吗？':'第一声相差多久？左移乙卷，再看第二声。'):
       t.markA||t.markB?'在'+(t.markA?'乙卷':'甲片')+'找同一声。':
-      '两台机器，同一艘船。在两轨各标第一声。';
+      dom.manual?'在两轨各标第一声船钟。':'两台机器，同一艘船。各标第一声船钟。';
     if(dom.guide.textContent!==msg)dom.guide.textContent=msg;
     dom.guide.hidden=!msg;
     const next=atSeam()&&permitted()&&!privateOpen();
     dom.next.classList.toggle('primary',next);
-    dom.play.textContent=run?'Ⅱ 暂停':next?'定位后段':'▶ 播放';
+    dom.play.textContent=run?'Ⅱ 暂停':next?'定位后段':
+      dom.manual&&!synced()?(t.channel==='A'?'播放甲片':'播放乙卷'):'▶ 播放';
     dom.next.textContent=next?'下一处 ›':'下一处';
     // 第一次只定位到成片的断点。再次按「查看缺件」才打开清单上的第一份原件。
     const pending=atSeam()&&!permitted()&&!S.guest&&dom.access.querySelector('button');
@@ -310,12 +348,27 @@
     slider.style.width=Math.min(100,(max-off)*100/scale)+'%';
     hatch.style.left=Math.min(100,(end-off)*100/scale)+'%';
     hatch.textContent=!synced()?'':isA?'黑场':privateOpen()?'':permitted()?'乙卷未完 ›':'后段封存';
+    // 只标等距的原时秒数，不描出答案。移轴后按原带重新投影，重合后让位给两声实测钟点。
+    const ruler=dom['scale'+lane];
+    ruler.hidden=synced();
+    if(!ruler.hidden&&ruler.dataset.range!==off+'-'+scale){
+      ruler.dataset.range=off+'-'+scale;
+      ruler.replaceChildren();
+      for(let sec=Math.ceil(off/10)*10;sec<=end;sec+=10){
+        const ratio=(sec-off)/scale;
+        if(ratio<.06||ratio>.94)continue;
+        const tick=document.createElement('span');
+        tick.style.left=100*ratio+'%';
+        tick.textContent=sec;ruler.append(tick);
+      }
+    }
     const mark=t['mark'+lane],pin=dom['pin'+lane];
     pin.hidden=!Number.isFinite(mark)||mark<off;
     if(!pin.hidden)pin.style.left=(mark-off)*100/scale+'%';
     const button=dom['mark'+lane];
-    button.textContent=!mark?'标第一声':'✓ '+mark.toFixed(1)+' 秒';
-    button.setAttribute('aria-label',lanes[lane]+'标第一声'+(!mark?'':'，已标 '+time(mark)));
+    button.textContent=!mark?'标第一声':mark.toFixed(1)+' 秒 ×';
+    button.title=mark?'清除本轨标记':'标记这一轨的第一声船钟';
+    button.setAttribute('aria-label',lanes[lane]+(!mark?'标第一声船钟':'，已标 '+time(mark)+'，清除本轨标记'));
     const canvas=dom['canvas'+lane],ctx=canvas.getContext('2d');
     const samples=events(lane);
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -384,7 +437,7 @@
       dom['lane'+current].setAttribute('aria-pressed',String(current===lane));
     }
     dom.clock.textContent=time(t.head);
-    dom.source.textContent=lanes[lane]+' '+time(cue[0]);
+    dom.source.textContent=lanes[lane]+'字幕 '+time(cue[0])+' 起';
     if(dom.caption.textContent!==cue[1])dom.caption.textContent=cue[1];
     if(lane==='B'&&privateOpen()&&!dom.cut.hidden&&heardBits.has(cue[0])&&!heard(cue[0])){
       S.river.flags.tapeHeard|=heardBits.get(cue[0]);
@@ -415,7 +468,8 @@
     if(complete&&old?.preview){
       const warning=old.replay?'':cutWarning();
       const margin=old.end>t.end?'选段外的余音未剪入。':'';
-      say(warning?warning+margin:'终点这一刻未选入。','',!!warning);
+      const kept=heard(55.5)&&!old.replay&&t.end===56?'55.5 秒的回应已剪入。56.0 秒起未选入。':'终点这一刻未选入。';
+      say(warning?warning+margin:kept,'',!!warning);
     }else if(old?.preview||old?.edge)say('');
   }
   // 首次越过黑场要亲手操作。远处的点击先停在断点跟前，不能直接掠过第一句。
@@ -474,6 +528,10 @@
   }
   function mark(lane){
     if(synced())return;
+    if(t['mark'+lane]){
+      delete t['mark'+lane];
+      paint();say('已清除'+lanes[lane]+'标记。');return;
+    }
     const pos=seconds(lane),[bell,second]=bells[lane],cue=lineAt(lane,pos)[0];
     // 仍允许在峰前 0.4 秒按下。听见第一声后，以字幕切到第二声为界。
     const early=pos<bell&&bell*10-Math.round(pos*10)<=4;
@@ -486,6 +544,11 @@
     if(lane==='B'&&t.offset>bell)t.offset=bell;
     t['mark'+lane]=bell;
     setHead(lane,bell);paint();say('');
+    // 只在亲手落下第二个标记时让出校时区。不改重访位置，也不抢走键盘焦点。
+    if(dom.manual?.open&&dom.bothMarked){
+      const spill=dom.tune.getBoundingClientRect().bottom-paper.getBoundingClientRect().bottom+16;
+      if(spill>0)paper.scrollTop+=spill
+    }
   }
   function sync(){
     if(synced())return;
@@ -531,9 +594,11 @@
     if(t.end<56)return '回应还没收全。再往后听一点。';
     return '';
   }
+  // 完整看过字幕和正确留下选段是两件事。按钮和实际保存必须作同一判断。
+  function cutProblem(){return rangeWarning()||cutWarning()}
   function saveCut(){
     if(!privateOpen()||Q.mayRewind(S))return;
-    const warning=rangeWarning()||cutWarning();
+    const warning=cutProblem();
     if(warning)return say(warning,'cut');
     // 直接填秒数也能走进试听。等字幕逐句出现，再由玩家亲手确认。
     if(!heardExcerpt()){
@@ -584,8 +649,10 @@
     say(start?'听听起点前后。':'听听终点前后。');
     play(Math.min(reelEnd,value+(start?.8:1)),{edge:true,edgeKey:key});
   }
-  function nextPeak(forward){
-    const lane=forward&&atSeam()&&permitted()?'B':t.channel,pos=seconds(lane),min=lane==='B'?t.offset:0;
+  function nextPeak(forward,displayHead){
+    // 试听的尾帧停在选段里。按下一处时从眼前字幕走，不能越过余音和下一句的分界。
+    const lane=forward&&atSeam()&&permitted()?'B':t.channel;
+    const pos=lane===t.channel?displayHead:seconds(lane),min=lane==='B'?t.offset:0;
     const list=events(lane).map(cue=>cue[0]).filter(n=>n>=min);
     if(lane==='B'&&permitted()&&!privateOpen()&&atSeam())list.push(tail[1][0]);
     const next=forward?list.find(n=>n>pos):list.reverse().find(n=>n<pos);
@@ -594,11 +661,20 @@
   }
   // 大字时试听键和字幕可能隔了一整屏。需要回卷时把暂停键一起带回来。
   function fitSubtitle(listening=false){
-    if(!listening&&!window.matchMedia?.('(pointer:coarse)').matches)return;
     const caption=dom.caption.parentElement.getBoundingClientRect(),button=dom.next.getBoundingClientRect();
-    const top=paper.getBoundingClientRect().top+8;
+    const top=paper.getBoundingClientRect().top+8,bottom=top+paper.clientHeight-20;
+    if(!listening){
+      // 一步到对白。手指或键盘向后找一句时也看得到标起、止的位置，不让人反复上下找。
+      if(!dom.cut.hidden&&dom.end){
+        const edge=dom.end.closest('.tape-point').getBoundingClientRect().bottom;
+        if(caption.top>=top&&edge>bottom&&edge-caption.top<=bottom-top){
+          paper.scrollTop+=edge-bottom;return
+        }
+      }
+      if(!window.matchMedia?.('(pointer:coarse)').matches)return;
+    }
     // 剪辑单在机柜上方。大字重听时，字幕也可能落在屏幕下方。
-    if(caption.top>=top&&(!listening||button.bottom<=top+paper.clientHeight-16))return;
+    if(caption.top>=top&&(!listening||button.bottom<=bottom))return;
     if(!listening&&button.bottom-caption.top>=paper.clientHeight-20)return;
     paper.scrollTop+=caption.top-top;
     if(listening)dom.play.focus({preventScroll:true});
@@ -606,6 +682,7 @@
   function action(key,val){
     if(!root||!key.startsWith('reel'))return false;
     const wasPlaying=!!run;
+    const displayHead=captionTime();
     if(previewAt==null||!['reelSave','reelClip'].includes(key))stop();
     if(!['reelSave','reelClip'].includes(key))say('');
     switch(key){
@@ -630,7 +707,7 @@
         }
         break;
       case 'reelMark':mark(val==='B'?'B':'A');break;
-      case 'reelPeak':nextPeak(+val>0);fitSubtitle();break;
+      case 'reelPeak':nextPeak(+val>0,displayHead);fitSubtitle();break;
       case 'reelEnd':
         if(atSeam()&&!permitted()&&!S.guest){
           const first=dom.access.querySelector('button');
@@ -717,6 +794,13 @@
     for(const key of ['start','end'])t[key]=clamp(t[key],0,reelEnd);
     dom.shift.oninput=()=>atOffset(+dom.shift.value);
     dom.shift.onchange=save;
+    // 键入小数时先同步刻度，提交后再移动整条带，避免抢走光标或吞掉小数点。
+    dom.offset.oninput=()=>{
+      const n=dom.offset.valueAsNumber;
+      if(!Number.isFinite(n)||synced())return;
+      dom.shift.value=clamp(n,0,45);
+      dom.shift.setAttribute('aria-valuetext','向左 '+Number(dom.shift.value).toFixed(1)+' 秒')
+    };
     dom.offset.onchange=()=>{atOffset(dom.offset.valueAsNumber);save()};
     paint();lastKey='';updateNote();
     if(!window.QCWorld?.modern?.())Q.arrangeDeck(box.closest('.lead'));

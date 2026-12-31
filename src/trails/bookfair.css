@@ -112,4 +112,12 @@
   .bkfMarket .bkfTitle b::before{content:none}
   .bkfMarket .bkfTitle small{white-space:nowrap}
 }
-
+/* 当前想借书的人说一句，其余摊主点名字再问。 */
+.bkfNearby .bkfRow{margin-top:.18em}
+.bkfNearby .bkfAsk{padding:.46em .16em;line-height:1.6}
+.bkfNearby .bkfAsk span{display:block}
+.bkfMarket:not(.bkfReading) .bkfAsk span{display:none}
+.bkfNearby .bkfRow .tool{min-height:44px;white-space:normal}
+.bkfNearby .bkfRow .tool[aria-pressed=true]{background:#22594e;color:#fff8d5;border-color:#55442b}
+.bkfMarket .bkfMsg{line-height:1.55;text-wrap:pretty}
+#paper .bkfMarket :is(.bkfTab .bkfLeaf,.bkfPin,.bkfRow .tool){min-width:var(--qr-hit,40px);min-height:var(--qr-hit,40px)}

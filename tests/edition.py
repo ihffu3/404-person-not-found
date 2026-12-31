@@ -11,7 +11,10 @@ def empty_draft(t):
     p = t.p
     t.route('release')
     assert p.locator('.ed-choice[aria-pressed=false]').count() == 4
-    for act in ('clearDraft', 'edSample', 'preview'):
+    # 空白发稿台可独立试读、试拆。只有选齐两件才可生成交班预览。
+    for act in ('edSample', 'edPacket'):
+        assert p.locator(f'.ed-desk [data-act={act}]').is_enabled(), act
+    for act in ('clearDraft', 'preview'):
         assert p.locator(f'.ed-desk [data-act={act}]').is_disabled(), act
     assert not p.locator('[data-act=seal]').count()
     assert p.evaluate("""!S.ending && !S.story.public && !S.story.envelope &&

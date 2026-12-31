@@ -26,7 +26,8 @@ def branches(t):
     q=p.evaluate('deskPrompt().note')
     assert '失踪' in q and '这几张' not in q and '几家' not in q,q
     visit(p,'copies')
-    assert '独立' in p.evaluate('deskPrompt().note')
+    assert p.evaluate('deskPrompt().note')=='两家都去过现场吗？'
+    assert not p.evaluate("hasRead('source')||hasRead('reprint')||S.clues.fold||S.clues.cite")
     visit(p,'seek');visit(p,'photo-6')
     assert p.evaluate("stage()==='spread'&&checkState(S)")
 

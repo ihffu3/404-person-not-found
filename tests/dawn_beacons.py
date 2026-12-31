@@ -108,12 +108,19 @@ def handwritten(t):
 def cuttings(t):
     p=t.p
     active(t,at='copies')
-    assert p.locator('.qr-fold .reply[id^="r-copies"]').count()==9
+    original=p.locator('.rvPaperPair > .rvBehind > summary')
+    assert original.inner_text()=='原帖和 13 条回复'
+    assert p.locator('.rvPaperPair .reply[id^="r-copies"]').count()==13
+    assert p.locator('.reply:visible').count()==0
+    original.press('Enter')
     for id0 in ('copies-3','copies-4','copies-note','copies-slip'):
         assert p.is_visible('#r-'+id0),id0
+    original.press('Space')
+    assert not p.is_visible('.proof-later [data-go="copies-1"]')
+    t.key('.proof-later > summary','Enter')
     for id0 in ('copies-1','copies-2','copies-5'):
         assert not p.is_visible('#r-'+id0)
-        t.link(id0,'.paperStack ')
+        t.link(id0,'.proof-later ')
         assert p.is_visible('#r-'+id0),id0
         if id0=='copies-2':assert '上一手' not in p.inner_text('#r-copies-2')
         t.cmd('back')
@@ -121,7 +128,8 @@ def cuttings(t):
     assert p.is_visible('#r-copies-7')
     t.cmd('back')
     assert not p.is_visible('#r-copies-7')
-    p.locator('.qr-thread .qr-full').first.press('Enter')
+    original.press('Enter')
+    assert p.locator('.reply:visible').count()==13
     assert p.is_visible('#r-copies-7') and p.is_visible('#r-copies-11')
     assert not t.active('fold') and p.evaluate('checkState(S)')
 

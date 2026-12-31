@@ -339,7 +339,7 @@
  function mailbox(s){
   if(legal(s.arrived))return `<span>〔嘀嘀〕${times[s.arrived]} 有回音了！</span>${bt('Receive','收新留言',s.arrived)}`;
   if(legal(s.pending))return `<span>等候 · 正在找 ${times[s.pending]} 的回音…</span>${bt('Cancel','先不问了')}`;
-  if(!s.letters.length)return '<span>黄灯亮了，就能收回音。</span>';
+  if(!s.letters.length)return Q.compactReading()?'<span>黄灯亮时收回音。</span>':'<span>黄灯亮了，就能收回音。</span>';
   const left=slips.length-s.letters.length;
   return '<span>'+(left?'还有 '+left+' 条可问。打勾的已收。':'十条回音都收齐了。')+'</span>'
  }
@@ -365,11 +365,11 @@
    </div>
    <div class="pgr-register">
     <form id="pgrFilter" autocomplete="off" role="search" aria-label="在十条抄件里找话">
-     <label for="pgrQuery">按字或时间查抄件</label>
+     <label for="pgrQuery">${Q.compactReading()?'查字或时间':'按字或时间查抄件'}</label>
      <div><input type="search" id="pgrQuery" name="q" maxlength="30" placeholder="18:19" value="${esc(s.q)}"><button type="submit" class="pgr-key">查找</button></div>
     </form>
     <div class="pgr-finder">${index(s)}</div>
-    <details><summary>按键与收件说明</summary>
+    <details><summary>${Q.compactReading()?'按键与收件':'按键与收件说明'}</summary>
      <small>选中寻呼屏，按 ← → 翻原话，回车问话或收件。</small>
      <small>旧机已停用。这里重演抄本，不接外线。回音是街坊给展柜的补录，只留在本机校对席。</small>
     </details>

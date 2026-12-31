@@ -124,6 +124,8 @@ def resume(t):
     t.link('deck', '.rvMandate ')
     assert heard(t)[:2] == ('00:10.0', '00:47.0')
     assert '毛豆' not in p.inner_text('#paper')
+    assert not p.is_visible('#r-deck [data-go=blue]')
+    t.key('.tape-origin > summary','Enter')
     t.link('blue', '#r-deck ')
     assert not p.is_visible('#r-blue [data-go=show]'), '已核机位，原页可在移交记录中重看'
     t.click('#r-blue .rvBehind > summary')
